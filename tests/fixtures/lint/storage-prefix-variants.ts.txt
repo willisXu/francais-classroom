@@ -1,0 +1,16 @@
+// 換個寫法寫儲存名稱也要抓到：Cache Storage、IndexedDB、名字不是 KEY／PREFIX 的常數（I-01 獨立驗收第 6 條）
+// 加上照抄義大利文教室（範本 2228dae）的寫法：ita- 開頭的快取、sessionStorage 記號、service worker 的安裝記號
+import { createStore } from '../state/store';
+const STORE = 'nk.lessons';
+export const lessons = createStore(STORE, () => ({}), (raw) => raw); // ← 要報錯
+export async function clean() {
+  await caches.open('nk-precache-v2'); // ← 要報錯
+  await caches.delete('nk-precache-v1'); // ← 要報錯
+  indexedDB.open('nk-db'); // ← 要報錯
+  await caches.open('ita-precache-v2'); // ← 要報錯
+  sessionStorage.setItem('ita-reload-at', '1'); // ← 要報錯
+  await caches.open('fra-precache-v2');
+  sessionStorage.setItem('fra-reload-at', '1');
+}
+export const INSTALLING = new URL('__ita-installing__', 'https://example.github.io/'); // ← 要報錯
+export const OK_INSTALLING = new URL('__fra-installing__', 'https://example.github.io/');

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#f5f8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a2e28" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="法文自學教室（網頁版與 iPhone、iPad App「法文教室」）的支援頁：常見問題、怎麼搬學習紀錄、沒有聲音怎麼辦、怎麼回報問題。" />
+    <title>支援與問題回報｜法文自學教室</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      /* 和網站同一組顏色（src/styles/tokens.css）。不連外部資源：App 裡離線也打得開 */
+      :root {
+        color-scheme: light dark;
+        --paper: #f5f8f3;
+        --sheet: #ffffff;
+        --ink: #1c2440;
+        --ink-2: #4a5470;
+        --line: #dae5dd;
+        --accent: #2c4f94;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1a2e28;
+          --sheet: #213932;
+          --ink: #eaf0eb;
+          --ink-2: #bdcec4;
+          --line: #2c4740;
+          --accent: #f0d06a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--paper); }
+      body {
+        margin: 0 auto;
+        max-width: 42rem;
+        /* App 裡的網頁畫到螢幕邊緣：避開瀏海、主畫面指示條 */
+        padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom))
+          max(1.25rem, env(safe-area-inset-left));
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', 'Heiti TC', system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+      a { color: var(--accent); text-underline-offset: 0.18em; }
+      .top { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+      /* 觸控螢幕好按：至少 44 高 */
+      .top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+      h1 { font-size: 1.75rem; line-height: 1.35; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.2rem; line-height: 1.4; margin: 2rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+      h3 { font-size: 1.05rem; margin: 1rem 0 0.3rem; }
+      .meta { color: var(--ink-2); margin: 0 0 1rem; }
+      .lead { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.1rem; }
+      .lead p { margin: 0; }
+      ul, ol { padding-left: 1.3rem; }
+      li { margin: 0.35rem 0; }
+      p { margin: 0.4rem 0; }
+      .en { color: var(--ink-2); font-size: 0.95rem; line-height: 1.65; }
+      footer { margin-top: 2.5rem; color: var(--ink-2); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="top" aria-label="其他頁面">
+      <a href="./">← 回到法文自學教室</a>
+      <a href="./privacy.html">隱私權政策</a>
+    </nav>
+
+    <main>
+      <h1>支援與問題回報</h1>
+      <p class="meta">法文自學教室：網頁版 willisxu.github.io/francais-classroom，以及 iPhone、iPad App「法文教室」</p>
+
+      <h2>這是什麼</h2>
+      <p>給母語是繁體中文、零基礎的人用的法文自學教室，以旅遊和日常生活為主，從打招呼開始一路學到 A2：</p>
+      <ul>
+        <li>課程：會話、例句、單字、練習題和作業，法文例句都附中文，點了就念</li>
+        <li>單字卡（間隔複習）、錯題本、學習紀錄</li>
+      </ul>
+      <p>不需要帳號，學習紀錄只存在你的裝置上。</p>
+
+      <h2>常見問題</h2>
+      <section>
+        <h3>學習紀錄存在哪裡？</h3>
+        <p><strong>App</strong>：存在這台 iPhone 或 iPad 的 App 裡，不會上傳。刪除 App 時會一起刪除。</p>
+        <p><strong>網頁版</strong>：存在你的瀏覽器裡。換瀏覽器、清除瀏覽資料，紀錄就不在了。主畫面的捷徑和 Safari 分頁的紀錄也是分開的。</p>
+        <p>App、網頁版、不同的裝置，紀錄都是分開的；要搬過去，用下一題的備份。詳細見<a href="./privacy.html">隱私權政策</a>。</p>
+      </section>
+      <section>
+        <h3>換手機、換 iPad，紀錄怎麼搬？</h3>
+        <ol>
+          <li>在原本的裝置打開「設定」，按「匯出備份」，用分享選單存到「檔案」，或用 AirDrop、郵件傳到新的裝置。</li>
+          <li>在新的裝置打開「設定」，按「匯入備份」，選剛才的備份檔。匯入前會列出備份和目前的紀錄讓你比較，確定了才換；匯入錯了可以按「復原」。</li>
+        </ol>
+        <p>App 和網頁版的備份檔互相通用。建議每兩週匯出一次，裝置遺失或損壞時才不會全部不見。</p>
+      </section>
+      <section>
+        <h3>沒有網路能用嗎？</h3>
+        <p><strong>App</strong>：可以。課程、練習、單字卡都在 App 裡，發音用 iOS 內建的語音，不需要網路。</p>
+        <p><strong>網頁版</strong>：用瀏覽器開過一次之後，沒有網路也能上課、練習、複習單字卡。有些瀏覽器的線上語音要網路，離線時會改用裝置內建的語音。</p>
+      </section>
+      <section>
+        <h3>聽不到發音？</h3>
+        <ol>
+          <li>確認音量夠大，也看看是不是連著藍牙耳機或喇叭。</li>
+          <li>到「設定」的語音那一段按「聽聽看」；也可以換一個法文語音再試。</li>
+          <li>裝置沒有法文語音：iPhone、iPad 到「設定」→「輔助使用」→「朗讀內容」→「聲音」→「法文」下載一個（「增強」或「進階」版比較自然），下載完再重新開啟 App 或網頁。Mac 到「系統設定」→「輔助使用」→「朗讀內容」加入法文；Windows 到「設定」→「時間與語言」→「語音」→「新增語音」加入法文。</li>
+        </ol>
+        <p>沒有法文語音時，頁面最上方會說明怎麼加裝；課文、單字卡等其他功能照常可以用。</p>
+      </section>
+      <section>
+        <h3>法文的重音字母（é è ê à ç…）怎麼打？</h3>
+        <p>iPhone、iPad 的鍵盤長按 e、a、c、u、i、o 就會跳出 é è ê ë、à â、ç、ù û、î ï、ô 這些字母；Mac 的鍵盤長按字母鍵也一樣。現在的練習都是用點的（選擇題、排列句子），不用打字。</p>
+      </section>
+      <section>
+        <h3>發現錯誤、想回報問題？</h3>
+        <p>請到 <a href="https://github.com/willisXu/francais-classroom/issues">GitHub 的問題回報頁</a>留言，附上是哪一課、哪一句、你看到的畫面（可以截圖）。課文或發音說明有錯也歡迎告訴我們。</p>
+      </section>
+
+      <h2 lang="en">Support (English)</h2>
+      <div class="en" lang="en">
+        <p>French Classroom is a self-study course for Traditional-Chinese speakers learning French from scratch (up to A2): lessons with practice questions, spaced-repetition flashcards, a mistakes list and a study log. No account is needed; your records stay on your device.</p>
+        <p>Move your records with Settings → Export backup / Import backup (backups work across the app and the website). The app works offline; the website works offline after the first visit. No sound? Download a French voice in iOS Settings → Accessibility → Spoken Content → Voices → French. Accented letters (é, è, à, ç…): long-press a letter on the keyboard.</p>
+        <p>Questions or bug reports: <a href="https://github.com/willisXu/francais-classroom/issues">GitHub issues</a>.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>法文自學教室 · <a href="./privacy.html">隱私權政策</a> · <a href="./">回到法文自學教室</a></p>
+    </footer>
+  </body>
+</html>

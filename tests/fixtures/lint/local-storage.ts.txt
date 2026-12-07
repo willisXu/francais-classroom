@@ -1,0 +1,4 @@
+// 兩個分頁互蓋的錯（05ea030、cb08d40、f6463af、2fc88f4）：繞過 store 直接寫 localStorage 就沒有「先讀別的分頁剛寫的」保護
+export function saveDraft(text: string) {
+  localStorage.setItem('fra.draft', text); // ← 要報錯
+}

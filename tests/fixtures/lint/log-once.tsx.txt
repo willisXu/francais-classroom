@@ -1,0 +1,47 @@
+// 「全部重做」（I-02 第一次獨立驗收，11cb3ac 的 Drill.tsx）、「再來一輪」（I-04 獨立驗收，22d1c39 的 Dictation.tsx）：
+// 只看「這一輪記過沒有」，重做一次同一題又記一次。
+// 法文教室（F-01）：review、lesson 以外的種類都算練習，之後的卡新加的種類（例如 verb）沒先問 shouldLog() 也要抓到
+import { logActivity } from '../state';
+import { drillSession } from '../components/Drill';
+
+export function check(results: (string | null)[], at: number) {
+  if (results[at] === null) {
+    logActivity('drill'); // ← 要報錯
+  }
+}
+
+export function choose() {
+  logActivity("drill"); // ← 要報錯
+}
+
+export function okGuarded(shouldLog: (k: string) => boolean, key: string) {
+  if (shouldLog(key)) logActivity('drill');
+}
+
+export const okSession = drillSession(3, () => logActivity('drill'));
+
+export function okPrevLine(shouldLog: (k: string) => boolean, key: string) {
+  if (shouldLog(key))
+    logActivity('drill');
+}
+
+export function notGuarded(shouldLog: (k: string) => boolean, key: string) {
+  if (!shouldLog(key)) logActivity('drill'); // ← 要報錯
+}
+
+export function articleChoose(picked: boolean) {
+  if (!picked) logActivity('article'); // ← 要報錯
+}
+
+export function soundOk(shouldLog: (k: string) => boolean, key: string) {
+  if (shouldLog(key)) logActivity('sound');
+}
+
+export function verbChoose() {
+  logActivity('verb'); // ← 要報錯
+}
+
+export function reviewAndLesson() {
+  logActivity('review');
+  logActivity('lesson');
+}

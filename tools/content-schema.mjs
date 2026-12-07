@@ -1,0 +1,253 @@
+/**
+ * content/ 的 JSON 格式（課文、單字卡）。tools/check-fr.mjs 和 tests/content.test.ts 共用。
+ * 欄位寫錯（拼錯名字、多了沒用的欄位、型別不對）都算錯：內容卡寫的是這個版本的網站要讀的資料。
+ * 格式說明給人看的版本在 docs/content-format.md；兩邊一起改。
+ */
+
+export const POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'interjection', 'expression', 'number'];
+export const BLOCK_TYPES = ['p', 'callout', 'dialog', 'examples', 'vocab', 'table', 'drill'];
+export const DRILL_KINDS = ['choice', 'order', 'listen', 'talk'];
+/** 單字卡 id：a1-0001（課程）、sample-0001（範例課，不進單字卡） */
+export const CARD_ID = /^(a1|a2|b1|sample)-\d{4}$/;
+
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const isStr = (v) => typeof v === 'string' && v.trim() !== '';
+const isInt = (v) => Number.isInteger(v);
+
+/** 一個小小的檢查器：problems 收集 { path, message } */
+function checker() {
+  const problems = [];
+  const bad = (path, message) => problems.push({ path, message });
+  /** 物件的欄位：required 必填、optional 可省略；其他欄位一律算錯 */
+  const fields = (v, path, required, optional = []) => {
+    if (!isObj(v)) return bad(path, '要是物件'), false;
+    for (const k of required) if (!(k in v)) bad(`${path}.${k}`, '必填');
+    for (const k of Object.keys(v)) if (!required.includes(k) && !optional.includes(k)) bad(`${path}.${k}`, '不認得的欄位（拼錯了，或這個版本沒有這個欄位）');
+    return true;
+  };
+  const str = (v, path, { optional = false } = {}) => {
+    if (v === undefined && optional) return;
+    if (!isStr(v)) bad(path, '要是不空的文字');
+  };
+  const strs = (v, path, { min = 0, optional = false } = {}) => {
+    if (v === undefined && optional) return;
+    if (!Array.isArray(v)) return bad(path, '要是文字的陣列');
+    if (v.length < min) bad(path, `至少要 ${min} 個`);
+    v.forEach((x, i) => str(x, `${path}[${i}]`));
+  };
+  const bool = (v, path) => {
+    if (v !== undefined && typeof v !== 'boolean') bad(path, '要是 true 或 false');
+  };
+  return { problems, bad, fields, str, strs, bool };
+}
+
+/** 一課（content/lessons/NNN.json、content/samples/NNN-sample.json） */
+export function validateLesson(doc) {
+  const c = checker();
+  const { bad, fields, str, strs, bool } = c;
+  if (!fields(doc, '', ['meta', 'sections', 'homework'])) return c.problems;
+  const m = doc.meta;
+  if (fields(m, 'meta', ['id', 'unit', 'title', 'headline', 'summary', 'minutes', 'goals', 'grammar', 'words'], ['sample'])) {
+    if (!isInt(m.id) || m.id < 0) bad('meta.id', '要是 0 以上的整數（0 只給範例課）');
+    for (const k of ['unit', 'title', 'headline', 'summary']) str(m[k], `meta.${k}`);
+    if (!isInt(m.minutes) || m.minutes < 5 || m.minutes > 90) bad('meta.minutes', '要是 5～90 的整數（分鐘）');
+    strs(m.goals, 'meta.goals', { min: 1 });
+    strs(m.grammar, 'meta.grammar');
+    strs(m.words, 'meta.words');
+    if (Array.isArray(m.words)) m.words.forEach((w, i) => typeof w === 'string' && !CARD_ID.test(w) && bad(`meta.words[${i}]`, '單字卡 id 的格式是 a1-0001'));
+    bool(m.sample, 'meta.sample');
+  }
+  if (!Array.isArray(doc.sections) || !doc.sections.length) bad('sections', '至少要一節');
+  else {
+    const ids = new Set();
+    doc.sections.forEach((sec, i) => {
+      const p = `sections[${i}]`;
+      if (!fields(sec, p, ['id', 'title', 'blocks'])) return;
+      if (typeof sec.id !== 'string' || !/^[a-z0-9-]+$/.test(sec.id)) bad(`${p}.id`, '只能用小寫英文、數字、連字號（當網址的段落）');
+      else if (ids.has(sec.id)) bad(`${p}.id`, `和前面的節重複：${sec.id}`);
+      ids.add(sec.id);
+      str(sec.title, `${p}.title`);
+      if (!Array.isArray(sec.blocks) || !sec.blocks.length) return bad(`${p}.blocks`, '至少要一個區塊');
+      sec.blocks.forEach((b, j) => block(c, b, `${p}.blocks[${j}]`));
+    });
+  }
+  if (!Array.isArray(doc.homework)) bad('homework', '要是陣列（沒有作業就寫 []）');
+  else
+    doc.homework.forEach((h, i) => {
+      const p = `homework[${i}]`;
+      if (typeof h === 'string') return str(h, p);
+      if (!fields(h, p, ['text'], ['answers', 'check'])) return;
+      str(h.text, `${p}.text`);
+      strs(h.answers, `${p}.answers`, { optional: true });
+      strs(h.check, `${p}.check`, { optional: true });
+    });
+  return c.problems;
+}
+
+/** 一句法文（會話的一行、例句、練習題）：fr 必填，lemmas 是這句用到的字的原形 */
+function line(c, v, p, required, optional) {
+  if (!c.fields(v, p, [...required, 'fr', 'lemmas'], ['say', ...optional])) return false;
+  c.str(v.fr, `${p}.fr`);
+  c.str(v.say, `${p}.say`, { optional: true });
+  // 沒填時上面的欄位檢查已經報過「必填」
+  if (v.lemmas !== undefined) lemmas(c, v.lemmas, `${p}.lemmas`);
+  return true;
+}
+
+function lemmas(c, v, p) {
+  if (!Array.isArray(v) || !v.length) return c.bad(p, '要列出這句用到的字的原形（小寫；動詞寫不定詞、名詞寫單數）');
+  v.forEach((x, i) => {
+    if (typeof x !== 'string' || !/^[\p{Ll}][\p{Ll}' -]*$/u.test(x)) c.bad(`${p}[${i}]`, "原形用小寫字母（可以有撇號、空格、連字號，例如 s'appeler、au revoir、week-end）");
+  });
+}
+
+function block(c, b, p) {
+  const { bad, fields, str, strs } = c;
+  if (!c.fields(b, p, ['type'], Object.keys(b ?? {}).filter((k) => k !== 'type'))) return;
+  if (!BLOCK_TYPES.includes(b.type)) return bad(`${p}.type`, `不認得的區塊：${b.type}（可用 ${BLOCK_TYPES.join('、')}）`);
+  switch (b.type) {
+    case 'p':
+      fields(b, p, ['type', 'text']);
+      return str(b.text, `${p}.text`);
+    case 'callout':
+      fields(b, p, ['type', 'label', 'items']);
+      str(b.label, `${p}.label`);
+      return strs(b.items, `${p}.items`, { min: 1 });
+    case 'dialog':
+      fields(b, p, ['type', 'lines'], ['title', 'scene']);
+      str(b.title, `${p}.title`, { optional: true });
+      str(b.scene, `${p}.scene`, { optional: true });
+      if (!Array.isArray(b.lines) || b.lines.length < 2) return bad(`${p}.lines`, '會話至少兩行');
+      return b.lines.forEach((ln, i) => line(c, ln, `${p}.lines[${i}]`, ['who', 'zh'], []) && (str(ln.who, `${p}.lines[${i}].who`), str(ln.zh, `${p}.lines[${i}].zh`)));
+    case 'examples':
+      fields(b, p, ['type', 'items'], ['title']);
+      str(b.title, `${p}.title`, { optional: true });
+      if (!Array.isArray(b.items) || !b.items.length) return bad(`${p}.items`, '至少一句');
+      return b.items.forEach((ex, i) => {
+        if (!line(c, ex, `${p}.items[${i}]`, ['zh'], ['note'])) return;
+        str(ex.zh, `${p}.items[${i}].zh`);
+        str(ex.note, `${p}.items[${i}].note`, { optional: true });
+      });
+    case 'vocab':
+      fields(b, p, ['type', 'items'], ['title', 'note']);
+      str(b.title, `${p}.title`, { optional: true });
+      str(b.note, `${p}.note`, { optional: true });
+      if (!Array.isArray(b.items) || !b.items.length) return bad(`${p}.items`, '至少一個字');
+      return b.items.forEach((w, i) => {
+        const q = `${p}.items[${i}]`;
+        if (!fields(w, q, ['fr', 'zh'], ['id', 'note'])) return;
+        str(w.fr, `${q}.fr`);
+        str(w.zh, `${q}.zh`);
+        str(w.note, `${q}.note`, { optional: true });
+        if (w.id !== undefined && (typeof w.id !== 'string' || !CARD_ID.test(w.id))) bad(`${q}.id`, '單字卡 id 的格式是 a1-0001');
+      });
+    case 'table':
+      fields(b, p, ['type', 'head', 'rows']);
+      strs(b.head, `${p}.head`, { min: 2 });
+      if (!Array.isArray(b.rows) || !b.rows.length) return bad(`${p}.rows`, '至少一列');
+      return b.rows.forEach((r, i) => {
+        strs(r, `${p}.rows[${i}]`);
+        if (Array.isArray(r) && Array.isArray(b.head) && r.length !== b.head.length) bad(`${p}.rows[${i}]`, `要和表頭一樣是 ${b.head.length} 欄`);
+      });
+    case 'drill':
+      fields(b, p, ['type', 'items'], ['title', 'intro']);
+      str(b.title, `${p}.title`, { optional: true });
+      str(b.intro, `${p}.intro`, { optional: true });
+      if (!Array.isArray(b.items) || !b.items.length) return bad(`${p}.items`, '至少一題');
+      return b.items.forEach((d, i) => drill(c, d, `${p}.items[${i}]`));
+  }
+}
+
+function options(c, d, p) {
+  c.strs(d.options, `${p}.options`, { min: 2 });
+  if (!Number.isInteger(d.answer) || !Array.isArray(d.options) || d.answer < 0 || d.answer >= d.options.length)
+    c.bad(`${p}.answer`, '要是選項的編號（從 0 開始）');
+  c.str(d.why, `${p}.why`, { optional: true });
+}
+
+function drill(c, d, p) {
+  const { bad, fields, str, strs, bool } = c;
+  if (!isObj(d) || !DRILL_KINDS.includes(d.kind)) return bad(`${p}.kind`, `題型要是 ${DRILL_KINDS.join('、')}`);
+  switch (d.kind) {
+    case 'choice':
+      // 有法文句子（fr）時要附 lemmas；只有中文題目（q）時不用
+      fields(d, p, ['kind', 'options', 'answer'], ['q', 'fr', 'zh', 'optionsZh', 'spellingOptions', 'why', 'lemmas', 'say']);
+      if (d.q === undefined && d.fr === undefined) bad(p, 'q（題目說明）和 fr（題目句）至少要有一個');
+      str(d.q, `${p}.q`, { optional: true });
+      str(d.zh, `${p}.zh`, { optional: true });
+      str(d.say, `${p}.say`, { optional: true });
+      if (d.fr !== undefined) {
+        str(d.fr, `${p}.fr`);
+        if (typeof d.fr === 'string' && !/_{3,}/.test(d.fr)) bad(`${p}.fr`, '題目句要用 ___ 標出要填的地方');
+      }
+      if (d.fr !== undefined || !d.optionsZh) lemmas(c, d.lemmas, `${p}.lemmas`);
+      else if (d.lemmas !== undefined) lemmas(c, d.lemmas, `${p}.lemmas`);
+      bool(d.optionsZh, `${p}.optionsZh`);
+      bool(d.spellingOptions, `${p}.spellingOptions`);
+      if (d.spellingOptions && d.optionsZh) bad(`${p}.spellingOptions`, '考拼寫的題目，選項要是法文');
+      return options(c, d, p);
+    case 'order':
+      fields(d, p, ['kind', 'zh', 'tiles', 'lemmas'], ['also', 'why']);
+      str(d.zh, `${p}.zh`);
+      strs(d.tiles, `${p}.tiles`, { min: 2 });
+      if (d.lemmas !== undefined) lemmas(c, d.lemmas, `${p}.lemmas`);
+      str(d.why, `${p}.why`, { optional: true });
+      if (d.also !== undefined) {
+        if (!Array.isArray(d.also)) return bad(`${p}.also`, '要是陣列的陣列');
+        const same = (a) => Array.isArray(a) && Array.isArray(d.tiles) && [...a].sort().join('\u0000') === [...d.tiles].sort().join('\u0000');
+        d.also.forEach((a, i) => !same(a) && bad(`${p}.also[${i}]`, '要是同一組詞換個順序'));
+      }
+      return;
+    case 'listen':
+      if (!line(c, d, p, ['kind', 'options', 'answer'], ['q', 'optionsFr', 'why'])) return;
+      str(d.q, `${p}.q`, { optional: true });
+      bool(d.optionsFr, `${p}.optionsFr`);
+      return options(c, d, p);
+    case 'talk':
+      fields(d, p, ['kind', 'q', 'lines', 'options', 'answer'], ['optionsFr', 'why']);
+      str(d.q, `${p}.q`);
+      bool(d.optionsFr, `${p}.optionsFr`);
+      if (!Array.isArray(d.lines) || d.lines.length < 2) bad(`${p}.lines`, '對話至少兩行');
+      else d.lines.forEach((ln, i) => line(c, ln, `${p}.lines[${i}]`, ['who'], []) && str(ln.who, `${p}.lines[${i}].who`));
+      return options(c, d, p);
+  }
+}
+
+/** 一課的單字卡（content/vocab/NNN.json、content/samples/NNN-vocab.json） */
+export function validateVocab(doc) {
+  const c = checker();
+  const { bad, fields, str } = c;
+  if (!fields(doc, '', ['items'])) return c.problems;
+  if (!Array.isArray(doc.items) || !doc.items.length) return bad('items', '至少一張卡'), c.problems;
+  doc.items.forEach((it, i) => {
+    const p = `items[${i}]`;
+    if (!fields(it, p, ['id', 'lemma', 'pos', 'zh'], ['gender', 'plural', 'verb', 'ex', 'note', 'topic', 'level', 'lesson', 'say'])) return;
+    if (typeof it.id !== 'string' || !CARD_ID.test(it.id)) bad(`${p}.id`, '格式是 a1-0001（範例課用 sample-0001）');
+    str(it.lemma, `${p}.lemma`);
+    str(it.zh, `${p}.zh`);
+    if (!POS.includes(it.pos)) bad(`${p}.pos`, `詞性要是 ${POS.join('、')}`);
+    if (it.pos === 'noun') {
+      if (!['m', 'f', 'mf'].includes(it.gender)) bad(`${p}.gender`, '名詞要寫陰陽性：m、f 或 mf（兩性同形）');
+      if (!isStr(it.plural)) bad(`${p}.plural`, '名詞要寫複數（單複數同形就寫一樣的字，例如 prix）');
+    } else {
+      for (const k of ['gender', 'plural']) if (it[k] !== undefined) bad(`${p}.${k}`, '只有名詞才有這個欄位');
+    }
+    if (it.pos === 'verb') {
+      if (!fields(it.verb, `${p}.verb`, ['class', 'aux'], ['pp', 'reflexive'])) return;
+      if (!['er', 'ir', 'irregular'].includes(it.verb.class)) bad(`${p}.verb.class`, '變化類別要是 er（第一組）、ir（第二組）、irregular（第三組與不規則）');
+      if (!['avoir', 'être', 'both'].includes(it.verb.aux)) bad(`${p}.verb.aux`, '助動詞要是 avoir、être、both');
+      if (it.verb.reflexive === true && it.verb.aux !== 'être') bad(`${p}.verb.aux`, "代動詞（s'appeler）的助動詞是 être");
+      str(it.verb.pp, `${p}.verb.pp`, { optional: true });
+      c.bool(it.verb.reflexive, `${p}.verb.reflexive`);
+    } else if (it.verb !== undefined) bad(`${p}.verb`, '只有動詞才有這個欄位');
+    if (it.ex !== undefined && fields(it.ex, `${p}.ex`, ['fr', 'zh'], ['say'])) {
+      str(it.ex.fr, `${p}.ex.fr`);
+      str(it.ex.zh, `${p}.ex.zh`);
+      str(it.ex.say, `${p}.ex.say`, { optional: true });
+    }
+    for (const k of ['note', 'topic', 'say']) str(it[k], `${p}.${k}`, { optional: true });
+    if (it.level !== undefined && !['A1', 'A2', 'B1'].includes(it.level)) bad(`${p}.level`, '要是 A1、A2、B1');
+    if (it.lesson !== undefined && (!isInt(it.lesson) || it.lesson < 0)) bad(`${p}.lesson`, '要是課次（整數）');
+  });
+  return c.problems;
+}

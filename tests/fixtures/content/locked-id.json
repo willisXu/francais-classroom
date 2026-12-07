@@ -1,0 +1,13 @@
+{
+  "items": [
+    {"id": "a1-0001", "lemma": "bonjour", "pos": "interjection", "zh": "你好；早安、日安（白天見面時）", "ex": {"fr": "Bonjour, madame !", "zh": "女士，您好！"}, "note": "傍晚以後見面說 bonsoir", "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0002", "lemma": "merci", "pos": "interjection", "zh": "謝謝", "ex": {"fr": "Merci, monsieur.", "zh": "謝謝您，先生。"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0003", "lemma": "à bientôt", "pos": "interjection", "zh": "待會見；下次見", "ex": {"fr": "À bientôt, Léa !", "zh": "Léa，下次見！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0004", "lemma": "oui", "pos": "adverb", "zh": "是；對；好", "ex": {"fr": "Oui, merci.", "zh": "好，謝謝。"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0005", "lemma": "non", "pos": "adverb", "zh": "不；不是；不用", "ex": {"fr": "Non, merci.", "zh": "不用了，謝謝。"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0006", "lemma": "monsieur", "pos": "noun", "gender": "m", "plural": "messieurs", "zh": "先生（稱呼男士）", "ex": {"fr": "Bonjour, monsieur.", "zh": "先生，您好。"}, "note": "mon 不念鼻音（念 [məsjø]）；複數 messieurs", "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0007", "lemma": "madame", "pos": "noun", "gender": "f", "plural": "mesdames", "zh": "女士（稱呼成年女性）", "ex": {"fr": "Merci, madame.", "zh": "謝謝您，女士。"}, "note": "現在不管有沒有結婚都用 madame；複數 mesdames", "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0008", "lemma": "s'appeler", "pos": "verb", "verb": {"class": "er", "aux": "être", "reflexive": true}, "zh": "名字叫做…", "ex": {"fr": "Je m'appelle Léa.", "zh": "我叫 Léa。"}, "note": "je m'appelle（兩個 l）、vous vous appelez（一個 l）", "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0009", "lemma": "enchanté", "pos": "adjective", "zh": "很高興認識你（初次見面時說）", "ex": {"fr": "Enchanté, Léa !", "zh": "Léa，很高興認識妳！"}, "note": "女生說 enchantée（多一個 e，念法一樣）", "level": "A1", "lesson": 1, "topic": "打招呼"}
+  ]
+}

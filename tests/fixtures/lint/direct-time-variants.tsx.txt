@@ -1,0 +1,6 @@
+// 換個寫法取現在的時間也要抓到：Date() 不加 new 也是現在的時間（I-01 獨立驗收第 6 條）
+export function Fixture({ at }: { at: number }) {
+  const label = Date(); // ← 要報錯
+  const fixed = new Date(at);
+  return <p>{label}{fixed.getDate()}</p>;
+}

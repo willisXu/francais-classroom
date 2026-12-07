@@ -1,0 +1,360 @@
+{
+  "meta": {
+    "id": 0,
+    "unit": "範例",
+    "title": "Au café",
+    "headline": "格式範例：在咖啡館",
+    "summary": "給內容卡參考的範例課：每種區塊、每種練習題都有一個例子，也通過全部內容檢查。這一課不會出現在課程列表。",
+    "minutes": 15,
+    "goals": [
+      "用 [[Je voudrais un café]] 點東西",
+      "分清楚 [[un]]、[[une]] 的用法"
+    ],
+    "grammar": [
+      "不定冠詞 un、une、des",
+      "名詞的陰陽性"
+    ],
+    "words": [
+      "sample-0001",
+      "sample-0002",
+      "sample-0003",
+      "sample-0004",
+      "sample-0005",
+      "sample-0006",
+      "sample-0007",
+      "sample-0008",
+      "sample-0009",
+      "sample-0010",
+      "sample-0011",
+      "sample-0012",
+      "sample-0013",
+      "sample-0014",
+      "sample-0015",
+      "sample-0016",
+      "sample-0017",
+      "sample-0018",
+      "sample-0019",
+      "sample-0020",
+      "sample-0021",
+      "sample-0022",
+      "sample-0023"
+    ],
+    "sample": true
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "早上在巴黎的咖啡館，Léa 第一次帶朋友 Hugo 來。",
+          "lines": [
+            {
+              "who": "Serveur",
+              "fr": "Bonjour, madame. Bonjour, monsieur.",
+              "zh": "早安，女士。早安，先生。",
+              "lemmas": [
+                "bonjour",
+                "madame",
+                "monsieur"
+              ]
+            },
+            {
+              "who": "Léa",
+              "fr": "Bonjour ! Je voudrais un café, s'il vous plaît.",
+              "zh": "早安！我想要一杯咖啡，麻煩您。",
+              "lemmas": [
+                "bonjour",
+                "je",
+                "vouloir",
+                "un",
+                "café",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "who": "Hugo",
+              "fr": "Pour moi, un thé et un croissant.",
+              "zh": "我要一杯茶和一個可頌。",
+              "lemmas": [
+                "pour",
+                "moi",
+                "un",
+                "thé",
+                "et",
+                "croissant"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Voilà le café, le thé et le croissant. Le sucre est sur la table.",
+              "zh": "咖啡、茶和可頌來了。糖在桌上。",
+              "lemmas": [
+                "voilà",
+                "le",
+                "café",
+                "thé",
+                "et",
+                "croissant",
+                "sucre",
+                "être",
+                "sur",
+                "table"
+              ]
+            },
+            {
+              "who": "Léa",
+              "fr": "Merci ! Le café est très chaud.",
+              "zh": "謝謝！咖啡好燙。",
+              "lemmas": [
+                "merci",
+                "le",
+                "café",
+                "être",
+                "très",
+                "chaud"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：不定冠詞",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "不定冠詞看名詞的**陰陽性**：陽性用 [[un]]（[[un café]]、[[un croissant]]），陰性用 [[une]]（[[une table]]、[[une amie]]）；複數不分陰陽性，一律用 [[des]]（[[des croissants]]）。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "冠詞",
+            "用在",
+            "例子"
+          ],
+          "rows": [
+            [
+              "un",
+              "陽性單數",
+              "[[un café]]、[[un thé]]"
+            ],
+            [
+              "une",
+              "陰性單數",
+              "[[une table]]、[[une serveuse]]"
+            ],
+            [
+              "des",
+              "複數（陰陽性都一樣）",
+              "[[des cafés]]、[[des tables]]"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "名詞的陰陽性要跟著單字一起記：[[café]] 是陽性、[[table]] 是陰性，看字尾不一定猜得到。",
+            "{{un table}} 是常見的錯：table 是陰性，要說 [[une table]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "例句",
+          "items": [
+            {
+              "fr": "Je voudrais un chocolat chaud, s'il vous plaît.",
+              "zh": "麻煩給我一杯熱巧克力。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "un",
+                "chocolat",
+                "chaud",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "fr": "Léa prend un thé.",
+              "zh": "Léa 點一杯茶。",
+              "lemmas": [
+                "prendre",
+                "un",
+                "thé"
+              ]
+            },
+            {
+              "fr": "J'aime le café.",
+              "zh": "我喜歡咖啡。",
+              "lemmas": [
+                "je",
+                "aimer",
+                "le",
+                "café"
+              ],
+              "note": "[[J'aime]]：je 遇到母音開頭的字變成 j'，直接接下一個字。"
+            },
+            {
+              "fr": "Hugo aime aussi le thé.",
+              "zh": "Hugo 也喜歡茶。",
+              "lemmas": [
+                "aimer",
+                "aussi",
+                "le",
+                "thé"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "note": "名詞的陰陽性寫在單字卡上（gender：m、f、mf）；冠詞不用寫，法文的冠詞推導（le、la、l'、un、une）由程式卡 F-02 加。",
+          "items": [
+            {
+              "id": "sample-0001",
+              "fr": "un café",
+              "zh": "一杯咖啡；咖啡館"
+            },
+            {
+              "id": "sample-0005",
+              "fr": "le sucre",
+              "zh": "糖"
+            },
+            {
+              "id": "sample-0006",
+              "fr": "une table",
+              "zh": "桌子"
+            },
+            {
+              "id": "sample-0013",
+              "fr": "vouloir",
+              "zh": "想要",
+              "note": "[[Je voudrais…]] 我想要…（比較客氣）"
+            },
+            {
+              "id": "sample-0023",
+              "fr": "s'il vous plaît",
+              "zh": "請；麻煩您"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力、對話聽力各一題。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je voudrais ___ croissant, s'il vous plaît.",
+              "zh": "麻煩給我一個可頌。",
+              "options": [
+                "un",
+                "une",
+                "des"
+              ],
+              "answer": 0,
+              "why": "[[croissant]] 是陽性單數，用 [[un]]。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "un",
+                "croissant",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "我喜歡咖啡。",
+              "tiles": [
+                "J'",
+                "aime",
+                "le",
+                "café."
+              ],
+              "lemmas": [
+                "je",
+                "aimer",
+                "le",
+                "café"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Voilà le sucre.",
+              "options": [
+                "糖來了。",
+                "茶來了。",
+                "咖啡來了。"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "voilà",
+                "le",
+                "sucre"
+              ]
+            },
+            {
+              "kind": "talk",
+              "q": "客人點了什麼？",
+              "lines": [
+                {
+                  "who": "Serveur",
+                  "fr": "Et pour vous, madame ?",
+                  "lemmas": [
+                    "et",
+                    "pour",
+                    "vous",
+                    "madame"
+                  ]
+                },
+                {
+                  "who": "Cliente",
+                  "fr": "Un chocolat chaud, s'il vous plaît.",
+                  "lemmas": [
+                    "un",
+                    "chocolat",
+                    "chaud",
+                    "s'il vous plaît"
+                  ]
+                }
+              ],
+              "options": [
+                "熱巧克力",
+                "咖啡",
+                "茶和可頌"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，每次先聽再跟著說。",
+    {
+      "text": "客氣地用法文說：「我想要一杯咖啡。」",
+      "answers": [
+        "Je voudrais un café."
+      ],
+      "check": [
+        "[[un café]]：café 是陽性，用 un",
+        "Je voudrais 比 Je veux 客氣：跟店員點東西用 Je voudrais"
+      ]
+    }
+  ]
+}

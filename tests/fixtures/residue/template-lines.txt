@@ -1,0 +1,12 @@
+範本（2228dae）原樣搬過來沒改名的寫法：每一行都要被殘留檢查抓到（tests/residue.test.ts）。
+export const settingsStore = createStore<Settings>('ita.settings', defaultSettings, (raw) => { // ← 要報錯
+const CACHE_PREFIX = 'ita-precache-'; // ← 要報錯
+import LESSON_METAS from 'virtual:ita-lesson-meta'; // ← 要報錯
+el.setAttribute('data-ita-fail', ''); // ← 要報錯
+  return JSON.stringify({ app: 'italiano-classroom', version: BACKUP_VERSION, data }); // ← 要報錯
+export function italianVoices(all) { // ← 要報錯
+  hasItalian: boolean; // ← 要報錯
+<span className="brand-name">義大利文自學教室</span> // ← 要報錯
+    throw new Error('這個檔案不是義大利文自學教室的備份。'); // ← 要報錯
+- 義大利文的重音（è、é）要特別注意 // ← 要報錯
+這幾行不能報：capita.、habitation-x、fra.settings、francais-classroom、vitamine、Italie 以外的字都照常可以寫。

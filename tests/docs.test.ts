@@ -1,0 +1,31 @@
+// 使用說明與實機清單跟著功能走（P-01）：README 寫到加到主畫面與離線使用；實機清單列到功能地圖的每一頁
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import routes from '../docs/features/routes.json';
+
+const README = readFileSync('README.md', 'utf8');
+const CHECKLIST = readFileSync('docs/device-checklist.md', 'utf8');
+
+describe('README', () => {
+  it('有「加到主畫面、離線使用」：iPhone 的加法、紀錄分開要匯出匯入、法文語音、離線檢查指令', () => {
+    const section = README.split('## 加到主畫面、離線使用')[1]?.split('\n## ')[0] ?? '';
+    expect(section, 'README 少了「## 加到主畫面、離線使用」').not.toBe('');
+    for (const must of ['加入主畫面', '匯出備份', '匯入備份', '法文語音', 'npm run fra -- offline', 'docs/device-checklist.md']) expect(section).toContain(must);
+  });
+  it('首頁今天的任務、功能列表跟著現在的功能（F-01 拿掉的功能不寫成已經有）', () => {
+    // F-01 拿掉的功能（發音表、聽寫、冠詞練習）不寫在 README 的功能列表裡，等之後的卡做好再寫
+    const features = README.split('\n---')[0].split('\n').filter((l) => l.startsWith('- **'));
+    expect(features.length).toBeGreaterThan(3);
+    expect(features.join('\n')).not.toMatch(/發音表|聽寫|冠詞練習/);
+    expect(features.join('\n')).toContain('上課與單字卡');
+    // Z-02（T-0007）加的那句話留著：總舖師的驗收用它
+    expect(README).toContain('學習紀錄只存在這台裝置的瀏覽器');
+  });
+});
+
+describe('實機清單', () => {
+  it('列到功能地圖的每一個網址（新增頁面時要補進清單）', () => {
+    const missing = (routes.routes as { id: string; paths: string[] }[]).flatMap((r) => r.paths.filter((p) => !CHECKLIST.includes(`\`#${p}\``)).map((p) => `${r.id} #${p}`));
+    expect(missing, `docs/device-checklist.md 少了：${missing.join('、')}`).toEqual([]);
+  });
+});

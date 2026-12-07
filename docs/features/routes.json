@@ -1,0 +1,15 @@
+{
+  "note": "功能地圖的機器版：tools/fra.mjs 稽核這裡的每個 paths；tests/feature-map.test.ts 檢查它和 src/App.tsx 的路由一一對應。新增或改路由時兩邊一起改，並更新 docs/feature-map.md 的表格。seeds：要用哪幾種瀏覽器狀態打開（tools/fra-seeds.mjs），沒寫就是 fresh。h1：沒有紀錄時這一頁的大標題要包含的字（tests/render-smoke.test.ts 用它確認頁面真的畫出來，不是錯誤畫面或「載入中」）。",
+  "routes": [
+    { "id": "home", "pattern": "", "paths": ["/"], "title": "今天的學習", "h1": "今天的學習", "reach": "打開網站；底部選單「今日」", "seeds": ["fresh", "a1-done"] },
+    { "id": "lessons", "pattern": "lessons", "paths": ["/lessons"], "title": "課程列表", "h1": "從零開始的法文", "reach": "底部選單「課程」", "seeds": ["fresh", "a1-done"] },
+    { "id": "lesson", "pattern": "lessons/:id", "paths": ["/lessons/1"], "title": "第 N 課", "h1": "Bonjour !", "reach": "課程列表點一課；首頁「今天的任務」" },
+    { "id": "vocab", "pattern": "vocab", "paths": ["/vocab"], "title": "單字牌組", "h1": "單字牌組", "reach": "底部選單「單字」", "seeds": ["fresh", "due-cards"] },
+    { "id": "deck", "pattern": "vocab/:deck", "paths": ["/vocab/course"], "title": "單一牌組", "h1": "課程單字", "reach": "單字牌組 → 點牌組名稱", "seeds": ["fresh", "due-cards"] },
+    { "id": "review", "pattern": "review/:deck", "paths": ["/review/all", "/review/lesson-1"], "title": "單字複習", "h1": "單字複習", "reach": "「開始複習」；課文「用單字卡練這一課的單字」", "seeds": ["fresh", "due-cards"] },
+    { "id": "mistakes", "pattern": "mistakes", "paths": ["/mistakes"], "title": "錯題本", "h1": "常忘的單字", "reach": "底部選單「錯題本」" },
+    { "id": "stats", "pattern": "stats", "paths": ["/stats"], "title": "學習紀錄", "h1": "看看自己的進步", "reach": "頁首「學習紀錄」", "seeds": ["fresh", "a1-done"] },
+    { "id": "settings", "pattern": "settings", "paths": ["/settings"], "title": "設定與資料", "h1": "設定與資料", "reach": "頁首「設定」" },
+    { "id": "notfound", "pattern": "*", "paths": ["/no-such-page"], "title": "找不到頁面", "h1": "找不到這一頁", "reach": "打錯網址" }
+  ]
+}

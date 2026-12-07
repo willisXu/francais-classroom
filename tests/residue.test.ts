@@ -1,0 +1,80 @@
+// 搬過來時拿掉的功能，名稱和文案不能留著。
+// 1. 日文教室的功能名稱與音節字母（I-01 驗收：設定頁的清除確認還寫著「測驗、手寫、用量、API 金鑰」）。提到「日文教室」說明來歷的註解照常可以寫。
+// 2. 範本（2228dae）的殘留：舊的儲存前綴、範本 repo 的名字、英文和中文的語言名稱（F-01）。
+//    程式、內容、設定、對外的頁面一律不能出現；給人看的文件（README、CLAUDE.md、docs/*.md）可以寫「那個教室」的名稱
+//    說明同源與埠號，但不能有舊前綴、範本 repo 名字或範本語言的文案；docs/corrections.md 的 1～19 條是繼承的歷史紀錄，不檢查。
+// （名稱寫成 \u 跳脫與字元組：這個檔本身也在 D2 的檢查範圍裡）
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const WORDS = /手寫|API ?金鑰|JLPT|模擬考|\bN[1-5]\b|漢字|五十音|\u5047\u540d|家教|用量紀錄|\b(?:kana|kanji|furigana|romaji|tutor|hiragana|katakana)\b/i;
+// 日文的音節字母（U+3040–U+30FF）；日文的中點「・」（U+30FB）中文也會用，不算
+const KANA = /[぀-ヺー-ヿ]/;
+const ROOTS = ['src', 'scripts', 'tools', 'content', 'docs', '.claude', 'public/manifest.webmanifest', 'index.html', 'README.md', 'CLAUDE.md'];
+
+/** 範本的殘留（和任務卡的 D2 檢查同一組字）：舊前綴 + 「.」或「-」、範本 repo 的名字、英文的語言名稱、中文的國名 */
+export const TEMPLATE_RESIDUE = /(^|[^A-Za-z])it[a][.-]|ital[i]ano|[Ii]tal[i]an|\u7fa9\u5927\u5229/;
+/** 文件可以寫範本教室的名稱（說明同源、埠號），其他照樣不行 */
+const DOC_RESIDUE = /(^|[^A-Za-z])it[a][.-]|ital[i]ano|[Ii]tal[i]an|\u7fa9\u5927\u5229(?!\u6587(?:\u81ea\u5b78)?\u6559\u5ba4)/;
+/** 一律不能有範本殘留的地方：程式、測試（fixtures 除外）、工具、內容、設定、對外的頁面 */
+const STRICT = ['src', 'scripts', 'tools', 'tests', 'content', 'public', '.claude', '.github', 'index.html', 'package.json', 'REVIEW.md', 'docs/features'];
+/** 給人看的文件 */
+const DOCS = ['README.md', 'CLAUDE.md', 'THIRD_PARTY_NOTICES.md', 'docs'];
+/** 不檢查：繼承的歷史紀錄、故意寫錯的 fixture */
+const EXEMPT = new Set(['docs/corrections.md']);
+
+const walk = (p: string): string[] =>
+  statSync(p).isDirectory()
+    ? readdirSync(p).flatMap((n) => (p === 'tests' && n === 'fixtures' ? [] : walk(join(p, n))))
+    : /\.(tsx?|m?js|mts|json|md|css|html|webmanifest|svg|yml|command|bat|txt)$/.test(p)
+      ? [p]
+      : [];
+
+/** 一份文字裡符合 pattern 的行：[行號, 找到的字] */
+function hitsIn(text: string, pattern: RegExp): [number, string][] {
+  return text.split('\n').flatMap((line, i) => {
+    const m = pattern.exec(line);
+    return m ? [[i + 1, m[0]] as [number, string]] : [];
+  });
+}
+
+describe('沒有日文教室專屬功能的殘留', () => {
+  it('程式、內容、文件裡沒有拿掉的功能名稱，也沒有日文的音節字母', () => {
+    const hits: string[] = [];
+    for (const f of ROOTS.flatMap(walk)) {
+      readFileSync(f, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          const m = WORDS.exec(line) ?? KANA.exec(line);
+          if (m) hits.push(`${f}:${i + 1}「${m[0]}」 ${line.trim().slice(0, 60)}`);
+        });
+    }
+    expect(hits, '這些地方還留著日文教室的功能名稱或日文字：改成法文教室的說法，或整段拿掉').toEqual([]);
+  });
+});
+
+describe('沒有範本（2228dae）的殘留', () => {
+  it('這個檢查本身抓得到範本原樣搬過來的寫法（tests/fixtures/residue/template-lines.txt 標「← 要報錯」的每一行），正常的字不報', () => {
+    const text = readFileSync('tests/fixtures/residue/template-lines.txt', 'utf8');
+    const want = text.split('\n').flatMap((line, i) => (line.includes('← 要報錯') ? [i + 1] : []));
+    expect(want.length).toBeGreaterThan(5);
+    expect(hitsIn(text, TEMPLATE_RESIDUE).map(([n]) => n)).toEqual(want);
+    // 文件裡只寫教室名稱的那兩行不報（說明同源、埠號時會寫到），其他照樣報
+    const nameOnly = (n: number) => /\u7fa9\u5927\u5229\u6587(?:\u81ea\u5b78)?\u6559\u5ba4/.test(text.split('\n')[n - 1]);
+    expect(want.filter(nameOnly)).toHaveLength(2);
+    expect(hitsIn(text, DOC_RESIDUE).map(([n]) => n)).toEqual(want.filter((n) => !nameOnly(n)));
+  });
+
+  it('程式、測試、工具、內容、設定、對外的頁面裡一個都沒有', () => {
+    const hits: string[] = [];
+    for (const f of STRICT.flatMap(walk)) for (const [n, m] of hitsIn(readFileSync(f, 'utf8'), TEMPLATE_RESIDUE)) hits.push(`${f}:${n}「${m.trim()}」`);
+    expect(hits, '這些地方還留著範本的名字或舊前綴：改成 fra／法文，或整段拿掉').toEqual([]);
+  });
+
+  it('給人看的文件只寫教室的名稱（說明同源、埠號），沒有舊前綴、範本 repo 名字或範本語言的文案', () => {
+    const hits: string[] = [];
+    for (const f of DOCS.flatMap(walk).filter((f) => !EXEMPT.has(f))) for (const [n, m] of hitsIn(readFileSync(f, 'utf8'), DOC_RESIDUE)) hits.push(`${f}:${n}「${m.trim()}」`);
+    expect(hits).toEqual([]);
+  });
+});

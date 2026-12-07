@@ -1,0 +1,8 @@
+// 和日文教室同源：照抄 nk. 開頭的鍵會讀到日文教室的紀錄；照抄 nk-precache- 會刪掉日文教室的離線快取
+// 和義大利文教室也同源（法文教室是從它的 2228dae 搬來的）：照抄 ita. 開頭的鍵、ita-precache- 一樣會撞名或互刪
+import { createStore } from '../state/store';
+export const lessonStore = createStore('nk.lessons', () => ({}), (raw) => raw); // ← 要報錯
+const CACHE_PREFIX = 'nk-precache-'; // ← 要報錯
+export const settingsStore = createStore('ita.settings', () => ({}), (raw) => raw); // ← 要報錯
+const OLD_CACHE_PREFIX = 'ita-precache-'; // ← 要報錯
+export { CACHE_PREFIX, OLD_CACHE_PREFIX };

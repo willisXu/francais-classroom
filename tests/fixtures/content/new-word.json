@@ -1,0 +1,515 @@
+{
+  "meta": {
+    "id": 1,
+    "unit": "入門",
+    "title": "Bonjour !",
+    "headline": "打招呼與自我介紹",
+    "summary": "範例課：用最常用的招呼語和「我叫…」介紹自己，順便試試上課、練習題、單字卡和作業的流程。正式的第 1 課會由內容卡取代。",
+    "minutes": 15,
+    "goals": [
+      "用 [[Bonjour]] 打招呼、用 [[Au revoir]] 道別",
+      "用 [[Je m'appelle…]] 說自己的名字，再用 [[Et vous ?]] 反問",
+      "說 [[Merci]]、[[Oui]]、[[Non]]，用 [[monsieur]]、[[madame]] 稱呼人"
+    ],
+    "grammar": [
+      "s'appeler 的 je、vous",
+      "Enchanté 和 Enchantée"
+    ],
+    "words": [
+      "a1-0001",
+      "a1-0002",
+      "a1-0003",
+      "a1-0004",
+      "a1-0005",
+      "a1-0006",
+      "a1-0007",
+      "a1-0008",
+      "a1-0009"
+    ],
+    "sample": true
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "在巴黎的民宿吃早餐，同桌的 Léa 先跟 Willis 打招呼。",
+          "lines": [
+            {
+              "who": "Léa",
+              "fr": "Bonjour ! Je m'appelle Léa. Et vous ?",
+              "zh": "您好！我叫 Léa。您呢？",
+              "lemmas": [
+                "bonjour",
+                "je",
+                "s'appeler",
+                "et",
+                "vous"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Je m'appelle Willis. Enchanté.",
+              "zh": "我叫 Willis。很高興認識您。",
+              "lemmas": [
+                "je",
+                "s'appeler",
+                "enchanté"
+              ]
+            },
+            {
+              "who": "Léa",
+              "fr": "Enchantée ! Un café ?",
+              "zh": "很高興認識您！要不要喝杯咖啡？",
+              "lemmas": [
+                "enchanté",
+                "un",
+                "café"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "標點",
+          "items": [
+            "法文的 **? ! : ;** 前面要空一格：[[Bonjour !]]、[[Et vous ?]]；逗號和句號前面不空格。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "items": [
+            {
+              "id": "a1-0001",
+              "fr": "bonjour",
+              "zh": "你好；早安、日安（白天見面時）"
+            },
+            {
+              "id": "a1-0002",
+              "fr": "merci",
+              "zh": "謝謝"
+            },
+            {
+              "id": "a1-0003",
+              "fr": "au revoir",
+              "zh": "再見"
+            },
+            {
+              "id": "a1-0004",
+              "fr": "oui",
+              "zh": "是；對；好"
+            },
+            {
+              "id": "a1-0005",
+              "fr": "non",
+              "zh": "不；不是；不用"
+            },
+            {
+              "id": "a1-0006",
+              "fr": "monsieur",
+              "zh": "先生（稱呼男士）",
+              "note": "複數 [[messieurs]]"
+            },
+            {
+              "id": "a1-0007",
+              "fr": "madame",
+              "zh": "女士（稱呼成年女性）",
+              "note": "複數 [[mesdames]]"
+            },
+            {
+              "id": "a1-0008",
+              "fr": "s'appeler",
+              "zh": "名字叫做…",
+              "note": "[[je m'appelle]] 我叫…；[[vous vous appelez]] 您叫…"
+            },
+            {
+              "id": "a1-0009",
+              "fr": "enchanté",
+              "zh": "很高興認識你（初次見面時說）",
+              "note": "女生說 [[enchantée]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exemples",
+      "title": "例句",
+      "blocks": [
+        {
+          "type": "examples",
+          "items": [
+            {
+              "fr": "Bonjour, madame.",
+              "zh": "女士，您好。",
+              "lemmas": [
+                "bonjour",
+                "madame"
+              ]
+            },
+            {
+              "fr": "Bonjour, monsieur. Je m'appelle Willis.",
+              "zh": "先生，您好。我叫 Willis。",
+              "lemmas": [
+                "bonjour",
+                "monsieur",
+                "je",
+                "s'appeler"
+              ]
+            },
+            {
+              "fr": "Vous vous appelez Léa ? — Oui.",
+              "zh": "您叫 Léa 嗎？——對。",
+              "lemmas": [
+                "vous",
+                "s'appeler",
+                "oui"
+              ],
+              "note": "句尾語調往上揚就是問句。"
+            },
+            {
+              "fr": "Non, je m'appelle Camille.",
+              "zh": "不是，我叫 Camille。",
+              "lemmas": [
+                "non",
+                "je",
+                "s'appeler"
+              ]
+            },
+            {
+              "fr": "Oui, merci.",
+              "zh": "好，謝謝。",
+              "lemmas": [
+                "oui",
+                "merci"
+              ]
+            },
+            {
+              "fr": "Non, merci.",
+              "zh": "不用了，謝謝。",
+              "lemmas": [
+                "non",
+                "merci"
+              ]
+            },
+            {
+              "fr": "Merci, madame. Au revoir !",
+              "zh": "謝謝您，女士。再見！",
+              "lemmas": [
+                "merci",
+                "madame",
+                "au revoir"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：s'appeler 的 je、vous",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說自己的名字用 [[je m'appelle]]（我叫…）；確認對方是不是叫某個名字用 [[vous vous appelez]]（[[Vous vous appelez Léa ?]]）；反問對方的名字，先用 [[Et vous ?]] 就好。**s'appeler** 是代動詞：動詞前面多一個代名詞，[[je]] 配 [[me]]（母音前寫成 **m'**）、[[vous]] 配 [[vous]]。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "主詞",
+            "s'appeler",
+            "例句"
+          ],
+          "rows": [
+            [
+              "je（我）",
+              "[[je m'appelle]]",
+              "[[Je m'appelle Léa.]]"
+            ],
+            [
+              "vous（您；你們）",
+              "[[vous vous appelez]]",
+              "[[Vous vous appelez Willis ?]]"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "**m'** 是 [[me]] 的省略：下一個字是母音開頭（appelle）時，me 變成 m'，直接接下一個字，中間不空格。",
+            "拼字：[[je m'appelle]] 有兩個 l，[[vous vous appelez]] 只有一個 l。",
+            "[[Enchanté]] 是男生說的；女生說 [[Enchantée]]，多一個 e，念法一樣。",
+            "[[vous]] 是「您」（對不熟的人、店員、年長的陌生人這類正式場合），也是「你們」；朋友、家人之間用 tu，之後的課再教。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；答完看說明，錯的題目再做一次。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "早上在麵包店，要跟店員打招呼，怎麼說？",
+              "options": [
+                "Bonjour !",
+                "Au revoir !",
+                "Merci !"
+              ],
+              "answer": 0,
+              "why": "見面打招呼說 [[Bonjour]]；[[Au revoir]] 是道別，[[Merci]] 是道謝。",
+              "lemmas": [
+                "bonjour",
+                "au revoir",
+                "merci"
+              ]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ___ Léa.",
+              "zh": "我叫 Léa。",
+              "options": [
+                "m'appelle",
+                "vous appelez",
+                "appelle"
+              ],
+              "answer": 0,
+              "why": "「我叫…」是 [[je m'appelle]]：s'appeler 一定要帶代名詞，je 配 m'。[[vous vous appelez]] 是「您叫…」。",
+              "lemmas": [
+                "je",
+                "s'appeler"
+              ]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous vous ___ Willis ?",
+              "zh": "您叫 Willis 嗎？",
+              "options": [
+                "appelez",
+                "appelle",
+                "appeler"
+              ],
+              "answer": 0,
+              "why": "主詞是 [[vous]]，動詞字尾是 -ez：[[vous vous appelez]]，只有一個 l。appelez 和 appeler 念起來一樣，要看主詞選拼法。",
+              "lemmas": [
+                "vous",
+                "s'appeler"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "Willis 是男生，第一次見到 Léa，說「很高興認識您」：",
+              "options": [
+                "Enchanté.",
+                "Enchantée.",
+                "Merci."
+              ],
+              "answer": 0,
+              "why": "說話的人是男生，用 [[Enchanté]]；女生才說 [[Enchantée]]。看的是說話的人，跟對方是男是女無關。",
+              "lemmas": [
+                "enchanté",
+                "merci"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "Léa 是女生，回答「很高興認識您！」：",
+              "options": [
+                "Enchantée !",
+                "Enchanté !",
+                "Au revoir !"
+              ],
+              "answer": 0,
+              "why": "Léa 是女生，寫 [[Enchantée !]]，多一個 e；念起來和 Enchanté 一樣。",
+              "lemmas": [
+                "enchanté",
+                "au revoir"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "[[Merci]] 是什麼意思？",
+              "options": [
+                "謝謝",
+                "你好",
+                "再見"
+              ],
+              "optionsZh": true,
+              "answer": 0,
+              "why": "[[Merci]] 是謝謝；你好是 [[Bonjour]]，再見是 [[Au revoir]]。"
+            },
+            {
+              "kind": "choice",
+              "q": "店員問你要不要袋子，你不需要，客氣地說：",
+              "options": [
+                "Non, merci.",
+                "Oui, merci.",
+                "Bonjour, merci."
+              ],
+              "answer": 0,
+              "why": "[[Non, merci.]] 是「不用了，謝謝」；[[Oui, merci.]] 是「好，謝謝」。",
+              "lemmas": [
+                "non",
+                "merci",
+                "oui",
+                "bonjour"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "跟一位不認識的男士打招呼，說「先生，您好」：",
+              "options": [
+                "Bonjour, monsieur.",
+                "Bonjour, madame.",
+                "Au revoir, monsieur."
+              ],
+              "answer": 0,
+              "why": "男士稱 [[monsieur]]，女士稱 [[madame]]；見面說 [[Bonjour]]，道別才說 [[Au revoir]]。",
+              "lemmas": [
+                "bonjour",
+                "monsieur",
+                "madame",
+                "au revoir"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "你好！我叫 Léa。",
+              "tiles": [
+                "Bonjour !",
+                "Je",
+                "m'appelle",
+                "Léa."
+              ],
+              "lemmas": [
+                "bonjour",
+                "je",
+                "s'appeler"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "我叫 Léa。",
+              "tiles": [
+                "Je",
+                "m'",
+                "appelle",
+                "Léa."
+              ],
+              "lemmas": [
+                "je",
+                "s'appeler"
+              ],
+              "why": "**m'** 是撇號結尾的詞塊，排好以後直接接下一個字：[[Je m'appelle Léa.]]"
+            },
+            {
+              "kind": "order",
+              "zh": "我叫 Willis。很高興認識您。",
+              "tiles": [
+                "Je",
+                "m'appelle",
+                "Willis.",
+                "Enchanté."
+              ],
+              "also": [
+                [
+                  "Enchanté.",
+                  "Je",
+                  "m'appelle",
+                  "Willis."
+                ]
+              ],
+              "lemmas": [
+                "je",
+                "s'appeler",
+                "enchanté"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "謝謝您，先生。再見！",
+              "tiles": [
+                "Merci,",
+                "monsieur.",
+                "Au revoir !"
+              ],
+              "lemmas": [
+                "merci",
+                "monsieur",
+                "au revoir"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Bonjour, madame.",
+              "options": [
+                "女士，您好。",
+                "先生，您好。",
+                "女士，再見。"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "bonjour",
+                "madame"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Je m'appelle Léa. Et vous ?",
+              "options": [
+                "我叫 Léa。您呢？",
+                "您叫 Léa 嗎？",
+                "Léa，很高興認識您。"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "je",
+                "s'appeler",
+                "et",
+                "vous"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，每次先聽再跟著說。",
+    {
+      "text": "用法文寫：「您好！我叫 Willis。」（換成自己的名字也可以）",
+      "answers": [
+        "Bonjour ! Je m'appelle Willis.",
+        "Bonjour, je m'appelle Willis."
+      ],
+      "check": [
+        "Bonjour 開頭大寫；用 ! 分開時 Je 也大寫，用逗號時 je 小寫",
+        "! 前面空一格，逗號前面不空",
+        "m'appelle：撇號後面直接接、兩個 l"
+      ]
+    },
+    {
+      "text": "女生第一次見到人，「很高興認識您」怎麼寫？",
+      "answers": [
+        "Enchantée !",
+        "Enchantée."
+      ],
+      "check": [
+        "多一個 e：Enchantée（看的是說話的人）"
+      ]
+    }
+  ]
+}

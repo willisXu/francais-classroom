@@ -1,0 +1,27 @@
+{
+  "items": [
+    {"id": "sample-0001", "lemma": "café", "pos": "noun", "gender": "m", "plural": "cafés", "zh": "咖啡（店裡點的多半是濃縮咖啡）；咖啡館", "ex": {"fr": "Un café, s'il vous plaît.", "zh": "麻煩給我一杯咖啡。"}, "topic": "咖啡館", "level": "A1", "lesson": 0},
+    {"id": "sample-0002", "lemma": "croissant", "pos": "noun", "gender": "m", "plural": "croissants", "zh": "可頌", "level": "A1", "lesson": 0},
+    {"id": "sample-0003", "lemma": "thé", "pos": "noun", "gender": "m", "plural": "thés", "zh": "茶", "level": "A1", "lesson": 0},
+    {"id": "sample-0004", "lemma": "chocolat", "pos": "noun", "gender": "m", "plural": "chocolats", "zh": "巧克力", "note": "un chocolat chaud：一杯熱巧克力", "level": "A1", "lesson": 0},
+    {"id": "sample-0005", "lemma": "sucre", "pos": "noun", "gender": "m", "plural": "sucres", "zh": "糖", "level": "A1", "lesson": 0},
+    {"id": "sample-0006", "lemma": "table", "pos": "noun", "gender": "f", "plural": "tables", "zh": "桌子", "level": "A1", "lesson": 0},
+    {"id": "sample-0007", "lemma": "serveur", "pos": "noun", "gender": "m", "plural": "serveurs", "zh": "（男）服務生", "level": "A1", "lesson": 0},
+    {"id": "sample-0008", "lemma": "serveuse", "pos": "noun", "gender": "f", "plural": "serveuses", "zh": "（女）服務生", "level": "A1", "lesson": 0},
+    {"id": "sample-0009", "lemma": "ami", "pos": "noun", "gender": "m", "plural": "amis", "zh": "（男性）朋友", "level": "A1", "lesson": 0},
+    {"id": "sample-0010", "lemma": "amie", "pos": "noun", "gender": "f", "plural": "amies", "zh": "（女性）朋友", "level": "A1", "lesson": 0},
+    {"id": "sample-0011", "lemma": "élève", "pos": "noun", "gender": "mf", "plural": "élèves", "zh": "學生（中小學、語言學校）", "note": "陰陽同形：un élève、une élève", "level": "A1", "lesson": 0},
+    {"id": "sample-0012", "lemma": "prix", "pos": "noun", "gender": "m", "plural": "prix", "zh": "價格；獎", "note": "單複數同形", "level": "A1", "lesson": 0},
+    {"id": "sample-0013", "lemma": "vouloir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "voulu"}, "zh": "想要（je voudrais：我想要，比較客氣）", "level": "A1", "lesson": 0},
+    {"id": "sample-0014", "lemma": "prendre", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "pris"}, "zh": "拿；點（餐）；搭（車）", "level": "A1", "lesson": 0},
+    {"id": "sample-0015", "lemma": "être", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "été"}, "zh": "是；在", "level": "A1", "lesson": 0},
+    {"id": "sample-0016", "lemma": "aimer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "喜歡；愛", "level": "A1", "lesson": 0},
+    {"id": "sample-0017", "lemma": "voilà", "pos": "expression", "zh": "這就是；…來了（把東西拿給人時說）", "level": "A1", "lesson": 0},
+    {"id": "sample-0018", "lemma": "chaud", "pos": "adjective", "zh": "熱的；燙的（陰性 chaude）", "level": "A1", "lesson": 0},
+    {"id": "sample-0019", "lemma": "petit", "pos": "adjective", "zh": "小的（陰性 petite）", "level": "A1", "lesson": 0},
+    {"id": "sample-0020", "lemma": "aussi", "pos": "adverb", "zh": "也", "level": "A1", "lesson": 0},
+    {"id": "sample-0021", "lemma": "ici", "pos": "adverb", "zh": "這裡", "level": "A1", "lesson": 0},
+    {"id": "sample-0022", "lemma": "très", "pos": "adverb", "zh": "很", "level": "A1", "lesson": 0},
+    {"id": "sample-0023", "lemma": "s'il vous plaît", "pos": "expression", "zh": "請；麻煩您（點東西、拜託別人時加在句尾）", "level": "A1", "lesson": 0}
+  ]
+}

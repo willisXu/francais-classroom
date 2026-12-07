@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#fbf8f1" stroke="#2c4f94" stroke-width="3"/>
+  <rect x="17" y="45" width="30" height="5" rx="2.5" fill="#8dbaa3"/>
+  <text x="31.5" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" font-weight="700" fill="#1c2440">Fr</text>
+</svg>

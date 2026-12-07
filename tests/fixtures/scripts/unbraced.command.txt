@@ -1,0 +1,11 @@
+#!/bin/bash
+# 範本（2228dae）的 start-mac.command 原本的寫法：變數沒加大括號（行尾有報錯標記的行都要報）
+cd "$(dirname "$0")" || exit 1 # ← 要報錯
+NODE_MAJOR=$(node -v | sed -E 's/^v([0-9]+).*/\1/')
+case "$NODE_MAJOR" in # ← 要報錯
+if [ "$NODE_MAJOR" -lt 22 ]; then # ← 要報錯
+status=$? # ← 要報錯
+echo "版本：$NODE_MAJOR，太舊了" # ← 要報錯
+exit "${status}"
+echo '單引號裡的 $HOME 不展開，不算'
+# 註解裡的 $VAR 不算
