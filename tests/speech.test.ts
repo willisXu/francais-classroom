@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { isRemoteFailure, frenchVoices, pickVoice, speechChunks, speechFor, splitLimit, voiceRank } from '../src/lib/speech';
 
 const v = (name: string, local: boolean, uri = name) => ({ name, voiceURI: uri, localService: local, lang: 'fr-FR', default: false }) as SpeechSynthesisVoice;
+/** 指定語言（地區）的語音：local 預設是裝置內建的 */
+const voice = (name: string, lang: string, local = true) => ({ name, voiceURI: name, localService: local, lang, default: false }) as SpeechSynthesisVoice;
 
 describe('挑語音', () => {
   it('內建的進階版 > 內建的增強版 > 線上的自然語音 > 內建的一般語音 > 其他', () => {
@@ -23,11 +25,60 @@ describe('挑語音', () => {
   });
 });
 
+describe('自動挑語音：先看地區，同一個地區裡再看品質', () => {
+  // F-01 第一次驗收（dc8c86d）：pickVoice 只看品質，iPhone 上加拿大的 Amélie (Enhanced) 會勝過法國的 Thomas；
+  // 兩個都是一般語音時也照清單的順序挑到 fr-CA。學的是法國的法文：先 fr-FR，其次 fr-BE、fr-CH、fr-LU 與沒寫地區的 fr，最後 fr-CA
+  it('fr-CA 的增強版、一般語音都不會勝過 fr-FR 的一般語音（清單順序怎麼排都一樣）', () => {
+    expect(pickVoice([voice('Amélie (Enhanced)', 'fr-CA'), voice('Thomas', 'fr-FR')], '', false)?.name).toBe('Thomas');
+    expect(pickVoice([voice('Amélie', 'fr-CA'), voice('Thomas', 'fr-FR')], '', false)?.name).toBe('Thomas');
+    expect(pickVoice([voice('Thomas', 'fr-FR'), voice('Amélie (Enhanced)', 'fr-CA')], '', false)?.name).toBe('Thomas');
+  });
+
+  it('其次 fr-BE、fr-CH、fr-LU 與沒寫地區的 fr，最後 fr-CA；別的地區的進階版也不會勝過 fr-FR', () => {
+    for (const lang of ['fr-BE', 'fr-CH', 'fr-LU', 'fr']) expect(pickVoice([voice('Amélie (Premium)', 'fr-CA'), voice('X', lang)], '', false)?.lang, lang).toBe(lang);
+    expect(pickVoice([voice('Ariane (Premium)', 'fr-CH'), voice('Thomas', 'fr-FR')], '', false)?.name).toBe('Thomas');
+  });
+
+  it('同一個地區裡照原本的品質：進階 > 增強 > 線上的自然語音 > 內建的一般語音', () => {
+    const voices = [voice('Thomas', 'fr-FR'), voice('Google français', 'fr-FR', false), voice('Audrey (Enhanced)', 'fr-FR'), voice('Amélie (Premium)', 'fr-CA')];
+    expect(pickVoice(voices, '', false)?.name).toBe('Audrey (Enhanced)');
+    expect(pickVoice(voices.filter((x) => x.name !== 'Audrey (Enhanced)'), '', false)?.name).toBe('Google français');
+    expect(pickVoice([voice('Chantal', 'fr-CA'), voice('Amélie (Enhanced)', 'fr-CA')], '', false)?.name).toBe('Amélie (Enhanced)');
+  });
+
+  it('只有 fr-CA 時照樣挑 fr-CA；fr_FR、FR-fr 這種寫法也認得是法國', () => {
+    expect(pickVoice([voice('Amélie', 'fr-CA')], '', false)?.name).toBe('Amélie');
+    expect(pickVoice([voice('Amélie (Enhanced)', 'fr-CA'), voice('Thomas', 'fr_FR')], '', false)?.name).toBe('Thomas');
+    expect(pickVoice([voice('Amélie (Enhanced)', 'fr-CA'), voice('Thomas', 'FR-fr')], '', false)?.name).toBe('Thomas');
+  });
+
+  it('離線或線上語音剛剛念不出來時只從內建的挑，內建的裡面照樣地區優先', () => {
+    const voices = [voice('Google français', 'fr-FR', false), voice('Amélie (Enhanced)', 'fr-CA'), voice('Thomas', 'fr-FR')];
+    expect(pickVoice(voices, '', true)?.name).toBe('Thomas');
+  });
+
+  it('it-IT 永遠不挑：清單裡只有它時不挑，有法文的就挑法文的，設定指到它也不用', () => {
+    expect(pickVoice([voice('Alice (Enhanced)', 'it-IT')], '', false)).toBeUndefined();
+    expect(pickVoice([voice('Alice (Premium)', 'it-IT'), voice('Amélie', 'fr-CA')], '', false)?.name).toBe('Amélie');
+    expect(pickVoice([voice('Alice', 'it-IT'), voice('Thomas', 'fr-FR')], 'Alice', false)?.name).toBe('Thomas');
+  });
+});
+
 describe('只用法文的語音', () => {
-  it('fr-FR、fr_FR、fr-CA、fr-BE、fr 都算（大小寫不拘）；別的語言、三個字母的代碼、沒寫語言的不算', () => {
+  it('fr-FR、fr_FR、fr-CA、fr-BE、fr 都是法文的語音（大小寫不拘；只有 fr-CA 時照樣用），但自動挑選時地區有先後：fr-FR → fr-BE、fr-CH、fr-LU、沒寫地區的 fr → fr-CA；別的語言、三個字母的代碼、沒寫語言的不算', () => {
     const all = ['fr-FR', 'fr_FR', 'fr-CA', 'fr-BE', 'fr', 'FR-fr', 'it-IT', 'en-US', 'es-ES', 'fra', 'fy-NL', ''].map((lang) => ({ lang }));
     expect(frenchVoices(all).map((x) => x.lang)).toEqual(['fr-FR', 'fr_FR', 'fr-CA', 'fr-BE', 'fr', 'FR-fr']);
     expect(frenchVoices([{ lang: 'en-US' }])).toEqual([]);
+    // 品質一樣（都是內建的一般語音）時一個一個挑出來：挑的順序就是地區的順序
+    const order: string[] = [];
+    for (let rest = ['fr-CA', 'fr-LU', 'fr-CH', 'fr', 'fr-BE', 'fr-FR'].map((lang) => voice(`V ${lang}`, lang)); rest.length; ) {
+      const picked = pickVoice(rest, '', false)!;
+      order.push(picked.lang);
+      rest = rest.filter((x) => x !== picked);
+    }
+    expect(order[0]).toBe('fr-FR');
+    expect(order.slice(1, 5).sort()).toEqual(['fr', 'fr-BE', 'fr-CH', 'fr-LU']);
+    expect(order[5]).toBe('fr-CA');
   });
   it('念的時候 utterance 的語言是 fr-FR', async () => {
     const src = (await import('node:fs')).readFileSync('src/lib/speech.ts', 'utf8');

@@ -14,6 +14,19 @@ describe('撇號省略', () => {
   });
 });
 
+describe('撇號的認定：直的 \'、彎的 ’ ‘、全形 ＇、ʼ 是同一組', () => {
+  // F-01 第一次審查（dc8c86d）：elides 只認 ' ’，normalizeText 認得 ＇ ʼ，內容檢查只擋 ’ ‘：
+  // 內容寫了全形的 l＇ 時，排列題接成「l＇ ami」、內容檢查也不擋
+  const ALL = ["'", '’', '‘', '＇', 'ʼ'];
+  it('詞塊接合、比對用的正規化：五種寫法都當成撇號', () => {
+    for (const a of ALL) {
+      expect(elides(`l${a}`), `l${a}`).toBe(true);
+      expect(joinTiles([`l${a}`, 'ami']), a).toBe(`l${a}ami`);
+      expect(normalizeText(`L${a}ami`), a).toBe("l'ami");
+    }
+  });
+});
+
 describe('比對用的正規化', () => {
   it('組合好的字、撇號的各種寫法、空白、大小寫都統一', () => {
     expect(normalizeText('  Je  m’appelle\tLÉA ')).toBe("je m'appelle léa");

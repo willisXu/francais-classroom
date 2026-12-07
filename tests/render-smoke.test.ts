@@ -6,12 +6,14 @@ import { createElement } from 'react';
 import { prerender } from 'react-dom/static';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../src/App';
-import { activityStore, lastExportStore, resetAllProgress, settingsStore } from '../src/state';
+import { activityStore, lastExportStore, lessonStore, resetAllProgress, settingsStore, srsStore } from '../src/state';
+import { DECKS, LESSON_META } from '../src/data/content';
 import { studyDayKey } from '../src/lib/date';
 import routes from '../docs/features/routes.json';
 import { fakeStorage } from './fakeStorage';
 
 type Entry = { id: string; paths: string[]; h1?: string };
+const DAY = 86_400_000;
 
 async function render(path: string): Promise<{ html: string; errors: string[] }> {
   const errors: string[] = [];
@@ -108,5 +110,33 @@ describe('學習紀錄頁', () => {
     const some = await render('/stats');
     expect(some.errors).toEqual([]);
     expect(some.html).toContain('練習題（題）');
+  });
+
+  it('練習題那張圖給讀螢幕軟體的說明，只寫現在真的有的練習（課文、單元小測驗），不寫 F-01 拿掉的發音、冠詞', async () => {
+    activityStore.load({ [studyDayKey(Date.now())]: { review: 3, drill: 2 } });
+    const { html, errors } = await render('/stats');
+    expect(errors).toEqual([]);
+    const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
+    expect(labels).toContain('每週練習題題數（課文、單元小測驗）');
+    expect(labels.filter((l) => /發音|冠詞/.test(l))).toEqual([]);
+  });
+});
+
+describe('首頁「今天的任務」', () => {
+  // F-01 第一次驗收（dc8c86d）：課都上完、卡片沒有到期也沒有新卡時，今天的任務是空的，
+  // 首頁卻寫「課程還沒有內容。」（範本有發音、冠詞的任務，任務清單不會空，所以碰不到）
+  it('課都上完、卡片 5 天後才到期、沒有新卡：顯示「今天的任務都完成了」，不能說「課程還沒有內容」', async () => {
+    const now = Date.now();
+    expect(LESSON_META.length).toBeGreaterThan(0);
+    lessonStore.load({ done: Object.fromEntries(LESSON_META.map((l) => [l.id, now - DAY])), hw: {} });
+    const ids = DECKS.flatMap((d) => d.items.map((it) => it.id));
+    expect(ids.length).toBeGreaterThan(0);
+    const card = { due: now + 5 * DAY, ivl: 6, ease: 2.5, reps: 3, lapses: 0, step: -1, last: now - DAY };
+    srsStore.load({ cards: Object.fromEntries(ids.map((id) => [id, card])), days: {} });
+    const { html, errors } = await render('/');
+    expect(errors).toEqual([]);
+    const page = text(html);
+    expect(page).not.toContain('課程還沒有內容');
+    expect(page).toContain('今天的任務都完成了');
   });
 });

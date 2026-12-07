@@ -53,6 +53,14 @@ describe('REVIEW.md', () => {
       expect(rules, must).toContain(must);
   });
 
+  it('審查規則照土豆姐的範本（F-01 第一次審查）：確認不了寫「待確認」、不是這次改動造成的標「原本就有」（不綁死某個範本版本）；高風險路徑有 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊', () => {
+    const rules = section('審查規則').join('\n');
+    for (const must of ['file:line', '指令與輸出，或一步步的推理', '確認不了寫「待確認」', '「原本就有」']) expect(rules, must).toContain(must);
+    expect(rules).not.toMatch(/2228dae|降成小問題/);
+    const globs = section('高風險路徑').flatMap((l) => /^- `([^`]+)`/.exec(l)?.[1] ?? []);
+    for (const must of ['tools/fra.mjs', 'tools/prove-checks.mjs', 'tools/content-ids.json', 'src/lib/pwa.ts']) expect(globs, must).toContain(must);
+  });
+
   it('驗證指令是 npm run verify，合併關卡是 gate: report', () => {
     expect(section('驗證指令')).toEqual(['`npm run verify`']);
     expect(section('合併關卡')).toEqual(['gate: report']);

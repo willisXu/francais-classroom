@@ -74,6 +74,15 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
     expect(rulesOf(checkAs(SAMPLE, oneLiner('Merci , monsieur.', ['merci', 'monsieur'])))).toEqual(['spacing']);
   });
 
+  it('撇號：內容一律寫直的 \'，彎的 ’ ‘、全形 ＇、ʼ 四種都報錯（和詞塊接合、比對認得的是同一組）', () => {
+    for (const a of ['’', '‘', '＇', 'ʼ']) {
+      const f = checkAs(SAMPLE, oneLiner(`J${a}aime le café.`, ['je', 'aimer', 'le', 'café']));
+      expect(rulesOf(f), a).toEqual(['apostrophe-typographic']);
+      expect(f[0], a).toMatchObject({ found: a, fix: "'" });
+    }
+    expect(checkAs(SAMPLE, oneLiner("J'aime le café.", ['je', 'aimer', 'le', 'café']))).toEqual([]);
+  });
+
   it('選項重複：法文的 ? ! 前面有空格，連空格一起拿掉再比（Merci ! 和 Merci 算一樣）', () => {
     const item = { kind: 'choice', q: '哪一個？', options: ['Merci !', 'Merci', 'Bonjour !'], answer: 0, lemmas: ['merci', 'bonjour'] };
     expect(rulesOf(checkAs(SAMPLE, drillDoc(item)))).toEqual(['duplicate-options']);
