@@ -78,6 +78,8 @@ const CONTENT_PROOFS = [
   { id: 'schema', fixture: 'schema.json', as: SAMPLE, mistake: '例句沒附 lemmas（原形清單）' },
   { id: 'mainland-term', fixture: 'mainland-term.json', as: SAMPLE, mistake: '中文寫「出租車」（台灣說計程車）' },
   { id: 'apostrophe-typographic', fixture: 'apostrophe.json', as: SAMPLE, mistake: "法文句子用了彎的撇號（J’aime，要寫 J'aime）" },
+  { id: 'apostrophe-typographic', fixture: 'apostrophe-fullwidth.json', as: SAMPLE, mistake: '換個寫法：全形撇號（J＇aime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },
+  { id: 'apostrophe-typographic', fixture: 'apostrophe-modifier.json', as: SAMPLE, mistake: '換個寫法：ʼ（U+02BC，Jʼaime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },
 ];
 const CHECK_IT = join(ROOT, 'tools/check-fr.mjs');
 const runCheckIt = (args) => spawnSync(process.execPath, [CHECK_IT, ...args], { cwd: ROOT, encoding: 'utf8' });

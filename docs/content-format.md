@@ -88,7 +88,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 | 規則 | 錯 | 對 |
 |---|---|---|
-| 直的撇號 | J’aime、l’ami | J'aime、l'ami |
+| 直的撇號（彎的 ’ ‘、全形 ＇、ʼ 都報錯） | J’aime、l‘ami、J＇aime、lʼami | J'aime、l'ami |
 | 法文用半形標點 | Bonjour，ça va？ | Bonjour, ça va ? |
 | 標點後面空一格 | Bonjour !Ça va ? | Bonjour ! Ça va ? |
 | 空白 | Merci .、Bonjour  Léa、 Merci | Merci.、Bonjour Léa、Merci |

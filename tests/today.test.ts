@@ -1,9 +1,9 @@
 // 首頁「今天的任務」：F-01 只有上課、單字卡（發音、冠詞、聽寫、動詞由之後的卡加回來）
 import { describe, expect, it } from 'vitest';
-import { greeting, todayTasks } from '../src/lib/today';
+import { greeting, todayStatus, todayTasks } from '../src/lib/today';
 import { SEEDS } from '../tools/fra-seeds.mjs';
 import { studyDayKey } from '../src/lib/date';
-import { LESSON_META } from '../src/data/content';
+import { DECKS, LESSON_META } from '../src/data/content';
 import type { SrsData } from '../src/state';
 
 const NOW = new Date(2026, 11, 3, 20, 0).getTime();
@@ -50,6 +50,27 @@ describe('今天的任務', () => {
     const cards = Object.fromEntries(LESSON_META[0].words.map((id) => [id, { due: NOW + 86_400_000, ivl: 1, ease: 2.5, reps: 1, lapses: 0, step: -1, last: NOW }]));
     const t = todayTasks({ ...empty, srs: { cards, days: { [key]: { reviews: n, fresh: n, rev: 0, forgot: 0 } } }, activity: { [key]: { review: n } } });
     expect(t.find((x) => x.id === 'vocab')).toMatchObject({ done: true, detail: `今天複習了 ${n} 次，都完成了` });
+  });
+});
+
+describe('首頁「今天的任務」那一區的樣子', () => {
+  // F-01 第一次驗收（dc8c86d）：任務是空的時候首頁寫「課程還沒有內容。」；畫面見 tests/render-smoke.test.ts 的「首頁『今天的任務』」
+  it('課都上完、卡片 5 天後才到期、沒有新卡：任務是空的，算今天都完成了（不是課程沒有內容）', () => {
+    const done = Object.fromEntries(LESSON_META.map((l) => [l.id, NOW - 86_400_000]));
+    const ids = DECKS.flatMap((d) => d.items.map((it) => it.id));
+    const cards = Object.fromEntries(ids.map((id) => [id, { due: NOW + 5 * 86_400_000, ivl: 6, ease: 2.5, reps: 3, lapses: 0, step: -1, last: NOW - 86_400_000 }]));
+    const tasks = todayTasks({ ...empty, lessons: { done, hw: {} }, srs: { cards, days: {} } });
+    expect(tasks).toEqual([]);
+    expect(todayStatus(tasks, LESSON_META.length)).toBe('done');
+  });
+
+  it('只有一課都沒有時才是「課程還沒有內容」；任務都打勾是完成；還有沒做完的是 todo', () => {
+    expect(todayStatus([], 0)).toBe('no-course');
+    const task = { id: 'vocab' as const, title: '單字卡', detail: '', to: '/review/all', action: '開始複習' };
+    expect(todayStatus([{ ...task, done: false }], 0)).toBe('no-course');
+    expect(todayStatus([{ ...task, done: true }], 3)).toBe('done');
+    expect(todayStatus([{ ...task, done: true }, { ...task, id: 'lesson', done: false }], 3)).toBe('todo');
+    expect(todayStatus(todayTasks(empty), LESSON_META.length)).toBe('todo');
   });
 });
 

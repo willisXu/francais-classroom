@@ -48,7 +48,7 @@ export default function Stats() {
     .sort((a, b) => a.at - b.at);
   const next = nextLesson(lessons);
 
-  // 練習題（課文練習題、單元小測驗、發音、冠詞）：還沒做過練習題時不畫這張圖、不列這一欄，免得一直是 0
+  // 練習題（課文練習題、單元小測驗；之後的卡加發音、聽寫等練習時跟著改）：還沒做過練習題時不畫這張圖、不列這一欄，免得一直是 0
   const hasDrill = Object.keys(activity).some((k) => dayActivity(activity, k).drill > 0);
   type WeekPick = 'review' | 'drill';
   const weekCols = (pick: WeekPick) => weekly.map((w) => ({ label: md(w.start), tip: ymd(w.start, thisYear), value: w[pick] }));
@@ -126,7 +126,7 @@ export default function Stats() {
           {hasDrill ? (
             <div>
               <p className="viz-title">練習題（題）</p>
-              <Columns data={weekCols('drill')} max={weekMax('drill')} unit="題" color={C.s1} label="每週練習題題數（課文、單元小測驗、發音、冠詞）" />
+              <Columns data={weekCols('drill')} max={weekMax('drill')} unit="題" color={C.s1} label="每週練習題題數（課文、單元小測驗）" />
             </div>
           ) : null}
         </div>

@@ -3,7 +3,8 @@
  * iPhone、iPad、Mac 有內建的法文語音（可在系統設定下載「增強」「進階」版，比較自然）；
  * Windows 的 Edge／Chrome 另有線上語音。線上語音念不出來（離線、連不到）時改用裝置內建的語音再念一次，
  * 這次開網頁之後都先用內建的（重新連上網路時再試線上語音）。
- * 語音的名稱各平台不同，排序不寫死人名：先挑裝置內建的進階、增強版，其次線上的自然語音，再其次內建的一般語音。
+ * 自動挑語音先看地區（學的是法國的法文：fr-FR 優先，加拿大的 fr-CA 最後），同一個地區裡再看品質。
+ * 語音的名稱各平台不同，品質的排序不寫死人名：先挑裝置內建的進階、增強版，其次線上的自然語音，再其次內建的一般語音。
  */
 import { useSyncExternalStore } from 'react';
 import { settingsStore } from '../state';
@@ -37,12 +38,31 @@ export function voiceRank(v: Pick<SpeechSynthesisVoice, 'name' | 'localService'>
   return 4;
 }
 
+/** 語言代碼裡的地區（fr-FR、fr_FR、FR-fr → FR；fr-Latn-FR → FR；只有 fr → 空字串） */
+function regionOf(lang: string): string {
+  const sub = (lang || '').split(/[-_]/).slice(1);
+  return (sub.find((x) => /^(?:[A-Za-z]{2}|\d{3})$/.test(x)) ?? '').toUpperCase();
+}
+
+/**
+ * 自動挑語音時地區的優先順序（數字越小越優先），比品質（voiceRank）先比。學的是法國的法文：
+ * 0 fr-FR；1 fr-BE、fr-CH、fr-LU 與沒寫地區的 fr；2 其他地區（很少見）；3 fr-CA（加拿大法文的母音、語調和法國差最多）。
+ * 只有 fr-CA 的裝置照樣用 fr-CA；不是法文的語音不在這裡比（pickVoice 只從 frenchVoices 挑）。
+ * F-01 第一次驗收：只比品質時，iPhone 上加拿大的 Amélie (Enhanced) 會勝過法國的 Thomas。
+ */
+export function regionRank(lang: string): number {
+  const r = regionOf(lang);
+  if (r === 'FR') return 0;
+  if (r === '' || r === 'BE' || r === 'CH' || r === 'LU') return 1;
+  return r === 'CA' ? 3 : 2;
+}
+
 /** 在網路上合成的語音（localService 是 false）：離線、連不到時念不出來 */
 export function isRemoteVoice(v: Pick<SpeechSynthesisVoice, 'localService'>): boolean {
   return v.localService === false;
 }
 
-/** 只留法文的語音（fr-FR、fr_FR、fr-CA、fr-BE、fr-CH、fr）：其他語言的語音念法文會很怪，不拿來用 */
+/** 只留法文的語音（fr-FR、fr_FR、fr-CA、fr-BE、fr-CH、fr）：其他語言的語音念法文會很怪，不拿來用。地區的先後見 regionRank */
 export function frenchVoices<V extends Pick<SpeechSynthesisVoice, 'lang'>>(all: readonly V[]): V[] {
   return all.filter((v) => /^fr([-_]|$)/i.test(v.lang || ''));
 }
@@ -133,7 +153,8 @@ export function useSpeech(): SpeechState {
 }
 
 /**
- * 挑語音：使用者在設定頁指定的優先，其次照 VOICE_RANK。
+ * 挑語音：只從法文的語音挑（別的語言的語音念法文會很怪，設定指到它也不用）。
+ * 使用者在設定頁指定的優先，其次照地區（regionRank），同一個地區裡照品質（voiceRank）。
  * 離線、線上語音剛剛念不出來（avoidRemote）時，有內建的法文語音就只從內建的挑。
  */
 export function pickVoice(
@@ -141,13 +162,14 @@ export function pickVoice(
   voiceURI: string,
   avoidRemote: boolean,
 ): SpeechSynthesisVoice | undefined {
-  const local = voices.filter((v) => !isRemoteVoice(v));
-  const pool = avoidRemote && local.length ? local : voices;
+  const fr = frenchVoices(voices);
+  const local = fr.filter((v) => !isRemoteVoice(v));
+  const pool = avoidRemote && local.length ? local : fr;
   if (voiceURI) {
     const chosen = pool.find((v) => v.voiceURI === voiceURI);
     if (chosen) return chosen;
   }
-  return [...pool].sort((a, b) => voiceRank(a) - voiceRank(b))[0];
+  return [...pool].sort((a, b) => regionRank(a.lang) - regionRank(b.lang) || voiceRank(a) - voiceRank(b))[0];
 }
 
 /** 實際念的字：念之前把排版用的符號換成語音引擎念得自然的寫法（例如破折號念成停頓） */

@@ -3,10 +3,12 @@
 // 2. 範本（2228dae）的殘留：舊的儲存前綴、範本 repo 的名字、英文和中文的語言名稱（F-01）。
 //    程式、內容、設定、對外的頁面一律不能出現；給人看的文件（README、CLAUDE.md、docs/*.md）可以寫「那個教室」的名稱
 //    說明同源與埠號，但不能有舊前綴、範本 repo 名字或範本語言的文案；docs/corrections.md 的 1～19 條是繼承的歷史紀錄，不檢查。
+// 兩組都只檢查 git 追蹤的檔（git ls-files）：沒進 git 的本機檔（Claude Code 的 .claude/settings.local.json、.claude/worktrees/）
+// 不會推送，也不是這個 repo 的內容（F-01 第一次審查：掃磁碟時，Willis 的工作副本會誤報）。
 // （名稱寫成 \u 跳脫與字元組：這個檔本身也在 D2 的檢查範圍裡）
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -29,15 +31,21 @@ const EXEMPT = new Set(['docs/corrections.md']);
 /** 要檢查的文字檔 */
 const TEXT_FILE = /\.(tsx?|m?js|mts|json|md|css|html|webmanifest|svg|yml|command|bat|txt)$/;
 
-/** roots 底下要檢查的檔（相對 cwd 的路徑）；tests/fixtures 是故意寫錯的反例，不檢查 */
+/** 跑 git 的環境：拿掉外面的 GIT_ 環境變數（在 git hook 裡跑測試時，GIT_DIR、GIT_INDEX_FILE 會指到別的地方） */
+const gitEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+
+/**
+ * roots 底下要檢查的檔（相對 cwd 的路徑）：只看 git 追蹤的檔（git ls-files），讀的是工作區裡現在的內容。
+ * 沒進 git 的本機檔不檢查；tests/fixtures 是故意寫錯的反例，不檢查；git 裡有、工作區刪掉的檔跳過。
+ */
 function listFiles(roots: string[], cwd = '.'): string[] {
-  const walk = (p: string): string[] =>
-    statSync(join(cwd, p)).isDirectory()
-      ? readdirSync(join(cwd, p)).flatMap((n) => (p === 'tests' && n === 'fixtures' ? [] : walk(join(p, n))))
-      : TEXT_FILE.test(p)
-        ? [p]
-        : [];
-  return roots.filter((r) => existsSync(join(cwd, r))).flatMap(walk);
+  let out: string;
+  try {
+    out = execFileSync('git', ['ls-files', '-z', '--', ...roots], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv() });
+  } catch (e) {
+    throw new Error(`殘留檢查只看 git 追蹤的檔，要在 git 的複本裡跑（git ls-files 失敗：${e instanceof Error ? e.message.split('\n')[0] : String(e)}）`);
+  }
+  return out.split('\0').filter((f) => f && !f.startsWith('tests/fixtures/') && TEXT_FILE.test(f) && existsSync(join(cwd, f)));
 }
 
 /** 一份文字裡符合 pattern 的行：[行號, 找到的字] */
@@ -68,7 +76,9 @@ function residueHits(files: string[], pattern: RegExp, cwd = '.'): string[] {
 
 describe('沒有日文教室專屬功能的殘留', () => {
   it('程式、內容、文件裡沒有拿掉的功能名稱，也沒有日文的音節字母', () => {
-    expect(japaneseHits(listFiles(ROOTS)), '這些地方還留著日文教室的功能名稱或日文字：改成法文教室的說法，或整段拿掉').toEqual([]);
+    const files = listFiles(ROOTS);
+    expect(files, '要檢查的檔是空的：git ls-files 沒列出東西').toContain('src/App.tsx');
+    expect(japaneseHits(files), '這些地方還留著日文教室的功能名稱或日文字：改成法文教室的說法，或整段拿掉').toEqual([]);
   });
 });
 
@@ -85,11 +95,15 @@ describe('沒有範本（2228dae）的殘留', () => {
   });
 
   it('程式、測試、工具、內容、設定、對外的頁面裡一個都沒有', () => {
-    expect(residueHits(listFiles(STRICT), TEMPLATE_RESIDUE), '這些地方還留著範本的名字或舊前綴：改成 fra／法文，或整段拿掉').toEqual([]);
+    const files = listFiles(STRICT);
+    expect(files, '要檢查的檔是空的：git ls-files 沒列出東西').toEqual(expect.arrayContaining(['src/App.tsx', 'tests/residue.test.ts', '.claude/settings.json']));
+    expect(residueHits(files, TEMPLATE_RESIDUE), '這些地方還留著範本的名字或舊前綴：改成 fra／法文，或整段拿掉').toEqual([]);
   });
 
   it('給人看的文件只寫教室的名稱（說明同源、埠號），沒有舊前綴、範本 repo 名字或範本語言的文案', () => {
-    expect(residueHits(listFiles(DOCS).filter((f) => !EXEMPT.has(f)), DOC_RESIDUE)).toEqual([]);
+    const files = listFiles(DOCS);
+    expect(files, '要檢查的檔是空的：git ls-files 沒列出東西').toEqual(expect.arrayContaining(['README.md', 'docs/feature-map.md']));
+    expect(residueHits(files.filter((f) => !EXEMPT.has(f)), DOC_RESIDUE)).toEqual([]);
   });
 });
 
@@ -100,9 +114,8 @@ describe('只檢查 git 追蹤的檔（沒進 git 的本機檔不算）', () => 
   const REPO = ['ital', 'iano'].join('') + '-classroom';
   const OLD = 'it' + 'a.';
   const JP = '\u6f22\u5b57';
-  /** 暫存 git repo 裡的 git：拿掉外面的 GIT_ 環境變數（在 git hook 裡跑測試時，GIT_DIR 會指到外面的 repo） */
-  const gitIn = (dir: string, ...args: string[]) =>
-    execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_'))) });
+  /** 暫存 git repo 裡的 git */
+  const gitIn = (dir: string, ...args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv() });
 
   it('沒進 git 的 .claude/settings.local.json、.claude/worktrees/ 寫了範本的名字、舊前綴、日文教室的功能名稱不報；同樣的字放進 git 追蹤的檔就報', () => {
     const dir = mkdtempSync(join(tmpdir(), 'fra-residue-'));

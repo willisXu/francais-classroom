@@ -3,6 +3,7 @@
  * F-01 只留不管哪個語言都對的規則；法文的拼寫規則（重音、省略、? ! : ; 前面的空格、冠詞…）由 F-02 加進 SPELLING_RULES。
  * 審稿抓到的錯一律加進這裡（每條附一個做錯的例子和不能報錯的例子，tests/check-fr.test.ts 會跑）。
  */
+import { OTHER_APOSTROPHES } from '../src/lib/text.mjs';
 
 /**
  * 文字規則：pattern 找到的地方用 fix 換掉就是對的寫法。只套用在法文欄位（fr、選項、[[ ]] 裡的字）。
@@ -28,13 +29,14 @@ export const SPELLING_RULES = [
     good: ['Bonjour ! Ça va ?', 'Oui, merci.', "Aujourd'hui"],
   },
   {
+    // 撇號的寫法和詞塊接合、比對用的是同一組（src/lib/text.mjs 的 APOSTROPHES）：直的以外的四種都報錯
     id: 'apostrophe-typographic',
     title: '用直的撇號',
-    pattern: /[’‘]/gu,
+    pattern: new RegExp(`[${OTHER_APOSTROPHES}]`, 'gu'),
     fix: () => "'",
-    message: "撇號一律用直的 '（彎的會讓詞塊接合、念讀、作答比對不一致）",
-    bad: ['Je m’appelle Léa.', 'l’ami'],
-    good: ["Je m'appelle Léa.", "l'ami"],
+    message: "撇號一律用直的 '（彎的 ’ ‘、全形 ＇、ʼ 都改成直的：寫法一致，念讀、搜尋、作答比對才一樣）",
+    bad: ['Je m’appelle Léa.', 'l’ami', 'l‘ami', 'J＇aime le café.', 'lʼami'],
+    good: ["Je m'appelle Léa.", "l'ami", "Aujourd'hui"],
   },
   {
     id: 'spacing',

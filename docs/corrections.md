@@ -26,3 +26,5 @@
 | 17 | 用字串包含比對大陸用語，正常的台灣中文也被擋（早上好冷、默認了、台語的土豆） | 1 | `tests/check-fr.test.ts`（這三句不能報）；詞表只收沒有別的意思的詞（`tools/check-fr-rules.mjs`） | I-02 複驗（6dae878 的 check-it-rules.mjs） | 已下沉 |
 | 18 | 測試檔換掉的 window 留到下一個測試檔載入模組時，store 在載入時就出錯，後面的檔全部失敗（看檔案順序，偶發） | 1 | `tests/setup.ts`（每個檔結束時還原）＋`tests/test-isolation.test.ts`；`npm run verify` 的「單元測試（打亂檔案順序）」每次都用 `--sequence.shuffle.files --sequence.seed=6 --maxWorkers=1` 跑一次（F-01 加） | A-0022 第一次 Mac 驗收（f91bd8f 的 tests/jump-align.test.ts） | 已下沉 |
 | 19 | 暫存複本裡指向 /tmp 的 node_modules 連結被 git add -A 收進 commit（.gitignore 的 node_modules/ 擋不住連結），合併後會讓別的複本的 node_modules 變成壞掉的連結 | 1 | `tests/repo-hygiene.test.ts`（git 裡不能有 node_modules；.gitignore 不加斜線） | P-01、A-01 的獨立驗收抓到 I-04 的 7cf672a（已隨 A-0037、A-0038 合併進 main，P-01 的第一個 commit 拿掉） | 已下沉 |
+| 20 | 殘留檢查掃到沒進 git 的本機檔而誤報 | 1 | `tests/residue.test.ts`（只掃 git 追蹤的檔；暫存 git repo 證明沒進 git 的 .claude/settings.local.json、.claude/worktrees/ 不報，同樣的字進了 git 就報） | dc8c86d（F-01 第一次驗收） | 已下沉 |
+| 21 | 拿掉功能後今天的任務是空的，首頁卻說課程沒有內容 | 1 | `tests/render-smoke.test.ts`「首頁『今天的任務』」（課都上完、卡片 5 天後才到期：要顯示今天的任務都完成了）、`tests/today.test.ts` 的 todayStatus | dc8c86d（F-01 第一次驗收） | 已下沉 |

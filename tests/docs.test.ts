@@ -1,4 +1,4 @@
-// 使用說明與實機清單跟著功能走（P-01）：README 寫到加到主畫面與離線使用；實機清單列到功能地圖的每一頁
+// 使用說明與實機清單跟著功能走（F-01）：README 寫到加到主畫面與離線使用；實機清單列到功能地圖的每一頁
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import routes from '../docs/features/routes.json';

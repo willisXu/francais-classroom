@@ -44,7 +44,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 每一頁畫得出來、畫的時候不出錯 | `tests/render-smoke.test.ts`（真的路由；每頁的大標題寫在 `docs/features/routes.json` 的 h1） |
 | 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑。法文的重音、冠詞、標點前空格由 F-02 加規則，在那之前靠 french-reviewer 審稿 |
 | 單字卡 id 只增不改；課文裡的字都有單字卡 | `tools/check-fr.mjs` 的 locked-id（`tools/content-ids.json`）與 new-word（每句的 lemmas） |
-| 拿掉功能時樣式、文案跟著拿掉；範本的名字與舊前綴不能留 | `tests/css-usage.test.ts`（每個 class 都有人用）、`tests/residue.test.ts`（日文教室的功能名稱、範本的殘留字樣） |
+| 拿掉功能時樣式、文案跟著拿掉；範本的名字與舊前綴不能留 | `tests/css-usage.test.ts`（每個 class 都有人用）、`tests/residue.test.ts`（日文教室的功能名稱、範本的殘留字樣；只掃 git 追蹤的檔） |
 | 宣稱完成前要獨立驗收；內容另外語言審稿 | `.claude/agents/acceptance.md`、`.claude/agents/french-reviewer.md` |
 | 審查照 `REVIEW.md`（高風險路徑、驗證指令、合併關卡） | `tests/review-md.test.ts` |
 

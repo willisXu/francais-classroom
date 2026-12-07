@@ -1,68 +1,112 @@
 // 第三階段審查（REVIEW.md）：審查 agent 和總舖師讀這個檔決定看哪裡、跑什麼、能不能合併。
-// 段落、驗證指令、合併關卡、高風險路徑被改掉或刪掉時，這裡會失敗。
+// 只檢查土豆姐範本（REVIEW-範本.md）要的東西：段落都在、高風險路徑的格式與必要的 glob、審查規則的要點、
+// 驗證指令那一行有 npm run verify、合併關卡是 gate: report。範本允許的寫法都要過（「略過」每條加原因、
+// 選填段落「不在 Mac 上跑的腳本」、驗證指令後面加括號說明），所以不用 toEqual 鎖死整段（F-01 第一次審查）。
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const TEXT = readFileSync('REVIEW.md', 'utf8');
-const LINES = TEXT.trimEnd().split('\n');
+
+const SECTIONS = ['這個專案的失敗長什麼樣', '高風險路徑', '略過', '審查規則', '驗證指令', '合併關卡'];
+/** 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊） */
+const MUST_RISKY = [
+  'src/state/**',
+  'scripts/sw-template.js',
+  'tools/verify.mjs',
+  'tools/lint-rules.mjs',
+  '.claude/**',
+  '.github/**',
+  'docs/features/audit-baseline.json',
+  'tools/fra.mjs',
+  'tools/prove-checks.mjs',
+  'tools/content-ids.json',
+  'src/lib/pwa.ts',
+];
+/** 審查規則照範本的寫法（環境那一條寫這個專案自己的） */
+const RULE_POINTS = [
+  '小問題最多 3 個',
+  'file:line',
+  '確認方式（指令與輸出，或一步步的推理）',
+  '確認不了寫「待確認」',
+  '「重要 N、小問題 N、原本就有 N」',
+  '不是這次改動造成的，標「原本就有」',
+  '/bin/bash 3.2',
+  'Node 22.12',
+  'iPhone／iPad 的 Safari',
+];
 
 /** 「## 標題」底下到下一個「## 」之前的每一行（不含空行） */
-function section(title: string): string[] {
-  const start = LINES.indexOf(`## ${title}`);
+function section(lines: string[], title: string): string[] {
+  const start = lines.findIndex((l) => l.trim() === `## ${title}`);
   if (start < 0) return [];
-  const rest = LINES.slice(start + 1);
+  const rest = lines.slice(start + 1);
   const end = rest.findIndex((l) => l.startsWith('## '));
   return (end < 0 ? rest : rest.slice(0, end)).filter((l) => l.trim() !== '');
 }
 
+/** REVIEW.md 和範本對不上的地方，一個問題一行；沒有問題是 [] */
+function problems(text: string): string[] {
+  const lines = text.trimEnd().split('\n');
+  const out: string[] = [];
+  const heads = lines.filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
+  for (const h of SECTIONS) if (!heads.includes(h)) out.push(`少了段落「## ${h}」`);
+
+  const failures = section(lines, '這個專案的失敗長什麼樣').filter((l) => l.startsWith('- '));
+  if (failures.length < 3 || failures.length > 6) out.push(`失敗長什麼樣要 3～6 條（現在 ${failures.length} 條）`);
+
+  const risky = section(lines, '高風險路徑').filter((l) => l.startsWith('- '));
+  for (const l of risky) if (!/^- `[^`]+` — \S/.test(l)) out.push(`高風險路徑每條要寫「- \`glob\` — 原因」：${l}`);
+  const globs = risky.flatMap((l) => /^- `([^`]+)`/.exec(l)?.[1] ?? []);
+  for (const g of MUST_RISKY) if (!globs.includes(g)) out.push(`高風險路徑少了 ${g}`);
+
+  const skips = section(lines, '略過').filter((l) => l.startsWith('- '));
+  for (const l of skips) if (!/^- `[^`]+`(?: — \S.*)?$/.test(l)) out.push(`略過每條要寫「- \`glob\`」（可以加「 — 原因」）：${l}`);
+  for (const g of ['package-lock.json', 'dist/**']) if (!skips.some((l) => l.startsWith(`- \`${g}\``))) out.push(`略過少了 ${g}`);
+
+  const rules = section(lines, '審查規則').join('\n');
+  for (const p of RULE_POINTS) if (!rules.includes(p)) out.push(`審查規則少了「${p}」`);
+  if (/2228dae|降成小問題/.test(rules)) out.push('審查規則改寫了範本：確認不了寫「待確認」（不是降成小問題）；「原本就有」用 git blame 或 base 版本判斷，不綁死某個版本');
+
+  if (!section(lines, '驗證指令').some((l) => l.includes('`npm run verify`'))) out.push('驗證指令那一行要有 `npm run verify`');
+  const gates = section(lines, '合併關卡').filter((l) => /^gate\s*:/.test(l));
+  if (gates.length !== 1 || gates[0].trim() !== 'gate: report') out.push(`合併關卡要是 gate: report（現在：${gates.join('、') || '沒寫'}）`);
+  return out;
+}
+
 describe('REVIEW.md', () => {
-  it('第一行是標題，40 行以內', () => {
-    expect(LINES[0]).toBe('# REVIEW.md：法文自學教室（francais-classroom）');
-    expect(LINES.length).toBeLessThanOrEqual(40);
+  it('第一行是標題；越短越好（60 行以內）', () => {
+    const lines = TEXT.trimEnd().split('\n');
+    expect(lines[0]).toBe('# REVIEW.md：法文自學教室（francais-classroom）');
+    expect(lines.length).toBeLessThanOrEqual(60);
   });
 
-  it('有全部的段落，照這個順序', () => {
-    const want = ['這個專案的失敗長什麼樣', '高風險路徑', '略過', '審查規則', '驗證指令', '合併關卡'];
-    const got = LINES.filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
-    expect(got).toEqual(want);
+  it('範本要的都有：段落、高風險路徑（含 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊）、審查規則、npm run verify、gate: report', () => {
+    expect(problems(TEXT)).toEqual([]);
+  });
+});
+
+describe('這個檢查本身', () => {
+  const swap = (text: string, from: string, to: string) => {
+    expect(text, `REVIEW.md 裡找不到「${from}」：這個測試要跟著改`).toContain(from);
+    return text.replace(from, to);
+  };
+
+  it('範本允許的寫法都能過：「略過」每條加原因、選填段落「不在 Mac 上跑的腳本」、驗證指令後面加括號說明', () => {
+    let t = swap(TEXT, '- `package-lock.json`\n', '- `package-lock.json` — 鎖檔\n');
+    t = swap(t, '- `dist/**`\n', '- `dist/**` — 建置產生的檔\n\n## 不在 Mac 上跑的腳本\n（選填）只在雲端主機跑的腳本。\n- `scripts/ci-only.sh` — GitHub Actions\n');
+    t = swap(t, '`npm run verify`\n', '`npm run verify`（mac-rehearse 會在乾淨複本跑這一行）\n');
+    expect(problems(t)).toEqual([]);
   });
 
-  it('失敗長什麼樣：3～6 條，學錯的法文、學習紀錄、離線、iPhone、Mac 的腳本、審批線都有', () => {
-    const items = section('這個專案的失敗長什麼樣');
-    expect(items.every((l) => l.startsWith('- '))).toBe(true);
-    expect(items.length).toBeGreaterThanOrEqual(3);
-    expect(items.length).toBeLessThanOrEqual(6);
-    for (const must of ['學錯的法文', '學習紀錄', '離線', 'iPhone', 'Mac', '審批線']) expect(items.join('\n'), must).toContain(must);
-  });
-
-  it('高風險路徑每行一個「- `glob` — 原因」，至少列這幾個', () => {
-    const items = section('高風險路徑');
-    for (const l of items) expect(l, l).toMatch(/^- `[^`]+` — \S/);
-    const globs = items.map((l) => /^- `([^`]+)`/.exec(l)![1]);
-    for (const must of ['src/state/**', 'scripts/sw-template.js', 'tools/verify.mjs', 'tools/lint-rules.mjs', '.claude/**', '.github/**', 'docs/features/audit-baseline.json'])
-      expect(globs, must).toContain(must);
-  });
-
-  it('略過 package-lock.json 和 dist/**', () => {
-    expect(section('略過')).toEqual(['- `package-lock.json`', '- `dist/**`']);
-  });
-
-  it('審查規則：小問題最多 3 個、重要要附 file:line 和確認方式、摘要第一行的格式、Mac 與 iPhone 的環境', () => {
-    const rules = section('審查規則').join('\n');
-    for (const must of ['小問題最多列 3 個', '`file:line`', '確認方式', '「重要 N、小問題 N、原本就有 N」', '/bin/bash 3.2', 'Node 22.12', 'iPhone／iPad 的 Safari'])
-      expect(rules, must).toContain(must);
-  });
-
-  it('審查規則照土豆姐的範本（F-01 第一次審查）：確認不了寫「待確認」、不是這次改動造成的標「原本就有」（不綁死某個範本版本）；高風險路徑有 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊', () => {
-    const rules = section('審查規則').join('\n');
-    for (const must of ['file:line', '指令與輸出，或一步步的推理', '確認不了寫「待確認」', '「原本就有」']) expect(rules, must).toContain(must);
-    expect(rules).not.toMatch(/2228dae|降成小問題/);
-    const globs = section('高風險路徑').flatMap((l) => /^- `([^`]+)`/.exec(l)?.[1] ?? []);
-    for (const must of ['tools/fra.mjs', 'tools/prove-checks.mjs', 'tools/content-ids.json', 'src/lib/pwa.ts']) expect(globs, must).toContain(must);
-  });
-
-  it('驗證指令是 npm run verify，合併關卡是 gate: report', () => {
-    expect(section('驗證指令')).toEqual(['`npm run verify`']);
-    expect(section('合併關卡')).toEqual(['gate: report']);
+  it('抓得到改壞的：少段落、合併關卡不是 report、漏了必要的高風險路徑、把審查規則改回「降成小問題」與綁死範本版本、驗證指令換掉', () => {
+    expect(problems(swap(TEXT, '## 略過\n', '## 跳過\n'))).toContain('少了段落「## 略過」');
+    expect(problems(swap(TEXT, 'gate: report', 'gate: auto'))).toContain('合併關卡要是 gate: report（現在：gate: auto）');
+    expect(problems(TEXT.replace(/^- `tools\/fra\.mjs` — .*\n/m, ''))).toContain('高風險路徑少了 tools/fra.mjs');
+    expect(problems(swap(TEXT, '確認不了寫「待確認」', '說不出怎麼確認的降成小問題')).join('\n')).toMatch(/待確認[\s\S]*改寫了範本/);
+    expect(problems(swap(TEXT, '（用 git blame 或 base 版本判斷）', '（範本 2228dae 就有的）'))).toContain(
+      '審查規則改寫了範本：確認不了寫「待確認」（不是降成小問題）；「原本就有」用 git blame 或 base 版本判斷，不綁死某個版本',
+    );
+    expect(problems(swap(TEXT, '`npm run verify`\n', '`npm test`\n'))).toContain('驗證指令那一行要有 `npm run verify`');
+    expect(problems(swap(TEXT, '- `dist/**`\n', '- dist/**\n'))).toContain('略過每條要寫「- `glob`」（可以加「 — 原因」）：- dist/**');
   });
 });

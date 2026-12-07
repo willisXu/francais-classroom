@@ -4,7 +4,7 @@
 // 用法：node tools/check-fr.mjs                       檢查全部內容
 //       node tools/check-fr.mjs content/lessons/009.json …   只報這幾個檔的問題（其他內容照樣當作背景：單字卡、課次）
 //       node tools/check-fr.mjs --files <檔> --as <路徑>      拿一個檔當成某個路徑檢查（prove-checks 用 fixture）
-//       node tools/check-fr.mjs --lock                  把現在的單字卡 id 補登到 tools/content-ids.json（程式卡、R-01 用）
+//       node tools/check-fr.mjs --lock                  把現在的單字卡 id 補登到 tools/content-ids.json（程式卡、F-R1 用）
 //       加 --json 輸出 JSON
 // 結束碼：0 沒有問題、1 有問題、2 用法錯誤
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

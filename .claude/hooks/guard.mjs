@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
 const WHY = {
-  push: '推送要你核准（第一次推送在 R-01，由總舖師提待核准）',
+  push: '推送要你核准（第一次推送在 F-R1，由總舖師提待核准）',
   prMerge: '合併 GitHub 上的 PR 等於推送到 main，要你核准',
   ghWrite: '在 GitHub 上建立或修改東西要你核准',
   resetHard: 'git reset --hard 會丟掉修改',

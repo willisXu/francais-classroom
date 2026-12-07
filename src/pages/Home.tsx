@@ -3,7 +3,7 @@ import { LESSON_META } from '../data/content';
 import { activityStore, currentClockState, lessonStore, missStore, settingsStore, srsStore } from '../state';
 import { useStore } from '../state/store';
 import { lessonsDone, nextLesson, streak } from '../lib/progress';
-import { greeting, todayTasks } from '../lib/today';
+import { greeting, todayStatus, todayTasks } from '../lib/today';
 import { mistakeCount } from '../lib/mistakes';
 import { Icon } from '../components/Icon';
 import { Bravo } from '../components/Bravo';
@@ -22,7 +22,8 @@ export default function Home() {
   const settings = useStore(settingsStore);
   const clock = currentClockState(nowMs());
   const tasks = todayTasks({ activity, lessons, srs, newPerDay: settings.newPerDay, reviewPerDay: settings.reviewPerDay, now });
-  const allDone = tasks.length > 0 && tasks.every((t) => t.done);
+  // 課都上完、卡片沒有到期也沒有新卡時任務是空的：那是今天都做完了，不是課程沒有內容（一課都沒有時才那樣說）
+  const status = todayStatus(tasks, LESSON_META.length);
   const next = nextLesson(lessons);
   const days = streak(activity, now);
   const mistakes = mistakeCount(misses, srs.cards);
@@ -44,7 +45,7 @@ export default function Home() {
 
       <section className="block" aria-labelledby="h-today">
         <h2 id="h-today">今天的任務</h2>
-        {allDone ? (
+        {status === 'done' ? (
           <div className="today-done">
             <Bravo />
             <p>今天的任務都完成了！</p>
@@ -71,7 +72,8 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        {!tasks.length ? <p className="muted">課程還沒有內容。</p> : null}
+        {status === 'done' && !tasks.length ? <p className="muted">課都上完了，今天也沒有要複習的單字卡。</p> : null}
+        {status === 'no-course' ? <p className="muted">課程還沒有內容。</p> : null}
       </section>
 
       <section className="block" aria-labelledby="h-next">

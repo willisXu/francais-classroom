@@ -1,6 +1,6 @@
-// 法文發音：只用法文的語音、挑語音不寫死人名、長句拆開念（數字裡的逗號與點不切）
+// 法文發音：只用法文的語音、自動挑語音先看地區（fr-FR 優先、fr-CA 最後）再看品質、不寫死人名、長句拆開念（數字裡的逗號與點不切）
 import { describe, expect, it } from 'vitest';
-import { isRemoteFailure, frenchVoices, pickVoice, speechChunks, speechFor, splitLimit, voiceRank } from '../src/lib/speech';
+import { isRemoteFailure, frenchVoices, pickVoice, regionRank, speechChunks, speechFor, splitLimit, voiceRank } from '../src/lib/speech';
 
 const v = (name: string, local: boolean, uri = name) => ({ name, voiceURI: uri, localService: local, lang: 'fr-FR', default: false }) as SpeechSynthesisVoice;
 /** 指定語言（地區）的語音：local 預設是裝置內建的 */
@@ -55,6 +55,13 @@ describe('自動挑語音：先看地區，同一個地區裡再看品質', () =
   it('離線或線上語音剛剛念不出來時只從內建的挑，內建的裡面照樣地區優先', () => {
     const voices = [voice('Google français', 'fr-FR', false), voice('Amélie (Enhanced)', 'fr-CA'), voice('Thomas', 'fr-FR')];
     expect(pickVoice(voices, '', true)?.name).toBe('Thomas');
+  });
+
+  it('地區的先後：fr-FR 0；fr-BE、fr-CH、fr-LU、沒寫地區的 fr 1；其他地區 2（很少見）；fr-CA 3（fr_FR、FR-fr、fr-Latn-FR 也認得）', () => {
+    expect(['fr-FR', 'fr_FR', 'FR-fr', 'fr-Latn-FR'].map(regionRank)).toEqual([0, 0, 0, 0]);
+    expect(['fr-BE', 'fr-CH', 'fr-LU', 'fr', 'fr_ch'].map(regionRank)).toEqual([1, 1, 1, 1, 1]);
+    expect(['fr-MC', 'fr-SN'].map(regionRank)).toEqual([2, 2]);
+    expect(['fr-CA', 'fr_CA', 'fr-ca'].map(regionRank)).toEqual([3, 3, 3]);
   });
 
   it('it-IT 永遠不挑：清單裡只有它時不挑，有法文的就挑法文的，設定指到它也不用', () => {

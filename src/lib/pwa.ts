@@ -42,7 +42,7 @@ export function usePwa(): PwaState {
 }
 
 /**
- * iOS App 版（A-02：SwiftUI＋WKWebView 的外殼，網頁打包在 App 裡、網址是 francais://app/）在載入網頁前注入
+ * iOS App 版（F-A2：SwiftUI＋WKWebView 的外殼，網頁打包在 App 裡、網址是 francais://app/）在載入網頁前注入
  * window.francaisNative。在 App 裡：不註冊 service worker（檔案本來就在 App 裡）、不顯示「加到主畫面」、
  * 文案說「這台裝置」、每天提醒不附網址。
  */

@@ -101,3 +101,16 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
   }
   return tasks;
 }
+
+/**
+ * 首頁「今天的任務」那一區的樣子：
+ * - no-course：content 裡還沒有任何一課 →「課程還沒有內容。」（只有這種時候才這樣說）
+ * - done：任務都完成了。任務是空的也算（課都上完、卡片沒有到期也沒有新卡）→ 和全部完成一樣顯示 Bravo
+ * - todo：還有沒完成的任務
+ */
+export type TodayStatus = 'no-course' | 'done' | 'todo';
+
+export function todayStatus(tasks: readonly Task[], lessonCount: number): TodayStatus {
+  if (lessonCount === 0) return 'no-course';
+  return tasks.every((t) => t.done) ? 'done' : 'todo';
+}

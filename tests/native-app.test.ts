@@ -1,4 +1,4 @@
-// App 版（A-01）：外殼注入 window.francaisNative 時，不註冊 service worker、不顯示加到主畫面、文案說這台裝置、提醒不附網址
+// App 版的網頁部分（F-01；外殼是 F-A2）：外殼注入 window.francaisNative 時，不註冊 service worker、不顯示加到主畫面、文案說這台裝置、提醒不附網址
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';

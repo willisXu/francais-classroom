@@ -6,7 +6,7 @@ import { srsStore } from '../state';
 import { useStore } from '../state/store';
 import type { CardState } from '../lib/srs';
 import { POS_LABEL, speechText } from '../lib/vocab';
-import { stripAccents } from '../lib/text.mjs';
+import { searchKey } from '../lib/text.mjs';
 import { SpeakIcon } from '../components/Speak';
 import { GenderMark } from '../components/CardBack';
 import { usePageTitle } from '../lib/title';
@@ -19,8 +19,8 @@ function statusOf(c: CardState | undefined, now: number): { label: string; cls: 
   return { label: c.due <= now ? '到期' : '複習中', cls: 's-rev' };
 }
 
-/** 去掉重音符號、轉小寫：搜尋 enchante 也找得到 enchanté */
-const fold = (s: string) => stripAccents(s).toLowerCase();
+/** 搜尋用的寫法（src/lib/text.mjs 的 searchKey）：不用打重音、撇號的各種寫法都當成直的（搜 s’app 找得到 s'appeler） */
+const fold = searchKey;
 
 export default function Deck() {
   const { deck = '' } = useParams();

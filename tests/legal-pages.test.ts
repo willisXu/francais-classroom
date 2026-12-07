@@ -1,4 +1,4 @@
-// 隱私權政策與支援頁（A-01）：App Store 要填這兩個網址；App 裡離線也要打得開，所以不連外部資源
+// 隱私權政策與支援頁（F-01）：App Store 要填這兩個網址；App 裡離線也要打得開，所以不連外部資源
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { MAINLAND_TERMS, SIMPLIFIED_ONLY } from '../tools/check-fr-rules.mjs';
