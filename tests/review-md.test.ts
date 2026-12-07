@@ -35,10 +35,10 @@ describe('REVIEW.md', () => {
     for (const must of ['學錯的法文', '學習紀錄', '離線', 'iPhone', 'Mac', '審批線']) expect(items.join('\n'), must).toContain(must);
   });
 
-  it('高風險路徑每行是「- `glob` — 原因」，至少列這幾個', () => {
+  it('高風險路徑每行一個「- `glob` — 原因」，至少列這幾個', () => {
     const items = section('高風險路徑');
-    for (const l of items) expect(l, l).toMatch(/^- `[^`]+`(?:、`[^`]+`)* — \S/);
-    const globs = items.flatMap((l) => [...l.split(' — ')[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]));
+    for (const l of items) expect(l, l).toMatch(/^- `[^`]+` — \S/);
+    const globs = items.map((l) => /^- `([^`]+)`/.exec(l)![1]);
     for (const must of ['src/state/**', 'scripts/sw-template.js', 'tools/verify.mjs', 'tools/lint-rules.mjs', '.claude/**', '.github/**', 'docs/features/audit-baseline.json'])
       expect(globs, must).toContain(must);
   });

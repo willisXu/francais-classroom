@@ -14,7 +14,9 @@
 - `scripts/fra-pwa.mjs` — 預先下載清單（離線能不能打開每一頁）
 - `tools/verify.mjs` — 唯一的驗證入口；改壞了什麼都會「通過」
 - `tools/lint-rules.mjs` — 護欄本身（計時器焦點、直接取時間、繞過 store、儲存前綴、重複記紀錄）
-- `tools/check-fr.mjs`、`tools/check-fr-rules.mjs`、`src/lib/text.mjs` — 內容檢查與詞塊接合；規則放太鬆會讓錯的法文過關
+- `tools/check-fr.mjs` — 內容檢查；放太鬆會讓錯的法文過關
+- `tools/check-fr-rules.mjs` — 內容檢查的規則表（F-02 起加法文的拼寫規則）
+- `src/lib/text.mjs` — 詞塊接合與正規化（練習題和內容檢查共用）
 - `.claude/**` — 審批線 hook、權限、驗收與審稿 agent
 - `.github/**` — CI 與 GitHub Pages 部署
 - `docs/features/audit-baseline.json` — 已知問題清單，只有 Willis 能加或延長
