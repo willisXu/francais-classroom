@@ -130,7 +130,10 @@ const DICTATION_CARDS = [
   { id: 'sample-0925', lemma: 'aller', pos: 'verb', verb: { class: 'irregular', aux: 'être' } },
   { id: 'sample-0926', lemma: 'neiger', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
   { id: 'sample-0927', lemma: "s'appeler", pos: 'verb', verb: { class: 'er', aux: 'être', reflexive: true } },
+  { id: 'sample-0929', lemma: 'rester', pos: 'verb', verb: { class: 'er', aux: 'être' } },
+  { id: 'sample-0930', lemma: 'place', pos: 'noun', gender: 'f' },
 ];
+/** 念法一樣的有 accept（倒裝的 Parle-t-il 也算）；非人稱的 il（Il reste des places ?）寫 accept: [] 明寫只收這一種 */
 const DICTATION = [
   { fr: 'Il parle avec le serveur.', accept: ['Ils parlent avec le serveur.'], lemmas: ['il', 'parler', 'avec', 'le', 'serveur'] },
   { fr: "Elle s'appelle Léa.", accept: ["Elles s'appellent Léa."], lemmas: ['elle', "s'appeler"] },
@@ -141,7 +144,8 @@ const DICTATION = [
   { fr: 'Ils vont à Paris.', lemmas: ['il', 'aller', 'à'] },
   { fr: 'Il neige.', lemmas: ['il', 'neiger'] },
   { fr: 'Je les regarde.', lemmas: ['je', 'le', 'regarder'] },
-  { fr: 'Parle-t-il avec le serveur ?', lemmas: ['parler', 'il', 'avec', 'le', 'serveur'] },
+  { fr: 'Parle-t-il avec le serveur ?', accept: ['Parlent-ils avec le serveur ?'], lemmas: ['parler', 'il', 'avec', 'le', 'serveur'] },
+  { fr: 'Il reste des places ?', accept: [], lemmas: ['il', 'rester', 'un', 'place'] },
   { fr: 'Il regarde le train à 8 h.', say: 'Il regarde le train à huit heures.', lemmas: ['il', 'regarder', 'le', 'train', 'à', 'heure'] },
   { fr: 'Enchantée !', accept: ['Enchanté !'], lemmas: ['enchanté'] },
 ];

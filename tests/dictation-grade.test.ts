@@ -8,14 +8,17 @@ import accentPairs from '../src/data/accent-pairs.json';
 import { dictationFixes, erVerbsOf, gradeDictation, gradeWord } from '../src/lib/dictation';
 
 const PAIRS = accentPairs.pairs;
+const RESPELL = accentPairs.respell.words;
+const HYPHEN = accentPairs.hyphen.words;
 const VERBS = erVerbsOf([
   { lemma: 'parler', pos: 'verb', verb: { class: 'er' } },
   { lemma: 'aimer', pos: 'verb', verb: { class: 'er' } },
   { lemma: "s'appeler", pos: 'verb', verb: { class: 'er' } },
   { lemma: 'préférer', pos: 'verb', verb: { class: 'er' } },
   { lemma: 'prendre', pos: 'verb', verb: { class: 'irregular' } },
+  { lemma: 'chanter', pos: 'verb', verb: { class: 'er' } },
 ]);
-const grade = (target: string, typed: string, accept?: string[]) => gradeDictation(target, typed, { pairs: PAIRS, verbs: VERBS, accept });
+const grade = (target: string, typed: string, accept?: string[]) => gradeDictation(target, typed, { pairs: PAIRS, verbs: VERBS, accept, respell: RESPELL, hyphen: HYPHEN });
 const verdict = (target: string, typed: string, accept?: string[]) => grade(target, typed, accept).verdict;
 
 describe('對：完全一樣', () => {
@@ -47,6 +50,15 @@ describe('對：完全一樣', () => {
     expect(dictationFixes(r, PAIRS)).toEqual(['plait：1990 年的新拼法，也對（課文用傳統拼法 plaît）']);
     expect(verdict('Je veux connaître Paris.', 'Je veux connaitre Paris.')).toBe('ok');
   });
+  it('拿掉 î、û 以外的 1990 新拼法（資料檔 respell：évènement、ognon、weekend）也算對，答完說明', () => {
+    const r = grade('Bon week-end !', 'Bon weekend !');
+    expect(r.verdict).toBe('ok');
+    expect(dictationFixes(r, PAIRS)).toEqual(['weekend：1990 年的新拼法，也對（課文用傳統拼法 week-end）']);
+    expect(verdict("C'est un événement.", "C'est un évènement.")).toBe('ok');
+    expect(verdict('Un oignon.', 'Un ognon.')).toBe('ok');
+    // 課文沒有那個字時不換
+    expect(grade('Bon courage !', 'Bon weekend !').respelled).toEqual([]);
+  });
 });
 
 describe('差一點', () => {
@@ -54,6 +66,8 @@ describe('差一點', () => {
     expect(gradeWord('très', 'tres', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['accent'] });
     expect(gradeWord('très', 'trés', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['accent'] });
     expect(verdict('Ça va ?', 'Ca va ?')).toBe('near');
+    expect(dictationFixes(grade('Ça va ?', 'Ca va ?'), PAIRS)).toEqual(['Ca → Ça（c 在 a、o、u 前面要寫成 ç 才念 s）']);
+    expect(gradeWord('garçon', 'garcon', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['cedilla'] });
     expect(verdict('Léa est là.', 'Lea est là.')).toBe('near');
     expect(verdict('Il est déjà là.', 'Il est deja là.')).toBe('near');
   });
@@ -131,8 +145,20 @@ describe('錯', () => {
           expect(gradeWord(t, u, PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'pair' });
           expect(verdict(`Il dit ${t} ici.`, `Il dit ${u} ici.`)).toBe('wrong');
         });
-  it('句首大寫的 À、Où 也一樣（A demain、Ou est）', () => {
+  it('動詞以外字尾 e／é 不同、意思也不同的詞（sale／salé、rose／rosé、âge／âgé）列在詞對，算錯', () => {
+    expect(verdict('La soupe est salée.', 'La soupe est sale.')).toBe('wrong');
+    expect(gradeWord('salé', 'sale', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'pair' });
+    expect(gradeWord('vôtre', 'votre', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'pair' });
+  });
+  it('拿掉連字號意思就變了的詞（peut-être 也許／peut être 可以是）算錯，其他的連字號只差一點', () => {
+    const r = grade('Il vient peut-être demain.', 'Il vient peut être demain.');
+    expect(r.verdict).toBe('wrong');
+    expect(dictationFixes(r, PAIRS)).toEqual(['peut être → peut-être（peut-être：也許（peut être：可以是）。連字號不能省）']);
+    expect(verdict('Est-ce que tu viens ?', 'Est ce que tu viens ?')).toBe('near');
+  });
+  it('句首大寫的 À、Où 也一樣（A demain、Ou est），說明大寫也要寫重音', () => {
     expect(verdict('À demain !', 'A demain !')).toBe('wrong');
+    expect(dictationFixes(grade('À demain !', 'A demain !'), PAIRS)[0]).toContain('大寫也要寫重音');
     expect(verdict('Où est la gare ?', 'Ou est la gare ?')).toBe('wrong');
     expect(dictationFixes(grade('Où est la gare ?', 'Ou est la gare ?'), PAIRS)).toEqual(['Ou → Où（Ou：或者；Où：哪裡。重音不能省，省了是另一個字）']);
   });
@@ -143,7 +169,7 @@ describe('錯', () => {
     expect(gradeWord('appelé', 'appele', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'final-e' });
     expect(gradeWord('préféré', 'préfère', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'final-e' });
     expect(gradeWord('parlés', 'parles', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'final-e' });
-    expect(dictationFixes(grade('Il a parlé.', 'Il a parle.'), PAIRS)).toEqual(['parle → parlé（字尾的 é 要念、e 不念：parle 是現在式，parlé 是過去分詞）']);
+    expect(dictationFixes(grade('Il a parlé.', 'Il a parle.'), PAIRS)).toEqual(['parle → parlé（字尾的 é 要念 [e]、e 不念：寫錯就是另一個時態或詞形）']);
   });
   it('不知道是不是動詞時（沒給單字卡的 -er 動詞）字尾 e／é 一律算錯（從嚴）', () => {
     expect(gradeWord('café', 'cafe')).toEqual({ status: 'wrong', why: 'final-e' });
@@ -190,5 +216,12 @@ describe('accept：念法一樣的另一種寫法', () => {
     expect(grade('Il parle avec le serveur.', 'Il parle avec le serveur.', ['Ils parlent avec le serveur.'])).toMatchObject({ verdict: 'ok', alternative: false });
     // 沒有 accept：寫成複數算錯
     expect(verdict('Il parle avec le serveur.', 'Ils parlent avec le serveur.')).toBe('wrong');
+  });
+  it('一句有兩處、accept 寫的是全部都換的那一句：只換其中一處的寫法也算對', () => {
+    const accept = ['Ils parlent et elles chantent.'];
+    expect(grade('Il parle et elle chante.', 'Ils parlent et elle chante.', accept)).toMatchObject({ verdict: 'ok', alternative: true });
+    expect(grade('Il parle et elle chante.', 'Il parle et elles chantent.', accept)).toMatchObject({ verdict: 'ok', alternative: true });
+    // 主詞和動詞要一起換（Ils parle 不算）
+    expect(verdict('Il parle et elle chante.', 'Ils parle et elle chante.', accept)).toBe('wrong');
   });
 });

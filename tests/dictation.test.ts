@@ -8,7 +8,7 @@ import { prerender } from 'react-dom/static';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { dictationLessons, dictationSentences, gradeDictation, MAX_LETTERS, pickRound, ROUND_SIZE } from '../src/lib/dictation';
-import { dictationCandidate, erSameSoundForms, sameSentence, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
+import { acceptCovers, dictationCandidate, erSameSoundForms, partialSwaps, sameSentence, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
 import { ACCENT_KEYS, AccentKeys, insertAt, upperKey } from '../src/components/AccentKeys';
 import { AppRoutes } from '../src/App';
 import type { Lesson } from '../src/data/types';
@@ -93,7 +93,7 @@ describe('一輪', () => {
 });
 
 describe('念法一樣的寫法（il parle／ils parlent）：內容檢查要求寫 accept', () => {
-  const V = ['parler', 'aimer', "s'appeler", 'manger', 'habiter', 'acheter', 'préférer', 'commencer', 'payer', 'hurler', 'neiger'];
+  const V = ['parler', 'aimer', "s'appeler", 'manger', 'habiter', 'acheter', 'préférer', 'commencer', 'payer', 'hurler', 'neiger', 'geler', 'sembler', 'chanter'];
   const alt = (s: string) => sameSoundAlternative(s, V);
   it('il／elle、ils／elles 接 -er 動詞的第三人稱：現在式、未完成過去式、條件式；中間可以有 ne、se、les、l\' 這類小字', () => {
     expect(alt('Il parle avec le serveur.')).toBe('Ils parlent avec le serveur.');
@@ -110,8 +110,21 @@ describe('念法一樣的寫法（il parle／ils parlent）：內容檢查要求
     expect(alt('Ils hurlent.')).toBe('Il hurle.');
     expect(sameSoundSpots('Il parle et elle mange.', V).map((s) => [s.found, s.swap])).toEqual([['Il parle', 'Ils parlent'], ['elle mange', 'elles mangent']]);
   });
-  it('念法不一樣的不算：連音（ils‿aiment、ils‿habitent、ils‿en）、不是 -er 動詞（Ils‿ont、Ils sont、ils vont）、只有非人稱的 il neige、倒裝', () => {
-    for (const s of ['Elle aime le café.', 'Ils aiment le thé.', 'Ils habitent à Paris.', 'Il en mange.', 'Ils ont un café.', 'Ils sont ici.', 'Ils vont au cinéma.', 'Il neige.', 'Parle-t-il français ?', "C'est elle qui parle."])
+  it('倒裝也算：s\'appelle-t-il／s\'appellent-ils、parlait-il／parlaient-ils（-t- 只在母音結尾的動詞後面）', () => {
+    expect(alt("Comment s'appelle-t-il ?")).toBe("Comment s'appellent-ils ?");
+    expect(alt("Comment s'appellent-elles ?")).toBe("Comment s'appelle-t-elle ?");
+    expect(alt('Parlait-il français ?')).toBe('Parlaient-ils français ?');
+  });
+  it('accept 只要主詞和動詞都換了就算（後面要配合的字可以一起改）；一句兩處時，只換一處的寫法另外算', () => {
+    expect(acceptCovers('Elle semble fatiguée.', ['Elles semblent fatiguées.'], V)).toBe(true);
+    expect(acceptCovers('Elle semble fatiguée.', ['Elle semble fatiguée !'], V)).toBe(false);
+    expect(acceptCovers('Il parle et elle chante.', ['Ils parlent et elle chante.'], V)).toBe(false);
+    expect(acceptCovers('Bonjour !', undefined, V)).toBe(true);
+    expect(partialSwaps('Il parle et elle chante.', V)).toEqual(['Ils parlent et elle chante.', 'Il parle et elles chantent.']);
+    expect(partialSwaps('Il parle.', V)).toEqual([]);
+  });
+  it('念法不一樣的不算：連音（ils‿aiment、ils‿habitent、ils‿en）、不是 -er 動詞（Ils‿ont、Ils sont、ils vont、peut-il）、天氣的 il neige、il gèle', () => {
+    for (const s of ['Elle aime le café.', 'Ils aiment le thé.', 'Ils habitent à Paris.', 'Il en mange.', 'Ils ont un café.', 'Ils sont ici.', 'Ils vont au cinéma.', 'Il neige.', 'Il gèle.', 'Peut-il venir ?', "C'est elle qui parle."])
       expect(alt(s), s).toBeNull();
     expect(erSameSoundForms('aller')).toEqual([]);
     expect(erSameSoundForms("s'appeler")).toContainEqual(['appelle', 'appellent']);

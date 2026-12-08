@@ -151,6 +151,13 @@ describe('念法：縮寫與符號換成念的樣子（src/lib/say.mjs，網站�
     expect(spokenFr('Une réduction de 15 %.')).toBe('Une réduction de quinze pour cent.');
     expect(spokenFr('Il fait 20 °C.')).toBe('Il fait vingt degrés.');
     expect(spokenFr('La chambre n° 12.')).toBe('La chambre numéro douze.');
+    // 獨立審稿補的：M. et Mme、口語的 5 €50、有小數的溫度、羅馬數字的世紀
+    expect(spokenFr('M. et Mme Martin arrivent.')).toBe('Monsieur et Madame Martin arrivent.');
+    expect(spokenFr('Ça coûte 5 €50.')).toBe('Ça coûte cinq euros cinquante.');
+    expect(spokenFr('Il fait 2,5 °C.')).toBe('Il fait deux virgule cinq degrés.');
+    expect(spokenFr('Le XXe siècle, le XVIe arrondissement, la Ve République, le Ier arrondissement.')).toBe(
+      'Le vingtième siècle, le seizième arrondissement, la cinquième République, le premier arrondissement.',
+    );
   });
 
   it('數字照傳統拼法：vingt et un、soixante et onze、quatre-vingts、deux cents、deux cent mille；heure 是陰性', () => {
@@ -162,16 +169,16 @@ describe('念法：縮寫與符號換成念的樣子（src/lib/say.mjs，網站�
     for (const [n, w] of cases) expect(numberFr(n), String(n)).toBe(w);
     expect(numberFr(21, { feminine: true })).toBe('vingt et une');
     expect(numberFr(1, { feminine: true })).toBe('une');
-    expect([2, 5, 9, 21, 80, 100, 1000].map((n) => ordinalFr(n))).toEqual(['deuxième', 'cinquième', 'neuvième', 'vingt et unième', 'quatre-vingtième', 'centième', 'millième']);
+    expect([2, 5, 9, 21, 80, 100, 1000, 1000000].map((n) => ordinalFr(n))).toEqual(['deuxième', 'cinquième', 'neuvième', 'vingt et unième', 'quatre-vingtième', 'centième', 'millième', 'millionième']);
   });
 
   it('沒有縮寫的句子照原樣；一般的數字交給語音引擎（J\'ai 20 ans）；句尾的 M. 不動', () => {
-    for (const s of ["Bonjour ! Je m'appelle Léa.", "J'ai 20 ans.", 'Je voudrais 3 hôtels.', 'Il a dit M.']) expect(spokenFr(s)).toBe(s);
+    for (const s of ["Bonjour ! Je m'appelle Léa.", "J'ai 20 ans.", 'Je voudrais 3 hôtels.', 'Il a dit M.', 'Ce livre est là.', 'Le chat dort.', 'Ce siècle.']) expect(spokenFr(s)).toBe(s);
   });
 
   it('內容檢查要求寫 say 的縮寫（say-needed 用的 ABBREVIATION），念的時候全部換掉', () => {
     expect(ABBREVIATION.flags).toContain('g');
-    for (const s of ['M. Martin', 'MM. Dupont', 'Mme Martin', 'Mmes Roy', 'Mlle Léa', 'Dr Martin', '1er', '1re', '1ère', '2e', '2ème', '2nd', '14 h 30', '8 h', '14:30', 'n° 5', '5 €', '5 $', '5 £', '15 %', '20 °']) {
+    for (const s of ['M. Martin', 'M. et Mme Martin', 'MM. Dupont', 'Mme Martin', 'Mmes Roy', 'Mlle Léa', 'Dr Martin', '1er', '1re', '1ère', '2e', '2ème', '2nd', 'XXe siècle', '14 h 30', '8 h', '14:30', 'n° 5', '5 €', '5 €50', '5 $', '5 £', '15 %', '20 °', '2,5 °C']) {
       expect(hasAbbreviation(s), s).toBe(true);
       expect(hasAbbreviation(spokenFr(s)), `${s} → ${spokenFr(s)}`).toBe(false);
     }

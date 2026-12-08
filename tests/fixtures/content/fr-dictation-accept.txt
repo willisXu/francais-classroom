@@ -1,12 +1,18 @@
 # 聽寫題念法一樣的寫法要有 accept（dictation-accept）：會話與例句會出在聽寫，主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化時，
-# accept 要附另一種寫法（每一處都換成另一個數）。ils‿aiment（連音）、Ils‿ont、Ils sont、Ils prennent 念法不一樣，不報；有數字的句子不出在聽寫，不報
+# accept 要附另一種寫法（每一處都換成另一個數；倒裝的 s'appelle-t-il 也算）。ils‿aiment（連音）、Ils‿ont、Ils sont、Ils prennent 念法不一樣，不報；
+# 有數字的句子不出在聽寫，不報；非人稱的 il（Il reste des places ?）寫 "accept": [] 明寫只收這一種，不報
 {"id": "sample-9401", "lemma": "parler", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}}
 {"id": "sample-9402", "lemma": "manger", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}}
 {"id": "sample-9403", "lemma": "avoir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "eu"}}
+{"id": "sample-9404", "lemma": "s'appeler", "pos": "verb", "verb": {"class": "er", "aux": "être", "reflexive": true}}
+{"id": "sample-9405", "lemma": "comment", "pos": "adverb"}
+{"id": "sample-9406", "lemma": "rester", "pos": "verb", "verb": {"class": "er", "aux": "être"}}
+{"id": "sample-9407", "lemma": "place", "pos": "noun", "gender": "f"}
 {"fr": "Il parle avec le serveur.", "lemmas": ["il", "parler", "avec", "le", "serveur"]}  // ← 要報錯
 {"fr": "Elles parlent avec le serveur.", "lemmas": ["elle", "parler", "avec", "le", "serveur"]}  // ← 要報錯
 {"fr": "Elle ne mange pas de croissant.", "lemmas": ["elle", "ne", "manger", "pas", "de", "croissant"]}  // ← 要報錯
 {"fr": "Il parle avec le serveur.", "accept": ["Elles parlent avec le serveur."], "lemmas": ["il", "parler", "avec", "le", "serveur"]}  // ← 要報錯
+{"fr": "Comment s'appelle-t-il ?", "lemmas": ["comment", "s'appeler", "il"]}  // ← 要報錯
 {"fr": "Il parle avec le serveur.", "accept": ["Ils parlent avec le serveur."], "lemmas": ["il", "parler", "avec", "le", "serveur"]}
 {"fr": "Elle ne mange pas de croissant.", "accept": ["Elles ne mangent pas de croissant."], "lemmas": ["elle", "ne", "manger", "pas", "de", "croissant"]}
 {"fr": "Elle aime le café.", "lemmas": ["elle", "aimer", "le", "café"]}
@@ -15,3 +21,5 @@
 {"fr": "Ils sont très petits.", "lemmas": ["il", "être", "très", "petit"]}
 {"fr": "Ils prennent un café.", "lemmas": ["il", "prendre", "un", "café"]}
 {"fr": "Il mange à 8 h.", "say": "Il mange à huit heures.", "lemmas": ["il", "manger", "à", "heure"]}
+{"fr": "Comment s'appelle-t-il ?", "accept": ["Comment s'appellent-ils ?"], "lemmas": ["comment", "s'appeler", "il"]}
+{"fr": "Il reste des places ?", "accept": [], "lemmas": ["il", "rester", "un", "place"]}

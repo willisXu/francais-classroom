@@ -92,6 +92,36 @@ describe('發音表的資料', () => {
   });
 });
 
+describe('F-04 獨立法文審稿：說明不能讓學習者學錯', () => {
+  const linking = (spell: string) => rule('linking', spell)!;
+  it('省略的清單沒有 ce（名詞前面要用 cet：cet ami）；ce 只在 est、était 前面寫成 c\'', () => {
+    const r = linking('省略');
+    expect(r.approx).not.toMatch(/que、ce 遇到/);
+    expect(r.approx).toContain('cet ami');
+  });
+  it('peu 是「很少、不多」（un peu 才是「一點點」）', () => {
+    expect((rule('vowels', 'eu、œu')!.examples as Word[]).find((e) => e.fr === 'peu')?.zh).toMatch(/^很少/);
+  });
+  it('e 念 [ə] 是在音節結尾、後面沒有子音時（不是所有單音節的字：les、et、mer 都不是）', () => {
+    expect(rule('vowels', 'e')!.approx).not.toContain('單音節');
+    expect(rule('vowels', 'e')!.approx).toContain('後面沒有子音');
+  });
+  it('不念的 -ent 只有 ils、elles 後面的動詞字尾（il vient、moment 的 -ent 照念）', () => {
+    const r = data.groups.find((g) => g.id === 'silent')!.rules.find((x) => x.spell.startsWith('-ent'))!;
+    expect(r.spell).toContain('ils、elles');
+    expect(r.approx).toContain('il vient');
+  });
+  it('滑音、省略的 IPA 不寫「不念」（子音本來就念）；les haricots 是豆子（四季豆是 haricots verts）', () => {
+    expect(ipaText(linking('滑音').ipa)).not.toBe('不念');
+    expect(ipaText(linking('省略').ipa)).not.toBe('不念');
+    expect((linking('連音：不能連').examples as Word[]).find((e) => e.fr === 'les haricots')?.zh).toBe('豆子');
+  });
+  it('字首的 h 放在字母那一組（不在「不發音的字尾」）', () => {
+    expect(rule('letters', 'h')).toBeTruthy();
+    expect(rule('silent', 'h')).toBeUndefined();
+  });
+});
+
 describe('對比練習', () => {
   const seq = (...xs: number[]) => {
     let i = 0;
