@@ -696,3 +696,99 @@ describe('F-02 第一輪審查：只檢查一個檔時不會讀其他檔（44 �
     }
   });
 });
+
+/* ---------------- F-02 複驗（第三回合）：不規則複數、au／du＋地名、a → à ---------------- */
+
+describe('F-02 複驗：推導不了的複數（œil → yeux、ciel → cieux…）卡上一定要寫 plural', () => {
+  const VOCAB = 'content/samples/000-vocab.json';
+  const withCard = (card: Record<string, unknown>) => {
+    const v = JSON.parse(readFileSync(VOCAB, 'utf8'));
+    v.items.push({ zh: '測試', level: 'A1', lesson: 0, ...card });
+    return checkAs(VOCAB, v);
+  };
+  /** 複驗列的推導不了的名詞（至少這幾個） */
+  const IRREGULAR: [string, 'm' | 'f', string][] = [
+    ['œil', 'm', 'yeux'],
+    ['ciel', 'm', 'cieux'],
+    ['aïeul', 'm', 'aïeux'],
+    ['bonhomme', 'm', 'bonshommes'],
+    ['gentilhomme', 'm', 'gentilshommes'],
+    ['monsieur', 'm', 'messieurs'],
+    ['madame', 'f', 'mesdames'],
+    ['mademoiselle', 'f', 'mesdemoiselles'],
+  ];
+
+  it('沒寫 plural 要報錯，訊息寫出正確的複數；寫對了不報；自己加 s 的寫法（œils、monsieurs）也報', () => {
+    for (const [lemma, gender, plural] of IRREGULAR) {
+      const missing = withCard({ id: 'sample-0901', lemma, pos: 'noun', gender });
+      expect(rulesOf(missing), lemma).toEqual(['schema']);
+      expect(missing[0].path, lemma).toMatch(/\.plural$/);
+      expect(missing[0].message, lemma).toContain(`"plural": "${plural}"`);
+      expect(withCard({ id: 'sample-0901', lemma, pos: 'noun', gender, plural }), lemma).toEqual([]);
+    }
+    for (const [lemma, gender, wrong] of [['œil', 'm', 'œils'], ['monsieur', 'm', 'monsieurs'], ['madame', 'f', 'madames'], ['bonhomme', 'm', 'bonhommes']]) {
+      const f = withCard({ id: 'sample-0901', lemma, pos: 'noun', gender, plural: wrong });
+      expect(rulesOf(f), lemma).toEqual(['schema']);
+      expect(f[0].message, lemma).toContain(IRREGULAR.find(([l]) => l === lemma)![2]);
+    }
+  });
+
+  it('意思不同時的另一個複數也收：ciel → ciels（天空的景色、天氣）、aïeul → aïeuls（祖父母），不報「不用寫」', () => {
+    expect(withCard({ id: 'sample-0901', lemma: 'ciel', pos: 'noun', gender: 'm', plural: 'ciels' })).toEqual([]);
+    expect(withCard({ id: 'sample-0901', lemma: 'aïeul', pos: 'noun', gender: 'm', plural: 'aïeuls' })).toEqual([]);
+  });
+
+  it('命令列：範例單字的 œil 拿掉 plural，check-fr 要報錯（結束碼 1、訊息寫出 yeux），不再回「沒有問題」', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fra-plural-'));
+    try {
+      const v = JSON.parse(readFileSync(VOCAB, 'utf8'));
+      for (const card of v.items) if (card.lemma === 'œil') delete card.plural;
+      const file = join(dir, '000-vocab.json');
+      writeFileSync(file, JSON.stringify(v));
+      const r = spawnSync(process.execPath, ['tools/check-fr.mjs', '--files', file, '--as', VOCAB], { encoding: 'utf8' });
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain('"plural": "yeux"');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('F-02 複驗：au／du＋大寫開頭的地名（複數用 aux、陰性或母音開頭的國名用 en）', () => {
+  it("複數的地名：au États-Unis → aux États-Unis、du États-Unis → des États-Unis（不是 à l'États-Unis）", () => {
+    expect(triples('Je vais au États-Unis.')).toEqual([['contraction', 'au États-Unis', 'aux États-Unis']]);
+    expect(triples('Il vient du États-Unis.')).toEqual([['contraction', 'du États-Unis', 'des États-Unis']]);
+    expect(triples('Je vais au Émirats arabes unis.')).toEqual([['contraction', 'au Émirats', 'aux Émirats']]);
+    // 單字卡寫了 number: "pl" 的地名也一樣
+    const cards = [{ id: 'x-usa', lemma: 'États-Unis', pos: 'noun', gender: 'm', number: 'pl' }];
+    expect(triples({ text: 'Je vais au États-Unis.', cards })).toEqual([['contraction', 'au États-Unis', 'aux États-Unis']]);
+    expect(applyFirst('Je vais au États-Unis.')).toBe('Je vais aux États-Unis.');
+    for (const s of ['Je vais aux États-Unis.', 'Il vient des États-Unis.']) expect(frRules(s), s).toEqual([]);
+  });
+
+  it("陰性或母音開頭的國名：au Italie → en Italie、au Iran → en Iran；du Italie → d'Italie；訊息寫出地名的規則；一般名詞照舊", () => {
+    expect(triples('Je vais au Italie.')).toEqual([['contraction', 'au Italie', 'en Italie']]);
+    expect(triples('Il habite au Iran.')).toEqual([['contraction', 'au Iran', 'en Iran']]);
+    expect(triples('Je viens du Italie.')).toEqual([['contraction', 'du Italie', "d'Italie"]]);
+    const [f] = frRules('Je vais au Italie.');
+    expect(f.message).toContain('陰性或母音開頭的國名用 en');
+    expect(f.message).toContain('複數');
+    expect(f.message).toContain('aux');
+    expect(f.message).not.toContain("à l'Italie");
+    for (const s of ['Je vais en Italie.', "Je viens d'Italie.", 'Il habite en Iran.']) expect(frRules(s), s).toEqual([]);
+    // 一般名詞（小寫、或有單字卡的普通名詞）照舊：先省略再縮合
+    expect(triples('Je vais au aéroport.')).toEqual([['contraction', 'au aéroport', "à l'aéroport"]]);
+    expect(triples('Il a du argent.')).toEqual([['contraction', 'du argent', "de l'argent"]]);
+    const opera = [{ id: 'x-opera', lemma: 'opéra', pos: 'noun', gender: 'm' }];
+    expect(triples({ text: 'Je vais au Opéra ce soir.', cards: opera })).toEqual([['contraction', 'au Opéra', "à l'Opéra"]]);
+  });
+});
+
+describe('F-02 複驗：a → à 的時間說法加上 matin、soir、midi', () => {
+  it('Merci, a demain matin !、À bientôt, a ce soir !、Merci, a midi !、Salut, a lundi soir ! 都要報；a 是動詞的句子照舊不報', () => {
+    for (const s of ['Merci, a demain matin !', 'À bientôt, a ce soir !', 'Merci, a midi !', 'Salut, a lundi soir !', 'Merci, a demain après-midi !'])
+      expect(triples(s), s).toEqual([['accent', 'a', 'à']]);
+    for (const s of ['Paul, mon frère, a demain matin un examen.', 'Marie, ma sœur, a ce soir un rendez-vous.', 'Merci, à demain matin !', 'À midi !'])
+      expect(frRules(s), s).toEqual([]);
+  });
+});

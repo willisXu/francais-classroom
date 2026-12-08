@@ -80,15 +80,15 @@ describe('單字', () => {
   });
 });
 
-describe('F-02 第一輪審查：範例與第 1 課照格式說明寫', () => {
-  /** 一課裡所有的字串（marks 以外：念法標記本來就有 ‿、{ }），附上 JSON 路徑 */
-  function strings(v: unknown, path = ''): [string, string][] {
-    if (typeof v === 'string') return [[path, v]];
-    if (Array.isArray(v)) return v.flatMap((x, i) => strings(x, `${path}[${i}]`));
-    if (v && typeof v === 'object') return Object.entries(v).flatMap(([k, x]) => (k === 'marks' ? [] : strings(x, path ? `${path}.${k}` : k)));
-    return [];
-  }
+/** 一個 JSON 裡所有的字串（marks 以外：念法標記本來就有 ‿、{ }），附上 JSON 路徑 */
+function strings(v: unknown, path = ''): [string, string][] {
+  if (typeof v === 'string') return [[path, v]];
+  if (Array.isArray(v)) return v.flatMap((x, i) => strings(x, `${path}[${i}]`));
+  if (v && typeof v === 'object') return Object.entries(v).flatMap(([k, x]) => (k === 'marks' ? [] : strings(x, path ? `${path}.${k}` : k)));
+  return [];
+}
 
+describe('F-02 第一輪審查：範例與第 1 課照格式說明寫', () => {
   it('說明不提畫面看不到的念法標記（‿、{ }）：改說「monsieur 的 r 不念」「vous appelez 要連音」', () => {
     const files = [...lessonFiles.map((f) => `content/lessons/${f}`), 'content/samples/000-sample.json'];
     const found = files.flatMap((f) =>
@@ -104,5 +104,36 @@ describe('F-02 第一輪審查：範例與第 1 課照格式說明寫', () => {
     expect(items.find((c) => c.lemma === 'serveur')?.fem).toBe('serveuse');
     expect(items.find((c) => c.lemma === 'ami')?.fem).toBe('amie');
     expect(items.filter((c) => c.lemma === 'serveuse' || c.lemma === 'amie').map((c) => c.lemma)).toEqual([]);
+  });
+});
+
+describe('F-02 複驗：畫面上的字是寫給學習者看的（單字卡的 note 與所有會顯示的欄位）', () => {
+  const vocabPaths = [...vocabFiles.map((f) => `content/vocab/${f}`), 'content/samples/000-vocab.json'];
+  const lessonPaths = [...lessonFiles.map((f) => `content/lessons/${f}`), 'content/samples/000-sample.json'];
+  /** 單字卡會顯示的欄位（卡片正面、背面、單字牌組、錯題本）：照字面畫出來，沒有迷你標記 */
+  const CARD_SHOWN = /^items\[\d+\]\.(?:lemma|zh|note|topic|plural|fem|ex\.fr|ex\.zh)$/;
+  /** 課文裡不會顯示的欄位：原形、念法、種類、id */
+  const LESSON_HIDDEN = /(?:\.lemmas\[\d+\]|\.say|\.type|\.kind|\.id)$|^meta\.words\[\d+\]$/;
+  /** 課文裡用迷你標記畫的欄位（{{ }} 畫成刪除線）：學完能做到、說明段落、提醒框、情境、例句與單字的說明、表格、練習題的說明與題目、作業 */
+  const RICH = /^meta\.goals\[\d+\]$|^homework\[\d+\](?:\.text|\.check\[\d+\])?$|\.blocks\[\d+\]\.(?:text|scene|intro)$|\.blocks\[\d+\]\.items\[\d+\]$|\.items\[\d+\]\.(?:note|q|why)$|\.rows\[\d+\]\[\d+\]$/;
+  /** [檔案, JSON 路徑, 字] */
+  const shown = (): [string, string, string][] => [
+    ...vocabPaths.flatMap((f) => strings(JSON.parse(readFileSync(f, 'utf8'))).filter(([p]) => CARD_SHOWN.test(p)).map(([p, t]): [string, string, string] => [f, p, t])),
+    ...lessonPaths.flatMap((f) => strings(JSON.parse(readFileSync(f, 'utf8'))).filter(([p]) => !LESSON_HIDDEN.test(p)).map(([p, t]): [string, string, string] => [f, p, t])),
+  ];
+
+  it('畫面上沒有 ‿、{ }：單字卡照字面顯示（{{ }} 也會原樣出現）；課文只有用迷你標記的說明欄位可以寫 {{ }}', () => {
+    const found = shown()
+      .filter(([f, p, t]) => /‿/.test(t) || (f.includes('vocab') ? /[{}]/.test(t) : RICH.test(p) ? /(?<!\{)\{[^{}]*\}(?!\})/.test(t) : /[{}]/.test(t)))
+      .map(([f, p, t]) => `${f} ${p}：${t}`);
+    expect(found).toEqual([]);
+  });
+
+  it('說明不寫給作者看的格式說明（plural、number: "pl"、fem、h_aspire、lemmas、卡片 id、say）：照抄進正式卡就會上畫面', () => {
+    const AUTHOR = /(?<![\p{L}\d_-])(?:plural|number|gender|fem|h_aspire|lemmas?|marks|say|id|(?:a1|a2|b1|sample)-\d{4})(?![\p{L}\d_-])|"pl"/u;
+    const found = shown()
+      .filter(([, , t]) => AUTHOR.test(t))
+      .map(([f, p, t]) => `${f} ${p}：${t}`);
+    expect(found).toEqual([]);
   });
 });

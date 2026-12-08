@@ -346,3 +346,67 @@ describe('F-02 第一輪審查：h＋y、名詞片語、複數、只有複數、
     expect(definiteArticle('m', 'hachis')).toBe('le');
   });
 });
+
+/* ---------------- F-02 複驗（第三回合）：推導不了的複數、單字卡背面 ---------------- */
+
+describe('F-02 複驗：推導不了的複數不會自己加 s；單字卡背面不重複、h aspiré 只標在原形旁', () => {
+  /** 推導不了的名詞與複數（複驗列的；ciel、aïeul 意思不同時另外有 ciels、aïeuls） */
+  const IRREGULAR: [string, 'm' | 'f', string][] = [
+    ['œil', 'm', 'yeux'],
+    ['ciel', 'm', 'cieux'],
+    ['aïeul', 'm', 'aïeux'],
+    ['bonhomme', 'm', 'bonshommes'],
+    ['gentilhomme', 'm', 'gentilshommes'],
+    ['monsieur', 'm', 'messieurs'],
+    ['madame', 'f', 'mesdames'],
+    ['mademoiselle', 'f', 'mesdemoiselles'],
+  ];
+  const sample = (lemma: string) => (sampleVocab.items as VocabItem[]).find((c) => c.lemma === lemma)!;
+  /** 畫出來的 HTML → 畫面上的字（拿掉標籤與 React 的 <!-- -->，撇號還原；相鄰的字照原樣接起來） */
+  async function shown(node: ReturnType<typeof createElement>) {
+    const { prelude } = await prerender(node);
+    return (await new Response(prelude).text()).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'");
+  }
+
+  it('卡片沒寫 plural 時照清單推導（les yeux、les cieux、les messieurs），不會自己加 s（les œils、les ciels）', () => {
+    for (const [lemma, gender, plural] of IRREGULAR) {
+      expect(pluralOf({ lemma }), lemma).toBe(plural);
+      expect(regularPlural(lemma), lemma).toBe(plural);
+      expect(nounWithArticle(noun(lemma, gender), { number: 'pl' }), lemma).toBe(`les ${plural}`);
+      const lex = buildLexicon([noun(lemma, gender)]);
+      expect(lex.get(plural)?.[0], lemma).toMatchObject({ gender, number: 'pl' });
+      expect(lex.has(`${lemma}s`), lemma).toBe(false);
+    }
+  });
+
+  it("單字卡背面：œil、ciel 沒寫 plural 也是 l'œil／les yeux、le ciel／les cieux（不是 les œils）", async () => {
+    const oeil = { id: 'x-oeil', lemma: 'œil', pos: 'noun', gender: 'm', zh: '眼睛' } as VocabItem;
+    const ciel = { id: 'x-ciel', lemma: 'ciel', pos: 'noun', gender: 'm', zh: '天空' } as VocabItem;
+    expect(articleFacts(oeil)).toEqual(["l'œil／les yeux"]);
+    expect(articleFacts(ciel)).toEqual(['le ciel／les cieux']);
+    expect(await shown(createElement(CardBack, { item: oeil }))).not.toContain('œils');
+  });
+
+  it('只有複數的字（toilettes）：背面「只有複數」只出現一次', async () => {
+    const toilettes = { id: 'x-toilettes', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'pl', zh: '廁所' } as VocabItem;
+    const html = await shown(createElement(CardBack, { item: toilettes }));
+    expect(html.match(/只有複數/g) ?? []).toHaveLength(1);
+    expect(html).toContain('名詞 · f. pl. 陰性、只有複數 · les toilettes');
+  });
+
+  it("héros 寫了 fem héroïne：h aspiré 只標在 héros 旁（le héros（h aspiré…）／l'héroïne），不寫成「un héros／une héroïne · h aspiré」", async () => {
+    const heros = { id: 'x-heros', lemma: 'héros', pos: 'noun', gender: 'm', fem: 'héroïne', h_aspire: true, zh: '英雄；主角' } as VocabItem;
+    expect(articleFacts(heros)).toEqual(['le héros／les héros', "le héros（h aspiré：不省略、不連音）／l'héroïne"]);
+    const html = await shown(createElement(CardBack, { item: heros }));
+    expect(html.match(/h aspiré/g) ?? []).toHaveLength(1);
+    expect(html).toContain("le héros（h aspiré：不省略、不連音）／l'héroïne");
+    expect(html).not.toContain('une héroïne');
+    // 陰性形自己也是 h aspiré（資料檔的 handicapé）時兩邊都標
+    const handicape = { id: 'x-handicape', lemma: 'handicapé', pos: 'noun', gender: 'm', fem: 'handicapée', h_aspire: true, zh: '身心障礙者' } as VocabItem;
+    expect(articleFacts(handicape)).toEqual(['le handicapé／les handicapés', 'le handicapé（h aspiré：不省略、不連音）／la handicapée（h aspiré）']);
+    // 沒有陰性形、陰陽同形（同一個字）照舊：h aspiré 另外一段
+    expect(articleFacts(sample('héros'))).toEqual(['le héros／les héros', 'h aspiré（不省略、不連音）']);
+    const hippie = { id: 'x-hippie', lemma: 'hippie', pos: 'noun', gender: 'm', fem: 'hippie', h_aspire: true, zh: '嬉皮' } as VocabItem;
+    expect(articleFacts(hippie)).toEqual(['le hippie／les hippies', 'un hippie／une hippie', 'h aspiré（不省略、不連音）']);
+  });
+});
