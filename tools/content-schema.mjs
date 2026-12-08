@@ -98,7 +98,8 @@ function line(c, v, p, required, optional) {
   c.str(v.say, `${p}.say`, { optional: true });
   if (optional.includes('marks')) c.str(v.marks, `${p}.marks`, { optional: true });
   if (optional.includes('accept')) {
-    c.strs(v.accept, `${p}.accept`, { optional: true, min: 1 });
+    // 空的 [] 是明寫「聽寫只收這一種寫法」（非人稱的 il：Il reste des chambres）
+    c.strs(v.accept, `${p}.accept`, { optional: true });
     if (Array.isArray(v.accept) && typeof v.fr === 'string')
       v.accept.forEach((a, i) => typeof a === 'string' && sameSentence(a, v.fr) && c.bad(`${p}.accept[${i}]`, 'accept 寫的是另一種也算對的寫法，和 fr 一樣就不用寫'));
   }

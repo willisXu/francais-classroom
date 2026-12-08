@@ -5,10 +5,12 @@
  * 聽寫出的句子：課文的會話與例句（範本的做法），有字母、不超過 MAX_LETTERS 個字母、沒有數字（聽到 deux 寫 2 判不了）、
  * 沒有縮寫與符號（聽到 Monsieur 要寫 M. 太難；src/lib/say.mjs 的 ABBREVIATION）。
  *
- * 念法一樣的寫法：il／elle 和 ils／elles 接 -er 動詞的第三人稱（Il parle／Ils parlent、Elle ne mange pas／Elles ne mangent pas）
- * 聽起來完全一樣，聽寫時兩種都要算對：這種句子內容卡一定要附 accept（另一種寫法），內容檢查會擋。
+ * 念法一樣的寫法：il／elle 和 ils／elles 接 -er 動詞的第三人稱（Il parle／Ils parlent、Elle ne mange pas／Elles ne mangent pas、
+ * 倒裝的 s'appelle-t-il／s'appellent-ils）聽起來完全一樣，聽寫時兩種都要算對：這種句子內容卡一定要附 accept（另一種寫法），內容檢查會擋。
  * 主詞後面緊接母音或 h muet 開頭的字時，ils、elles 會連音（ils‿aiment、ils‿habitent、ils‿en），念法不一樣，不算；
- * Ils‿ont、Ils sont 這類不是 -er 動詞的也不算。
+ * Ils‿ont、Ils sont 這類不是 -er 動詞的、il neige 這種只有非人稱的也不算。
+ * accept 的寫法只要主詞和動詞都換了就算數，後面要配合的字可以一起改（Elle semble fatiguée → Elles semblent fatiguées）。
+ * 還有其他念法一樣的情形（-er 以外的動詞：il voit／ils voient；陰陽性只差不發音的 e：Enchanté／Enchantée），程式不判斷，內容卡自己加 accept、審稿看。
  */
 import { liaisonBefore, wordKey } from './french.mjs';
 import { hasAbbreviation } from './say.mjs';
@@ -28,8 +30,8 @@ export function dictationCandidate(fr) {
 const SUBJECT_SWAP = { il: 'ils', ils: 'il', elle: 'elles', elles: 'elle' };
 /** 主詞和動詞中間可以有的小字（受詞、反身代名詞、否定的 ne、y、en） */
 const CLITICS = new Set(['ne', "n'", 'me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', "l'", 'les', 'lui', 'leur', 'nous', 'vous', 'y', 'en']);
-/** 只有非人稱 il 的 -er 動詞（il neige）：沒有 ils 的寫法，不用 accept */
-const IMPERSONAL = new Set(['neiger', 'grêler', 'bruiner', 'venter']);
+/** 天氣這類只當非人稱 il 用的 -er 動詞（il neige、il gèle、il tonne）：沒有 ils 的寫法，不用 accept */
+const IMPERSONAL = new Set(['neiger', 'grêler', 'bruiner', 'venter', 'geler', 'tonner']);
 const CONSONANTS = '[^aeiouyàâäéèêëîïôöùûüœæ]+';
 
 /**
@@ -59,20 +61,37 @@ function sameCase(src, out) {
   return /^\p{Lu}/u.test(src) ? out[0].toUpperCase() + out.slice(1) : out;
 }
 
-/**
- * 這一句裡主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化的地方。erVerbs：這一句用到的 -er 動詞（不定詞；s'appeler 也可以）。
- * 回傳 [{ index, end, found, swap }]：index～end 是原文的「Il parle」「Elle ne mange」，swap 是另一種寫法「Ils parlent」「Elles ne mangent」。
- */
-export function sameSoundSpots(text, erVerbs) {
-  const s = String(text ?? '');
+/** 一組動詞的念法一樣的變化形：字（小寫）→ { other: 另一個數的寫法, plural: 這個字是不是複數 } */
+function formMap(erVerbs) {
   const forms = new Map();
   for (const v of erVerbs ?? [])
     for (const [sg, pl] of erSameSoundForms(v)) {
       forms.set(sg, { other: pl, plural: false });
       forms.set(pl, { other: sg, plural: true });
     }
+  return forms;
+}
+
+/**
+ * 這一句裡主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化的地方。erVerbs：這一句用到的 -er 動詞（不定詞；s'appeler 也可以）。
+ * 回傳 [{ index, end, found, swap }]（照位置排）：index～end 是原文的「Il parle」「Elle ne mange」「appelle-t-il」，
+ * swap 是另一種寫法「Ils parlent」「Elles ne mangent」「appellent-ils」。
+ */
+export function sameSoundSpots(text, erVerbs) {
+  const s = String(text ?? '');
+  const forms = formMap(erVerbs);
   const out = [];
   if (!forms.size) return out;
+  // 倒裝：parle-t-il／parlent-ils、parlait-il／parlaient-ils（-t- 只在母音結尾的動詞後面）
+  for (const m of s.matchAll(/(?<![\p{L}\-])(\p{L}+)-(?:t-)?(il|elle)(s?)(?![\p{L}])/giu)) {
+    const [whole, verb, subject, pl] = m;
+    const f = forms.get(wordKey(verb));
+    const plural = pl !== '';
+    if (!f || f.plural !== plural) continue;
+    const other = sameCase(verb, f.other);
+    const swap = plural ? `${other}-${/[aeiouéè]$/u.test(f.other) ? 't-' : ''}${subject}` : `${other}-${subject}s`;
+    out.push({ index: m.index, end: m.index + whole.length, found: whole, swap });
+  }
   for (const m of s.matchAll(/(?<![\p{L}\-’'])(il|elle)(s?)(?= )|(?<=['’])(il|elle)(s?)(?= )/giu)) {
     const subject = m[0];
     const plural = (m[2] ?? m[4] ?? '') !== '';
@@ -101,6 +120,38 @@ export function sameSoundSpots(text, erVerbs) {
       found: s.slice(m.index, end),
       swap: `${sameCase(subject, SUBJECT_SWAP[subject.toLowerCase()])}${middle}${sameCase(verb.word, verb.other)}`,
     });
+  }
+  return out.sort((a, b) => a.index - b.index);
+}
+
+/** 比對用：小寫、撇號的寫法、空白不算 */
+const spotKey = (x) => normalizeText(x);
+
+/**
+ * accept 裡有沒有一句把每一處都換成另一個數（主詞和動詞都換了就算；後面要配合的字可以一起改：fatiguée → fatiguées）。
+ * 這一句沒有念法一樣的地方時是 true。
+ */
+export function acceptCovers(text, accept, erVerbs) {
+  const spots = sameSoundSpots(text, erVerbs);
+  if (!spots.length) return true;
+  return (accept ?? []).some((a) => {
+    const other = sameSoundSpots(a, erVerbs);
+    return other.length === spots.length && other.every((o, i) => spotKey(o.found) === spotKey(spots[i].swap));
+  });
+}
+
+/**
+ * 只換一部分的寫法（Il parle et elle chante. → Ils parlent et elle chante.、Il parle et elles chantent.）：
+ * 一句有兩處以上時，每一處各自換或不換的組合（不含原句和全部都換的那一句）。最多算 4 處。
+ */
+export function partialSwaps(text, erVerbs) {
+  const spots = sameSoundSpots(text, erVerbs).slice(0, 4);
+  const out = [];
+  if (spots.length < 2) return out;
+  for (let mask = 1; mask < (1 << spots.length) - 1; mask++) {
+    let t = String(text);
+    for (let k = spots.length - 1; k >= 0; k--) if (mask & (1 << k)) t = t.slice(0, spots[k].index) + spots[k].swap + t.slice(spots[k].end);
+    out.push(t);
   }
   return out;
 }

@@ -1,16 +1,19 @@
 /**
  * 聽寫（#/dictation）：題目從學過的課（一課都沒上就用第一課）的會話與例句取句子（出題的條件在 src/lib/dictation-source.mjs，
  * 和內容檢查共用）；判分分三級（gradeDictation）：
- *   對（ok）       完全一樣（多的空白、不換行空格不算）；1990 新拼法（plait、connaitre、boite、gout、maitre、diner、ile、huitre、chaine）也算對
- *   差一點（near） 只差重音記號、撇號的寫法（’ ` 和 '）、標點前的空格、大小寫、句中與句尾的標點、œ 寫成 oe、連字號
+ *   對（ok）       完全一樣（多的空白、不換行空格不算）；1990 新拼法也算對：拿掉 î、û 的（plait、connaitre、boite、gout、maitre、
+ *                  diner、ile、huitre、chaine），和 src/data/accent-pairs.json 的 respell 列的（évènement、ognon、weekend）
+ *   差一點（near） 只差重音記號、ç 的尾巴、撇號的寫法（’ ` 和 '）、標點前的空格、大小寫、句中與句尾的標點、œ 寫成 oe、連字號
  *   錯（wrong）    拼錯字、漏寫或多寫字、省略的字少了撇號（jaime、j aime）；拿掉重音就變成另一個字的詞對
- *                  （src/data/accent-pairs.json：a／à、ou／où…）；-er 動詞字尾的 e／é 寫錯（parle／parlé、aime／aimé：
- *                  é 要念 [e]、e 不念，換了是另一個時態）。動詞以外的字尾 é 漏了重音（cafe）只差重音記號
- * 題目可以附 accept（念法一樣的另一種寫法：Il parle／Ils parlent），寫成那一種也照同樣三級判分（取最好的一個）。
+ *                  （accent-pairs.json 的 pairs：a／à、ou／où、sale／salé…）；-er 動詞字尾的 e／é 寫錯（parle／parlé、aime／aimé：
+ *                  é 要念 [e]、e 不念，換了是另一個時態）；拿掉連字號意思就變了的詞（accent-pairs.json 的 hyphen：peut-être）。
+ *                  動詞以外的字尾 é 漏了重音（cafe）只差重音記號
+ * 題目可以附 accept（念法一樣的另一種寫法：Il parle／Ils parlent），寫成那一種也照同樣三級判分（取最好的一個）；
+ * 一句有兩處 il parle 這種地方時，只換其中一處的寫法也算（partialSwaps）。
  * 答完用 dictationFixes 寫出哪裡不同（顏色以外也看得出來）。
  */
 import type { Lesson, LessonMeta } from '../data/types';
-import { dictationCandidate } from './dictation-source.mjs';
+import { dictationCandidate, partialSwaps, sameSentence, sameSoundAlternative } from './dictation-source.mjs';
 
 export { MAX_LETTERS } from './dictation-source.mjs';
 
@@ -84,10 +87,10 @@ export function pickRound<T>(pool: T[], n = ROUND_SIZE, rand: () => number = Mat
 /* ---------------- 判分 ---------------- */
 
 export type Verdict = 'ok' | 'near' | 'wrong';
-/** 差一點的原因：重音、大小寫、撇號的寫法（’ ` ´）、œ 寫成 oe */
-export type NearReason = 'accent' | 'case' | 'apostrophe' | 'oe';
-/** 錯的原因：詞對裡的另一個字（a／à）、-er 動詞字尾的 e／é、省略的字少了撇號（j aime）、別的字 */
-export type WrongReason = 'pair' | 'final-e' | 'apostrophe-missing' | 'word';
+/** 差一點的原因：重音、ç 的尾巴、大小寫、撇號的寫法（’ ` ´）、œ 寫成 oe */
+export type NearReason = 'accent' | 'cedilla' | 'case' | 'apostrophe' | 'oe';
+/** 錯的原因：詞對裡的另一個字（a／à）、-er 動詞字尾的 e／é、省略的字少了撇號（j aime）、拿掉連字號意思就變了（peut-être）、別的字 */
+export type WrongReason = 'pair' | 'final-e' | 'apostrophe-missing' | 'hyphen-word' | 'word';
 /** 字和字中間（標點、空格、連字號）不一樣的地方：空格、句中的標點、句尾的標點、連字號 */
 export type MarkKind = 'space' | 'punct' | 'final-punct' | 'hyphen';
 
@@ -101,6 +104,8 @@ export interface DictationWord {
   why?: WrongReason;
   /** 寫的是 1990 新拼法（plait、connaitre）：算對，答完說明一下 */
   rectified?: boolean;
+  /** 說明用的意思（拿掉連字號意思就變了的詞：peut-être 的「也許」） */
+  note?: string;
 }
 
 export interface DictationMark {
@@ -124,6 +129,8 @@ export interface DictationResult {
   target: string;
   /** 比對到的是 accept 裡的寫法（念法一樣的另一種寫法） */
   alternative: boolean;
+  /** 寫的是 accept-pairs.json 的 respell 列的 1990 新拼法（weekend）：算對，答完說明 */
+  respelled: { typed: string; standard: string }[];
 }
 
 /** 詞對（src/data/accent-pairs.json 的 pairs） */
@@ -198,7 +205,9 @@ export function gradeWord(t: string, u: string, pairs: AccentPair[] = [], verbs?
   // 只差 î／û：1990 新拼法算對；拿掉長音符會變成另一個字的（dû、sûr）不算
   const rectified = a !== b && ra === rb;
   if (rectified && (KEEP_CIRCUMFLEX.test(a) || KEEP_CIRCUMFLEX.test(b))) return { status: 'wrong', why: 'pair' };
-  if (lig(ra) !== lig(rb)) reasons.push('accent');
+  const noCedilla = (x: string) => x.replace(/ç/g, 'c');
+  if (lig(noCedilla(ra)) !== lig(noCedilla(rb))) reasons.push('accent');
+  if (ra.replace(/[^cç]/g, '') !== rb.replace(/[^cç]/g, '')) reasons.push('cedilla');
   if (/[œæ]/u.test(ra) !== /[œæ]/u.test(rb)) reasons.push('oe');
   if (noMarks(lig(rect(A))) !== noMarks(lig(rect(B)))) reasons.push('case');
   const uniq = [...new Set(reasons)];
@@ -227,8 +236,26 @@ function sepDiff(expected: string, typed: string, final: boolean): MarkKind | nu
 
 const RANK: Record<Verdict, number> = { ok: 0, near: 1, wrong: 2 };
 
+/** 判分的選項（gradeDictation） */
+export interface GradeOptions {
+  /** 念法一樣、也算對的寫法（題目的 accept） */
+  accept?: string[];
+  /** 拿掉重音會變成另一個字的詞對（accent-pairs.json 的 pairs） */
+  pairs?: AccentPair[];
+  /** 單字卡的 -er 動詞（erVerbsOf）：字尾 e／é 判錯、只換一處的寫法 */
+  verbs?: ReadonlySet<string>;
+  /** 1990 新拼法（寫的 → 傳統拼法；accent-pairs.json 的 respell.words） */
+  respell?: Record<string, string>;
+  /** 拿掉連字號意思就變了的詞 → 意思（accent-pairs.json 的 hyphen.words） */
+  hyphen?: Record<string, string>;
+}
+
+type OneResult = Omit<DictationResult, 'target' | 'alternative' | 'respelled'>;
+
 /** 和一句比（不含 accept） */
-function gradeOne(target: string, typed: string, pairs: AccentPair[], verbs?: ReadonlySet<string>): Omit<DictationResult, 'target' | 'alternative'> {
+function gradeOne(target: string, typed: string, opts: GradeOptions): OneResult {
+  const pairs = opts.pairs ?? [];
+  const verbs = opts.verbs;
   const T = tokenize(target);
   const U = tokenize(typed);
   const tk = T.words.map(alignKey);
@@ -284,6 +311,14 @@ function gradeOne(target: string, typed: string, pairs: AccentPair[], verbs?: Re
     for (const [ti, uj] of paired) if (ti > 0 && at.get(ti - 1) === uj - 1) mark(ti, uj, false);
     if (at.get(T.words.length - 1) === U.words.length - 1) mark(T.words.length, U.words.length, true);
   }
+  // 拿掉連字號意思就變了的詞（peut-être → peut être）：算錯，不只是差一點
+  for (let k = marks.length - 1; k >= 0; k--) {
+    const m = marks[k];
+    const joined = `${m.before}-${m.after}`.toLowerCase();
+    if (m.kind !== 'hyphen' || !opts.hyphen || !Object.hasOwn(opts.hyphen, joined)) continue;
+    marks.splice(k, 1);
+    words.push({ text: `${m.typedBefore}${m.text}${m.typedAfter}`, expected: `${m.before}${m.expected}${m.after}`, status: 'wrong', why: 'hyphen-word', note: opts.hyphen[joined] });
+  }
   const verdict: Verdict = !T.words.length
     ? 'wrong'
     : words.some((w) => w.status === 'wrong' || w.status === 'missing' || w.status === 'extra')
@@ -295,21 +330,35 @@ function gradeOne(target: string, typed: string, pairs: AccentPair[], verbs?: Re
 }
 
 /** 這個結果有幾個地方不一樣（同一級時挑差最少的一句） */
-const problems = (r: Omit<DictationResult, 'target' | 'alternative'>) => r.words.filter((w) => w.status !== 'ok').length + r.marks.length;
+const problems = (r: OneResult) => r.words.filter((w) => w.status !== 'ok').length + r.marks.length;
+
+/** 1990 新拼法（weekend、ognon）換成課文的傳統拼法再比（只換句子裡真的有的字），換了哪些記下來說明 */
+function respellTyped(typed: string, target: string, map: Record<string, string> = {}): { text: string; respelled: { typed: string; standard: string }[] } {
+  const respelled: { typed: string; standard: string }[] = [];
+  const want = target.normalize('NFC').toLowerCase();
+  const text = typed.normalize('NFC').replace(/[\p{L}-]+/gu, (w) => {
+    const std = map[w.toLowerCase()];
+    if (!std || !new RegExp(`(?<![\\p{L}])${std}(?![\\p{L}])`, 'u').test(want)) return w;
+    respelled.push({ typed: w, standard: std });
+    return /^\p{Lu}/u.test(w) ? std[0].toUpperCase() + std.slice(1) : std;
+  });
+  return { text, respelled };
+}
 
 /**
  * 聽寫判分：和題目的句子比，有 accept（念法一樣的另一種寫法）時也比，取最好的一個（對 > 差一點 > 錯，同一級取差最少的）。
  * pairs：拿掉重音會變成另一個字的詞對（src/data/accent-pairs.json）；verbs：單字卡的 -er 動詞（erVerbsOf，字尾 e／é 用）。
  */
-export function gradeDictation(
-  target: string,
-  typed: string,
-  opts: { accept?: string[]; pairs?: AccentPair[]; verbs?: ReadonlySet<string> } = {},
-): DictationResult {
-  const pairs = opts.pairs ?? [];
+export function gradeDictation(target: string, typed: string, opts: GradeOptions = {}): DictationResult {
+  const accept = opts.accept ?? [];
+  // 一句有兩處 il parle 這種地方、accept 寫的是全部都換的那一句：只換一處的寫法也算對
+  const verbs = opts.verbs ? [...opts.verbs] : [];
+  const full = verbs.length ? sameSoundAlternative(target, verbs) : null;
+  const partial = full && accept.some((a) => sameSentence(a, full)) ? partialSwaps(target, verbs) : [];
   let best: DictationResult | null = null;
-  for (const [k, t] of [target, ...(opts.accept ?? [])].entries()) {
-    const r = { ...gradeOne(t, typed, pairs, opts.verbs), target: t, alternative: k > 0 };
+  for (const [k, t] of [target, ...accept, ...partial].entries()) {
+    const { text, respelled } = respellTyped(typed, t, opts.respell);
+    const r = { ...gradeOne(t, text, opts), target: t, alternative: k > 0, respelled };
     if (!best || RANK[r.verdict] < RANK[best.verdict] || (RANK[r.verdict] === RANK[best.verdict] && problems(r) < problems(best))) best = r;
   }
   return best!;
@@ -319,6 +368,7 @@ export function gradeDictation(
 
 const NEAR_TEXT: Record<NearReason, string> = {
   accent: '只差重音記號',
+  cedilla: 'c 在 a、o、u 前面要寫成 ç 才念 s',
   case: '大小寫',
   apostrophe: "撇號的寫法：網站用直的 '",
   oe: 'o 和 e 要連寫成 œ',
@@ -361,7 +411,7 @@ function markText(m: DictationMark): string {
  * 判分結果寫成看得懂的訂正（顏色以外也看得出哪裡錯）。pairs 用來寫出詞對的意思。
  * 例：「tres → très（只差重音記號）」「a → à（a：（他、她）有；à：在、到、往）」「句尾少了「.」（句尾標點）」。
  */
-export function dictationFixes(result: Pick<DictationResult, 'words' | 'marks'>, pairs: AccentPair[] = []): string[] {
+export function dictationFixes(result: Pick<DictationResult, 'words' | 'marks'> & { respelled?: DictationResult['respelled'] }, pairs: AccentPair[] = []): string[] {
   const out: string[] = [];
   const words = result.words;
   for (let k = 0; k < words.length; k++) {
@@ -378,13 +428,17 @@ export function dictationFixes(result: Pick<DictationResult, 'words' | 'marks'>,
     else if (w.status === 'wrong' && w.why === 'pair') {
       const gu = pairGloss(pairs, w.text);
       const gt = pairGloss(pairs, w.expected);
-      out.push(gu && gt ? `${w.text} → ${w.expected}（${w.text}：${gu}；${w.expected}：${gt}。重音不能省，省了是另一個字）` : `${w.text} → ${w.expected}（重音不能省，省了是另一個字）`);
-    } else if (w.status === 'wrong' && w.why === 'final-e') out.push(`${w.text} → ${w.expected}（字尾的 é 要念、e 不念：parle 是現在式，parlé 是過去分詞）`);
+      // 大寫的 À、É 也要寫重音（A demain 是另一個字的寫法）
+      const cap = /^\p{Lu}/u.test(w.expected) && noMarks(w.expected[0]) !== w.expected[0] ? '大寫也要寫重音；' : '';
+      out.push(gu && gt ? `${w.text} → ${w.expected}（${cap}${w.text}：${gu}；${w.expected}：${gt}。重音不能省，省了是另一個字）` : `${w.text} → ${w.expected}（${cap}重音不能省，省了是另一個字）`);
+    } else if (w.status === 'wrong' && w.why === 'final-e') out.push(`${w.text} → ${w.expected}（字尾的 é 要念 [e]、e 不念：寫錯就是另一個時態或詞形）`);
+    else if (w.status === 'wrong' && w.why === 'hyphen-word') out.push(`${w.text} → ${w.expected}（${w.expected}：${w.note ?? ''}。連字號不能省）`);
     else if (w.status === 'wrong') out.push(`${w.text} → ${w.expected}`);
     else if (w.status === 'missing') out.push(`少寫了 ${w.expected}`);
     else if (w.status === 'extra') out.push(`多寫了 ${w.text}`);
     if (w.rectified) out.push(`${w.text}：1990 年的新拼法，也對（課文用傳統拼法 ${w.expected}）`);
   }
   for (const m of result.marks) out.push(markText(m));
+  for (const r of result.respelled ?? []) out.push(`${r.typed}：1990 年的新拼法，也對（課文用傳統拼法 ${r.standard}）`);
   return out;
 }

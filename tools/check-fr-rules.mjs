@@ -10,7 +10,7 @@
 import { OTHER_APOSTROPHES } from '../src/lib/text.mjs';
 import { FEMININE_FORMS, VOWEL_FORMS, buildLexicon, contract, elisionBefore, erVerbForms, isHAspire, liaisonBefore, negativeDe, wordKey } from '../src/lib/french.mjs';
 import { ABBREVIATION } from '../src/lib/say.mjs';
-import { dictationCandidate, sameSentence, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
+import { acceptCovers, dictationCandidate, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
 
 export { ABBREVIATION };
 
@@ -608,24 +608,26 @@ function sayNeeded(text, ctx) {
 /* ---------- 聽寫題念法一樣的寫法要有 accept ---------- */
 /**
  * 會話與例句會出在聽寫（src/lib/dictation-source.mjs 的 dictationCandidate：不太長、沒有數字與縮寫）。
- * 主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化（Il parle／Ils parlent）時，聽的人分不出單數複數：
- * accept 一定要附另一種寫法（每一處都換成另一個數），聽寫才會兩種都算對。
- * ils‿aiment、ils‿habitent（連音）、Ils‿ont、Ils sont（不是 -er 動詞）念法不一樣，不報。
+ * 主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化（Il parle／Ils parlent、倒裝的 parle-t-il／parlent-ils）時，
+ * 聽的人分不出單數複數：accept 一定要附一句每一處都換成另一個數的寫法，聽寫才會兩種都算對
+ * （主詞和動詞換了就算；後面要配合的字可以一起改：Elles semblent fatiguées）。
+ * ils‿aiment、ils‿habitent（連音）、Ils‿ont、Ils sont（不是 -er 動詞）、il neige（天氣）念法不一樣或沒有複數，不報；
+ * 非人稱的 il（Il reste des chambres）沒有複數的寫法：內容卡寫 "accept": [] 表示只收這一種，不報。
  * 沒有建議寫法（fix）：要改的是 accept，不是句子本身。
  */
 function dictationAccept(text, ctx) {
   if (!ctx.dictation || !dictationCandidate(text)) return [];
+  if (Array.isArray(ctx.accept) && ctx.accept.length === 0) return [];
   const verbs = ctx.erVerbs ?? [];
   const spots = sameSoundSpots(text, verbs);
-  if (!spots.length) return [];
+  if (!spots.length || acceptCovers(text, ctx.accept, verbs)) return [];
   const alt = sameSoundAlternative(text, verbs);
-  if ((ctx.accept ?? []).some((a) => sameSentence(a, alt))) return [];
   const pairs = spots.map((sp) => `${sp.found}／${sp.swap}`).join('、');
   return [
     {
       index: spots[0].index,
       found: spots[0].found,
-      message: `聽寫會出這一句：${pairs} 念法一樣，聽的人分不出單數、複數。加 accept 寫另一種寫法：「${alt}」`,
+      message: `聽寫會出這一句：${pairs} 念法一樣，聽的人分不出單數、複數。加 accept 寫另一種寫法：「${alt}」（主詞換了，後面要配合的字也一起改）；非人稱的 il（Il reste des chambres）沒有複數，寫 "accept": [] 表示只收這一種`,
     },
   ];
 }
@@ -703,6 +705,9 @@ const ER_VERBS = [
   { id: 'x-aimer', lemma: 'aimer', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
   { id: 'x-appeler', lemma: "s'appeler", pos: 'verb', verb: { class: 'er', aux: 'être', reflexive: true } },
   { id: 'x-neiger', lemma: 'neiger', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-geler', lemma: 'geler', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-sembler', lemma: 'sembler', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-rester', lemma: 'rester', pos: 'verb', verb: { class: 'er', aux: 'être' } },
   { id: 'x-avoir', lemma: 'avoir', pos: 'verb', verb: { class: 'irregular', aux: 'avoir', pp: 'eu' } },
   { id: 'x-etre', lemma: 'être', pos: 'verb', verb: { class: 'irregular', aux: 'avoir', pp: 'été' } },
   { id: 'x-the', lemma: 'thé', pos: 'noun', gender: 'm' },
@@ -868,6 +873,8 @@ export const FRENCH_RULES = [
       { text: 'Ça coûte 5 €.', spoken: true, saySlot: true },
       { text: 'Le train part à 14 h 30.', spoken: true, saySlot: true },
       { text: 'Bonjour, M. Dupont.', spoken: true, isSay: true },
+      { text: 'M. et Mme Martin arrivent.', spoken: true, saySlot: true },
+      { text: 'Le XXe siècle.', spoken: true, saySlot: true },
     ],
     good: [
       { text: 'Bonjour, M. Dupont.', spoken: true, saySlot: true, say: 'Bonjour, Monsieur Dupont.' },
@@ -875,6 +882,7 @@ export const FRENCH_RULES = [
       { text: "J'ai 20 ans.", spoken: true, saySlot: true },
       { text: 'Huit heures.', spoken: true, saySlot: true },
       { text: 'Mme Martin.', spoken: false },
+      { text: 'Ce siècle, le siècle des voyages.', spoken: true, saySlot: true },
     ],
   },
   {
@@ -888,6 +896,7 @@ export const FRENCH_RULES = [
       { text: "Elle s'appelle Léa.", lemmas: ['elle', "s'appeler"], cards: ER_VERBS, dictation: true },
       { text: "Il n'aime pas le thé.", lemmas: ['il', 'ne', 'aimer', 'pas', 'le', 'thé'], cards: ER_VERBS, dictation: true },
       { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Il parle avec Léa !'] },
+      { text: "Comment s'appelle-t-il ?", lemmas: ['comment', "s'appeler", 'il'], cards: ER_VERBS, dictation: true },
     ],
     good: [
       { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Ils parlent avec Léa.'] },
@@ -897,6 +906,10 @@ export const FRENCH_RULES = [
       { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS },
       { text: 'Il neige.', lemmas: ['il', 'neiger'], cards: ER_VERBS, dictation: true },
       { text: 'Il parle à 8 h.', lemmas: ['il', 'parler', 'à', 'heure'], cards: ER_VERBS, dictation: true },
+      { text: "Comment s'appelle-t-il ?", lemmas: ['comment', "s'appeler", 'il'], cards: ER_VERBS, dictation: true, accept: ["Comment s'appellent-ils ?"] },
+      { text: 'Elle semble fatiguée.', lemmas: ['elle', 'sembler', 'fatigué'], cards: ER_VERBS, dictation: true, accept: ['Elles semblent fatiguées.'] },
+      { text: 'Il reste des chambres ?', lemmas: ['il', 'rester', 'des', 'chambre'], cards: ER_VERBS, dictation: true, accept: [] },
+      { text: 'Il gèle.', lemmas: ['il', 'geler'], cards: ER_VERBS, dictation: true },
     ],
   },
 ];

@@ -102,7 +102,7 @@ function Session({ pool, shouldLog }: { pool: DictationItem[]; shouldLog: (key: 
 
   const check = () => {
     if (!item || !typed.trim()) return;
-    const g = gradeDictation(item.fr, typed, { accept: item.accept, pairs: PAIRS, verbs: VERBS });
+    const g = gradeDictation(item.fr, typed, { accept: item.accept, pairs: PAIRS, verbs: VERBS, respell: accentPairs.respell.words, hyphen: accentPairs.hyphen.words });
     setShown(g);
     // 這一輪的結果算第一次對答案；學習紀錄整個頁面每一句只記一次
     if (results[at] === null) setResults((r) => r.map((x, i) => (i === at ? g.verdict : x)));

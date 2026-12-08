@@ -2,10 +2,10 @@
  * 給語音引擎念的文字：網站念法文（src/lib/speech.ts）和 `npm run fra -- say`（tools/fra.mjs）共用同一套，所以寫成純 JS（型別在 say.d.mts）。
  *
  * 縮寫與符號語音引擎念不好（M. 念成字母、14 h 30 的 h 照字母念、€ 不念），念之前一律換成念的樣子（spokenFr）：
- *   M. → Monsieur、MM. → Messieurs、Mme → Madame、Mlle → Mademoiselle、Dr → Docteur、n° 5 → numéro cinq
- *   1er → premier、1re → première、2e → deuxième、2nd → second
+ *   M. → Monsieur（M. et Mme Martin 也是）、MM. → Messieurs、Mme → Madame、Mlle → Mademoiselle、Dr → Docteur、n° 5 → numéro cinq
+ *   1er → premier、1re → première、2e → deuxième、2nd → second；XXe siècle → vingtième siècle（羅馬數字只在 siècle 這類字前面）
  *   14 h 30、14:30 → quatorze heures trente；8 h → huit heures；1 h → une heure
- *   2,50 € → deux euros cinquante；1 € → un euro；15 % → quinze pour cent；20 °C → vingt degrés
+ *   2,50 €、2 €50 → deux euros cinquante；1 € → un euro；15 % → quinze pour cent；20 °C → vingt degrés；2,5 ° → deux virgule cinq degrés
  * 句子有 say（內容卡寫的念法）時念 say：sayOf 先挑 say，再一樣經過 spokenFr（say 裡不會有縮寫，換了也一樣）。
  * 內容檢查要求有這些縮寫的句子寫 say（tools/check-fr-rules.mjs 的 say-needed，認的縮寫就是這裡的 ABBREVIATION）。
  *
@@ -20,11 +20,18 @@ const toInt = (s) => Number(String(s).replace(/\D/g, ''));
 const rx = (src) => new RegExp(src, 'gu');
 
 /**
- * 語音引擎念不好的縮寫與符號：M.、MM.、Mme、Mlle、Dr、1er、1re、2e、2nd、14 h 30、14:30、n°、€、$、£、%、°。
+ * 羅馬數字的序數只在這些字前面才換（XXe siècle、XVIe arrondissement、Ve République）；
+ * 只有一個字母的 C、L 不算（Ce siècle、Le siècle 是「這個世紀」「那個世紀」）
+ */
+const ROMAN_BEFORE = '(?:siècles?|arrondissements?|République|millénaires?)';
+const ROMAN = '(?:[IVX]|[IVXLC]{2,})';
+
+/**
+ * 語音引擎念不好的縮寫與符號：M.、MM.、Mme、Mlle、Dr、1er、1re、2e、2nd、XXe siècle、14 h 30、14:30、n°、€、$、£、%、°。
  * 內容檢查（say-needed）用它找「要寫 say 的句子」，spokenFr 把同樣的東西換成念法。
  */
 export const ABBREVIATION = rx(
-  `(?<![\\p{L}\\d])(?:M\\.(?= *\\p{Lu})|MM\\.|Mmes?(?![\\p{L}])|Mlles?(?![\\p{L}])|Dr(?![\\p{L}])|\\d+(?:er|re|ère|e|ème|nd|nde)s?(?![\\p{L}])|\\d{1,2} ?h(?: ?\\d{2})?(?![\\p{L}\\d])|\\d{1,2}:\\d{2}|[nN]°)|[€$£%°]`,
+  `(?<![\\p{L}\\d])(?:M\\.(?= *(?:\\p{Lu}|(?:et|ou) +(?:Mmes?|Mlles?)(?![\\p{L}])))|MM\\.|${ROMAN}(?:er|e|ème)(?= +${ROMAN_BEFORE})|Mmes?(?![\\p{L}])|Mlles?(?![\\p{L}])|Dr(?![\\p{L}])|\\d+(?:er|re|ère|e|ème|nd|nde)s?(?![\\p{L}])|\\d{1,2} ?h(?: ?\\d{2})?(?![\\p{L}\\d])|\\d{1,2}:\\d{2}|[nN]°)|[€$£%°]`,
 );
 
 /** 有沒有語音引擎念不好的縮寫或符號（聽寫不出這種句子：聽到 Monsieur 要寫 M. 太難） */
@@ -82,11 +89,25 @@ export function numberFr(n, { feminine = false } = {}) {
 /** 序數：premier／première、deuxième、cinquième、neuvième、vingt et unième、quatre-vingtième、centième、millième */
 export function ordinalFr(n, { feminine = false } = {}) {
   if (n === 1) return feminine ? 'première' : 'premier';
-  const w = numberFr(n).replace(/(vingt|cent|million)s$/, '$1');
+  const w = numberFr(n)
+    .replace(/^un million/, 'million')
+    .replace(/(vingt|cent|million)s$/, '$1');
   if (/cinq$/.test(w)) return `${w}uième`;
   if (/neuf$/.test(w)) return `${w.slice(0, -1)}vième`;
   if (/e$/.test(w)) return `${w.slice(0, -1)}ième`;
   return `${w}ième`;
+}
+
+/** 羅馬數字（I、V、X、L、C）→ 整數；寫法不對時回傳 0 */
+function romanToInt(r) {
+  const V = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) {
+    const v = V[r[i]];
+    const next = V[r[i + 1]] ?? 0;
+    n += v < next ? -v : v;
+  }
+  return n > 0 && n < 400 ? n : 0;
 }
 
 /** 小數點後面的數字：前面的 0 一個一個念（2,05 → deux virgule zéro cinq） */
@@ -111,12 +132,21 @@ function clock(h, mm) {
 const REPLACEMENTS = [
   // 稱呼：後面接大寫開頭的名字才是縮寫（M. Dupont）；句尾的 M. 不動
   [rx(`(?<![\\p{L}\\d])MM\\.(?=${NB}*\\p{Lu})`), () => 'Messieurs'],
-  [rx(`(?<![\\p{L}\\d])M\\.(?=${NB}*\\p{Lu})`), () => 'Monsieur'],
+  [rx(`(?<![\\p{L}\\d])M\\.(?=${NB}*(?:\\p{Lu}|(?:et|ou)${NB}+(?:Mmes?|Mlles?)(?![\\p{L}])))`), () => 'Monsieur'],
   [rx('(?<![\\p{L}\\d])Mmes(?![\\p{L}])'), () => 'Mesdames'],
   [rx('(?<![\\p{L}\\d])Mme(?![\\p{L}])'), () => 'Madame'],
   [rx('(?<![\\p{L}\\d])Mlles(?![\\p{L}])'), () => 'Mesdemoiselles'],
   [rx('(?<![\\p{L}\\d])Mlle(?![\\p{L}])'), () => 'Mademoiselle'],
   [rx(`(?<![\\p{L}\\d])Dr(?:\\.(?=${NB}+\\p{Lu}))?(?![\\p{L}])`), () => 'Docteur'],
+  // 錢：5 €50（口語的寫法）→ cinq euros cinquante
+  [
+    rx(`(?<![\\p{L}\\d])(${INT})${NB}?([€$£])(\\d{2})(?!\\d)`),
+    (_m, int, sym, dec) => {
+      const [one, many, fem] = CURRENCY[sym];
+      const n = toInt(int);
+      return `${numberFr(n, { feminine: fem })} ${n > 1 ? many : one} ${numberFr(Number(dec), { feminine: fem })}`;
+    },
+  ],
   // 錢：2,50 € → deux euros cinquante；0,50 € → cinquante centimes；1 000 000 € → un million d'euros
   [
     rx(`(?<![\\p{L}\\d])(${INT})(?:,(\\d{1,2}))?${NB}?([€$£])`),
@@ -133,10 +163,11 @@ const REPLACEMENTS = [
   ],
   // 百分比：15 % → quinze pour cent；2,5 % → deux virgule cinq pour cent
   [rx(`(?<![\\p{L}\\d])(${INT})(?:,(\\d+))?${NB}?%`), (_m, int, dec) => `${numberFr(toInt(int))}${dec ? ` virgule ${decimalsFr(dec)}` : ''} pour cent`],
-  // 溫度、角度：20 °C → vingt degrés；-5 ° → moins cinq degrés；1 ° → un degré
+  // 溫度、角度：20 °C → vingt degrés；-5 ° → moins cinq degrés；1 ° → un degré；2,5 ° → deux virgule cinq degrés
   [
-    rx(`(?<![\\p{L}\\d])(-?)(${INT})${NB}?°(?:${NB}?[CF](?![\\p{L}]))?`),
-    (_m, minus, int) => `${minus ? 'moins ' : ''}${numberFr(toInt(int))} degré${toInt(int) > 1 ? 's' : ''}`,
+    rx(`(?<![\\p{L}\\d])(-?)(${INT})(?:,(\\d+))?${NB}?°(?:${NB}?[CF](?![\\p{L}]))?`),
+    (_m, minus, int, dec) =>
+      `${minus ? 'moins ' : ''}${numberFr(toInt(int))}${dec ? ` virgule ${decimalsFr(dec)}` : ''} degré${toInt(int) > 1 || dec ? 's' : ''}`,
   ],
   // 鐘點：14 h 30、14h30、8 h、14:30
   [rx(`(?<![\\p{L}\\d])(\\d{1,2})${NB}?h(?:${NB}?([0-5]\\d))?(?![\\p{L}\\d])`), (_m, h, mm) => clock(Number(h), mm)],
@@ -151,6 +182,14 @@ const REPLACEMENTS = [
       const n = Number(num);
       const w = suf === 'nd' ? 'second' : suf === 'nde' ? 'seconde' : ordinalFr(n, { feminine: n === 1 && (suf === 're' || suf === 'ère') });
       return `${w}${s}`;
+    },
+  ],
+  // 羅馬數字的序數：XXe siècle → vingtième siècle、Ier arrondissement → premier arrondissement
+  [
+    rx(`(?<![\\p{L}\\d])(${ROMAN})(er|e|ème)(?=${NB}+${ROMAN_BEFORE})`),
+    (m, roman, suf) => {
+      const n = romanToInt(roman);
+      return n ? (n === 1 && suf === 'er' ? 'premier' : ordinalFr(n)) : m;
     },
   ],
   // 沒有接數字的符號

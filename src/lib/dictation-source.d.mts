@@ -13,3 +13,7 @@ export interface SameSoundSpot {
 export declare function sameSoundSpots(text: string, erVerbs: Iterable<string>): SameSoundSpot[];
 export declare function sameSoundAlternative(text: string, erVerbs: Iterable<string>): string | null;
 export declare function sameSentence(a: string, b: string): boolean;
+/** accept 裡有沒有一句把每一處都換成另一個數（主詞和動詞都換了就算） */
+export declare function acceptCovers(text: string, accept: string[] | undefined, erVerbs: Iterable<string>): boolean;
+/** 一句有兩處以上時，只換一部分的寫法（不含原句和全部都換的那一句） */
+export declare function partialSwaps(text: string, erVerbs: Iterable<string>): string[];

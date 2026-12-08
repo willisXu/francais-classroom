@@ -94,7 +94,8 @@ function* lessonTexts(doc) {
       saySlot: true,
       say: v.say,
       marks: lessonLine ? v.marks : undefined,
-      ...(lessonLine ? { dictation: true, accept: Array.isArray(v.accept) ? v.accept : [] } : {}),
+      // accept 沒寫是 undefined；寫了空的 [] 是「只收這一種」（dictation-accept 不報）
+      ...(lessonLine ? { dictation: true, accept: Array.isArray(v.accept) ? v.accept : undefined } : {}),
     }),
     ...(v.say !== undefined ? [fr(`${path}.say`, v.say, undefined, { spoken: true, isSay: true })] : []),
     ...(lessonLine && Array.isArray(v.accept) ? v.accept.map((a, i) => fr(`${path}.accept[${i}]`, a)) : []),
