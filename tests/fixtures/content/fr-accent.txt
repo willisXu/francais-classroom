@@ -1,0 +1,28 @@
+# 重音與拼字：漏了重音、ç、œ（ca va、deja、voila、tres、francais、garcon、lecon、recu、soeur、coeur、oeuf、mangons、commencons、a bientot）
+# 句首問地點的 Ou est／Ou sont；課文用傳統拼法：plait、connaitre、boite、gout、maitre 要寫 î、û
+Ca va bien.  // ← 要報錯
+Il est deja là.  // ← 要報錯
+Voila le café.  // ← 要報錯
+C'est tres bon.  // ← 要報錯
+Je parle francais.  // ← 要報錯
+C'est un garcon.  // ← 要報錯
+La lecon est facile.  // ← 要報錯
+J'ai recu un livre.  // ← 要報錯
+Ma soeur est là.  // ← 要報錯
+J'ai mal au coeur.  // ← 要報錯
+Un oeuf, s'il vous plaît.  // ← 要報錯
+Nous mangons ici.  // ← 要報錯
+Nous commencons demain.  // ← 要報錯
+Merci, a bientot !  // ← 要報錯
+Ou est la gare ?  // ← 要報錯
+Ou sont les toilettes ?  // ← 要報錯
+Un café, s'il vous plait.  // ← 要報錯
+Je veux connaitre Paris.  // ← 要報錯
+Une boite de chocolats.  // ← 要報錯
+Le gout du café.  // ← 要報錯
+Le maitre est là.  // ← 要報錯
+Tu veux du thé ou du café ?
+Où est la gare ?
+Un café, s'il vous plaît.
+À bientôt !
+Ma sœur est là.

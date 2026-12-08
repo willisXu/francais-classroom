@@ -1,0 +1,9 @@
+# 大小寫：句中的星期與月份小寫（lundi、janvier）；parler、apprendre 後面的語言名小寫（il parle français）
+# 句首、名詞的國民（les Français）、節日（le 14 Juillet）大寫
+Je travaille Lundi.  // ← 要報錯
+Mon anniversaire est en Janvier.  // ← 要報錯
+Il parle Français.  // ← 要報錯
+Lundi, je travaille.
+Les Français aiment le pain.
+Le 14 Juillet, il y a un défilé.
+Il parle français.

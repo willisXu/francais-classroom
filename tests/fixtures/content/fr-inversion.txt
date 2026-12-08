@@ -1,0 +1,11 @@
+# 倒裝的 -t-：動詞以母音結尾時 il、elle、on 前面加 -t-（Parle-t-il）；以 d、t 結尾的（Prend-il、Peut-il）不加；-t- 不寫成 -t'
+Parle-il français ?  // ← 要報錯
+A-elle faim ?  // ← 要報錯
+Va-on au cinéma ?  // ← 要報錯
+Y a-t'il un bus ?  // ← 要報錯
+Parle-t-il français ?
+A-t-elle faim ?
+Va-t-on au cinéma ?
+Prend-il le train ?
+Peut-il venir ?
+Comment allez-vous ?

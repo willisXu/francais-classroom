@@ -16,14 +16,25 @@ export type Inline = string;
 /** 法文句子（純文字；重音符號用組合好的字：é è ê ë à â ç î ï ô û ù œ；撇號用直的 '） */
 export type FrText = string;
 
-/** 這句用到的字的原形（小寫；動詞寫不定詞、名詞寫單數）：內容檢查用來確認每個字都有單字卡 */
+/**
+ * 這句用到的字的原形（小寫；動詞寫不定詞、名詞寫單數）：內容檢查用來確認每個字都有單字卡。
+ * 同形不同性的字（le livre「書」／la livre「磅」）寫單字卡 id（a1-0123），內容檢查才知道是哪一張、冠詞對不對。
+ */
 export type Lemmas = string[];
+
+/**
+ * 念法標記：‿ 標連音（取代兩個字中間的空格：Les‿amis），{…} 包不發音的字母（parl{ent}）。
+ * 把 ‿ 換回空格、拿掉 { } 以後要和 fr 一字不差（tools/check-fr.mjs 的 marks 規則檢查）。
+ */
+export type Marks = string;
 
 export interface Example {
   fr: FrText;
   zh: string;
-  /** 語音要念的文字：和 fr 不同時才填 */
+  /** 語音要念的文字：和 fr 不同時才填（縮寫與符號：M. Dupont → Monsieur Dupont、14 h 30 → quatorze heures trente） */
   say?: string;
+  /** 念法標記（選填） */
+  marks?: Marks;
   note?: Inline;
   lemmas: Lemmas;
 }
@@ -34,6 +45,7 @@ export interface DialogLine {
   fr: FrText;
   zh: string;
   say?: string;
+  marks?: Marks;
   lemmas: Lemmas;
 }
 
@@ -126,8 +138,8 @@ export type Pos =
   | 'expression'
   | 'number';
 
-/** 陰陽性：m 陽性、f 陰性、mf 兩性同形（例如 un／une élève） */
-export type Gender = 'm' | 'f' | 'mf';
+/** 名詞的陰陽性：m 陽性、f 陰性（陰陽同形的人寫 m，fem 寫同一個字：un élève、une élève） */
+export type Gender = 'm' | 'f';
 
 export interface VerbInfo {
   /** 變化類別：-er（第一組）、-ir（第二組，finir 那種）、不規則（第三組，含 -re、aller） */
@@ -146,8 +158,15 @@ export interface VocabItem {
   /** 原形：名詞單數、形容詞陽性單數、動詞不定詞 */
   lemma: string;
   pos: Pos;
+  /** 名詞一定要寫 */
   gender?: Gender;
+  /** 不規則的複數才寫（eau → eaux）；規則的（加 s，s、x、z 結尾不變）由 src/lib/french.mjs 的 pluralOf 推導 */
   plural?: string;
+  /** 人的陰性形（étudiant → étudiante；陰陽同形 élève → élève）：寫在陽性的卡上 */
+  fem?: string;
+  /** h aspiré：前面不省略、不連音（le héros、la honte）。src/data/french-elision.json 列過的字一定要寫 true */
+  h_aspire?: boolean;
+  /** 動詞（變化表等欄位由 F-03 加） */
   verb?: VerbInfo;
   /** 繁體中文意思（台灣用語） */
   zh: string;

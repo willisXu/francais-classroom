@@ -1,10 +1,10 @@
-// 內容檢查（tools/check-fr.mjs）：規則表的例子、「正確句不能報錯」語料、fixture、舊 id、新詞、範例課。
-// F-01 只有語言中立的規則；法文的拼寫、冠詞規則由 F-02 加（加的時候這裡跟著加例子與語料）。
+// 內容檢查（tools/check-fr.mjs）：規則表的例子、fixture、舊 id、新詞、範例課，以及 F-02 的法文規則每一條會報錯的例子
+// （任務卡 T-0035 列的寫法）。正確句子的 0 誤報語料在 tests/check-fr-corpus.test.ts。
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { checkContent, kindOf, loadContent, readLock, RULES } from '../tools/check-fr.mjs';
-import { FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES } from '../tools/check-fr-rules.mjs';
+import { checkContent, checkLines, kindOf, loadContent, readLock, RULES } from '../tools/check-fr.mjs';
+import { FRENCH_RULES, FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, exampleContext, frenchProblems } from '../tools/check-fr-rules.mjs';
 
 /** 拿一個檔換掉內容裡的某個路徑，只回報那個檔的問題 */
 function checkAs(path: string, doc: unknown) {
@@ -38,8 +38,10 @@ describe('規則表', () => {
     }
   });
 
-  it('只留語言中立的規則：沒有範本帶來的拼寫、冠詞、所有格規則（法文的由 F-02 加）', () => {
+  it('語言中立的排版規則照舊；法文規則（F-02）是另一張表，範本帶來的規則名稱都沒有', () => {
     expect(SPELLING_RULES.map((r) => r.id)).toEqual(['fullwidth-punct', 'punct-space', 'apostrophe-typographic', 'spacing']);
+    expect(FRENCH_RULES.map((r) => r.id)).toEqual(['elision', 'contraction', 'vowel-form', 'article-gender', 'negation-de', 'accent', 'inversion', 'number', 'capital', 'punct-fr', 'marks', 'say-needed']);
+    for (const r of FRENCH_RULES) expect(RULES[r.id], r.id).toBe(r.title);
     for (const gone of ['article', 'un-apostrophe', 'possessive', 'accent-che', 'accent-tre', 'po', 'qual-e', 'accent-e-verb', 'accent-apostrophe', 'accent-direction', 'missing-accent', 'apostrophe-space'])
       expect(Object.keys(RULES), gone).not.toContain(gone);
   });
@@ -129,7 +131,7 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
     expect(rulesOf(checkAs(SAMPLE, old))).toEqual(['schema']);
   });
 
-  it('單字卡的格式：名詞要有陰陽性與複數；動詞的類別、助動詞照法文；代動詞的助動詞是 être', () => {
+  it('單字卡的格式：名詞要有陰陽性；動詞的類別、助動詞照法文；代動詞的助動詞是 être', () => {
     const vocab = JSON.parse(readFileSync('content/vocab/001.json', 'utf8'));
     const noGender = structuredClone(vocab);
     delete noGender.items[5].gender;
@@ -219,5 +221,221 @@ describe('現在的內容', () => {
     expect(bad.stdout).toContain('[apostrophe-typographic] 用直的撇號');
     expect(bad.stdout).toContain("「’」→「'」");
     expect(run('--as', 'nowhere.json', '--files', 'x').status).toBe(2);
+  });
+});
+
+/* ---------------- F-02：法文規則 ---------------- */
+
+/** 一句法文的法文規則（照規則表例子的寫法：字串或 { text, lemmas, cards, say, saySlot, marks }） */
+const frRules = (ex: Parameters<typeof exampleContext>[0]) => {
+  const [text, ctx] = exampleContext(ex);
+  return frenchProblems(text, ctx);
+};
+
+describe('法文規則表（tools/check-fr-rules.mjs 的 FRENCH_RULES）', () => {
+  it('每條規則：bad 都報這一條（不報別條），good 任何一條法文規則都不報', () => {
+    for (const r of FRENCH_RULES) {
+      expect(r.bad.length, `${r.id} 沒有做錯的例子`).toBeGreaterThan(0);
+      expect(r.good.length, `${r.id} 沒有不能報錯的例子`).toBeGreaterThan(0);
+      for (const ex of r.bad) {
+        const f = frRules(ex);
+        expect(f.length, `${r.id} 沒抓到：${JSON.stringify(ex)}`).toBeGreaterThan(0);
+        expect([...new Set(f.map((x) => x.rule))], `${r.id}：${JSON.stringify(ex)}`).toEqual([r.id]);
+      }
+      for (const ex of r.good) expect(frRules(ex).map((x) => `[${x.rule}] ${x.found}`), `${r.id} 誤報：${JSON.stringify(ex)}`).toEqual([]);
+    }
+  });
+
+  it('有建議寫法的，換成建議的寫法以後這一條就不報了', () => {
+    for (const r of FRENCH_RULES)
+      for (const ex of r.bad) {
+        const [text, ctx] = exampleContext(ex);
+        const fixes = frenchProblems(text, ctx).filter((f) => f.fix !== undefined && f.index >= 0);
+        if (!fixes.length) continue;
+        let fixed = text;
+        for (const f of [...fixes].sort((a, b) => b.index - a.index)) fixed = fixed.slice(0, f.index) + f.fix + fixed.slice(f.index + f.found.length);
+        expect(frenchProblems(fixed, ctx).filter((f) => f.rule === r.id), `${r.id}：${text} → ${fixed}`).toEqual([]);
+      }
+  });
+});
+
+/** 只有作業參考答案的範例課（不會念、沒有 lemmas：只看拼寫與排版） */
+const answersDoc = (answers: string[]) => ({ ...oneLiner('Voilà le café.', ['voilà', 'le', 'café']), homework: answers.map((a) => ({ text: '寫寫看。', answers: [a] })) });
+/** 每一句都只報 rule 這一條（整個流程：範例課的作業參考答案或例句） */
+function onlyRule(rule: string, answers: string[]) {
+  for (const a of answers) {
+    const f = checkAs(SAMPLE, answersDoc([a]));
+    expect(rulesOf(f), `${rule}：${a}`).toEqual([rule]);
+  }
+}
+const examplesDoc = (items: Record<string, unknown>[]) => ({
+  ...oneLiner('x', ['café']),
+  sections: [{ id: 's', title: '例句', blocks: [{ type: 'examples', items: items.map((it) => ({ zh: '例句。', ...it })) }] }],
+});
+
+describe('任務卡 T-0035 列的寫法：每條法文規則會報錯的例子（整個流程）', () => {
+  it('省略：le ami、je ai、de eau、que il、si il、la école、ce est、ne aime、me appelle', () => {
+    onlyRule('elision', ['Voilà le ami de Léa.', 'Je ai faim.', 'Un verre de eau.', 'Je sais que il vient.', 'Je viens si il pleut.', 'Voilà la école.', 'Ce est bon.', 'Je ne aime pas ça.', 'Je me appelle Léa.']);
+    const f = checkAs(SAMPLE, answersDoc(['Le ami de Léa.']));
+    expect(f[0]).toMatchObject({ found: 'Le ami', fix: "L'ami" });
+  });
+
+  it('縮合：à le、à les、de le、de les 接名詞 → au、aux、du、des', () => {
+    onlyRule('contraction', ['Je vais à le cinéma.', 'Je parle à les enfants.', 'Le livre de le professeur.', 'La chambre de les enfants.']);
+    expect(checkAs(SAMPLE, answersDoc(['Je vais à le cinéma.']))[0]).toMatchObject({ found: 'à le', fix: 'au' });
+  });
+
+  it('母音前的變形：ma amie、ce homme、un beau ami', () => {
+    onlyRule('vowel-form', ['Voilà ma amie.', 'Ce homme est grand.', "C'est un beau ami."]);
+    expect(checkAs(SAMPLE, answersDoc(["C'est un beau ami."]))[0]).toMatchObject({ found: 'beau ami', fix: 'bel ami' });
+  });
+
+  it('冠詞與陰陽性：冠詞和單字卡的 gender 不合（用 lemmas 找到卡片）；同形不同性的 livre 看卡片 id', () => {
+    const bad = [
+      { fr: 'Je voudrais une café.', lemmas: ['je', 'vouloir', 'un', 'café'] },
+      { fr: 'La livre est ici.', lemmas: ['le', 'sample-0028', 'être', 'ici'] },
+      { fr: 'Je voudrais un livre.', lemmas: ['je', 'vouloir', 'un', 'livre'] },
+    ];
+    for (const it of bad) expect(rulesOf(checkAs(SAMPLE, examplesDoc([it]))), it.fr).toEqual(['article-gender']);
+    const amb = checkAs(SAMPLE, examplesDoc([bad[2]]));
+    expect(amb[0].path).toMatch(/\.lemmas$/);
+    expect(amb[0].message).toContain('sample-0028');
+    const good = [
+      { fr: 'Le livre est ici.', lemmas: ['le', 'sample-0028', 'être', 'ici'] },
+      { fr: 'La livre de sucre est ici.', lemmas: ['le', 'sample-0029', 'de', 'sucre', 'être', 'ici'] },
+    ];
+    expect(checkAs(SAMPLE, examplesDoc(good))).toEqual([]);
+  });
+
+  it("否定後的 de：Je n'ai pas un chat.、Je ne mange pas du pain.", () => {
+    onlyRule('negation-de', ["Je n'ai pas un chat.", 'Je ne mange pas du pain.']);
+    expect(checkAs(SAMPLE, answersDoc(['Je ne mange pas du pain.']))[0]).toMatchObject({ found: 'du', fix: 'de' });
+  });
+
+  it('重音與拼字：ca va、deja、voila、tres、francais、garcon、lecon、recu、soeur、coeur、oeuf、mangons、commencons、a bientot、Ou est、Ou sont；plait、connaitre、boite、gout、maitre', () => {
+    onlyRule('accent', [
+      'Ca va ?', 'Il est deja là.', 'Voila le café.', "C'est tres bon.", 'Je parle francais.', 'Un garcon.', 'La lecon.', "J'ai recu.", 'Ma soeur.', 'Le coeur.', 'Un oeuf.',
+      'Nous mangons.', 'Nous commencons.', 'Merci, a bientot !', 'Ou est la gare ?', 'Ou sont les toilettes ?', "S'il vous plait.", 'Je veux connaitre Paris.', 'Une boite.', 'Le gout.', 'Le maitre.',
+    ]);
+    const fixes = checkAs(SAMPLE, answersDoc(['Merci, a bientot !', 'Ou est la gare ?', 'Ma soeur.'])).map((f) => `${f.found}→${f.fix}`);
+    expect(fixes).toEqual(['a→à', 'bientot→bientôt', 'Ou→Où', 'soeur→sœur']);
+  });
+
+  it('倒裝：parle-il、a-elle、va-on', () => {
+    onlyRule('inversion', ['Parle-il français ?', 'A-elle faim ?', 'Va-on au cinéma ?']);
+    expect(checkAs(SAMPLE, answersDoc(['Parle-il français ?']))[0]).toMatchObject({ found: 'Parle-il', fix: 'Parle-t-il' });
+  });
+
+  it('數字：單獨的 quatre-vingt、deux cent、milles', () => {
+    onlyRule('number', ['Ça coûte quatre-vingt euros.', 'Il y a deux cent personnes.', 'Ça coûte deux milles euros.']);
+  });
+
+  it('大小寫：句中的 Lundi、Janvier，parler 後面的 Français', () => {
+    onlyRule('capital', ['Je travaille Lundi.', 'Mon anniversaire est en Janvier.', 'Il parle Français.']);
+  });
+
+  it('標點：? ! : ; 前沒有空格、« » 內側沒有空格；內容裡的不換行空格也報（畫面才會自己換）', () => {
+    onlyRule('punct-fr', ['Ça va?', 'Bonjour!', 'Attention: le train part.', 'Vraiment;', '«Bonjour»', 'Ça va ?', 'Ça va ?']);
+  });
+
+  it('念法標記：拿掉標記後和 fr 不同、et‿、h aspiré 前的連音、‿ 後面接子音', () => {
+    const bad = [
+      { fr: 'Les amis prennent un café.', marks: 'Les‿amis prenn{ent} un café', lemmas: ['le', 'ami', 'prendre', 'un', 'café'] },
+      { fr: 'Un café et un thé.', marks: 'Un café et‿un thé.', lemmas: ['un', 'café', 'et', 'thé'] },
+      { fr: 'Les héros prennent un café.', marks: 'Les‿héros prennent un café.', lemmas: ['le', 'héros', 'prendre', 'un', 'café'] },
+      { fr: 'Les croissants sont ici.', marks: 'Les‿croissants sont ici.', lemmas: ['le', 'croissant', 'être', 'ici'] },
+    ];
+    for (const it of bad) expect(rulesOf(checkAs(SAMPLE, examplesDoc([it]))), it.marks).toEqual(['marks']);
+  });
+
+  it('縮寫與符號要有 say：M.、Mme、Mlle、1er、1re、2e、€、%、14 h 30', () => {
+    for (const fr of ['M. Martin prend un café.', 'Mme Martin prend un café.', 'Mlle Martin prend un café.', 'Le 1er café.', 'La 1re table.', 'La 2e table.', 'Un café à 2 €.', 'Le café à 50 %.', 'Un café à 14 h 30.']) {
+      const f = checkAs(SAMPLE, examplesDoc([{ fr, lemmas: ['café'] }]));
+      expect(rulesOf(f), fr).toEqual(['say-needed']);
+      expect(checkAs(SAMPLE, examplesDoc([{ fr, say: 'Un café.', lemmas: ['café'] }])), fr).toEqual([]);
+    }
+    // 排列題排好會念，但沒有 say 可以寫；作業的參考答案不念，不用 say
+    const order = { kind: 'order', zh: '八點。', tiles: ['Il', 'est', '8 h.'], lemmas: ['il', 'être', 'heure'] };
+    expect(rulesOf(checkAs(SAMPLE, drillDoc(order)))).toEqual(['say-needed']);
+    expect(checkAs(SAMPLE, answersDoc(['Il est 8 h.']))).toEqual([]);
+    // [[ ]] 點了會念：念法寫在 | 後面
+    expect(rulesOf(checkAs(SAMPLE, oneLiner('Voilà le café.', ['voilà', 'le', 'café'], '縮寫 [[M. Martin]]。')))).toEqual(['say-needed']);
+    expect(checkAs(SAMPLE, oneLiner('Voilà le café.', ['voilà', 'le', 'café'], '縮寫 [[M. Martin|monsieur Martin]]。'))).toEqual([]);
+  });
+});
+
+describe('F-02 的內容格式：單字卡的 gender、plural、fem、h_aspire，句子的 marks、say、卡片 id', () => {
+  const vocab = () => JSON.parse(readFileSync('content/samples/000-vocab.json', 'utf8'));
+  const VOCAB = 'content/samples/000-vocab.json';
+  const withCard = (card: Record<string, unknown>) => {
+    const v = vocab();
+    v.items.push({ zh: '測試', level: 'A1', lesson: 0, ...card });
+    return checkAs(VOCAB, v);
+  };
+
+  it('gender 只收 m、f：陰陽同形（mf）改成 gender m 加 fem 同一個字', () => {
+    const f = withCard({ id: 'sample-0901', lemma: 'touriste', pos: 'noun', gender: 'mf' });
+    expect(rulesOf(f)).toEqual(['schema']);
+    expect(f[0].message).toContain('fem');
+    expect(withCard({ id: 'sample-0901', lemma: 'touriste', pos: 'noun', gender: 'm', fem: 'touriste' })).toEqual([]);
+  });
+
+  it('plural 不規則才寫：規則的（加 s；s、x、z 結尾不變）寫了算錯；名詞片語一定要寫', () => {
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'gâteau', pos: 'noun', gender: 'm', plural: 'gâteaux' }))).toEqual([]);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'pomme', pos: 'noun', gender: 'f', plural: 'pommes' }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'nez', pos: 'noun', gender: 'm', plural: 'nez' }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'pomme de terre', pos: 'noun', gender: 'f' }))).toEqual(['schema']);
+    expect(withCard({ id: 'sample-0901', lemma: 'pomme de terre', pos: 'noun', gender: 'f', plural: 'pommes de terre' })).toEqual([]);
+  });
+
+  it('fem 寫在陽性的名詞卡上；其他詞性不能有 gender、plural、fem', () => {
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'actrice', pos: 'noun', gender: 'f', fem: 'actrice' }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'grand', pos: 'adjective', fem: 'grande' }))).toEqual(['schema']);
+  });
+
+  it('h_aspire：只給 h 開頭的字；資料檔列的 h aspiré（haricot）卡片一定要寫 true', () => {
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'haricot', pos: 'noun', gender: 'm' }))).toEqual(['schema']);
+    expect(withCard({ id: 'sample-0901', lemma: 'haricot', pos: 'noun', gender: 'm', h_aspire: true })).toEqual([]);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'ami', pos: 'noun', gender: 'm', h_aspire: true }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'hôtel', pos: 'noun', gender: 'm', h_aspire: 'oui' }))).toEqual(['schema']);
+  });
+
+  it('卡片標了 h_aspire 的字，課文裡也不省略（清單以外的字）', () => {
+    const v = vocab();
+    v.items.push({ id: 'sample-0901', lemma: 'hippie', pos: 'noun', gender: 'm', h_aspire: true, zh: '嬉皮', level: 'A1', lesson: 0 });
+    const files = loadContent();
+    files.set(VOCAB, JSON.stringify(v));
+    files.set(SAMPLE, JSON.stringify(answersDoc(["Voilà l'hippie.", 'Voilà le hippie.'])));
+    expect(checkContent(files, { only: new Set([SAMPLE]), lock: readLock() }).map((f) => `${f.rule} ${f.found}`)).toEqual(["elision l'hippie"]);
+  });
+
+  it('lemmas 可以寫卡片 id；沒有那張卡（或還沒教到）照樣報新詞', () => {
+    expect(checkAs(SAMPLE, examplesDoc([{ fr: 'Voilà le livre.', lemmas: ['voilà', 'le', 'sample-0028'] }]))).toEqual([]);
+    expect(rulesOf(checkAs(SAMPLE, examplesDoc([{ fr: 'Voilà le livre.', lemmas: ['voilà', 'le', 'sample-0999'] }])))).toEqual(['new-word']);
+    expect(rulesOf(checkAs(SAMPLE, examplesDoc([{ fr: 'Voilà le livre.', lemmas: ['voilà', 'le', 'A1-0001'] }])))).toEqual(['schema']);
+  });
+
+  it('marks 只給會話與例句；say 給會話、例句、選擇題、聽力、對話聽力', () => {
+    expect(checkAs(SAMPLE, examplesDoc([{ fr: 'Voilà le café.', marks: 'Voilà le café.', lemmas: ['voilà', 'le', 'café'] }]))).toEqual([]);
+    const listen = { kind: 'listen', fr: 'Voilà le café.', marks: 'Voilà le café.', options: ['咖啡來了。', '茶來了。'], answer: 0, lemmas: ['voilà', 'le', 'café'] };
+    expect(rulesOf(checkAs(SAMPLE, drillDoc(listen)))).toEqual(['schema']);
+  });
+});
+
+describe('一行一句的 fixture（checkLines：tools/prove-checks.mjs 用）', () => {
+  it('標了「// ← 要報錯」的行報在那一行；例句、單字卡、作業參考答案都對得到行號', () => {
+    const text = [
+      '# 註解',
+      '{"id": "sample-0901", "lemma": "hôtel", "pos": "noun", "gender": "m"}',
+      'Le ami arrive.  // ← 要報錯',
+      '{"fr": "Voilà le hôtel.", "lemmas": ["voilà", "le", "hôtel"]}  // ← 要報錯',
+      "L'ami arrive.",
+    ].join('\n');
+    const r = checkLines(text);
+    expect(r.marked).toEqual([3, 4]);
+    expect(r.findings.map((f) => [f.rule, r.lineOf(f)])).toEqual([
+      ['elision', 4],
+      ['elision', 3],
+    ]);
   });
 });

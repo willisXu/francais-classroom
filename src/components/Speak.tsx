@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { speak } from '../lib/speech';
+import { displayFr } from '../lib/french.mjs';
 import { Icon } from './Icon';
 
 /** 點了會亮一下，提示「正在念」 */
@@ -55,7 +56,7 @@ export function SpeakIcon({ text, label, describedBy }: { text: string; label?: 
   );
 }
 
-/** 句子裡可以點來發音的法文 */
+/** 句子裡可以點來發音的法文：畫面上 ? ! : ; 前換成不換行空格（displayFr），念的是原文（或念法 say） */
 export function SayInline({ text, say }: { text: string; say?: string }) {
   const [on, flash] = usePlayFlash();
   return (
@@ -68,7 +69,7 @@ export function SayInline({ text, say }: { text: string; say?: string }) {
         flash();
       }}
     >
-      {text}
+      {displayFr(text)}
     </button>
   );
 }

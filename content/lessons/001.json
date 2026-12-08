@@ -73,7 +73,7 @@
           "type": "callout",
           "label": "標點",
           "items": [
-            "法文的 **? ! : ;** 前面要空一格：[[Bonjour !]]、[[Et vous ?]]；逗號和句號前面不空格。"
+            "法文的 **? ! : ;** 前面要空一格：[[Bonjour !]]、[[Et vous ?]]；逗號和句號前面不空格。網站上這個空格會換成不換行的空格，? ! 不會自己掉到下一行。"
           ]
         }
       ]
@@ -114,13 +114,13 @@
               "id": "a1-0006",
               "fr": "monsieur",
               "zh": "先生（稱呼男士）",
-              "note": "複數 [[messieurs]]"
+              "note": "複數 [[messieurs]]；寫在姓前面時縮寫成 [[M.|monsieur]]（[[M. Martin|monsieur Martin]]）"
             },
             {
               "id": "a1-0007",
               "fr": "madame",
               "zh": "女士（稱呼成年女性）",
-              "note": "複數 [[mesdames]]"
+              "note": "複數 [[mesdames]]；寫在姓前面時縮寫成 [[Mme|madame]]（[[Mme Martin|madame Martin]]）"
             },
             {
               "id": "a1-0008",
@@ -161,7 +161,9 @@
                 "monsieur",
                 "je",
                 "s'appeler"
-              ]
+              ],
+              "marks": "Bonjour, monsieu{r}. Je m'appelle Willis.",
+              "note": "念法標記：{ } 裡的字母不發音（[[monsieur]] 的 r 不念）。"
             },
             {
               "fr": "Vous vous appelez Léa ? — Oui.",
@@ -171,7 +173,8 @@
                 "s'appeler",
                 "oui"
               ],
-              "note": "句尾語調往上揚就是問句。"
+              "note": "句尾語調往上揚就是問句。‿ 是連音：[[vous appelez]] 的 s 念成 z 接到 appelez；第一個 vous 後面是子音，不連音。",
+              "marks": "Vous vous‿appele{z} Léa ? — Oui."
             },
             {
               "fr": "Non, je m'appelle Camille.",

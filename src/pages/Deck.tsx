@@ -7,8 +7,10 @@ import { useStore } from '../state/store';
 import type { CardState } from '../lib/srs';
 import { POS_LABEL, speechText } from '../lib/vocab';
 import { searchKey } from '../lib/text.mjs';
+import { cardWithArticle } from '../lib/french.mjs';
 import { SpeakIcon } from '../components/Speak';
 import { GenderMark } from '../components/CardBack';
+import { Fr } from '../components/Fr';
 import { usePageTitle } from '../lib/title';
 import { useNow } from '../lib/useNow';
 
@@ -19,7 +21,7 @@ function statusOf(c: CardState | undefined, now: number): { label: string; cls: 
   return { label: c.due <= now ? '到期' : '複習中', cls: 's-rev' };
 }
 
-/** 搜尋用的寫法（src/lib/text.mjs 的 searchKey）：不用打重音、撇號的各種寫法都當成直的（搜 s’app 找得到 s'appeler） */
+/** 搜尋用的寫法（src/lib/text.mjs 的 searchKey）：不用打重音、撇號的各種寫法都當成直的（搜 s’app 找得到 s'appeler、搜 l’eau 找得到 eau） */
 const fold = searchKey;
 
 export default function Deck() {
@@ -32,7 +34,7 @@ export default function Deck() {
   const query = useDeferredValue(fold(q.trim()));
   const searchId = useId();
   const items = useMemo(
-    () => (d?.items ?? []).filter((it) => !query || fold(`${it.lemma} ${it.zh} ${it.ex?.fr ?? ''}`).includes(query)),
+    () => (d?.items ?? []).filter((it) => !query || fold(`${cardWithArticle(it) ?? ''} ${it.lemma} ${it.zh} ${it.ex?.fr ?? ''}`).includes(query)),
     [d, query],
   );
   if (!d) {
@@ -79,20 +81,21 @@ export default function Deck() {
   );
 }
 
-function VocabRow({ item, status }: { item: VocabItem; status: { label: string; cls: string } }) {
+/** 牌組裡的一個字：名詞加上推導出的冠詞（le café、l'eau、la plage、le héros；稱呼 madame 不加）與陰陽性標記 */
+export function VocabRow({ item, status }: { item: VocabItem; status: { label: string; cls: string } }) {
   return (
     <li className="card vocab-row">
       <SpeakIcon text={speechText(item)} label={`播放 ${item.lemma}`} />
       <div>
         <p className="v-fr">
-          <span lang="fr">{item.lemma}</span> <GenderMark item={item} />
+          <span lang="fr">{cardWithArticle(item) ?? item.lemma}</span> <GenderMark item={item} />
         </p>
         <p className="v-zh">
           {item.zh} <span className="small">· {POS_LABEL[item.pos]}</span>
         </p>
         {item.ex ? (
           <p className="small">
-            <span lang="fr">{item.ex.fr}</span> {item.ex.zh}
+            <Fr text={item.ex.fr} /> {item.ex.zh}
           </p>
         ) : null}
       </div>

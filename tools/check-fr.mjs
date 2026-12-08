@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 內容檢查：content/ 的課文、單字卡、範例課。內容卡（工作 bot）交件前一定要過；審稿抓到的錯一律加進規則表。
-// F-01 只有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版）；法文的拼寫與冠詞規則由 F-02 加。
+// 語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版）加上 F-02 的法文規則（tools/check-fr-rules.mjs 的
+// FRENCH_RULES：省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點、念法標記、縮寫要有 say）。
 // 用法：node tools/check-fr.mjs                       檢查全部內容
 //       node tools/check-fr.mjs content/lessons/009.json …   只報這幾個檔的問題（其他內容照樣當作背景：單字卡、課次）
 //       node tools/check-fr.mjs --files <檔> --as <路徑>      拿一個檔當成某個路徑檢查（prove-checks 用 fixture）
@@ -10,8 +11,8 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES } from './check-fr-rules.mjs';
-import { validateLesson, validateVocab } from './content-schema.mjs';
+import { FRENCH_RULES, FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, frenchProblems, hAspireWords, lemmaContext } from './check-fr-rules.mjs';
+import { CARD_ID, validateLesson, validateVocab } from './content-schema.mjs';
 import { joinTiles, normalizeText } from '../src/lib/text.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +24,7 @@ export const RULES = {
   nfc: '重音用組合好的字',
   schema: '欄位與格式',
   ...Object.fromEntries(SPELLING_RULES.map((r) => [r.id, r.title])),
+  ...Object.fromEntries(FRENCH_RULES.map((r) => [r.id, r.title])),
   simplified: '簡體字',
   'mainland-term': '台灣用語',
   'duplicate-options': '選項重複',
@@ -64,16 +66,25 @@ export function readLock(root = ROOT) {
 
 /* ---------------- 課文裡的文字：哪些是法文 ---------------- */
 
-/** 中文欄位裡標起來的法文：[[Bonjour]]、[[顯示|念法]] */
-const inlineFrench = (text) => [...String(text).matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)].flatMap((m) => [m[1], m[2]].filter(Boolean));
+/**
+ * 中文欄位裡標起來的法文：[[Bonjour]]、[[顯示|念法]]。點了會念（念法有寫就念念法）：
+ * [{ text, say? }]，顯示的字和念法都當法文檢查（念法當成 say）。
+ */
+const inlineFrench = (text) => [...String(text).matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)].map((m) => ({ text: m[1], say: m[2] }));
 
 /**
- * 一課裡的每一段文字：{ path, text, fr: 是不是法文, lemmas?: 這一句的原形 }
- * 中文欄位裡 [[ ]] 標起來的部分也當法文檢查。
+ * 一課裡的每一段文字：{ path, text, fr: 是不是法文, lemmas?: 這一句的原形, ... }
+ * 法文另外帶著：spoken（網站會念出來）、say（這一句的 say）、saySlot（這裡能不能寫 say）、isSay（這段就是 say）、
+ * marks（念法標記）。中文欄位裡 [[ ]] 標起來的部分也當法文檢查。
  */
 function* lessonTexts(doc) {
   const zh = (path, text) => ({ path, text, fr: false });
-  const fr = (path, text, lemmas) => ({ path, text, fr: true, lemmas });
+  const fr = (path, text, lemmas, extra = {}) => ({ path, text, fr: true, lemmas, ...extra });
+  /** 會念的一句（會話、例句、聽力、對話聽力）：自己的 say、marks；say 本身也檢查 */
+  const sayable = (path, v, lemmas = v.lemmas, marks = false) => [
+    fr(`${path}.fr`, v.fr, lemmas, { spoken: true, saySlot: true, say: v.say, marks: marks ? v.marks : undefined }),
+    ...(v.say !== undefined ? [fr(`${path}.say`, v.say, undefined, { spoken: true, isSay: true })] : []),
+  ];
   const m = doc.meta ?? {};
   yield fr('meta.title', m.title);
   for (const k of ['unit', 'headline', 'summary']) yield zh(`meta.${k}`, m[k]);
@@ -92,20 +103,19 @@ function* lessonTexts(doc) {
       if (b.type === 'dialog')
         for (const [i, ln] of (b.lines ?? []).entries()) {
           yield zh(`${p}.lines[${i}].who`, ln.who);
-          yield fr(`${p}.lines[${i}].fr`, ln.fr, ln.lemmas);
-          if (ln.say) yield fr(`${p}.lines[${i}].say`, ln.say);
+          yield* sayable(`${p}.lines[${i}]`, ln, ln.lemmas, true);
           yield zh(`${p}.lines[${i}].zh`, ln.zh);
         }
       if (b.type === 'examples')
         for (const [i, ex] of (b.items ?? []).entries()) {
-          yield fr(`${p}.items[${i}].fr`, ex.fr, ex.lemmas);
-          if (ex.say) yield fr(`${p}.items[${i}].say`, ex.say);
+          yield* sayable(`${p}.items[${i}]`, ex, ex.lemmas, true);
           yield zh(`${p}.items[${i}].zh`, ex.zh);
           if (ex.note) yield zh(`${p}.items[${i}].note`, ex.note);
         }
       if (b.type === 'vocab')
         for (const [i, w] of (b.items ?? []).entries()) {
-          yield fr(`${p}.items[${i}].fr`, w.fr);
+          // 單字區塊的字可以點來念，沒有 say 可以寫
+          yield fr(`${p}.items[${i}].fr`, w.fr, undefined, { spoken: true, saySlot: false });
           yield zh(`${p}.items[${i}].zh`, w.zh);
           if (w.note) yield zh(`${p}.items[${i}].note`, w.note);
         }
@@ -113,8 +123,9 @@ function* lessonTexts(doc) {
         for (const [i, d] of (b.items ?? []).entries()) {
           const q = `${p}.items[${i}]`;
           for (const k of ['q', 'zh', 'why']) if (typeof d[k] === 'string') yield zh(`${q}.${k}`, d[k]);
-          if (typeof d.fr === 'string') yield fr(`${q}.fr`, d.fr.replace(/_{3,}/g, '…'), d.lemmas);
-          if (typeof d.say === 'string') yield fr(`${q}.say`, d.say);
+          // 選擇題答完念整句（fr 填上答案；有 say 念 say）、聽力題念 fr（或 say）
+          if (typeof d.fr === 'string') yield fr(`${q}.fr`, d.fr.replace(/_{3,}/g, '…'), d.lemmas, { spoken: true, saySlot: true, say: d.say });
+          if (typeof d.say === 'string') yield fr(`${q}.say`, d.say, undefined, { spoken: true, isSay: true });
           const optionsFr = d.kind === 'choice' ? !d.optionsZh : !!d.optionsFr;
           // 考拼寫的題目（spellingOptions）：選項裡故意有錯的寫法，選項不做拼寫檢查（簡體字照樣檢查）
           const spelling = d.kind === 'choice' && d.spellingOptions === true;
@@ -124,14 +135,14 @@ function* lessonTexts(doc) {
             else yield optionsFr ? fr(`${q}.options[${oi}]`, o, lem) : zh(`${q}.options[${oi}]`, o);
           }
           if (d.kind === 'order') {
-            // 和畫面一樣接起來（l'、j' 直接接下一個字），檢查的是畫面上排出來的句子
-            yield fr(`${q}.tiles`, joinTiles(d.tiles ?? []), d.lemmas);
-            for (const [ai, a] of (d.also ?? []).entries()) yield fr(`${q}.also[${ai}]`, joinTiles(a ?? []));
+            // 和畫面一樣接起來（l'、j' 直接接下一個字），檢查的是畫面上排出來的句子；排好以後會念，但沒有 say 可以寫
+            yield fr(`${q}.tiles`, joinTiles(d.tiles ?? []), d.lemmas, { spoken: true, saySlot: false });
+            // also 和 tiles 是同一組詞：用同一份 lemmas 檢查冠詞（新詞只在 tiles 報一次）
+            for (const [ai, a] of (d.also ?? []).entries()) yield fr(`${q}.also[${ai}]`, joinTiles(a ?? []), d.lemmas, { spoken: true, saySlot: false, sharedLemmas: true });
           }
           for (const [li, ln] of (d.lines ?? []).entries()) {
             yield zh(`${q}.lines[${li}].who`, ln.who);
-            yield fr(`${q}.lines[${li}].fr`, ln.fr, ln.lemmas);
-            if (ln.say) yield fr(`${q}.lines[${li}].say`, ln.say);
+            yield* sayable(`${q}.lines[${li}]`, ln);
           }
         }
     }
@@ -148,15 +159,18 @@ function* lessonTexts(doc) {
 
 function* vocabTexts(doc) {
   for (const [i, v] of (doc.items ?? []).entries()) {
+    if (!v || typeof v !== 'object') continue;
     const p = `items[${i}]`;
-    yield { path: `${p}.lemma`, text: v.lemma, fr: true };
+    // 卡片正面念原形（有 say 念 say）、背面的例句也可以點來念
+    yield { path: `${p}.lemma`, text: v.lemma, fr: true, spoken: true, saySlot: true, say: v.say };
     if (v.plural) yield { path: `${p}.plural`, text: v.plural, fr: true };
-    if (v.say) yield { path: `${p}.say`, text: v.say, fr: true };
+    if (v.fem) yield { path: `${p}.fem`, text: v.fem, fr: true };
+    if (v.say) yield { path: `${p}.say`, text: v.say, fr: true, spoken: true, isSay: true };
     yield { path: `${p}.zh`, text: v.zh, fr: false };
     if (v.note) yield { path: `${p}.note`, text: v.note, fr: false };
     if (v.ex) {
-      yield { path: `${p}.ex.fr`, text: v.ex.fr, fr: true };
-      if (v.ex.say) yield { path: `${p}.ex.say`, text: v.ex.say, fr: true };
+      yield { path: `${p}.ex.fr`, text: v.ex.fr, fr: true, spoken: true, saySlot: true, say: v.ex.say };
+      if (v.ex.say) yield { path: `${p}.ex.say`, text: v.ex.say, fr: true, spoken: true, isSay: true };
       yield { path: `${p}.ex.zh`, text: v.ex.zh, fr: false };
     }
   }
@@ -167,8 +181,11 @@ function* vocabTexts(doc) {
 /** 比對用的寫法（選項重複、原形）：和網站共用 src/lib/text.mjs 的 normalizeText */
 const fold = (s) => normalizeText(s);
 
-/** 一段文字的排版、簡體字、大陸用語問題 */
-function textProblems(t) {
+/**
+ * 一段文字的排版、簡體字、大陸用語、法文規則問題。
+ * cards：這段文字看得到的單字卡（課文：到這一課為止；單字檔：全部），用來做這一句的字典與 h aspiré 的字。
+ */
+function textProblems(t, cards, hAspire) {
   const out = [];
   if (typeof t.text !== 'string') return out;
   for (const ch of t.text) if (SIMPLIFIED_ONLY.includes(ch)) out.push({ rule: 'simplified', found: ch, message: `「${ch}」是簡體字，要用繁體（台灣用字）` });
@@ -176,10 +193,22 @@ function textProblems(t) {
   if (!t.fr)
     for (const [cn, tw] of Object.entries(MAINLAND_TERMS))
       if (t.text.replace(/\{\{[^}]*\}\}|\[\[[^\]]*\]\]/g, '').includes(cn)) out.push({ rule: 'mainland-term', found: cn, fix: tw, message: `台灣說「${tw}」` });
-  const french = t.fr ? [t.text] : inlineFrench(t.text);
-  for (const s of french)
+  // 法文：整段（fr 欄位），或中文欄位裡的 [[顯示|念法]]（點了會念：念法當 say）
+  const french = t.fr
+    ? [{ text: t.text, ctx: { spoken: t.spoken, say: t.say, saySlot: t.saySlot, isSay: t.isSay, marks: t.marks }, lemmas: t.lemmas }]
+    : inlineFrench(t.text).flatMap((x) => [
+        { text: x.text, ctx: { spoken: true, say: x.say, saySlot: true } },
+        ...(x.say ? [{ text: x.say, ctx: { spoken: true, isSay: true } }] : []),
+      ]);
+  for (const { text, ctx, lemmas } of french) {
     for (const r of SPELLING_RULES)
-      for (const m of s.matchAll(r.pattern)) out.push({ rule: r.id, found: m[0], fix: r.fix(...m, m.index, s), message: r.message });
+      for (const m of text.matchAll(r.pattern)) out.push({ rule: r.id, found: m[0], fix: r.fix(...m, m.index, text), message: r.message });
+    const lc = lemmaContext(Array.isArray(lemmas) ? lemmas : undefined, cards);
+    for (const f of frenchProblems(text, { ...ctx, ...lc, hAspire })) {
+      const { index, ...rest } = f;
+      out.push(index < 0 ? { ...rest, atLemmas: true } : rest);
+    }
+  }
   return out;
 }
 
@@ -225,13 +254,30 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
     else if (fold(c.lemma) !== fold(entry.lemma))
       add(c.file, `items[${c.index}].lemma`, { rule: 'locked-id', found: `${id}：${c.lemma}`, fix: entry.lemma, message: `舊的單字卡 ${id} 原本是「${entry.lemma}」：要換字請加一張新卡，不要改舊卡` });
   }
+  // h aspiré：資料檔（src/data/french-elision.json）以外，單字卡標了 h_aspire 的字也算
+  const hAspire = hAspireWords(cards);
   for (const [file, d] of docs) {
-    const texts = d.kind === 'lesson' ? lessonTexts(d.doc) : vocabTexts(d.doc);
-    for (const t of texts) for (const f of textProblems(t)) add(file, t.path, f);
-    if (d.kind !== 'lesson') continue;
     const n = d.doc.meta?.id;
-    if (typeof n === 'number' && n !== d.n) add(file, 'meta.id', { rule: 'schema', found: String(n), message: `meta.id 要和檔名一樣：${file} 是第 ${d.n} 課` });
     const visible = (c) => (d.sample ? true : !c.sample);
+    // 這個檔看得到的單字卡：課文是到這一課為止（範例課看得到範例的卡）；單字檔是全部
+    const visibleCards = cards.filter((c) => visible(c) && (d.kind !== 'lesson' || d.sample || typeof n !== 'number' || (c.lesson ?? Infinity) <= n));
+    const texts = d.kind === 'lesson' ? lessonTexts(d.doc) : vocabTexts(d.doc);
+    const lemmaFindings = new Set();
+    for (const t of texts)
+      for (const f of textProblems(t, visibleCards, hAspire)) {
+        // 同形不同性的原形是 lemmas 的問題：報在 lemmas，同一份 lemmas（排列題的 tiles 與 also）只報一次
+        if (f.atLemmas) {
+          const path = `${t.path.replace(/\.(fr|tiles|also\[\d+\]|options\[\d+\])$/, '')}.lemmas`;
+          const key = `${path}\u0000${f.found}`;
+          if (lemmaFindings.has(key)) continue;
+          lemmaFindings.add(key);
+          const { atLemmas: _a, ...rest } = f;
+          void _a;
+          add(file, path, rest);
+        } else add(file, t.path, f);
+      }
+    if (d.kind !== 'lesson') continue;
+    if (typeof n === 'number' && n !== d.n) add(file, 'meta.id', { rule: 'schema', found: String(n), message: `meta.id 要和檔名一樣：${file} 是第 ${d.n} 課` });
     // 對得到單字卡：meta.words 是這一課教的卡，單字區塊的 id 要有卡
     for (const [i, id] of (d.doc.meta?.words ?? []).entries()) {
       const c = byId.get(id);
@@ -252,13 +298,16 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
             }
           }
       }
-    // 新詞：每一句的原形要在「到這一課為止的單字卡」或功能詞清單裡
+    // 新詞：每一句的原形（或卡片 id）要在「到這一課為止的單字卡」或功能詞清單裡
     if (typeof n === 'number') {
       const known = new Set(FUNCTION_WORDS);
-      for (const c of cards) if (visible(c) && typeof c.lemma === 'string' && (d.sample || (c.lesson ?? Infinity) <= n)) known.add(fold(c.lemma));
+      for (const c of visibleCards) {
+        if (typeof c.lemma === 'string') known.add(fold(c.lemma));
+        if (typeof c.id === 'string') known.add(c.id);
+      }
       for (const t of lessonTexts(d.doc))
-        for (const lemma of t.lemmas ?? [])
-          if (typeof lemma === 'string' && !known.has(fold(lemma)))
+        for (const lemma of t.sharedLemmas ? [] : t.lemmas ?? [])
+          if (typeof lemma === 'string' && !known.has(CARD_ID.test(lemma) ? lemma : fold(lemma)))
             add(file, `${t.path.replace(/\.(fr|tiles|options\[\d+\])$/, '')}.lemmas`, {
               rule: 'new-word',
               found: lemma,
@@ -267,6 +316,69 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
     }
   }
   return only ? findings.filter((f) => only.has(f.file)) : findings;
+}
+
+/* ---------------- 一行一句的 fixture（tools/prove-checks.mjs、tests/check-fr-corpus.test.ts） ---------------- */
+
+const SAMPLE_LESSON = 'content/samples/000-sample.json';
+const SAMPLE_VOCAB = 'content/samples/000-vocab.json';
+/** 行尾的標記：這一行要報錯 */
+export const MARK = '// ← 要報錯';
+
+/**
+ * 一行一句的文字（法文規則的 fixture 與正確句語料）做成範例課，拿 checkContent 檢查：
+ *   # 開頭、空行          略過
+ *   { "fr": …, … }        一句例句（examples；zh 沒寫就補上，lemmas、say、marks 照寫）
+ *   { "id": …, "lemma": … } 一張單字卡（加進範例課的單字；zh、level、lesson 沒寫就補上）
+ *   其他                   一句作業的參考答案（不會念、沒有 lemmas：只看拼寫與排版）
+ * 行尾寫「// ← 要報錯」的是 marked（第幾行）。回傳 { findings, marked, lineOf(finding) → 第幾行（對不到是 0） }。
+ */
+export function checkLines(text, { files = loadContent(), lock = readLock() } = {}) {
+  const items = [];
+  const homework = [];
+  const cards = [];
+  const where = new Map();
+  const marked = [];
+  String(text)
+    .split('\n')
+    .forEach((raw, i) => {
+      const n = i + 1;
+      const isMarked = raw.trimEnd().endsWith(MARK);
+      const line = (isMarked ? raw.trimEnd().slice(0, -MARK.length) : raw).trim();
+      if (!line || line.startsWith('#')) return;
+      if (isMarked) marked.push(n);
+      if (line.startsWith('{')) {
+        const obj = JSON.parse(line);
+        if ('lemma' in obj) {
+          cards.push({ zh: '（測試）', level: 'A1', lesson: 0, ...obj });
+          where.set(`v${cards.length - 1}`, n);
+        } else {
+          items.push({ zh: '（測試）', ...obj });
+          where.set(`e${items.length - 1}`, n);
+        }
+      } else {
+        homework.push({ text: '用法文寫寫看。', answers: [line] });
+        where.set(`h${homework.length - 1}`, n);
+      }
+    });
+  const lesson = {
+    meta: { id: 0, unit: '範例', title: 'Essai', headline: '檢查用的句子', summary: '一行一句。', minutes: 10, goals: ['測試'], grammar: [], words: [], sample: true },
+    sections: [{ id: 's', title: '例句', blocks: items.length ? [{ type: 'examples', items }] : [{ type: 'p', text: '只有作業。' }] }],
+    homework,
+  };
+  const base = JSON.parse(files.get(SAMPLE_VOCAB) ?? '{"items":[]}').items ?? [];
+  const next = new Map(files);
+  next.set(SAMPLE_LESSON, JSON.stringify(lesson));
+  next.set(SAMPLE_VOCAB, JSON.stringify({ items: [...base, ...cards] }));
+  const findings = checkContent(next, { only: new Set([SAMPLE_LESSON, SAMPLE_VOCAB]), lock });
+  const lineOf = (f) => {
+    let m;
+    if (f.file === SAMPLE_LESSON && (m = /^sections\[0\]\.blocks\[0\]\.items\[(\d+)\]/.exec(f.path)) && items.length) return where.get(`e${m[1]}`) ?? 0;
+    if (f.file === SAMPLE_LESSON && (m = /^homework\[(\d+)\]/.exec(f.path))) return where.get(`h${m[1]}`) ?? 0;
+    if (f.file === SAMPLE_VOCAB && (m = /^items\[(\d+)\]/.exec(f.path))) return where.get(`v${Number(m[1]) - base.length}`) ?? 0;
+    return 0;
+  };
+  return { findings, marked, lineOf };
 }
 
 function summary(files) {

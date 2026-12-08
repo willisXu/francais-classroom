@@ -5,6 +5,7 @@ import { useStore } from '../state/store';
 import { lessonsDone, nextLesson } from '../lib/progress';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../lib/title';
+import { Fr } from '../components/Fr';
 
 export default function Lessons() {
   usePageTitle('課程');
@@ -29,9 +30,7 @@ export default function Lessons() {
                 <Link className={`card lesson-item ${progress.done[l.id] ? 'is-done' : ''}`} to={`/lessons/${l.id}`}>
                   <span className="lesson-num">{l.id}</span>
                   <span>
-                    <span className="lesson-title" lang="fr">
-                      {l.title}
-                    </span>
+                    <Fr className="lesson-title" text={l.title} />
                     <span className="lesson-sub">
                       {l.headline}
                       {l.sample ? '（範例）' : ''}

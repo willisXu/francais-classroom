@@ -3,6 +3,7 @@
  * 課文的練習不存作答：當場確認懂了沒有，要長期記住的單字交給單字卡。
  * 每一題第一次作答記一次學習紀錄（連續天數、學習日曆）。
  * （照日文教室的練習題搬過來，只留這裡用得到的題型；法文是一般文字，排列題用空格接起來，撇號結尾的詞塊直接接下一個字）
+ * 畫面上的法文都經過 Fr（? ! : ; 前換成不換行空格）；判分（grade、orderCorrect）、念的（speak）用的是內容的原文。
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { DrillItem } from '../data/types';
@@ -11,6 +12,7 @@ import { elides, joinTiles } from '../lib/text.mjs';
 import { logActivity } from '../state';
 import { Rich } from './Rich';
 import { Icon } from './Icon';
+import { Fr } from './Fr';
 
 const sameSeq = <T,>(a: T[], b: T[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -201,15 +203,6 @@ function DrillQuestion({ item, n, onAnswer }: { item: DrillItem; n: number; onAn
     case 'talk':
       return <TalkQ item={item} n={n} onAnswer={onAnswer} />;
   }
-}
-
-/** 法文（給語音、讀螢幕軟體與字型用 lang） */
-function Fr({ text, className }: { text: string; className?: string }) {
-  return (
-    <span lang="fr" className={className}>
-      {text}
-    </span>
-  );
 }
 
 /** focusRef：答完要把焦點移過來時才給（排列題按「檢查」以後，原本的按鈕都不見了） */

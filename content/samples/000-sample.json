@@ -12,7 +12,8 @@
     ],
     "grammar": [
       "不定冠詞 un、une、des",
-      "名詞的陰陽性"
+      "名詞的陰陽性",
+      "母音前的省略：l'eau、de l'eau"
     ],
     "words": [
       "sample-0001",
@@ -37,7 +38,15 @@
       "sample-0020",
       "sample-0021",
       "sample-0022",
-      "sample-0023"
+      "sample-0023",
+      "sample-0024",
+      "sample-0025",
+      "sample-0026",
+      "sample-0027",
+      "sample-0028",
+      "sample-0029",
+      "sample-0030",
+      "sample-0031"
     ],
     "sample": true
   },
@@ -58,7 +67,8 @@
                 "bonjour",
                 "madame",
                 "monsieur"
-              ]
+              ],
+              "marks": "Bonjour, madame. Bonjour, monsieu{r}."
             },
             {
               "who": "Léa",
@@ -84,7 +94,8 @@
                 "thé",
                 "et",
                 "croissant"
-              ]
+              ],
+              "marks": "Pour moi, un thé et un croissan{t}."
             },
             {
               "who": "Serveur",
@@ -158,7 +169,8 @@
           "label": "注意",
           "items": [
             "名詞的陰陽性要跟著單字一起記：[[café]] 是陽性、[[table]] 是陰性，看字尾不一定猜得到。",
-            "{{un table}} 是常見的錯：table 是陰性，要說 [[une table]]。"
+            "{{un table}} 是常見的錯：table 是陰性，要說 [[une table]]。",
+            "母音或 h muet 開頭的字前面，le、la 省略成 [[l']]：[[l'eau]]、[[l'ami]]；h aspiré 的字不省略：[[le héros]]。單字卡會自動加上冠詞。"
           ]
         },
         {
@@ -206,6 +218,106 @@
                 "le",
                 "thé"
               ]
+            },
+            {
+              "fr": "M. Martin prend un café.",
+              "zh": "Martin 先生點一杯咖啡。",
+              "say": "Monsieur Martin prend un café.",
+              "lemmas": [
+                "prendre",
+                "un",
+                "café"
+              ],
+              "note": "縮寫和符號（[[M.|monsieur]]、[[Mme|madame]]、€、14 h 30）語音引擎念不好：加 say 寫成念的樣子。"
+            },
+            {
+              "fr": "Il est 8 h.",
+              "zh": "現在八點。",
+              "say": "Il est huit heures.",
+              "lemmas": [
+                "il",
+                "être",
+                "heure"
+              ]
+            },
+            {
+              "fr": "Les amis de Léa prennent un café.",
+              "zh": "Léa 的朋友們點了咖啡。",
+              "marks": "Les‿amis de Léa prenn{ent} un café.",
+              "lemmas": [
+                "le",
+                "ami",
+                "de",
+                "prendre",
+                "un",
+                "café"
+              ],
+              "note": "marks 是念法標記：‿ 是連音（les‿amis 念 [lezami]），{ } 裡的字母不發音（prennent 的 ent）。"
+            },
+            {
+              "fr": "Je voudrais de l'eau, s'il vous plaît.",
+              "zh": "麻煩給我一點水。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "de",
+                "le",
+                "eau",
+                "s'il vous plaît"
+              ],
+              "note": "[[eau]] 是母音開頭：[[l'eau]]、[[de l'eau]]。"
+            },
+            {
+              "fr": "Je voudrais un livre.",
+              "zh": "我想要一本書。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "un",
+                "sample-0028"
+              ],
+              "note": "[[livre]] 有兩張卡（書、磅）：lemmas 寫卡片 id（sample-0028 是書）。"
+            },
+            {
+              "fr": "Une livre de sucre, s'il vous plaît.",
+              "zh": "麻煩給我一磅糖。",
+              "lemmas": [
+                "un",
+                "sample-0029",
+                "de",
+                "sucre",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "fr": "Voilà le héros !",
+              "zh": "英雄來了！",
+              "lemmas": [
+                "voilà",
+                "le",
+                "héros"
+              ],
+              "note": "[[héros]] 是 h aspiré：[[le héros]] 不省略。"
+            },
+            {
+              "fr": "Léa est une étudiante.",
+              "zh": "Léa 是大學生。",
+              "lemmas": [
+                "être",
+                "un",
+                "étudiant"
+              ]
+            },
+            {
+              "fr": "La plage est très petite.",
+              "zh": "海灘很小。",
+              "lemmas": [
+                "le",
+                "plage",
+                "être",
+                "très",
+                "petit"
+              ]
             }
           ]
         }
@@ -217,7 +329,7 @@
       "blocks": [
         {
           "type": "vocab",
-          "note": "名詞的陰陽性寫在單字卡上（gender：m、f、mf）；冠詞不用寫，法文的冠詞推導（le、la、l'、un、une）由程式卡 F-02 加。",
+          "note": "名詞的陰陽性寫在單字卡上（gender：m、f；人的陰性形寫 fem）；冠詞不用寫，單字卡會自動加上（le café、l'eau、la plage、le héros）。",
           "items": [
             {
               "id": "sample-0001",
@@ -244,6 +356,38 @@
               "id": "sample-0023",
               "fr": "s'il vous plaît",
               "zh": "請；麻煩您"
+            },
+            {
+              "id": "sample-0024",
+              "fr": "l'eau",
+              "zh": "水（陰性）"
+            },
+            {
+              "id": "sample-0025",
+              "fr": "la plage",
+              "zh": "海灘"
+            },
+            {
+              "id": "sample-0026",
+              "fr": "le héros",
+              "zh": "英雄；主角",
+              "note": "h aspiré：不省略"
+            },
+            {
+              "id": "sample-0027",
+              "fr": "un étudiant",
+              "zh": "大學生",
+              "note": "女生：[[une étudiante]]"
+            },
+            {
+              "id": "sample-0028",
+              "fr": "le livre",
+              "zh": "書"
+            },
+            {
+              "id": "sample-0029",
+              "fr": "la livre",
+              "zh": "磅（半公斤）"
             }
           ]
         }

@@ -1,0 +1,22 @@
+# 省略：le、la、je、me、te、se、de、ne、que、si、ce 遇到母音或 h muet 開頭的字要省略（le ami → l'ami、ce est → c'est、si il → s'il）
+# 一行一句（tools/check-fr.mjs 的 checkLines）：沒有大括號的行當作業的參考答案；行尾標「// ← 要報錯」的行要報 elision，其他行不能報任何規則
+Le ami de Léa arrive.  // ← 要報錯
+Je ai un café.  // ← 要報錯
+Un verre de eau, s'il vous plaît.  // ← 要報錯
+Je pense que il arrive.  // ← 要報錯
+Je viens si il fait beau.  // ← 要報錯
+Voilà la école.  // ← 要報錯
+Ce est très bon.  // ← 要報錯
+Je ne aime pas le thé.  // ← 要報錯
+Je me appelle Léa.  // ← 要報錯
+Je m' appelle Léa.  // ← 要報錯
+Voilà l'haricot.  // ← 要報錯
+L'ami de Léa arrive.
+Je viens si elle vient.
+Voilà le héros.
+Le onze, c'est demain.
+Le yaourt est bon.
+La honte !
+Les haricots sont bons.
+L'héroïne arrive.
+Puis-je entrer ?

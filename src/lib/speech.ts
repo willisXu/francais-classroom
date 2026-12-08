@@ -172,9 +172,15 @@ export function pickVoice(
   return [...pool].sort((a, b) => regionRank(a.lang) - regionRank(b.lang) || voiceRank(a) - voiceRank(b))[0];
 }
 
-/** 實際念的字：念之前把排版用的符號換成語音引擎念得自然的寫法（例如破折號念成停頓） */
+/**
+ * 實際念的字：念之前把排版用的符號換成語音引擎念得自然的寫法（例如破折號念成停頓）。
+ * 不換行空格（畫面上 ? ! : ; 前面的 U+202F、U+00A0）當一般空格：念的結果和原文一樣。
+ */
 export function speechFor(text: string): string {
-  return text.replace(/\s*[—–]\s*/g, ', ').trim();
+  return text
+    .replace(/[\u00A0\u202F]/g, ' ')
+    .replace(/\s*[—–]\s*/g, ', ')
+    .trim();
 }
 
 /** 線上語音多久沒開始念，就當成念不出來 */

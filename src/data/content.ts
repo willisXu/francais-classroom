@@ -1,5 +1,7 @@
 /**
  * 讀 content/ 的 JSON（課文、單字）。內容檔是純資料，不能放程式。
+ * 欄位照 src/data/types.ts 原樣帶出：句子的 say（語音的念法）、marks（念法標記），單字卡的 gender、不規則的 plural、
+ * fem（人的陰性形）、h_aspire。冠詞與規則的複數不存在內容裡，畫面要用時由 src/lib/french.mjs 推導（nounWithArticle、pluralOf）。
  * 每一課的摘要由 scripts/fra-content.mjs 在建置時抽出來（virtual:fra-lesson-meta），課程列表、首頁只載入摘要；
  * 打開某一課才下載那一課的整個檔案。
  */

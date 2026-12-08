@@ -8,6 +8,7 @@ import { mistakeCount } from '../lib/mistakes';
 import { Icon } from '../components/Icon';
 import { Bravo } from '../components/Bravo';
 import { ClockNote } from '../components/ClockNote';
+import { Fr } from '../components/Fr';
 import { usePageTitle } from '../lib/title';
 import { useNow } from '../lib/useNow';
 import { nowMs } from '../lib/date';
@@ -82,7 +83,7 @@ export default function Home() {
           {next ? (
             <li>
               <Link to={`/lessons/${next.id}`}>
-                第 {next.id} 課 <span lang="fr">{next.title}</span>：{next.headline}
+                第 {next.id} 課 <Fr text={next.title} />：{next.headline}
               </Link>
             </li>
           ) : null}

@@ -34,6 +34,14 @@ describe('課文', () => {
     }
   });
 
+  it('載入器照原樣帶出 F-02 的欄位：課文句子的 marks；單字卡不規則的 plural（規則的由 pluralOf 推導）', async () => {
+    const lesson = await loadLesson(1);
+    const items = lesson!.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === 'examples' ? b.items : []));
+    expect(items.some((e) => e.marks === "Bonjour, monsieu{r}. Je m'appelle Willis.")).toBe(true);
+    expect(vocabById('a1-0007')).toMatchObject({ lemma: 'madame', gender: 'f', plural: 'mesdames' });
+    for (const d of DECKS) for (const it of d.items) if (it.pos === 'noun') expect(['m', 'f'], it.id).toContain(it.gender);
+  });
+
   it('沒有這一課時回傳 undefined', async () => {
     expect(await loadLesson(999)).toBeUndefined();
   });

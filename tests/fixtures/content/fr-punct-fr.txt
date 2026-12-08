@@ -1,0 +1,9 @@
+# 法文標點的空格：? ! : ; 前面空一格（畫面會換成不換行空格）；« » 內側空一格；時間 14 h 30、網址不報
+Ça va?  // ← 要報錯
+Bonjour!  // ← 要報錯
+Attention: le train part.  // ← 要報錯
+Il dit «Bonjour».  // ← 要報錯
+Ça va ?
+Le train part à 14 h 30.
+Le site est https://example.com/fr.
+Il dit « Bonjour ».

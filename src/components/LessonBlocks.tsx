@@ -6,8 +6,12 @@ import { Rich } from './Rich';
 import { SpeakButton, SpeakIcon } from './Speak';
 import { Stamp } from './Controls';
 import { DrillBlock } from './Drill';
+import { Fr } from './Fr';
 
-/** 課文的一個區塊（格式見 docs/content-format.md）。動詞變化表、發音對比等區塊由之後的卡加上 */
+/**
+ * 課文的一個區塊（格式見 docs/content-format.md）。動詞變化表、發音對比等區塊由之後的卡加上。
+ * 法文用 Fr 顯示（? ! : ; 前換成不換行空格）；念的是原文（有 say 念 say）。
+ */
 export function LessonBlockView({ block, lessonId, index }: { block: LessonBlock; lessonId: number; index: string }) {
   const settings = useStore(settingsStore);
   switch (block.type) {
@@ -46,9 +50,7 @@ export function LessonBlockView({ block, lessonId, index }: { block: LessonBlock
             {block.lines.map((l, i) => (
               <li key={i}>
                 <span className="who">{l.who}</span>
-                <span className="line-fr" lang="fr" id={`${index}-l${i}`}>
-                  {l.fr}
-                </span>
+                <Fr className="line-fr" id={`${index}-l${i}`} text={l.fr} />
                 <SpeakIcon text={l.say ?? l.fr} describedBy={`${index}-l${i}`} />
                 {settings.showTranslation ? <span className="line-zh">{l.zh}</span> : null}
               </li>
@@ -63,9 +65,7 @@ export function LessonBlockView({ block, lessonId, index }: { block: LessonBlock
           <ul>
             {block.items.map((ex, i) => (
               <li key={i}>
-                <span lang="fr" id={`${index}-e${i}`}>
-                  {ex.fr}
-                </span>
+                <Fr id={`${index}-e${i}`} text={ex.fr} />
                 <SpeakIcon text={ex.say ?? ex.fr} describedBy={`${index}-e${i}`} />
                 {settings.showTranslation ? <span className="ex-zh">{ex.zh}</span> : null}
                 {ex.note ? (
@@ -85,9 +85,7 @@ export function LessonBlockView({ block, lessonId, index }: { block: LessonBlock
           <ul className="word-list">
             {block.items.map((w, i) => (
               <li key={i}>
-                <span lang="fr" className="w-fr" id={`${index}-w${i}`}>
-                  {w.fr}
-                </span>
+                <Fr className="w-fr" id={`${index}-w${i}`} text={w.fr} />
                 <SpeakIcon text={w.fr} describedBy={`${index}-w${i}`} />
                 <span className="w-zh">{w.zh}</span>
                 {w.note ? (

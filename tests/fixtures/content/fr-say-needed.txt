@@ -1,0 +1,9 @@
+# 縮寫與符號要有 say：M.、Mme、Mlle、1er、2e、€、%、14 h 30 這類語音引擎念不好，會念的句子要加 say 寫成念的樣子；say 本身也不能有縮寫
+{"fr": "M. Martin prend un café.", "lemmas": ["prendre", "un", "café"]}  // ← 要報錯
+{"fr": "Mme Martin prend un thé.", "lemmas": ["prendre", "un", "thé"]}  // ← 要報錯
+{"fr": "Il est 8 h.", "lemmas": ["il", "être", "heure"]}  // ← 要報錯
+{"fr": "Le café est à 2 €.", "lemmas": ["le", "café", "être", "à"]}  // ← 要報錯
+{"fr": "M. Martin prend un café.", "say": "M. Martin prend un café.", "lemmas": ["prendre", "un", "café"]}  // ← 要報錯
+{"fr": "M. Martin prend un café.", "say": "Monsieur Martin prend un café.", "lemmas": ["prendre", "un", "café"]}
+{"fr": "Il est 8 h.", "say": "Il est huit heures.", "lemmas": ["il", "être", "heure"]}
+Le train part à 14 h 30.

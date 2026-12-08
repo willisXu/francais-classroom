@@ -84,14 +84,14 @@ export function moreReviewsExtra(perDay: number, revToday: number, extra: number
   return Math.max(extra, revToday - perDay) + MORE_REVIEWS;
 }
 
-/** 卡片正面要念的字：原形（法文名詞的冠詞等 F-02 的推導再加） */
+/** 卡片正面要念的字：原形（有 say 念 say）。名詞的冠詞畫在卡片背面與單字牌組（src/lib/french.mjs 的 nounWithArticle） */
 export function speechText(it: VocabItem): string {
   return it.say ?? it.lemma;
 }
 
-/** 名詞的陰陽性：字典的縮寫（畫面上）與中文（讀螢幕軟體、卡片背面） */
-export const GENDER_MARK: Record<NonNullable<VocabItem['gender']>, string> = { m: 'm.', f: 'f.', mf: 'm./f.' };
-export const GENDER_LABEL: Record<NonNullable<VocabItem['gender']>, string> = { m: '陽性', f: '陰性', mf: '陰陽同形' };
+/** 名詞的陰陽性：字典的縮寫（畫面上）與中文（讀螢幕軟體、卡片背面）；陰陽同形的人（élève）看 fem */
+export const GENDER_MARK: Record<NonNullable<VocabItem['gender']>, string> = { m: 'm.', f: 'f.' };
+export const GENDER_LABEL: Record<NonNullable<VocabItem['gender']>, string> = { m: '陽性', f: '陰性' };
 
 /** 詞性的中文 */
 export const POS_LABEL: Record<VocabItem['pos'], string> = {

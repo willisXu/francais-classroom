@@ -4,12 +4,14 @@
 // （fixture 放 tests/fixtures/lint/，副檔名 .txt 才不會被型別檢查）。
 // fixture 裡每個要報錯的行尾寫「// ← 要報錯」：這條規則要剛好在這些行報錯（少報＝漏抓、多報＝誤抓），也不能觸發別的規則。
 // 內容檢查（tools/check-fr.mjs）同樣證明：每份 JSON fixture 只錯一個地方，那條規則要報錯、別的規則不能報。
-// （F-01 的內容規則只有語言中立的幾條；法文的拼寫、冠詞規則由 F-02 加，加的時候每條都要在這裡加一份 fixture。）
+// 法文規則（F-02）的 fixture 是一行一句（tests/fixtures/content/fr-*.txt，格式見 check-fr.mjs 的 checkLines）：
+// 行尾標「// ← 要報錯」的行要剛好報這條規則（少報＝漏抓、多報＝誤抓），沒標的正確句子不能報任何規則。
 // 用法：node tools/prove-checks.mjs      結束碼：0 全部證明了、1 有規則漏抓或誤抓、現在的程式或內容沒過
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkLines } from './check-fr.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LINT = join(ROOT, 'tools/lint-rules.mjs');
@@ -81,6 +83,24 @@ const CONTENT_PROOFS = [
   { id: 'apostrophe-typographic', fixture: 'apostrophe-fullwidth.json', as: SAMPLE, mistake: '換個寫法：全形撇號（J＇aime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },
   { id: 'apostrophe-typographic', fixture: 'apostrophe-modifier.json', as: SAMPLE, mistake: '換個寫法：ʼ（U+02BC，Jʼaime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },
 ];
+/**
+ * 法文規則的證明（F-02）：每條規則一份一行一句的 fixture（tests/fixtures/content/fr-<規則>.txt），
+ * 做錯的句子行尾標「// ← 要報錯」，同一份裡放幾句不能報錯的正確句子（le héros、Ce n'est pas du pain…）。
+ */
+const FR_PROOFS = [
+  { id: 'elision', mistake: '該省略沒省略、撇號後面空格、h aspiré 前面省略（le ami、je ai、ce est、si il、Je m\' appelle、l\'haricot）' },
+  { id: 'contraction', mistake: 'à le、à les、de le、de les 接名詞沒有縮合（à le cinéma；de le voir 的 le 是代名詞不報）' },
+  { id: 'vowel-form', mistake: '母音前沒換形（ma amie、ce homme、un beau ami），或子音前用了 cet、bel' },
+  { id: 'article-gender', mistake: '冠詞和單字卡的陰陽性不合（une café、le table），同形不同性的 livre 用錯卡或沒寫卡片 id' },
+  { id: 'negation-de', mistake: '否定以後還用 un、du、de la（Je n\'ai pas un chat）；être、venir du、pas du tout、對比句不報' },
+  { id: 'accent', mistake: '漏了重音、ç、œ 與傳統拼法的 î、û（ca va、tres、soeur、mangons、Ou est、plait、connaitre）' },
+  { id: 'inversion', mistake: '倒裝少了 -t-（parle-il、a-elle、va-on），或寫成 -t\'' },
+  { id: 'number', mistake: 'quatre-vingt、deux cent 在最後沒加 s、mille 加了 s（page quatre-vingt、deux cent mille 不報）' },
+  { id: 'capital', mistake: '句中的星期、月份、parler 後面的語言名大寫（Lundi、Janvier、il parle Français）' },
+  { id: 'punct-fr', mistake: '? ! : ; 前面沒空格、« » 內側沒空格（Ça va?、«Bonjour»）' },
+  { id: 'marks', mistake: '念法標記拿掉標記後和 fr 不同、et‿、h aspiré 前與子音前的連音（les‿haricots、les‿croissants）' },
+  { id: 'say-needed', mistake: '會念的句子有 M.、Mme、8 h、€ 卻沒有 say，或 say 裡還是縮寫' },
+];
 const CHECK_IT = join(ROOT, 'tools/check-fr.mjs');
 const runCheckIt = (args) => spawnSync(process.execPath, [CHECK_IT, ...args], { cwd: ROOT, encoding: 'utf8' });
 
@@ -134,6 +154,30 @@ for (const p of CONTENT_PROOFS) {
   console.log(`${proved ? '✓' : '✗'} 內容 ${p.id}：${proved ? `在 fixture 上報錯了（${mine.length} 處）` : mine.length ? '還有別的規則也報錯' : '沒有報錯（這條規則證明不了什麼）'}　← ${p.mistake}`);
   for (const x of others) console.log(`    別的規則也報錯：[${x.rule}] ${x.path ?? ''} ${x.message ?? ''}`);
 }
+console.log('');
+const frRules = new Set();
+for (const p of FR_PROOFS) {
+  const fixture = `tests/fixtures/content/fr-${p.id}.txt`;
+  let r;
+  try {
+    r = checkLines(readFileSync(join(ROOT, fixture), 'utf8'));
+  } catch (e) {
+    r = { findings: [{ rule: '(讀不懂 fixture)', path: '', message: String(e) }], marked: [], lineOf: () => 0 };
+  }
+  const lines = r.findings.filter((x) => x.rule === p.id).map((x) => r.lineOf(x));
+  const missed = r.marked.filter((l) => !lines.includes(l));
+  const extra = [...new Set(lines.filter((l) => !r.marked.includes(l)))];
+  const others = r.findings.filter((x) => x.rule !== p.id);
+  const proved = r.marked.length > 0 && !missed.length && !extra.length && !others.length;
+  ok &&= proved;
+  if (proved) frRules.add(p.id);
+  console.log(`${proved ? '✓' : '✗'} 法文 ${p.id}：${proved ? `每個標記處都報錯了（${r.marked.length} 處），正確句沒有誤報` : '沒有剛好在標記的地方報錯'}　← ${p.mistake}`);
+  if (!r.marked.length) console.log(`    ${fixture} 沒有標「${MARK}」的行`);
+  if (missed.length) console.log(`    漏抓：第 ${missed.join('、')} 行（這條規則證明不了什麼）`);
+  if (extra.length) console.log(`    誤抓：第 ${extra.map((l) => l || '（對不到行）').join('、')} 行（沒有標記的句子也報錯）`);
+  for (const x of others) console.log(`    別的規則也報錯：[${x.rule}] 第 ${r.lineOf(x) || '?'} 行 ${x.path ?? ''} ${x.message ?? ''}`);
+}
+
 const content = runCheckIt([]);
 const contentClean = content.status === 0;
 ok &&= contentClean;
@@ -141,7 +185,7 @@ console.log(`${contentClean ? '✓' : '✗'} 現在的內容：${contentClean ? 
 if (!contentClean) console.log(content.stdout.replace(/^/gm, '    '));
 console.log(
   ok
-    ? `\n證明完成：程式規則 ${RULES.size} 條（${PROOFS.length} 份 fixture）、內容檢查 ${contentRules.size} 條（${CONTENT_PROOFS.length} 份 fixture）都在做錯的例子上報錯，現在的程式與內容都通過。`
+    ? `\n證明完成：程式規則 ${RULES.size} 條（${PROOFS.length} 份 fixture）、內容檢查 ${contentRules.size} 條（${CONTENT_PROOFS.length} 份 fixture）、法文規則 ${frRules.size} 條（${FR_PROOFS.length} 份一行一句的 fixture）都在做錯的例子上報錯，現在的程式與內容都通過。`
     : '\n證明失敗：看上面打 ✗ 的項目。',
 );
 process.exitCode = ok ? 0 : 1;

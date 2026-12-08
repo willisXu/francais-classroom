@@ -1,0 +1,14 @@
+# 否定後的 de：avoir、manger、boire、prendre、vouloir、acheter 這類動詞否定以後，un、une、des、du、de la、de l' 變成 de／d'
+# être 後面、du 是 de＋le（venir de）、pas du tout、對比句（…, mais un chien）照寫
+Je n'ai pas un chat.  // ← 要報錯
+Je ne mange pas du pain.  // ← 要報錯
+Il ne boit pas de la bière.  // ← 要報錯
+Je ne bois pas de l'eau.  // ← 要報錯
+Je n'ai pas mangé du pain.  // ← 要報錯
+Je ne veux pas des frites.  // ← 要報錯
+Ce n'est pas un livre.
+Ce n'est pas du pain.
+Je ne viens pas du Japon.
+Pas du tout.
+Je n'ai pas un chat, mais un chien.
+Je n'ai pas de chat.

@@ -7,6 +7,7 @@ import { useStore } from '../state/store';
 import { LessonBlockView } from '../components/LessonBlocks';
 import { Rich } from '../components/Rich';
 import { Icon } from '../components/Icon';
+import { Fr } from '../components/Fr';
 import { usePageTitle } from '../lib/title';
 import { useFocusRequest } from '../lib/focus';
 
@@ -60,7 +61,7 @@ function LessonBody({ meta }: { meta: LessonMeta }) {
           {meta.unit} · 第 {meta.id} 課{meta.sample ? '（範例）' : ''}
         </p>
         <h1>
-          <span lang="fr">{meta.title}</span> {meta.headline}
+          <Fr text={meta.title} /> {meta.headline}
         </h1>
         <p className="lede">{meta.summary}</p>
         <p className="small">約 {meta.minutes} 分鐘</p>
@@ -162,8 +163,8 @@ function HomeworkRow({ item, hwKey, checked }: { item: HomeworkItem; hwKey: stri
           {extra.answers?.length ? (
             <ul>
               {extra.answers.map((a, i) => (
-                <li key={i} lang="fr">
-                  {a}
+                <li key={i}>
+                  <Fr text={a} />
                 </li>
               ))}
             </ul>

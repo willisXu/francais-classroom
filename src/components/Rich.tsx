@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Inline } from '../data/types';
 import { SayInline } from './Speak';
+import { Fr } from './Fr';
 
 /**
  * 課程內文的迷你標記：**粗體**、[[法文]]（[[顯示|念法]] 可以另外指定念法）、{{錯誤寫法}}（說明常見的錯，畫刪除線、
@@ -29,9 +30,7 @@ function renderTokens(text: string, keyBase: string, inert: boolean): ReactNode[
       const [shown, say] = tok.slice(2, -2).split('|');
       out.push(
         inert ? (
-          <span key={key} lang="fr" className="fr">
-            {shown}
-          </span>
+          <Fr key={key} className="fr" text={shown} />
         ) : (
           <SayInline key={key} text={shown} say={say} />
         ),

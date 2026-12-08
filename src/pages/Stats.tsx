@@ -11,6 +11,7 @@ import { usePageTitle } from '../lib/title';
 import { here } from '../lib/pwa';
 import { useNow } from '../lib/useNow';
 import { Columns, DataTable, Heatmap, LineChart, fmt, md, ymd, ymdw } from '../components/Charts';
+import { Fr } from '../components/Fr';
 
 const CAL_WEEKS = 16;
 const C = {
@@ -179,7 +180,7 @@ export default function Stats() {
               <li key={lesson!.id}>
                 <span className="lesson-log-date">{ymdw(at, thisYear)}</span>
                 <Link to={`/lessons/${lesson!.id}`}>
-                  第 {lesson!.id} 課 <span lang="fr">{lesson!.title}</span>
+                  第 {lesson!.id} 課 <Fr text={lesson!.title} />
                 </Link>
               </li>
             ))}
@@ -191,7 +192,7 @@ export default function Stats() {
           <p>
             下一課：
             <Link to={`/lessons/${next.id}`}>
-              第 {next.id} 課 <span lang="fr">{next.title}</span>
+              第 {next.id} 課 <Fr text={next.title} />
             </Link>
           </p>
         ) : (

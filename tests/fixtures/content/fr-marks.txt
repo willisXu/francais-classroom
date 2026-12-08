@@ -1,0 +1,13 @@
+# 念法標記（marks）：‿ 取代連音的兩個字中間的空格、{ } 包不發音的字母；‿ 換回空格、拿掉 { } 以後要和 fr 一字不差
+# et 後面、h aspiré 前面、子音開頭的字前面不連音（h muet 可以：les‿hôtels）
+{"id": "sample-9301", "lemma": "haricot", "pos": "noun", "gender": "m", "h_aspire": true}
+{"id": "sample-9302", "lemma": "hôtel", "pos": "noun", "gender": "m"}
+{"id": "sample-9303", "lemma": "avoir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "eu"}}
+{"fr": "Les amis prennent un café.", "lemmas": ["le", "ami", "prendre", "un", "café"], "marks": "Les‿amis prenn{ent} un café"}  // ← 要報錯
+{"fr": "Un café et un thé.", "lemmas": ["un", "café", "et", "thé"], "marks": "Un café et‿un thé."}  // ← 要報錯
+{"fr": "Les haricots sont ici.", "lemmas": ["le", "haricot", "être", "ici"], "marks": "Les‿haricots sont ici."}  // ← 要報錯
+{"fr": "Les croissants sont ici.", "lemmas": ["le", "croissant", "être", "ici"], "marks": "Les‿croissants sont ici."}  // ← 要報錯
+{"fr": "Les amis prennent un café.", "lemmas": ["le", "ami", "prendre", "un", "café"], "marks": "Les‿amis prenn{ent} un café."}
+{"fr": "Vous êtes ici.", "lemmas": ["vous", "être", "ici"], "marks": "Vous‿êtes ici."}
+{"fr": "Ils ont un café.", "lemmas": ["il", "avoir", "un", "café"], "marks": "Ils‿ont un café."}
+{"fr": "Les hôtels sont ici.", "lemmas": ["le", "hôtel", "être", "ici"], "marks": "Les‿hôtels sont ici."}

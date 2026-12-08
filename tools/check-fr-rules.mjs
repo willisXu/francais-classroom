@@ -1,9 +1,12 @@
 /**
- * 內容檢查的規則表（tools/check-fr.mjs 用）：語言中立的排版規則、簡體字、大陸用語、功能詞。
- * F-01 只留不管哪個語言都對的規則；法文的拼寫規則（重音、省略、? ! : ; 前面的空格、冠詞…）由 F-02 加進 SPELLING_RULES。
- * 審稿抓到的錯一律加進這裡（每條附一個做錯的例子和不能報錯的例子，tests/check-fr.test.ts 會跑）。
+ * 內容檢查的規則表（tools/check-fr.mjs 用）：語言中立的排版規則（SPELLING_RULES）、法文規則（FRENCH_RULES）、簡體字、大陸用語、功能詞。
+ * 法文規則（F-02）：省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝的 -t-、數字、大小寫、
+ * 標點前的空格與 « »、念法標記、縮寫與符號要有 say。冠詞、省略、連音的判斷和網站共用 src/lib/french.mjs。
+ * 審稿抓到的錯一律加進這裡：每條附做錯的例子（bad）和不能報錯的例子（good），tests/check-fr.test.ts 會跑；
+ * 正確的句子放 tests/check-fr-corpus.test.ts（0 誤報），做錯的 fixture 放 tests/fixtures/content/fr-*.txt（tools/prove-checks.mjs）。
  */
 import { OTHER_APOSTROPHES } from '../src/lib/text.mjs';
+import { VOWEL_FORMS, buildLexicon, contract, elisionBefore, isHAspire, liaisonBefore, negativeDe, wordKey } from '../src/lib/french.mjs';
 
 /**
  * 文字規則：pattern 找到的地方用 fix 換掉就是對的寫法。只套用在法文欄位（fr、選項、[[ ]] 裡的字）。
@@ -48,7 +51,7 @@ export const SPELLING_RULES = [
       if (at === 0 || at + m.length === all.length) return '';
       return /^ {2,}$/.test(m) ? ' ' : '';
     },
-    message: '前後不留空白、不連續兩個空白；逗號、句號前面不空格（? ! : ; 前面的空格由 F-02 的法文規則檢查）',
+    message: '前後不留空白、不連續兩個空白；逗號、句號前面不空格（? ! : ; 前面要空一格，由法文規則 punct-fr 檢查）',
     bad: ['Merci .', 'Bonjour  Léa.', ' Merci', 'Oui , merci.'],
     good: ['Merci.', 'Bonjour ! Et vous ?', 'Oui, merci.', 'Enchanté.'],
   },
@@ -82,4 +85,602 @@ export const FUNCTION_WORDS = new Set([
   'je', "j'", 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles',
   'me', "m'", 'te', "t'", 'se', "s'", 'lui', 'leur', 'y', 'moi', 'toi', 'soi', 'eux',
   'et', 'ou', 'mais', 'que', "qu'", 'ne', "n'", 'pas',
+  // 指示形容詞與所有格（F-02：和冠詞一樣由 src/lib/french.mjs 推導；原形寫陽性單數 ce、mon，其他寫法也收）
+  'ce', "c'", 'cet', 'cette', 'ces', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leurs',
 ]);
+
+/* ================= 法文規則（F-02） ================= */
+
+const LETTER = '\\p{L}';
+/** 字的開頭：前面不是字母、撇號、連字號（Prends-le、Puis-je 的 le、je 不算） */
+const START = `(?<![${LETTER}'’\\-])`;
+/** 下一個字（看開頭決定省略、冠詞）：放在前瞻裡，不吃掉，下一次比對還能從它開始 */
+const NEXT = `(?= +([${LETTER}][${LETTER}'’\\-]*))`;
+const rx = (src, flags = 'giu') => new RegExp(src, flags);
+
+/** 建議的寫法照原本的大小寫：句首的 Le ami → L'ami、Ca va → Ça va、CAFE → CAFÉ */
+export function matchCase(src, out) {
+  if (src.length > 1 && src === src.toUpperCase() && src !== src.toLowerCase()) return out.toUpperCase();
+  return /^\p{Lu}/u.test(src) ? out[0].toUpperCase() + out.slice(1) : out;
+}
+/** 字的第一段（撇號、連字號以前）：est-ce → est、hors-d'œuvre → hors */
+const head = (w) => wordKey(w).split(/['\-]/)[0];
+/** 大寫的 H 開頭（人名、地名：de Hugo、d'Hugo 都有人寫）：省略、母音前的變形不檢查 */
+const capitalH = (w) => /^H/.test(w);
+/** 下一個字要不要省略（加上單字卡標的 h aspiré） */
+const vowelNext = (w, ctx) => !capitalH(w) && elisionBefore(w, { hAspire: ctx.hAspire });
+/** 這個字在字典裡是哪個陰陽性的名詞（兩種都有、或不是名詞時 null） */
+function nounGender(word, ctx) {
+  const g = new Set((ctx.lexicon?.get(wordKey(word)) ?? []).filter((e) => e.pos === 'noun' && e.gender).map((e) => e.gender));
+  return g.size === 1 ? [...g][0] : null;
+}
+
+/* ---------- 省略 ---------- */
+const ELIDED = { le: "l'", la: "l'", je: "j'", me: "m'", te: "t'", se: "s'", de: "d'", ne: "n'", que: "qu'", jusque: "jusqu'", lorsque: "lorsqu'", puisque: "puisqu'", ce: "c'", si: "s'" };
+const UNELIDED = { l: 'le', j: 'je', m: 'me', t: 'te', s: 'se', d: 'de', n: 'ne', qu: 'que', jusqu: 'jusque', lorsqu: 'lorsque', puisqu: 'puisque' };
+/** ce 只在 être（c'est、c'était）與 en（c'en est trop）前面省略；其他母音前是 cet（母音前的變形） */
+const CE_ELIDES = new Set(['est', 'était', 'étaient', 'eût', 'eut', 'en']);
+
+function elision(text, ctx) {
+  const out = [];
+  for (const m of text.matchAll(rx(`${START}(le|la|je|me|te|se|de|ne|que|jusque|lorsque|puisque|ce|si)${NEXT}`))) {
+    const [, w, next] = m;
+    const lw = w.toLowerCase();
+    const h = head(next);
+    let elide;
+    if (lw === 'ce') elide = CE_ELIDES.has(h);
+    else if (lw === 'si') elide = h === 'il' || h === 'ils';
+    // l'un、l'une 是代名詞；le un、la une（數字一、報紙的頭版）照寫
+    else if ((lw === 'le' || lw === 'la') && (h === 'un' || h === 'une')) elide = false;
+    else elide = vowelNext(next, ctx);
+    if (!elide) continue;
+    const end = text.indexOf(next, m.index + w.length) + next.length;
+    out.push({
+      index: m.index,
+      found: text.slice(m.index, end),
+      fix: `${matchCase(w, ELIDED[lw])}${next}`,
+      message: `${lw} 遇到母音或 h muet 開頭的字要省略成 ${ELIDED[lw]}，直接接下一個字（h aspiré 與 onze、oui、yaourt 這類例外不省略）`,
+    });
+  }
+  // 撇號後面空格：Je m' appelle → Je m'appelle
+  for (const m of text.matchAll(rx(`(?<![${LETTER}])(l|j|m|t|s|d|n|c|qu|jusqu|lorsqu|puisqu|quelqu|presqu)' +(?=[${LETTER}])`)))
+    out.push({ index: m.index, found: m[0], fix: `${m[1]}'`, message: "省略的字直接接下一個字，撇號後面不空格（Je m'appelle、l'ami）" });
+  // 省略了，下一個字卻是子音或 h aspiré：l'haricot → le haricot、l'onze → le onze
+  for (const m of text.matchAll(rx(`(?<![${LETTER}])(l|j|m|t|s|d|n|qu|jusqu|lorsqu|puisqu)'(?=([${LETTER}][${LETTER}'’\\-]*))`))) {
+    const next = m[2];
+    if (capitalH(next) || elisionBefore(next, { hAspire: ctx.hAspire })) continue;
+    const full = UNELIDED[m[1].toLowerCase()];
+    const word = full === 'le' && nounGender(next, ctx) === 'f' ? 'la' : full;
+    out.push({ index: m.index, found: `${m[0]}${next}`, fix: `${matchCase(m[1], word)} ${next}`, message: `${next} 是子音或 h aspiré 開頭（le héros、la honte、le onze）：前面不省略` });
+  }
+  return out;
+}
+
+/* ---------- 縮合 ---------- */
+/** de le lui dire、à les y emmener：le、les 是代名詞 */
+const PRONOUNS_AFTER = new Set(['lui', 'leur', 'y', 'en']);
+function contraction(text, ctx) {
+  const out = [];
+  for (const m of text.matchAll(rx(`${START}(à|de)( +)(le|les)${NEXT}`))) {
+    const [, prep, sp, art, next] = m;
+    const k = wordKey(next);
+    if (PRONOUNS_AFTER.has(k)) continue;
+    const entries = ctx.lexicon?.get(k) ?? [];
+    // Je suis content de le voir：le、les 是受詞代名詞，後面是動詞原形（單字卡是動詞，或看起來是 -er、-ir、-re、-oir 的原形）
+    if (entries.some((e) => e.pos === 'verb')) continue;
+    const noun = entries.some((e) => e.pos === 'noun') || /^\p{Lu}/u.test(next);
+    if (!noun && /(?:er|ir|re|oir)$/.test(k)) continue;
+    out.push({
+      index: m.index,
+      found: `${prep}${sp}${art}`,
+      fix: matchCase(prep, contract(prep, art)),
+      message: 'à＋le → au、à＋les → aux、de＋le → du、de＋les → des（le、les 是代名詞、後面接動詞原形時不縮合：de le voir）',
+    });
+  }
+  return out;
+}
+
+/* ---------- 母音前的變形 ---------- */
+/** ce à quoi、ce en quoi、ce avec quoi：ce 是代名詞 */
+const CE_PRONOUN_NEXT = new Set(['à', 'au', 'aux', 'avec', 'en', 'entre', 'envers', 'auprès', 'où', 'après', 'avant', 'autour']);
+/** un beau et grand jardin、un fou à lier：後面不是名詞 */
+const NOT_NOUN_NEXT = new Set(['et', 'ou', 'à', 'au', 'aux', 'en', 'avec', 'a', 'est', 'était']);
+const VOWEL_BACK = Object.fromEntries(Object.entries(VOWEL_FORMS).map(([k, v]) => [v, k]));
+function vowelForm(text, ctx) {
+  const out = [];
+  // ma amie → mon amie（h aspiré 照樣 ma：ma honte）
+  for (const m of text.matchAll(rx(`${START}(ma|ta|sa)${NEXT}`))) {
+    const [, w, next] = m;
+    if (!vowelNext(next, ctx)) continue;
+    const right = { ma: 'mon', ta: 'ton', sa: 'son' }[w.toLowerCase()];
+    out.push({ index: m.index, found: `${w} ${next}`, fix: `${matchCase(w, right)} ${next}`, message: `陰性名詞是母音或 h muet 開頭時，${w.toLowerCase()} 要改成 ${right}（mon amie、son école；h aspiré 照樣用 ma：ma honte）` });
+  }
+  // ce homme → cet homme（陰性的 ce amie 由「冠詞與陰陽性」報 cette）
+  for (const m of text.matchAll(rx(`${START}(ce)${NEXT}`))) {
+    const [, w, next] = m;
+    const h = head(next);
+    if (CE_ELIDES.has(h) || CE_PRONOUN_NEXT.has(h) || !vowelNext(next, ctx) || nounGender(next, ctx) === 'f') continue;
+    out.push({ index: m.index, found: `${w} ${next}`, fix: `${matchCase(w, 'cet')} ${next}`, message: '陽性名詞（或形容詞）是母音或 h muet 開頭時，ce 要改成 cet（cet homme、cet ami；h aspiré 照樣用 ce：ce héros）' });
+  }
+  // un beau ami → un bel ami、le nouveau an → le nouvel an、un vieux homme → un vieil homme
+  for (const m of text.matchAll(rx(`${START}(?:un|le|ce|cet|mon|ton|son|notre|votre|leur|quel|chaque|aucun|du|au|tout) +(beau|nouveau|vieux|fou|mou)${NEXT}`))) {
+    const [all, adj, next] = m;
+    if (NOT_NOUN_NEXT.has(head(next)) || !vowelNext(next, ctx)) continue;
+    const right = VOWEL_FORMS[adj.toLowerCase()];
+    out.push({ index: m.index + all.length - adj.length, found: `${adj} ${next}`, fix: `${matchCase(adj, right)} ${next}`, message: `${adj.toLowerCase()} 放在母音或 h muet 開頭的陽性名詞前面要改成 ${right}（un bel ami、le nouvel an、un vieil homme）` });
+  }
+  // 反過來：cet garçon → ce garçon、un bel garçon → un beau garçon、cet héros → ce héros
+  for (const m of text.matchAll(rx(`${START}(cet|bel|nouvel|vieil|fol|mol)${NEXT}`))) {
+    const [, w, next] = m;
+    const lw = w.toLowerCase();
+    if (capitalH(next) || elisionBefore(next, { hAspire: ctx.hAspire })) continue;
+    const right = lw === 'cet' ? 'ce' : VOWEL_BACK[lw];
+    out.push({ index: m.index, found: `${w} ${next}`, fix: `${matchCase(w, right)} ${next}`, message: `${lw} 只用在母音或 h muet 開頭的字前面；${next} 前面用 ${right}` });
+  }
+  return out;
+}
+
+/* ---------- 冠詞與陰陽性 ---------- */
+const ARTICLE_GENDER = { le: 'm', un: 'm', du: 'm', au: 'm', ce: 'm', cet: 'm', mon: 'm', ton: 'm', son: 'm', la: 'f', une: 'f', cette: 'f', ma: 'f', ta: 'f', sa: 'f' };
+const OTHER_GENDER = { le: 'la', la: 'le', un: 'une', une: 'un', du: 'de la', au: 'à la', ce: 'cette', cet: 'cette', cette: 'ce', mon: 'ma', ma: 'mon', ton: 'ta', ta: 'ton', son: 'sa', sa: 'son' };
+function articleGender(text, ctx) {
+  const out = [];
+  // 同形不同性的原形（livre 書／livre 磅）沒寫卡片 id：不知道是哪一張
+  for (const a of ctx.ambiguous ?? [])
+    out.push({
+      index: -1,
+      found: a.lemma,
+      message: `「${a.lemma}」有陰陽性不同的卡（${a.cards.map((c) => `${c.id} ${c.gender}.${c.zh ? ` ${c.zh}` : ''}`).join('、')}）：lemmas 寫卡片 id，才知道是哪一個、冠詞對不對`,
+    });
+  for (const m of text.matchAll(rx(`${START}(le|la|un|une|du|au|ce|cet|cette|mon|ton|son|ma|ta|sa)${NEXT}`))) {
+    const [, w, next] = m;
+    const art = w.toLowerCase();
+    // 沒有這一句的 lemmas 時，le、la 也可能是受詞代名詞（Je la porte）：不檢查
+    if (!ctx.fromLemmas && (art === 'le' || art === 'la')) continue;
+    const entries = (ctx.lexicon?.get(wordKey(next)) ?? []).filter((e) => e.pos === 'noun' && e.gender);
+    if (!entries.length) continue;
+    const vowel = vowelNext(next, ctx);
+    // le ami、la école 由「省略」報；mon amie、son école（陰性母音前的 mon）是對的
+    if ((art === 'le' || art === 'la' || art === 'mon' || art === 'ton' || art === 'son') && vowel) continue;
+    if (entries.some((e) => e.gender === ARTICLE_GENDER[art])) continue;
+    let right = OTHER_GENDER[art];
+    if (right === 'ce' && vowel) right = 'cet';
+    if ((right === 'ma' || right === 'ta' || right === 'sa') && vowel) continue;
+    // du eau → de l'eau、au école → à l'école（陰性的 la 遇到母音也要省略）
+    if (vowel && right.endsWith(' la')) right = `${right.slice(0, -2)}l'`;
+    const e = entries[0];
+    out.push({
+      index: m.index,
+      found: `${w} ${next}`,
+      fix: `${matchCase(w, right)}${right.endsWith("'") ? '' : ' '}${next}`,
+      message: `${next} 是${e.gender === 'f' ? '陰性' : '陽性'}（單字卡 ${e.id ?? e.lemma}）：冠詞要用 ${right}`,
+    });
+  }
+  return out;
+}
+
+/* ---------- 否定後的 de ---------- */
+/**
+ * 直接受詞的動詞（avoir、manger、boire、prendre、vouloir、acheter、faire、commander）否定以後，un、une、des、du、de la、de l'
+ * 變成 de／d'。être 不變（Ce n'est pas un livre、Ce n'est pas du pain）；venir de 的 du 是 de＋le（Je ne viens pas du Japon）。
+ */
+export const NEGATION_DE_VERBS = new Set(
+  `ai as a avons avez ont avais avait avions aviez avaient aurai auras aura aurons aurez auront aurais aurait aurions auriez auraient avoir eu aie aies ait ayons ayez aient
+   mange manges mangeons mangez mangent mangeais mangeait mangions mangiez mangeaient mangerai mangeras mangera mangerons mangerez mangeront mangerais mangerait manger mangé
+   bois boit buvons buvez boivent buvais buvait buvions buviez buvaient boirai boiras boira boirons boirez boiront boirais boirait boire bu
+   prends prend prenons prenez prennent prenais prenait prenions preniez prenaient prendrai prendras prendra prendrons prendrez prendront prendrais prendrait prendre pris
+   veux veut voulons voulez veulent voulais voulait voulions vouliez voulaient voudrai voudras voudra voudrons voudrez voudront voudrais voudrait voudrions voudriez voudraient vouloir voulu
+   achète achètes achetons achetez achètent achetais achetait achetions achetiez achetaient achèterai achèteras achètera achèterons achèterez achèteront achèterais achèterait acheter acheté
+   fais fait faisons faites font faisais faisait faisions faisiez faisaient ferai feras fera ferons ferez feront ferais ferait faire
+   commande commandes commandons commandez commandent commandais commandait commanderai commandera commanderons commanderez commanderont commanderais commanderait commander commandé`
+    .split(/\s+/)
+    .filter(Boolean),
+);
+const CLITICS = "(?:(?:me|te|se|nous|vous|le|la|les|lui|leur|y|en) +|(?:m|t|s|l)')*";
+function negationDe(text) {
+  const out = [];
+  const re = rx(`${START}(?:ne +|n')${CLITICS}([${LETTER}]+) +(?:pas|plus|jamais|guère|point) +(?:([${LETTER}]+) +)?(un|une|des|du|de +la|de +l')(?= *([${LETTER}]+))`);
+  for (const m of text.matchAll(re)) {
+    const [all, verb, verb2, art, next] = m;
+    // 有第二個動詞（過去分詞、原形）時看它：Je n'ai pas mangé du pain、Je ne veux pas manger du pain
+    const v = wordKey(verb2 ?? verb);
+    if (!NEGATION_DE_VERBS.has(v)) continue;
+    const a = wordKey(art).replace(/ +/g, ' ');
+    const nk = wordKey(next);
+    if (nk === 'tout') continue; // pas du tout
+    if ((a === 'un' || a === 'une') && /^seule?s?$/.test(nk)) continue; // pas un seul euro（強調）
+    const rest = text.slice(m.index + all.length);
+    const stop = /[.!?…]/.exec(rest);
+    if (stop?.[0] === '?') continue; // Vous n'avez pas une table pour deux ?（否定問句是客氣的請求）
+    if (/(?<![\p{L}])mais(?![\p{L}])/u.test(stop ? rest.slice(0, stop.index) : rest)) continue; // Je n'ai pas un chat, mais un chien.（對比）
+    const right = negativeDe(next);
+    out.push({
+      index: m.index + all.length - art.length,
+      found: art,
+      fix: right,
+      message: `否定以後的 ${a} 要改成 ${right}（Je n'ai pas de chat、Je ne bois pas d'eau）；être 後面（Ce n'est pas un livre）、對比句（…, mais un chien）照寫`,
+    });
+  }
+  return out;
+}
+
+/* ---------- 重音與拼字 ---------- */
+/** 漏了重音、ç、œ 的字（沒有重音時不是法文的字）；課文用傳統拼法：plaît、connaître、boîte、goût、maître 的 î、û 要寫 */
+export const ACCENT_WORDS = {
+  ca: 'ça', deja: 'déjà', voila: 'voilà', tres: 'très', apres: 'après', bientot: 'bientôt', plutot: 'plutôt', aussitot: 'aussitôt',
+  francais: 'français', francaise: 'française', francaises: 'françaises', garcon: 'garçon', garcons: 'garçons',
+  lecon: 'leçon', lecons: 'leçons', recu: 'reçu', recue: 'reçue', recus: 'reçus', recues: 'reçues',
+  soeur: 'sœur', soeurs: 'sœurs', coeur: 'cœur', coeurs: 'cœurs', oeuf: 'œuf', oeufs: 'œufs', oeil: 'œil', boeuf: 'bœuf', voeu: 'vœu', voeux: 'vœux', oeuvre: 'œuvre', noeud: 'nœud',
+  mangons: 'mangeons', nagons: 'nageons', voyagons: 'voyageons', changons: 'changeons', partagons: 'partageons', rangons: 'rangeons', mangait: 'mangeait', mangais: 'mangeais',
+  commencons: 'commençons', lancons: 'lançons', placons: 'plaçons', avancons: 'avançons', prononcons: 'prononçons', commencait: 'commençait',
+  plait: 'plaît', connaitre: 'connaître', connait: 'connaît', reconnaitre: 'reconnaître', paraitre: 'paraître', parait: 'paraît',
+  apparaitre: 'apparaître', disparaitre: 'disparaître', naitre: 'naître', nait: 'naît',
+  boite: 'boîte', boites: 'boîtes', gout: 'goût', gouts: 'goûts', gouter: 'goûter', maitre: 'maître', maitres: 'maîtres', maitresse: 'maîtresse',
+  chaine: 'chaîne', chaines: 'chaînes', diner: 'dîner', huitre: 'huître', huitres: 'huîtres', ile: 'île', iles: 'îles',
+  etre: 'être', etes: 'êtes', ete: 'été', cafe: 'café', cafes: 'cafés', ecole: 'école', etudiant: 'étudiant', etudiante: 'étudiante',
+  hotel: 'hôtel', hopital: 'hôpital', theatre: 'théâtre', fenetre: 'fenêtre', tete: 'tête', fete: 'fête', frere: 'frère', pere: 'père',
+  premiere: 'première', deuxieme: 'deuxième', troisieme: 'troisième', cinema: 'cinéma', numero: 'numéro', musee: 'musée', eglise: 'église',
+  reponse: 'réponse', probleme: 'problème', zero: 'zéro', noel: 'noël',
+};
+const ACCENT_RE = rx(`(?<![${LETTER}])(${Object.keys(ACCENT_WORDS).join('|')})(?![${LETTER}])`);
+/** 句首問地點的 Ou → Où（Tu veux du thé ou du café ? 的 ou 是「或」，不在句首） */
+const OU_VERBS = 'est|sont|es|va|vas|vont|allez|allons|habite|habites|habitez|habitent|se|sommes|êtes|travaille|travailles|travaillez|trouve';
+/** 句子的開頭：整段的開頭，或 . ! ? … 後面（中間可以有引號、破折號） */
+const SENTENCE_START = '(?:^|(?<=[.!?…] ))[«"“(—–\\- ]*';
+const A_TIME = "bientôt|bientot|demain|plus tard|tout à l'heure|tout de suite|ce soir|la prochaine|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche";
+function accent(text) {
+  const out = [];
+  for (const m of text.matchAll(ACCENT_RE))
+    out.push({ index: m.index, found: m[1], fix: matchCase(m[1], ACCENT_WORDS[m[1].toLowerCase()]), message: '漏了重音（或 ç、œ）：課文用傳統拼法（très、voilà、ça、garçon、sœur、plaît、connaître、boîte、goût、maître）' });
+  for (const m of text.matchAll(rx(`${SENTENCE_START}Ou(?= +(?:${OU_VERBS})(?![${LETTER}]))`, 'gu')))
+    out.push({ index: m.index + m[0].length - 2, found: 'Ou', fix: 'Où', message: '問地點的「哪裡」是 où（有重音）；沒有重音的 ou 是「或」' });
+  for (const m of text.matchAll(rx(`(?<![${LETTER}])([Dd])'ou(?![${LETTER}])`, 'gu'))) out.push({ index: m.index, found: m[0], fix: `${m[1]}'où`, message: "「從哪裡」是 d'où（有重音）" });
+  // 句首的 A → À（A bientôt、A demain、A la gare）；逗號後面的 a bientôt、a demain 也是介系詞 à
+  for (const m of text.matchAll(rx(`${SENTENCE_START}A(?= +(?!(?:comme|et|ou)(?![${LETTER}]))\\p{Ll})`, 'gu')))
+    out.push({ index: m.index + m[0].length - 1, found: 'A', fix: 'À', message: '句首的介系詞 à 寫成 À（大寫也要加重音：À bientôt、À demain）' });
+  for (const m of text.matchAll(rx(`(?<=, )a(?= +(?:${A_TIME})(?![${LETTER}]))`, 'gu')))
+    out.push({ index: m.index, found: 'a', fix: 'à', message: '「à bientôt」「à demain」的 à 是介系詞，有重音（a 是動詞 avoir）' });
+  return out;
+}
+
+/* ---------- 倒裝的 -t- ---------- */
+function inversion(text) {
+  const out = [];
+  for (const m of text.matchAll(rx(`(?<![${LETTER}'’\\-])([${LETTER}]*[ae])-(il|elle|on)(?![${LETTER}'’\\-])`)))
+    out.push({ index: m.index, found: m[0], fix: `${m[1]}-t-${m[2]}`, message: '動詞以母音結尾時，倒裝的 il、elle、on 前面要加 -t-（Parle-t-il、A-t-elle、Va-t-on；Prend-il、Peut-il 不用）' });
+  for (const m of text.matchAll(rx(`(?<![${LETTER}'’])([${LETTER}]+)-t['’](il|elle|on)(?![${LETTER}])`)))
+    out.push({ index: m.index, found: m[0], fix: `${m[1]}-t-${m[2]}`, message: '-t- 前後都是連字號，不是撇號（A-t-il、Va-t-on）' });
+  return out;
+}
+
+/* ---------- 數字 ---------- */
+const NUMBER_WORDS = 'un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|mille';
+/** page quatre-vingt、l'an deux cent、les années quatre-vingt：當序數用，不加 s */
+const ORDINAL_BEFORE = /(?:^|[^\p{L}])(?:page|pages|chapitre|numéro|article|chambre|ligne|leçon|exercice|an|année|années|salle|porte|bus|place|siècle) +$/iu;
+function numbers(text) {
+  const out = [];
+  const followedBy = (m, src) => rx(src, 'iu').test(text.slice(m.index + m[0].length));
+  for (const m of text.matchAll(rx(`(?<![${LETTER}\\-])quatre-vingt(?![${LETTER}\\-])`))) {
+    if (followedBy(m, `^ +mille(?![${LETTER}])`) || ORDINAL_BEFORE.test(text.slice(0, m.index))) continue;
+    out.push({ index: m.index, found: m[0], fix: `${m[0]}s`, message: 'quatre-vingts 在數字的最後要加 s（quatre-vingts euros）；後面還有數字（quatre-vingt-un、quatre-vingt mille）或當序數（page quatre-vingt）時不加' });
+  }
+  for (const m of text.matchAll(rx(`(?<![${LETTER}\\-])(?:deux|trois|quatre|cinq|six|sept|huit|neuf)[ \\-]cent(?![${LETTER}\\-])`))) {
+    if (followedBy(m, `^[ \\-]+(?:${NUMBER_WORDS})(?![${LETTER}])`) || ORDINAL_BEFORE.test(text.slice(0, m.index))) continue;
+    out.push({ index: m.index, found: m[0], fix: `${m[0]}s`, message: '幾百（deux cents）在數字的最後要加 s；後面還有數字（deux cent un、deux cent mille）或當序數時不加' });
+  }
+  for (const m of text.matchAll(rx(`(?<![${LETTER}\\-])(?:deux|trois|quatre|cinq|six|sept|huit|neuf)[ \\-]cents(?=[ \\-]+(?:${NUMBER_WORDS})(?![${LETTER}]))`)))
+    out.push({ index: m.index, found: m[0], fix: m[0].slice(0, -1), message: 'cents 後面還有數字時不加 s（deux cent un、deux cent mille）' });
+  for (const m of text.matchAll(rx(`(?<![${LETTER}\\-])quatre-vingts(?=-)`)))
+    out.push({ index: m.index, found: m[0], fix: m[0].slice(0, -1), message: 'quatre-vingt 後面還有數字時不加 s（quatre-vingt-un、quatre-vingt-dix）' });
+  for (const m of text.matchAll(rx(`(?<![${LETTER}\\-])milles(?![${LETTER}\\-])`))) {
+    if (followedBy(m, `^ +(?:marins|nautiques)(?![${LETTER}])`)) continue;
+    out.push({ index: m.index, found: m[0], fix: m[0].slice(0, -1), message: '數字 mille 不加 s（deux mille）；milles 只有「海里」（trois milles marins）' });
+  }
+  return out;
+}
+
+/* ---------- 大小寫 ---------- */
+const DAYS_MONTHS = 'Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche|Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre';
+/** 節日：le 14 Juillet、le 1er Mai、le 8 Mai、le 11 Novembre（Mardi gras、Vendredi saint 另外看） */
+const HOLIDAYS = { Juillet: /(?:^|[^\d])14 +$/u, Mai: /(?:^|[^\d])(?:1er|8) +$/u, Novembre: /(?:^|[^\d])11 +$/u };
+/** 語言名稱（parler、apprendre 後面小寫：il parle français） */
+export const LANGUAGES = 'Français|Anglais|Chinois|Japonais|Coréen|Allemand|Espagnol|Italien|Portugais|Russe|Arabe|Néerlandais|Mandarin|Cantonais|Taïwanais|Vietnamien|Thaï|Grec|Suédois|Latin|Hindi';
+const SPEAK_LEARN =
+  'parle|parles|parlons|parlez|parlent|parlais|parlait|parlions|parliez|parlaient|parlé|parler|parlerai|parlera|parlerons|parlerez|parleront|parlerais|parlerait|apprends|apprend|apprenons|apprenez|apprennent|apprenais|apprenait|appris|apprendre';
+const atSentenceStart = (text, index) => /(?:^|[.!?…] +)[«"“(—–\- ]*$/u.test(text.slice(0, index));
+function capitals(text) {
+  const out = [];
+  for (const m of text.matchAll(rx(`(?<![${LETTER}])(?:${DAYS_MONTHS})(?![${LETTER}])`, 'gu'))) {
+    const w = m[0];
+    const before = text.slice(0, m.index);
+    const after = text.slice(m.index + w.length);
+    if (atSentenceStart(text, m.index) || HOLIDAYS[w]?.test(before)) continue;
+    if ((w === 'Mardi' && /^ +gras(?![\p{L}])/u.test(after)) || (w === 'Vendredi' && /^ +saint(?![\p{L}])/u.test(after))) continue;
+    if (w === 'Mars' && /(?:planète|sur) +$/iu.test(before)) continue; // la planète Mars
+    out.push({ index: m.index, found: w, fix: w.toLowerCase(), message: '星期和月份在句中小寫（lundi、janvier）；句首和節日（le 14 Juillet、le 1er Mai）才大寫' });
+  }
+  const re = rx(`(?<![${LETTER}])(?:${SPEAK_LEARN}) +(?:(?:bien|très bien|mal|un peu|couramment|aussi|déjà|encore|le|un peu le) +)?(${LANGUAGES})(?![${LETTER}])`, 'gu');
+  for (const m of text.matchAll(re))
+    out.push({ index: m.index + m[0].length - m[1].length, found: m[1], fix: m[1].toLowerCase(), message: '語言名稱小寫（il parle français）；大寫的 les Français 是「法國人」' });
+  return out;
+}
+
+/* ---------- 標點前的空格、« » ---------- */
+const URL = /(?:https?:\/\/|www\.)\S+|[\w.+-]+@[\w-]+\.[\w.]+/giu;
+function punctFr(text) {
+  const out = [];
+  const urls = [...text.matchAll(URL)].map((m) => [m.index, m.index + m[0].length]);
+  const inUrl = (i) => urls.some(([a, b]) => i >= a && i < b);
+  for (const m of text.matchAll(/[?!:;]/g)) {
+    const i = m.index;
+    if (i === 0 || inUrl(i)) continue;
+    const prev = text[i - 1];
+    if (/\s/u.test(prev)) continue;
+    if ('?!'.includes(prev) && '?!'.includes(m[0])) continue; // ?! 連在一起：第一個前面空一格就好
+    if (m[0] === ':' && /\d/.test(prev) && /\d/.test(text[i + 1] ?? '')) continue; // 14:30（要寫 say，由 say-needed 報）
+    const word = /\S+$/u.exec(text.slice(0, i))?.[0] ?? '';
+    out.push({ index: i - word.length, found: `${word}${m[0]}`, fix: `${word} ${m[0]}`, message: '? ! : ; 前面要空一格（Ça va ?、Bonjour !、Attention :）；畫面會自動換成不換行空格' });
+  }
+  for (const m of text.matchAll(/«(?=\S)/gu)) out.push({ index: m.index, found: text.slice(m.index, m.index + 2), fix: `« ${text[m.index + 1]}`, message: '« 後面空一格（« Bonjour »）' });
+  for (const m of text.matchAll(/(?<=\S)»/gu)) out.push({ index: m.index - 1, found: text.slice(m.index - 1, m.index + 1), fix: `${text[m.index - 1]} »`, message: '» 前面空一格（« Bonjour »）' });
+  for (const m of text.matchAll(/[    ]/gu))
+    out.push({ index: m.index, found: `U+${m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`, fix: ' ', message: '內容寫一般的空格：? ! : ; 前面的不換行空格由畫面自動換（src/lib/french.mjs 的 displayFr）' });
+  return out;
+}
+
+/* ---------- 念法標記 ---------- */
+/** 念法標記拿掉標記後的樣子：‿ 換回空格（‿ 取代兩個字中間的空格）、拿掉 { } */
+export const unmark = (marks) => String(marks).replace(/‿/g, ' ').replace(/[{}]/g, '');
+function marksRule(text, ctx) {
+  if (typeof ctx.marks !== 'string') return [];
+  const marks = ctx.marks;
+  const out = [];
+  const plain = unmark(marks);
+  if (plain !== text) out.push({ index: 0, found: marks, message: `念法標記把 ‿ 換回空格、拿掉 { } 以後是「${plain}」，要和 fr「${text}」一字不差` });
+  let open = -1;
+  for (let i = 0; i < marks.length; i++) {
+    if (marks[i] === '{') {
+      if (open >= 0) out.push({ index: i, found: marks.slice(open, i + 1), message: '{ } 不能套在一起' });
+      open = i;
+    } else if (marks[i] === '}') {
+      if (open < 0) out.push({ index: i, found: '}', message: '多了 }：不發音的字母用 { } 包起來（parl{ent}）' });
+      else if (!/^\p{L}+$/u.test(marks.slice(open + 1, i))) out.push({ index: open, found: marks.slice(open, i + 1), message: '{ } 裡只放不發音的字母（parl{ent}、vou{s}）' });
+      open = -1;
+    }
+  }
+  if (open >= 0) out.push({ index: open, found: marks.slice(open), message: '少了 }：不發音的字母用 { } 包起來（parl{ent}）' });
+  for (const m of marks.matchAll(/‿/g)) {
+    const before = /([\p{L}{}'’-]+)$/u.exec(marks.slice(0, m.index))?.[1];
+    const after = /^([\p{L}{}'’-]+)/u.exec(marks.slice(m.index + 1))?.[1];
+    const found = `${before ?? ''}‿${after ?? ''}`;
+    if (!before || !after) {
+      out.push({ index: m.index, found, message: '‿ 寫在連音的兩個字中間，取代空格（Les‿amis）' });
+      continue;
+    }
+    const prev = before.replace(/[{}]/g, '');
+    const next = after.replace(/[{}]/g, '');
+    if (wordKey(prev) === 'et') out.push({ index: m.index, found, message: 'et 後面永遠不連音（et un 中間不寫 ‿）' });
+    else if (/[aeiouyàâäéèêëîïôöùûü]$/iu.test(prev)) out.push({ index: m.index, found, message: `${prev} 以母音結尾，沒有可以連音的子音（連音是把字尾不發音的子音念到下一個字：les‿amis、vous‿êtes）` });
+    else if (isHAspire(next, ctx.hAspire)) out.push({ index: m.index, found, message: `${next} 是 h aspiré：前面不連音（les haricots）` });
+    else if (!liaisonBefore(next, { hAspire: ctx.hAspire })) out.push({ index: m.index, found, message: `${next} 是子音開頭（或 onze、oui、yaourt 這類例外），不能連音；h muet 可以（les‿hôtels）` });
+  }
+  return out;
+}
+
+/* ---------- 縮寫與符號要有 say ---------- */
+/** 語音引擎念不好的縮寫與符號：M.、MM.、Mme、Mlle、Dr、1er、1re、2e、2nd、14 h 30、14:30、n°、€、$、£、%、° */
+export const ABBREVIATION = rx(
+  `(?<![${LETTER}\\d])(?:M\\.(?= *\\p{Lu})|MM\\.|Mmes?(?![${LETTER}])|Mlles?(?![${LETTER}])|Dr(?![${LETTER}])|\\d+(?:er|re|ère|e|ème|nd|nde)s?(?![${LETTER}])|\\d{1,2} ?h(?: ?\\d{2})?(?![${LETTER}\\d])|\\d{1,2}:\\d{2}|[nN]°)|[€$£%°]`,
+  'gu',
+);
+function sayNeeded(text, ctx) {
+  if (!ctx.spoken) return [];
+  const out = [];
+  for (const m of text.matchAll(ABBREVIATION)) {
+    if (ctx.isSay) out.push({ index: m.index, found: m[0], message: 'say 是給語音引擎念的：縮寫與符號寫成念的樣子（Monsieur、quatorze heures trente、euros）' });
+    else if (ctx.say === undefined)
+      out.push({
+        index: m.index,
+        found: m[0],
+        message: ctx.saySlot
+          ? '有縮寫或符號（M.、Mme、1er、2e、€、%、14 h 30）：加 say 寫成念的樣子（M. Dupont → Monsieur Dupont）'
+          : '有縮寫或符號，這裡又沒有 say 可以寫：寫成全文（Monsieur、quatorze heures trente），或用 [[顯示|念法]]',
+      });
+  }
+  return out;
+}
+
+/* ---------- 句子的字典 ---------- */
+/** 同一組單字卡（同一個陣列）只整理一次：id、原形 → 卡，和全部的卡做的字典（課很多時每一句都重做太慢） */
+const INDEXES = new WeakMap();
+function cardIndex(cards) {
+  let idx = INDEXES.get(cards);
+  if (idx) return idx;
+  const usable = cards.filter((c) => c && typeof c.lemma === 'string');
+  const byLemma = new Map();
+  for (const c of usable) byLemma.set(wordKey(c.lemma), [...(byLemma.get(wordKey(c.lemma)) ?? []), c]);
+  idx = { byId: new Map(usable.map((c) => [c.id, c])), byLemma, lexicon: buildLexicon(usable) };
+  INDEXES.set(cards, idx);
+  return idx;
+}
+/**
+ * 一句的 lemmas 對到的單字卡做成字典（冠詞與陰陽性、縮合用）。lemmas 的一項是卡片 id 時就是那一張；
+ * 是原形時找原形一樣的卡，對到陰陽性不同的名詞（livre 書／livre 磅）時不放進字典，記在 ambiguous（要寫卡片 id）。
+ * 沒有 lemmas 時（作業的參考答案、選項、[[ ]]）用 cards 全部做字典，fromLemmas 是 false。
+ */
+export function lemmaContext(lemmas, cards) {
+  const idx = cardIndex(cards);
+  if (!Array.isArray(lemmas)) return { lexicon: idx.lexicon, fromLemmas: false, ambiguous: [] };
+  const picked = [];
+  const ambiguous = [];
+  for (const l of lemmas) {
+    if (typeof l !== 'string') continue;
+    if (idx.byId.has(l)) {
+      picked.push(idx.byId.get(l));
+      continue;
+    }
+    const same = idx.byLemma.get(wordKey(l)) ?? [];
+    const nouns = same.filter((c) => c.pos === 'noun');
+    if (new Set(nouns.map((c) => c.gender)).size > 1) ambiguous.push({ lemma: l, cards: nouns });
+    else picked.push(...same);
+  }
+  return { lexicon: buildLexicon(picked), fromLemmas: true, ambiguous };
+}
+
+/** 單字卡標了 h_aspire 的字（小寫；複數、陰性由 src/lib/french.mjs 自動算進去） */
+export function hAspireWords(cards) {
+  return new Set(cards.filter((c) => c && c.h_aspire === true && typeof c.lemma === 'string').map((c) => wordKey(c.lemma)));
+}
+
+/**
+ * 法文規則。find(text, ctx) 回傳 [{ index, found, fix?, message }]（index 是 -1：問題在 lemmas，不在句子裡）。ctx：
+ *   lexicon、fromLemmas、ambiguous  lemmaContext 做的字典（有 lemmas 時只放這一句的原形對到的卡）
+ *   hAspire                          單字卡標了 h_aspire 的字（hAspireWords）
+ *   spoken、say、saySlot、isSay      這段文字會不會念、say 寫了什麼、這裡能不能寫 say、是不是 say 本身
+ *   marks                            這一句的念法標記
+ * bad：一定要報這條規則的例子；good：任何一條法文規則都不能報的例子。
+ * 例子是字串，或 { text, lemmas, cards, spoken, say, saySlot, isSay, marks }（cards 是例子用的單字卡）。
+ */
+const LIVRES = [
+  { id: 'x-livre-1', lemma: 'livre', pos: 'noun', gender: 'm', zh: '書' },
+  { id: 'x-livre-2', lemma: 'livre', pos: 'noun', gender: 'f', zh: '磅' },
+];
+export const FRENCH_RULES = [
+  {
+    id: 'elision',
+    title: '省略',
+    find: elision,
+    bad: ['Le ami de Léa.', 'Je ai faim.', 'Un verre de eau.', 'Je pense que il pleut.', 'Je viens si il fait beau.', 'Voilà la école.', 'Ce est bon.', 'Je ne aime pas le thé.', 'Je me appelle Léa.', "Je m' appelle Léa.", "C'est l'haricot."],
+    good: ["L'ami de Léa.", 'Je viens si elle vient.', 'Le héros arrive.', 'Le onze novembre.', 'Le yaourt est bon.', 'Quelle honte !', 'Les haricots.', "L'héroïne arrive.", 'Puis-je entrer ?', 'Prends-le avec toi.', "C'est le café de Hugo."],
+  },
+  {
+    id: 'contraction',
+    title: '縮合（au、aux、du、des）',
+    find: contraction,
+    bad: ['Je vais à le cinéma.', 'Je parle à les enfants.', 'Le livre de le professeur.', 'La chambre de les enfants.'],
+    good: ['Je suis content de le voir.', 'Il commence à le comprendre.', 'Je vais au cinéma.', 'Je parle aux enfants.', 'Le livre du professeur.', 'Je viens de la gare.', "Je bois de l'eau."],
+  },
+  {
+    id: 'vowel-form',
+    title: '母音前的變形（mon、cet、bel）',
+    find: vowelForm,
+    bad: ['Voilà ma amie.', 'Ce homme est grand.', 'Un beau ami.', 'Le nouveau an.', 'Un vieux homme.', 'Cet garçon.'],
+    good: ['Voilà mon amie.', 'Cet homme est grand.', 'Un bel ami.', 'Ma honte.', 'Ce héros.', 'Un beau garçon.', 'Le nouvel an.', "C'est ce à quoi je pense.", "Il fait beau aujourd'hui."],
+  },
+  {
+    id: 'article-gender',
+    title: '冠詞與陰陽性',
+    find: articleGender,
+    bad: [
+      { text: 'Je voudrais une café.', lemmas: ['je', 'vouloir', 'un', 'café'], cards: [{ id: 'x-cafe', lemma: 'café', pos: 'noun', gender: 'm' }, { id: 'x-vouloir', lemma: 'vouloir', pos: 'verb' }] },
+      { text: 'Le table est petite.', lemmas: ['le', 'table'], cards: [{ id: 'x-table', lemma: 'table', pos: 'noun', gender: 'f' }] },
+      { text: "J'achète la livre.", lemmas: ['je', 'x-livre-1'], cards: LIVRES },
+      { text: "J'achète une livre de beurre.", lemmas: ['je', 'livre'], cards: LIVRES },
+    ],
+    good: [
+      { text: 'Je lis le livre.', lemmas: ['je', 'x-livre-1'], cards: LIVRES },
+      { text: "J'achète une livre de beurre.", lemmas: ['je', 'x-livre-2'], cards: LIVRES },
+      { text: 'Voilà mon amie.', lemmas: ['voilà', 'mon', 'amie'], cards: [{ id: 'x-amie', lemma: 'amie', pos: 'noun', gender: 'f' }] },
+      { text: 'Une étudiante et un étudiant.', lemmas: ['un', 'étudiant'], cards: [{ id: 'x-etudiant', lemma: 'étudiant', pos: 'noun', gender: 'm', fem: 'étudiante' }] },
+      { text: 'Un élève et une élève.', lemmas: ['un', 'élève'], cards: [{ id: 'x-eleve', lemma: 'élève', pos: 'noun', gender: 'm', fem: 'élève' }] },
+    ],
+  },
+  {
+    id: 'negation-de',
+    title: '否定後的 de',
+    find: negationDe,
+    bad: ["Je n'ai pas un chat.", 'Je ne mange pas du pain.', 'Il ne boit pas de la bière.', "Je ne bois pas de l'eau.", "Je n'ai pas mangé du pain.", 'Je ne veux pas des frites.'],
+    good: ["Ce n'est pas un livre.", "Ce n'est pas du pain.", 'Je ne viens pas du Japon.', 'Pas du tout.', "Je n'ai pas un chat, mais un chien.", "Je n'aime pas du tout le café.", "Vous n'avez pas une table pour deux ?", "Je n'ai pas un seul euro."],
+  },
+  {
+    id: 'accent',
+    title: '重音與拼字',
+    find: accent,
+    bad: ['Ca va ?', 'Il est deja là.', 'Voila le café.', "C'est tres bon.", 'Je parle francais.', 'Un garcon.', 'La lecon.', "J'ai recu.", 'Ma soeur.', 'Le coeur.', 'Un oeuf.', 'Nous mangons.', 'Nous commencons.', 'Merci, a bientot !', 'Ou est la gare ?', 'Ou sont les toilettes ?', "S'il vous plait.", 'Je veux connaitre Paris.', 'Une boite.', 'Le gout du café.', 'Le maitre.', 'A demain !'],
+    good: ['Tu veux du thé ou du café ?', 'Ça va ?', 'Où est la gare ?', "S'il vous plaît.", 'À bientôt !', 'Il a bientôt dix-huit ans.', 'Voilà.', 'Ma sœur et mon cœur.'],
+  },
+  {
+    id: 'inversion',
+    title: '倒裝的 -t-',
+    find: inversion,
+    bad: ['Parle-il français ?', 'A-elle faim ?', 'Va-on au cinéma ?', "Y a-t'il un bus ?"],
+    good: ['Parle-t-il français ?', 'A-t-elle faim ?', 'Va-t-on au cinéma ?', 'Prend-il le train ?', 'Peut-il venir ?', 'Comment allez-vous ?', 'Que dit-on ?'],
+  },
+  {
+    id: 'number',
+    title: '數字的寫法',
+    find: numbers,
+    bad: ['Ça coûte quatre-vingt euros.', 'Il y a deux cent personnes.', 'Deux milles euros.', 'Deux cents un.', 'Quatre-vingts-dix.'],
+    good: ['Quatre-vingts euros.', 'Quatre-vingt-un.', 'Deux cent un.', 'Vingt et un.', 'Page quatre-vingt.', 'Deux cent mille.', 'Trois milles marins.', 'Deux cents euros.', 'Quatre-vingt mille.'],
+  },
+  {
+    id: 'capital',
+    title: '大小寫',
+    find: capitals,
+    bad: ['Je travaille Lundi.', 'Mon anniversaire est en Janvier.', 'Il parle Français.', "J'apprends Anglais."],
+    good: ['Lundi, je travaille.', 'Je travaille lundi.', 'Les Français aiment le pain.', 'Le 14 Juillet, il y a un défilé.', 'Il parle français.', 'Le 1er Mai.', 'La planète Mars.'],
+  },
+  {
+    id: 'punct-fr',
+    title: '法文標點的空格',
+    find: punctFr,
+    bad: ['Ça va?', 'Bonjour!', 'Attention: le train part.', 'Vraiment;', '«Bonjour»', 'Il dit « Bonjour».', 'Ça va ?'],
+    good: ['Ça va ?', 'Quoi ?!', 'Le train part à 14 h 30.', 'Le site est https://example.com/fr.', 'Il dit « Bonjour ».', 'Attention : le train part.'],
+  },
+  {
+    id: 'marks',
+    title: '念法標記',
+    find: marksRule,
+    bad: [
+      { text: 'Les amis parlent.', marks: 'Les‿amis parl{ent}' },
+      { text: 'Un café et un thé.', marks: 'Un café et‿un thé.' },
+      { text: 'Les haricots.', marks: 'Les‿haricots.' },
+      { text: 'Les livres.', marks: 'Les‿livres.' },
+      { text: 'Ils parlent.', marks: 'Ils parl{ent.' },
+      { text: 'Un thé et un café.', marks: 'Un thé‿et un café.' },
+    ],
+    good: [
+      { text: 'Les amis parlent.', marks: 'Les‿amis parl{ent}.' },
+      { text: 'Vous êtes ici.', marks: 'Vous‿êtes ici.' },
+      { text: 'Ils ont faim.', marks: 'Ils‿ont faim.' },
+      { text: 'Les hôtels.', marks: 'Les‿hôtels.' },
+      { text: 'Les yeux.', marks: 'Les‿yeux.' },
+    ],
+  },
+  {
+    id: 'say-needed',
+    title: '縮寫與符號要有 say',
+    find: sayNeeded,
+    bad: [
+      { text: 'Bonjour, M. Dupont.', spoken: true, saySlot: true },
+      { text: 'Mme Martin arrive.', spoken: true, saySlot: true },
+      { text: 'Le 1er mai.', spoken: true, saySlot: true },
+      { text: 'Ça coûte 5 €.', spoken: true, saySlot: true },
+      { text: 'Le train part à 14 h 30.', spoken: true, saySlot: true },
+      { text: 'Bonjour, M. Dupont.', spoken: true, isSay: true },
+    ],
+    good: [
+      { text: 'Bonjour, M. Dupont.', spoken: true, saySlot: true, say: 'Bonjour, Monsieur Dupont.' },
+      { text: "J'ai vingt ans.", spoken: true, saySlot: true },
+      { text: "J'ai 20 ans.", spoken: true, saySlot: true },
+      { text: 'Huit heures.', spoken: true, saySlot: true },
+      { text: 'Mme Martin.', spoken: false },
+    ],
+  },
+];
+
+/** 一段法文的法文規則問題：[{ rule, index, found, fix?, message }]，照位置排（lemmas 的問題 index 是 -1，排最前面） */
+export function frenchProblems(text, ctx = {}) {
+  if (typeof text !== 'string') return [];
+  const out = [];
+  for (const r of FRENCH_RULES) for (const f of r.find(text, ctx)) out.push({ rule: r.id, ...f });
+  return out.sort((a, b) => a.index - b.index);
+}
+
+/** 規則表的例子（字串或物件）→ [文字, ctx]（tests/check-fr.test.ts 用） */
+export function exampleContext(ex) {
+  if (typeof ex === 'string') return [ex, {}];
+  const cards = ex.cards ?? [];
+  const lc = ex.lemmas || cards.length ? lemmaContext(ex.lemmas, cards) : {};
+  return [ex.text, { ...lc, hAspire: hAspireWords(cards), spoken: ex.spoken, say: ex.say, saySlot: ex.saySlot, isSay: ex.isSay, marks: ex.marks }];
+}

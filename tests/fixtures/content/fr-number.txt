@@ -1,0 +1,12 @@
+# 數字：數字最後的 quatre-vingts、deux cents 要加 s；mille 不加 s（milles 只有海里）
+# 後面還有數字（quatre-vingt-un、deux cent un、deux cent mille）或當序數（page quatre-vingt）時不加
+Ça coûte quatre-vingt euros.  // ← 要報錯
+Il y a deux cent personnes.  // ← 要報錯
+Ça coûte deux milles euros.  // ← 要報錯
+Ça coûte quatre-vingts euros.
+Quatre-vingt-un.
+Deux cent un.
+Vingt et un.
+Lisez la page quatre-vingt.
+Deux cent mille.
+Trois milles marins.
