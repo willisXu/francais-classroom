@@ -265,4 +265,84 @@ describe('單字卡背面（CardBack）與單字牌組（Deck）顯示推導出�
     const madame = (courseVocab.items as VocabItem[]).find((c) => c.lemma === 'madame')!;
     expect(await shown(createElement(VocabRow, { item: madame, status }))).toContain(' madame f.');
   });
+
+  it('陰陽同形（fem 和原形一樣：élève、enfant）顯示「m./f. 陰陽同形」，不是只標 m.', async () => {
+    expect(await shown(createElement(CardBack, { item: card('élève') }))).toContain('名詞 · m./f. 陰陽同形');
+    expect(await shown(createElement(VocabRow, { item: card('élève'), status: { label: '新卡', cls: 's-new' } }))).toContain("l'élève m./f.");
+    const enfant = { id: 'x-enfant', lemma: 'enfant', pos: 'noun', gender: 'm', fem: 'enfant', zh: '小孩' } as VocabItem;
+    expect(await shown(createElement(CardBack, { item: enfant }))).toContain('名詞 · m./f. 陰陽同形');
+  });
+
+  it('只有複數的字（number: "pl"）：背面是 les toilettes，標「只有複數」', async () => {
+    const toilettes = { id: 'x-toilettes', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'pl', zh: '廁所' } as VocabItem;
+    expect(articleFacts(toilettes)).toEqual(['les toilettes', '只有複數']);
+    expect(await shown(createElement(VocabRow, { item: toilettes, status: { label: '新卡', cls: 's-new' } }))).toContain('les toilettes f.');
+  });
+});
+
+describe('F-02 第一輪審查：h＋y、名詞片語、複數、只有複數、陰性形的 h、補上的 h aspiré', () => {
+  it("h 後面接 y 是母音開頭：l'hypermarché、l'hygiène、l'hypothèse、l'hymne、cet hypermarché、mon hygiène", () => {
+    for (const w of ['hypermarché', 'hygiène', 'hypothèse', 'hymne']) expect(elisionBefore(w), w).toBe(true);
+    expect(nounWithArticle(noun('hypermarché', 'm'))).toBe("l'hypermarché");
+    expect(demonstrative('m', 'hypermarché')).toBe('cet');
+    expect(possessive('mon', 'f', 'hygiène')).toBe('mon');
+  });
+
+  it("名詞片語看第一個字（空格與連字號都切）：le haricot vert、le hockey sur glace；l'hôtel de ville", () => {
+    expect(definiteArticle('m', 'haricot vert')).toBe('le');
+    expect(definiteArticle('m', 'hockey sur glace')).toBe('le');
+    expect(isHAspire('haricot vert')).toBe(true);
+    expect(definiteArticle('m', 'hôtel de ville')).toBe("l'");
+    expect(nounWithArticle(noun('haricot vert', 'm', { plural: 'haricots verts' }))).toBe('le haricot vert');
+  });
+
+  it('複數照法文規則推導：-eau、-au、-eu、-œu 加 x（pneu、bleu、landau 例外）；-al → -aux（bal、carnaval、festival、chacal、récital、régal 例外）', () => {
+    const cases: Record<string, string> = {
+      gâteau: 'gâteaux', eau: 'eaux', tuyau: 'tuyaux', jeu: 'jeux', cheveu: 'cheveux', vœu: 'vœux', pneu: 'pneus', bleu: 'bleus', landau: 'landaus',
+      journal: 'journaux', cheval: 'chevaux', bal: 'bals', carnaval: 'carnavals', festival: 'festivals', chacal: 'chacals', récital: 'récitals', régal: 'régals',
+    };
+    for (const [w, pl] of Object.entries(cases)) expect(regularPlural(w), w).toBe(pl);
+  });
+
+  it('-ail 加 s（travail、vitrail、corail、émail、bail、soupirail、vantail → -aux）；-ou 加 s（bijou、caillou、chou、genou、hibou、joujou、pou 加 x）；-s、-x、-z 不變', () => {
+    const cases: Record<string, string> = {
+      détail: 'détails', rail: 'rails', travail: 'travaux', vitrail: 'vitraux', corail: 'coraux', émail: 'émaux', bail: 'baux', soupirail: 'soupiraux', vantail: 'vantaux',
+      trou: 'trous', clou: 'clous', bijou: 'bijoux', caillou: 'cailloux', chou: 'choux', genou: 'genoux', hibou: 'hiboux', joujou: 'joujoux', pou: 'poux',
+      prix: 'prix', choix: 'choix', nez: 'nez', bus: 'bus', café: 'cafés',
+    };
+    for (const [w, pl] of Object.entries(cases)) expect(regularPlural(w), w).toBe(pl);
+  });
+
+  it('卡片沒寫 plural 時照規則推導（les gâteaux、les journaux、les bijoux），不規則的看卡片（les yeux）', () => {
+    expect(nounWithArticle(noun('gâteau', 'm'), { number: 'pl' })).toBe('les gâteaux');
+    expect(nounWithArticle(noun('journal', 'm'), { number: 'pl' })).toBe('les journaux');
+    expect(nounWithArticle(noun('bijou', 'm'), { number: 'pl' })).toBe('les bijoux');
+    expect(nounWithArticle(noun('œil', 'm', { plural: 'yeux' }), { number: 'pl' })).toBe('les yeux');
+  });
+
+  it('只有複數的字（number: "pl"）：les toilettes、des vacances、les lunettes、les États-Unis；字典收成複數', () => {
+    expect(nounWithArticle(noun('toilettes', 'f', { number: 'pl' }))).toBe('les toilettes');
+    expect(nounWithArticle(noun('vacances', 'f', { number: 'pl' }), { definite: false })).toBe('des vacances');
+    expect(nounWithArticle(noun('lunettes', 'f', { number: 'pl' }), { number: 'pl' })).toBe('les lunettes');
+    expect(nounWithArticle(noun('États-Unis', 'm', { number: 'pl' }))).toBe('les États-Unis');
+    const gens = noun('gens', 'm', { number: 'pl' });
+    expect(pluralOf(gens)).toBe('gens');
+    expect(buildLexicon([gens]).get('gens')).toEqual([expect.objectContaining({ gender: 'm', number: 'pl' })]);
+  });
+
+  it("h_aspire 只算原形：héros 是 h aspiré（le héros），陰性形 héroïne 自己看（l'héroïne）；陰陽同形的人照原形", () => {
+    const heros = noun('héros', 'm', { fem: 'héroïne', h_aspire: true });
+    expect(nounWithArticle(heros)).toBe('le héros');
+    expect(nounWithArticle(heros, { feminine: true })).toBe("l'héroïne");
+    expect(nounWithArticle(heros, { feminine: true, number: 'pl' })).toBe('les héroïnes');
+    expect(nounWithArticle(noun('hippie', 'm', { fem: 'hippie', h_aspire: true }), { feminine: true })).toBe('la hippie');
+  });
+
+  it('h aspiré 補上 hachis、haddock、hammam、harcèlement、hurlement；-er 動詞的變化形也算（je hume、il hisse、ils hurlent、je harcèle）', () => {
+    for (const w of ['hachis', 'haddock', 'hammam', 'harcèlement', 'hurlement']) expect(isHAspire(w), w).toBe(true);
+    for (const w of ['hume', 'humes', 'hument', 'humons', 'humez', 'humé', 'humait', 'hisse', 'hissons', 'hoche', 'harcèle', 'harcèlent', 'harcelons', 'hurle', 'hurlera', 'heurte', 'hante', 'hausse', 'hue', 'halète'])
+      expect(isHAspire(w), w).toBe(true);
+    for (const w of ['humain', 'humide', 'humeur', 'humour', 'huile', 'huître', 'habite', 'hiver', 'horaire', 'hôtel', 'heure', 'héroïne']) expect(isHAspire(w), w).toBe(false);
+    expect(definiteArticle('m', 'hachis')).toBe('le');
+  });
 });

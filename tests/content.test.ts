@@ -79,3 +79,30 @@ describe('單字', () => {
     }
   });
 });
+
+describe('F-02 第一輪審查：範例與第 1 課照格式說明寫', () => {
+  /** 一課裡所有的字串（marks 以外：念法標記本來就有 ‿、{ }），附上 JSON 路徑 */
+  function strings(v: unknown, path = ''): [string, string][] {
+    if (typeof v === 'string') return [[path, v]];
+    if (Array.isArray(v)) return v.flatMap((x, i) => strings(x, `${path}[${i}]`));
+    if (v && typeof v === 'object') return Object.entries(v).flatMap(([k, x]) => (k === 'marks' ? [] : strings(x, path ? `${path}.${k}` : k)));
+    return [];
+  }
+
+  it('說明不提畫面看不到的念法標記（‿、{ }）：改說「monsieur 的 r 不念」「vous appelez 要連音」', () => {
+    const files = [...lessonFiles.map((f) => `content/lessons/${f}`), 'content/samples/000-sample.json'];
+    const found = files.flatMap((f) =>
+      strings(JSON.parse(readFileSync(f, 'utf8')))
+        .filter(([, t]) => /‿|(?<!\{)\{[^{}]*\}(?!\})/.test(t))
+        .map(([p, t]) => `${f} ${p}：${t}`),
+    );
+    expect(found).toEqual([]);
+  });
+
+  it('fem 寫在陽性卡上（一張卡）：範例的 serveur／serveuse、ami／amie 各只有一張卡', () => {
+    const items = JSON.parse(readFileSync('content/samples/000-vocab.json', 'utf8')).items as { lemma: string; fem?: string }[];
+    expect(items.find((c) => c.lemma === 'serveur')?.fem).toBe('serveuse');
+    expect(items.find((c) => c.lemma === 'ami')?.fem).toBe('amie');
+    expect(items.filter((c) => c.lemma === 'serveuse' || c.lemma === 'amie').map((c) => c.lemma)).toEqual([]);
+  });
+});

@@ -1,7 +1,9 @@
 // 內容檢查（tools/check-fr.mjs）：規則表的例子、fixture、舊 id、新詞、範例課，以及 F-02 的法文規則每一條會報錯的例子
 // （任務卡 T-0035 列的寫法）。正確句子的 0 誤報語料在 tests/check-fr-corpus.test.ts。
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { checkContent, checkLines, kindOf, loadContent, readLock, RULES } from '../tools/check-fr.mjs';
 import { FRENCH_RULES, FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, exampleContext, frenchProblems } from '../tools/check-fr-rules.mjs';
@@ -437,5 +439,232 @@ describe('一行一句的 fixture（checkLines：tools/prove-checks.mjs 用）',
       ['elision', 4],
       ['elision', 3],
     ]);
+  });
+});
+
+/* ---------------- F-02 第一輪審查與法文審稿（review-round1）的漏報、誤報、重複 ---------------- */
+
+/** 一句法文的問題寫成 [規則, 找到的字, 建議]（比對用） */
+const triples = (ex: Parameters<typeof exampleContext>[0]) => frRules(ex).map((f) => [f.rule, f.found, f.fix]);
+/** 把第一個問題換成建議的寫法 */
+function applyFirst(s: string) {
+  const [f] = frRules(s);
+  return f ? s.slice(0, f.index) + f.fix + s.slice(f.index + f.found.length) : s;
+}
+
+describe('F-02 第一輪審查：否定後的 de', () => {
+  it("de la、un 要整個字對到：Je ne bois pas de lait. 不報；pas une voiture 建議 de voiture（不是 d'e）", () => {
+    expect(frRules('Je ne bois pas de lait.')).toEqual([]);
+    expect(frRules("Il n'a pas de lapin.")).toEqual([]);
+    expect(triples("Je n'ai pas une voiture.")).toEqual([['negation-de', 'une voiture', 'de voiture']]);
+  });
+
+  it("建議的寫法換上去就對：pas d'ami、pas d'amie、pas d'eau、pas de frites、pas de bière", () => {
+    expect(applyFirst("Je n'ai pas un ami.")).toBe("Je n'ai pas d'ami.");
+    expect(applyFirst("Je n'ai pas une amie.")).toBe("Je n'ai pas d'amie.");
+    expect(applyFirst("Je ne bois pas de l'eau.")).toBe("Je ne bois pas d'eau.");
+    expect(applyFirst('Je ne veux pas des frites.')).toBe('Je ne veux pas de frites.');
+    expect(applyFirst('Il ne boit pas de la bière.')).toBe('Il ne boit pas de bière.');
+  });
+
+  it("強調不報：pas un seul、pas une seule、Il n'y a pas un chat.、Je n'ai pas une minute.", () => {
+    for (const s of ["Je n'ai pas un seul euro.", "Je n'ai pas une seule minute.", "Il n'y a pas un chat.", "Je n'ai pas une minute.", "Il n'y a pas un nuage."]) expect(frRules(s), s).toEqual([]);
+  });
+
+  it("否定問句只放行 Vous n'avez pas／Tu n'as pas／Vous n'auriez pas 開頭的是非問句；Pourquoi tu ne manges pas de la viande ? 要報", () => {
+    for (const s of ["Vous n'avez pas une table pour deux ?", "Tu n'as pas un stylo ?", "Vous n'auriez pas une chambre ?", "Excusez-moi, vous n'avez pas une table ?"])
+      expect(frRules(s), s).toEqual([]);
+    expect(triples('Pourquoi tu ne manges pas de la viande ?')).toEqual([['negation-de', 'de la viande', 'de viande']]);
+    expect(triples("Pourquoi vous ne buvez pas de l'eau ?")).toEqual([['negation-de', "de l'eau", "d'eau"]]);
+  });
+});
+
+describe('F-02 第一輪審查：h 後面接 y 是母音開頭（hypermarché、hygiène、hypothèse、hymne）', () => {
+  const cards = [
+    { id: 'x-hyper', lemma: 'hypermarché', pos: 'noun', gender: 'm' },
+    { id: 'x-hygiene', lemma: 'hygiène', pos: 'noun', gender: 'f' },
+  ];
+  it("L'hypermarché、Cet hypermarché、Mon hygiène 都不報；Le hypermarché 要報", () => {
+    for (const text of ["L'hypermarché est grand.", 'Cet hypermarché est grand.', 'Mon hygiène est bonne.', "L'hypothèse est bonne.", "C'est l'hymne national."])
+      expect(frRules({ text, cards }), text).toEqual([]);
+    expect(triples('Le hypermarché est grand.')).toEqual([['elision', 'Le hypermarché', "L'hypermarché"]]);
+  });
+});
+
+describe('F-02 第一輪審查：先省略再縮合；au、du 接母音', () => {
+  it("à le hôtel 只建議 à l'hôtel（省略），不同時建議 au", () => {
+    expect(triples('Je vais à le hôtel.')).toEqual([['elision', 'le hôtel', "l'hôtel"]]);
+    expect(triples("C'est le prix de le hôtel.")).toEqual([['elision', 'le hôtel', "l'hôtel"]]);
+  });
+
+  it("au、du 接母音或 h muet 要報：au aéroport → à l'aéroport、du argent → de l'argent", () => {
+    expect(triples('Je vais au aéroport.')).toEqual([['contraction', 'au aéroport', "à l'aéroport"]]);
+    expect(triples('Il a du argent.')).toEqual([['contraction', 'du argent', "de l'argent"]]);
+    expect(triples('Le prix du hôtel.')).toEqual([['contraction', 'du hôtel', "de l'hôtel"]]);
+    for (const s of ["Je vais à l'aéroport.", "Il a de l'argent.", 'Le prix du haricot.', 'Le menu du onze novembre.', 'Je vais au cinéma.']) expect(frRules(s), s).toEqual([]);
+  });
+});
+
+describe('F-02 第一輪法文審稿：h aspiré 補字與 -er 動詞的變化形、bel／nouvel／vieil、a → à、大小寫、ce après-midi', () => {
+  it("je hume 不報、j'hume 要報；je hisse、il hoche、je harcèle 同樣", () => {
+    for (const s of ["Je hume l'air.", 'Je hisse la voile.', 'Il hoche la tête.', 'Je ne harcèle personne.']) expect(frRules(s), s).toEqual([]);
+    expect(triples("J'hume l'air.")).toEqual([['elision', "J'hume", 'Je hume']]);
+    expect(triples("Il m'harcèle.")).toEqual([['elision', "m'harcèle", 'me harcèle']]);
+  });
+
+  it('Le nouveau arrive.／Le vieux habite ici.：後面是動詞、不是名詞時不換成 nouvel、vieil；後面是名詞照樣報', () => {
+    expect(frRules('Le nouveau arrive.')).toEqual([]);
+    expect(frRules('Le vieux habite ici.')).toEqual([]);
+    const cards = [
+      { id: 'x-nouveau', lemma: 'nouveau', pos: 'adjective' },
+      { id: 'x-arriver', lemma: 'arriver', pos: 'verb' },
+      { id: 'x-ami', lemma: 'ami', pos: 'noun', gender: 'm' },
+      { id: 'x-an', lemma: 'an', pos: 'noun', gender: 'm' },
+    ];
+    expect(frRules({ text: 'Le nouveau arrive.', lemmas: ['le', 'nouveau', 'arriver'], cards })).toEqual([]);
+    expect(triples({ text: 'Un beau ami.', cards })).toEqual([['vowel-form', 'beau ami', 'bel ami']]);
+    expect(triples({ text: 'Le nouveau an.', lemmas: ['le', 'nouveau', 'an'], cards })).toEqual([['vowel-form', 'nouveau an', 'nouvel an']]);
+  });
+
+  it('a → à 只在時間說法直接接句尾標點時報：Merci, a demain ! 要報；Marie, ma sœur, a ce soir un rendez-vous. 不報', () => {
+    expect(triples('Merci, a demain !')).toEqual([['accent', 'a', 'à']]);
+    expect(frRules('Marie, ma sœur, a ce soir un rendez-vous.')).toEqual([]);
+    expect(frRules('Paul, mon frère, a demain un examen.')).toEqual([]);
+  });
+
+  it("大小寫：J'apprends l'Anglais. 要報；冒號後的引語、帶連字號的街名不報", () => {
+    expect(triples("J'apprends l'Anglais.")).toEqual([['capital', 'Anglais', 'anglais']]);
+    for (const s of ['Il dit : « Lundi, je travaille. »', 'Rendez-vous place du 14-Juillet.', 'Il habite rue du 8-Mai-1945.']) expect(frRules(s), s).toEqual([]);
+  });
+
+  it('Ce après-midi 要報（cet après-midi）；ce après quoi 照舊不報', () => {
+    expect(triples('Ce après-midi, je travaille.')).toEqual([['vowel-form', 'Ce après-midi', 'Cet après-midi']]);
+    expect(frRules("C'est ce après quoi je cours.")).toEqual([]);
+  });
+});
+
+describe('F-02 第一輪法文審稿：有爭議的處理', () => {
+  it('1990 新拼法：訊息寫「本站統一用傳統拼法（新拼法也對）」；主詞後的 boite（boiter）不報', () => {
+    const [f] = frRules('Une boite de chocolats.');
+    expect(f).toMatchObject({ rule: 'accent', found: 'boite', fix: 'boîte' });
+    expect(f.message).toContain('本站統一用傳統拼法（新拼法也對）');
+    expect(frRules('Ca va ?')[0].message).not.toContain('新拼法');
+    for (const s of ['Je boite un peu.', 'Il boite depuis hier.', 'Tu boites ?', 'Elle ne boite plus.']) expect(frRules(s), s).toEqual([]);
+  });
+
+  it('句首 Ou est-ce que：訊息註明當「還是」用要寫 Ou bien est-ce que…', () => {
+    const [f] = frRules('Ou est-ce que tu habites ?');
+    expect(f).toMatchObject({ rule: 'accent', found: 'Ou', fix: 'Où' });
+    expect(f.message).toContain('Ou bien est-ce que');
+  });
+});
+
+describe('F-02 第一輪審查：同一處只報一條規則（不重複、不矛盾）', () => {
+  const cards = [
+    { id: 'x-table', lemma: 'table', pos: 'noun', gender: 'f' },
+    { id: 'x-ami', lemma: 'ami', pos: 'noun', gender: 'm', fem: 'amie' },
+    { id: 'x-eau', lemma: 'eau', pos: 'noun', gender: 'f' },
+  ];
+  it('cet table 只建議 cette table；ma ami 只報一次（mon ami）', () => {
+    expect(triples({ text: 'Cet table est petite.', cards })).toEqual([['article-gender', 'Cet table', 'Cette table']]);
+    expect(triples({ text: 'Voilà ma ami.', cards })).toEqual([['vowel-form', 'ma ami', 'mon ami']]);
+  });
+
+  it("du eau、pas du eau、pas un amie：各只有一個建議（de l'eau、d'eau、d'amie）", () => {
+    expect(triples({ text: 'Je voudrais du eau.', cards })).toEqual([['contraction', 'du eau', "de l'eau"]]);
+    expect(triples({ text: 'Je ne bois pas du eau.', cards })).toEqual([['negation-de', 'du eau', "d'eau"]]);
+    expect(triples({ text: "Je n'ai pas un amie.", cards })).toEqual([['negation-de', 'un amie', "d'amie"]]);
+  });
+});
+
+describe('F-02 第一輪審查：複數的寫法（plural 只填推導不了的、連字號複合名詞、只有複數的 number: "pl"）', () => {
+  const VOCAB = 'content/samples/000-vocab.json';
+  const withCard = (card: Record<string, unknown>) => {
+    const v = JSON.parse(readFileSync(VOCAB, 'utf8'));
+    v.items.push({ zh: '測試', level: 'A1', lesson: 0, ...card });
+    return checkAs(VOCAB, v);
+  };
+
+  it('寫了和推導一樣的 plural 報「不用寫」：gâteau → gâteaux、journal → journaux、festival → festivals、travail → travaux、bijou → bijoux', () => {
+    for (const [lemma, plural] of [['gâteau', 'gâteaux'], ['journal', 'journaux'], ['festival', 'festivals'], ['travail', 'travaux'], ['bijou', 'bijoux']]) {
+      const f = withCard({ id: 'sample-0901', lemma, pos: 'noun', gender: 'm', plural });
+      expect(rulesOf(f), lemma).toEqual(['schema']);
+      expect(f[0].path, lemma).toMatch(/\.plural$/);
+    }
+    // 推導不了或不規則才填
+    expect(withCard({ id: 'sample-0901', lemma: 'œil', pos: 'noun', gender: 'm', plural: 'yeux' })).toEqual([]);
+  });
+
+  it('有連字號的複合名詞一定要寫 plural：grand-mère → grands-mères', () => {
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'grand-mère', pos: 'noun', gender: 'f' }))).toEqual(['schema']);
+    expect(withCard({ id: 'sample-0901', lemma: 'grand-mère', pos: 'noun', gender: 'f', plural: 'grands-mères' })).toEqual([]);
+  });
+
+  it('只有複數的字寫 number: "pl"（gens、toilettes、vacances、lunettes、États-Unis）；其他值、再寫 plural、不是名詞都報錯', () => {
+    for (const [lemma, gender] of [['gens', 'm'], ['toilettes', 'f'], ['vacances', 'f'], ['lunettes', 'f'], ['États-Unis', 'm']])
+      expect(withCard({ id: 'sample-0901', lemma, pos: 'noun', gender, number: 'pl' }), lemma).toEqual([]);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'sg' }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'pl', plural: 'toilettes' }))).toEqual(['schema']);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'grand', pos: 'adjective', number: 'pl' }))).toEqual(['schema']);
+  });
+
+  it('漏寫 h_aspire 的訊息照陰陽性用 le／la，動詞舉 je hurle', () => {
+    expect(withCard({ id: 'sample-0901', lemma: 'honte', pos: 'noun', gender: 'f' })[0].message).toContain('la honte');
+    expect(withCard({ id: 'sample-0901', lemma: 'hurler', pos: 'verb', verb: { class: 'er', aux: 'avoir' } })[0].message).toContain('je hurle');
+  });
+});
+
+describe('F-02 第一輪審查：只檢查一個檔時不會讀其他檔（44 課時單元測試逾時）', () => {
+  /** 記下哪些檔的內容被讀了：get、逐項讀值（entries、values、for…of、forEach）都算，只列檔名（keys）不算 */
+  class Watched extends Map<string, string> {
+    read = new Set<string>();
+    override get(key: string) {
+      if (this.has(key)) this.read.add(key);
+      return super.get(key);
+    }
+    private all() {
+      for (const k of this.keys()) this.read.add(k);
+    }
+    override entries() {
+      this.all();
+      return super.entries();
+    }
+    override values() {
+      this.all();
+      return super.values();
+    }
+    override [Symbol.iterator]() {
+      this.all();
+      return super[Symbol.iterator]();
+    }
+    override forEach(cb: (value: string, key: string, map: Map<string, string>) => void, thisArg?: unknown) {
+      this.all();
+      super.forEach(cb, thisArg);
+    }
+  }
+
+  it('checkContent：別課的內容不讀（值都沒取）也不檢查；結果照樣只有那個檔的問題', () => {
+    const files = new Watched(loadContent());
+    // 多放幾課壞掉的 JSON：讀了就會被記下來
+    for (const n of [2, 3, 4]) files.set(`content/lessons/00${n}.json`, '{ 壞掉的 JSON');
+    expect(checkContent(files, { only: new Set([SAMPLE]), lock: readLock() })).toEqual([]);
+    expect([...files.read].filter((f) => kindOf(f)?.kind === 'lesson')).toEqual([SAMPLE]);
+  });
+
+  it('loadContent：給了 only 時，only 以外的課文不從磁碟讀（讀了會出錯的檔也沒事）；單字檔照讀（課文的背景）', () => {
+    const root = mkdtempSync(join(tmpdir(), 'fra-only-'));
+    try {
+      mkdirSync(join(root, 'content/lessons'), { recursive: true });
+      mkdirSync(join(root, 'content/vocab'), { recursive: true });
+      writeFileSync(join(root, 'content/lessons/001.json'), '{}');
+      writeFileSync(join(root, 'content/vocab/001.json'), '{"items": []}');
+      // 檔名像課文、其實是資料夾：讀它就會出錯（EISDIR）
+      mkdirSync(join(root, 'content/lessons/002.json'));
+      const load = loadContent as unknown as (root: string, opts?: { only?: Set<string> }) => Map<string, string>;
+      const files = load(root, { only: new Set(['content/lessons/001.json']) });
+      expect([...files.keys()].sort()).toEqual(['content/lessons/001.json', 'content/vocab/001.json']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

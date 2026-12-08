@@ -121,6 +121,24 @@ const EXAMPLES = [
   { fr: 'Le train part à 14 h 30.', say: 'Le train part à quatorze heures trente.', lemmas: ['le', 'train', 'partir', 'à', 'heure'] },
 ];
 
+/** F-02 第一輪法文審稿點名的誤報（每一句都是對的法文） */
+const REVIEW_R1 = [
+  // 否定後的 de：de lait 不是 de la；強調；客氣的否定問句
+  'Je ne bois pas de lait.', "Il n'y a pas un chat.", "Je n'ai pas une minute.", "Je n'ai pas une seule minute.", "Tu n'as pas un stylo ?", "Vous n'auriez pas une chambre ?",
+  // h＋y 是母音開頭
+  "L'hypermarché est grand.", 'Cet hypermarché est grand.', "L'hygiène est importante.", "C'est une hypothèse.", "L'hymne national.",
+  // h aspiré 動詞的變化形
+  "Je hume l'air.", 'Je hisse la voile.', 'Il hoche la tête.', 'Je ne harcèle personne.',
+  // nouveau、vieux 當名詞，後面是動詞
+  'Le nouveau arrive.', 'Le vieux habite ici.',
+  // a 是動詞（不是 à）
+  'Marie, ma sœur, a ce soir un rendez-vous.',
+  // 冒號後的引語、帶連字號的街名
+  'Il dit : « Lundi, je travaille. »', 'Rendez-vous place du 14-Juillet.', 'Il habite rue du 8-Mai-1945.',
+  // boiter 的變化
+  'Il boite un peu.', 'Elle ne boite plus.',
+];
+
 /** 整個流程（tools/check-fr.mjs 的 checkLines）跑一組句子：每一項問題寫成「第幾行 [規則] 找到的字：說明」 */
 function problems(lines: string[]) {
   const r = checkLines(lines.join('\n'));
@@ -137,6 +155,8 @@ describe('正確句語料：0 誤報', () => {
     const lines = [...CARDS.map((c) => JSON.stringify(c)), ...EXAMPLES.map((e) => JSON.stringify(e))];
     expect(problems(lines)).toEqual([]);
   });
+
+  it(`第一輪法文審稿點名的誤報（${REVIEW_R1.length} 句）`, () => expect(problems(REVIEW_R1)).toEqual([]));
 
   it('語料本身會報錯：同一批句子改錯一個字，就報那一條（確認語料真的有跑到法文規則）', () => {
     const broken = ['Je suis content de le voir.', 'Parle-il français ?', 'Il parle Français.', 'Ça va?'];

@@ -136,3 +136,20 @@ describe('畫面上的法文（課文、練習題、[[ ]]、單字卡背面）�
     expect(out).toContain(`Bonjour, madame${NNBSP}!`);
   });
 });
+
+describe('F-02 第一輪審查：每一處畫面上的法文都經過 displayFr，單字卡背面的冠詞是 lang="fr"', () => {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.tsx') ? [`${dir}/${e.name}`] : []));
+
+  it('不直接寫 <span lang="fr">{…}</span>（首頁的問候、複習卡正面、錯題本、單字牌組都改用 Fr）', () => {
+    const raw = walk('src').flatMap((f) => (readFileSync(f, 'utf8').match(/<span lang="fr">\{(?!displayFr\()[^}]*\}/g) ?? []).map((m) => `${f}：${m}`));
+    expect(raw).toEqual([]);
+  });
+
+  it('單字卡背面的「le café／les cafés」放在 lang="fr" 裡', async () => {
+    const card: VocabItem = { id: 'x-cafe', lemma: 'café', pos: 'noun', gender: 'm', zh: '咖啡' };
+    const { prelude } = await prerender(createElement(MemoryRouter, null, createElement(CardBack, { item: card })));
+    const out = (await new Response(prelude).text()).replace(/<!--[\s\S]*?-->/g, '');
+    expect(out).toMatch(/<span lang="fr"[^>]*>le café／les cafés<\/span>/);
+  });
+});

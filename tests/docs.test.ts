@@ -29,3 +29,11 @@ describe('實機清單', () => {
     expect(missing, `docs/device-checklist.md 少了：${missing.join('、')}`).toEqual([]);
   });
 });
+
+describe('法文審稿 agent（.claude/agents/french-reviewer.md）跟著內容格式（F-02 第一輪審查）', () => {
+  const AGENT = readFileSync('.claude/agents/french-reviewer.md', 'utf8');
+  it('不再寫 gender 的 mf；寫到陰陽同形、plural 只填不規則、number: "pl"、fem、h_aspire、marks 的 ‿ 與 {…}、say', () => {
+    expect(AGENT).not.toMatch(/(?<![A-Za-z])mf(?![A-Za-z])/);
+    for (const must of ['陰陽同形', '不規則', 'number: "pl"', 'fem', 'h_aspire', '‿', '{…}', 'say']) expect(AGENT, must).toContain(must);
+  });
+});

@@ -87,6 +87,20 @@ describe('REVIEW.md', () => {
   });
 });
 
+describe('F-02 第一輪審查：REVIEW.md 照土豆姐範本補齊', () => {
+  it('高風險路徑有 tools/content-schema.mjs；開頭說明、高風險路徑底下的固定文字、審查規則照範本', () => {
+    const lines = TEXT.trimEnd().split('\n');
+    expect(lines).toContain('給審查者看（review-change skill、驗收 agent）。Willis 維護，越短越好；審查者反覆抓到同一類問題，就把它寫進來。');
+    const risky = section(lines, '高風險路徑');
+    expect(risky.slice(0, 2)).toEqual([
+      '改到這些就是「高」：要 Mac／真瀏覽器／iPhone 的證據，Willis 看證據卡；總舖師的任務另要核准碼。',
+      '全域一律算高：測試與例外清單、CI 設定、`.command`、安裝／部署／排程腳本、hook 與護欄設定。',
+    ]);
+    expect(risky.some((l) => l.startsWith('- `tools/content-schema.mjs` — '))).toBe(true);
+    expect(section(lines, '審查規則')).toContain('- 不是這次改動造成的，標「原本就有」。');
+  });
+});
+
 describe('這個檢查本身', () => {
   const swap = (text: string, from: string, to: string) => {
     expect(text, `REVIEW.md 裡找不到「${from}」：這個測試要跟著改`).toContain(from);
