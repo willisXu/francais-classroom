@@ -41,6 +41,32 @@ describe('法文審稿 agent（.claude/agents/french-reviewer.md）跟著內容�
   });
 });
 
+describe('F-04 第一輪審查：審稿 agent 的 accept 說明和 dictation-accept 規則對得上', () => {
+  const AGENT = readFileSync('.claude/agents/french-reviewer.md', 'utf8');
+  it('內容檢查擋 il／elle、ils／elles（倒裝也擋）；-er 以外的動詞（il voit／ils voient、il faisait／ils faisaient）要審稿自己看有沒有 accept', () => {
+    const line = AGENT.split('\n').find((l) => l.includes('`accept`')) ?? '';
+    expect(line, 'french-reviewer.md 要有一行講 `accept`').not.toBe('');
+    for (const must of ['il／elle、ils／elles', '倒裝', 'il voit／ils voient', 'il faisait／ils faisaient']) expect(line, must).toContain(must);
+    expect(AGENT).not.toContain('內容檢查只擋 il／ils 接 -er 動詞');
+  });
+});
+
+describe('F-04 第一輪審查：實機清單第 3 節（語音、聽寫）', () => {
+  const S3 = CHECKLIST.split('## 3. 語音')[1]?.split('\n## ')[0] ?? '';
+  it('用 iPhone 鍵盤打 Je m\'appelle Léa.（智慧型標點會打出 ’）要判「對了」', () => {
+    expect(S3).toContain("用 iPhone 鍵盤打 Je m'appelle Léa.（智慧型標點會打出 ’）要判「對了」");
+  });
+  it('判分的例子是第 1 課聽寫出得來的句子：Ça va? 改 Et vous?；a → à、parle → parlé 註明之後的課才有', () => {
+    expect(S3).not.toContain('Ça va?');
+    expect(S3).toContain('Et vous?');
+    expect(S3).toMatch(/a 寫成 à、parle 寫成 parlé[^\n]*之後的課/);
+  });
+  it('重音按鈕在輸入法組字中不插字；發音表與聽寫頁的靜音提示', () => {
+    expect(S3).toMatch(/組字[^\n]*重音按鈕|重音按鈕[^\n]*組字/);
+    expect(S3).toContain('聽不到？請檢查靜音開關與音量');
+  });
+});
+
 describe('格式說明（docs/content-format.md）跟著程式的清單（F-02 複驗）', () => {
   const FORMAT = readFileSync('docs/content-format.md', 'utf8');
   it('列出每一個推導不了的複數（src/lib/french.mjs 的 IRREGULAR_PLURALS），內容卡才知道哪些字一定要寫 plural', () => {

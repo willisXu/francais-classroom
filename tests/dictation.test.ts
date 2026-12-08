@@ -9,6 +9,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { dictationLessons, dictationSentences, gradeDictation, MAX_LETTERS, pickRound, ROUND_SIZE } from '../src/lib/dictation';
 import { acceptCovers, dictationCandidate, erSameSoundForms, partialSwaps, sameSentence, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
+import * as accentKeysModule from '../src/components/AccentKeys';
 import { ACCENT_KEYS, AccentKeys, insertAt, upperKey } from '../src/components/AccentKeys';
 import { AppRoutes } from '../src/App';
 import type { Lesson } from '../src/data/types';
@@ -200,5 +201,49 @@ describe('聽寫頁', () => {
     const html = renderToString(createElement(MemoryRouter, null, createElement(Dictation)));
     expect(html).not.toContain('聽寫要先聽得到法文語音');
     expect(html).toContain('準備句子中');
+  });
+});
+
+/* ---------------- F-04 第一輪（獨立驗收、第三階段審查、法文審稿：review-round1.md） ---------------- */
+
+/** 按重音鍵要插入的結果；輸入法還在組字時是 null（src/components/AccentKeys.tsx 的 keyInsert） */
+type KeyInsert = (el: { value: string; selectionStart: number | null; selectionEnd: number | null }, ch: string, composing: boolean) => { value: string; caret: number } | null;
+
+describe('F-04 第一輪審查：聽寫', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it('geler 只在主詞是 il 時當非人稱（Il gèle 天氣）：Elle gèle、Ils gèlent、Gèle-t-elle 照樣有念法一樣的另一種寫法', () => {
+    const alt = (s: string) => sameSoundAlternative(s, ['geler', 'parler']);
+    expect(alt('Il gèle.')).toBeNull();
+    expect(alt('Il gèle cette nuit.')).toBeNull();
+    expect(alt('Gèle-t-il ?')).toBeNull();
+    expect(alt('Elle gèle.')).toBe('Elles gèlent.');
+    expect(alt('Elles gèlent.')).toBe('Elle gèle.');
+    expect(alt('Ils gèlent.')).toBe('Il gèle.');
+    expect(alt('Gèle-t-elle ?')).toBe('Gèlent-elles ?');
+  });
+
+  it('重音鍵在輸入法組字中（注音、拼音還沒選字）不插字，等組字結束；組字的狀態看輸入框的 compositionstart／compositionend', () => {
+    const keyInsert = (accentKeysModule as unknown as { keyInsert?: KeyInsert }).keyInsert;
+    expect(keyInsert, 'src/components/AccentKeys.tsx 要匯出 keyInsert').toBeTypeOf('function');
+    const el = { value: 'caf', selectionStart: 3, selectionEnd: 3 };
+    expect(keyInsert!(el, 'é', true)).toBeNull();
+    expect(keyInsert!(el, 'é', false)).toEqual({ value: 'café', caret: 4 });
+    const src = readFileSync('src/components/AccentKeys.tsx', 'utf8');
+    expect(src).toContain("'compositionstart'");
+    expect(src).toContain("'compositionend'");
+    expect(src).toContain('keyInsert(el, caps || e.shiftKey ? upperKey(k) : k, composing)');
+  });
+
+  it('有法文語音時提示「聽不到？請檢查靜音開關與音量」（iPhone 開靜音時語音可能沒聲音、也不報錯）；沒有法文語音時不提（說明卡會說怎麼下載）', async () => {
+    const none = await render('/dictation');
+    expect(none.html).not.toContain('聽不到？請檢查靜音開關與音量');
+    await loadSpeech([fakeVoice('Thomas', 'fr-FR')]);
+    const { default: Dictation } = await import('../src/pages/Dictation');
+    const html = renderToString(createElement(MemoryRouter, null, createElement(Dictation)));
+    expect(html).toContain('聽不到？請檢查靜音開關與音量');
   });
 });

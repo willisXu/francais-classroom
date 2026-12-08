@@ -48,6 +48,16 @@ describe('版面規則', () => {
     expect(base[0].body).toMatch(/min-height:\s*40px/);
   });
 
+  it('觸控螢幕：發音表、錯題本「聽錯的音」的例字鍵（.snd-ex 裡的 .say-inline）本體高、寬都至少 44；::after 不往外加大，不蓋到上下一列（F-04 第一輪審查：tu 約 31×47）', () => {
+    const hit = find(/(^|,\s*)\.snd-ex \.say-inline(\s*,|$)/, /min-width:\s*44px/).filter((r) => /pointer:\s*coarse/.test(r.media));
+    expect(hit.length).toBeGreaterThan(0);
+    expect(hit[0].body).toMatch(/min-height:\s*44px/);
+    const after = find(/(^|,\s*)\.snd-ex \.say-inline::after(\s*,|$)/, /content:\s*none/).filter((r) => /pointer:\s*coarse/.test(r.media));
+    expect(after).toHaveLength(1);
+    // 例字鍵都放在 .snd-ex 清單裡（發音表的 Example、對比練習的結果、錯題本的聽錯的音）
+    for (const f of ['src/pages/Sounds.tsx', 'src/pages/Mistakes.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('<ul className="snd-ex">');
+  });
+
   it('頁面還在載入（「載入中…」）時不顯示頁尾：內容出來時頁尾才不會被推走（版面位移）', () => {
     expect(find(/:has\([^)]*\.loading\)[^,]*\.site-foot/, /display:\s*none/)).toHaveLength(1);
   });

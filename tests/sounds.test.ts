@@ -7,6 +7,8 @@ import { prerender } from 'react-dom/static';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import data from '../src/data/sounds.json';
+import routes from '../docs/features/routes.json';
+import { SEEDS } from '../tools/fra-seeds.mjs';
 import { ipaText, nextContrast } from '../src/lib/sounds';
 import { mistakeCount, soundMistakes } from '../src/lib/mistakes';
 import { clearSoundMiss, lastExportStore, missStore, recordSoundMiss, resetAllProgress, settingsStore, updateSettings } from '../src/state';
@@ -224,5 +226,88 @@ describe('發音表頁', () => {
     expect(html).toContain('>播放<');
     expect(html).toContain('>慢速<');
     expect(html).not.toContain('對比練習要聽得到法文語音');
+  });
+});
+
+/* ---------------- F-04 第一輪（獨立驗收、第三階段審查、法文審稿：review-round1.md） ---------------- */
+
+describe('F-04 第一輪法文審稿：發音表的說明', () => {
+  const group = (id: string) => data.groups.find((g) => g.id === id)!;
+  it('鼻母音 in 那一列加 -ien：bien、chien、il vient [vjɛ̃]（client、patient 的 -ient 不是）', () => {
+    const r = group('nasals').rules.find((x) => x.spell.startsWith('in、'))!;
+    expect(r.spell).toContain('ien');
+    const ex = r.examples as Word[];
+    expect(ex.map((e) => e.fr)).toEqual(expect.arrayContaining(['bien', 'chien', 'il vient']));
+    expect(ex.find((e) => e.fr === 'il vient')?.ipa).toContain('vjɛ̃');
+    expect(ipaText(r.ipa)).toContain('[jɛ̃]');
+    expect(r.approx).toMatch(/client/);
+  });
+
+  it('-ent 不念的是第三人稱複數的動詞（ils、elles 或複數名詞當主詞：les amis parlent）；il vient 的 -ient 念 in 那個鼻母音（和 bien 一樣）', () => {
+    const g = group('silent');
+    const r = g.rules.find((x) => x.spell.startsWith('-ent'))!;
+    expect(r.spell).toContain('第三人稱複數');
+    expect(r.approx).toContain('ils、elles 或複數名詞當主詞：les amis parlent');
+    expect(r.approx).toMatch(/il vient[^。]*bien/);
+    expect(g.intro).toContain('第三人稱複數');
+  });
+
+  it('e 那一列也說 é、è 的念法：les、et、chez 念 [e]；merci、elle、avec 念 [ɛ]（例字附 IPA）', () => {
+    const r = rule('vowels', 'e')!;
+    expect(ipaText(r.ipa)).toBe('[ə]、[e]、[ɛ]');
+    const ex = Object.fromEntries((r.examples as Word[]).map((e) => [e.fr, e.ipa]));
+    expect(ex).toMatchObject({ les: 'le', et: 'e', chez: 'ʃe', merci: 'mɛʁsi', elle: 'ɛl', avec: 'avɛk' });
+    expect(r.approx).toContain('les、et、chez');
+    expect(r.approx).toContain('merci、elle、avec');
+  });
+
+  it('enn-、emm- 開頭的字（ennuyeux、emmener）en、em 照樣念鼻母音 [ɑ̃]：寫成兩個 n、m 不是鼻母音的例外', () => {
+    const nasals = group('nasals');
+    expect(nasals.intro).toMatch(/enn-、emm-/);
+    const an = nasals.rules.find((x) => x.spell.startsWith('an、'))!;
+    const ex = Object.fromEntries((an.examples as Word[]).map((e) => [e.fr, e.ipa ?? '']));
+    expect(ex.ennuyeux).toMatch(/^ɑ̃n/);
+    expect(ex.emmener).toMatch(/^ɑ̃m/);
+  });
+});
+
+describe('F-04 第一輪審查：UI 稽核量得到錯題本「聽錯的音」、靜音的提示', () => {
+  beforeEach(() => {
+    vi.stubGlobal('localStorage', fakeStorage());
+    resetAllProgress();
+    settingsStore.reset();
+  });
+  afterEach(() => {
+    resetAllProgress();
+    settingsStore.reset();
+    lastExportStore.reset();
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it('有「聽錯的音」的瀏覽器狀態（tools/fra-seeds.mjs 的 sound-misses，IPA 關）：錯題本與發音表都用它稽核，錯題本畫得出每一組的例字鍵', async () => {
+    const seed = SEEDS['sound-misses'];
+    expect(seed, 'tools/fra-seeds.mjs 要有 sound-misses').toBeTypeOf('function');
+    const s = seed(Date.now()) as { 'fra.misses': Record<string, unknown>; 'fra.settings': { showIpa?: boolean } };
+    expect(s['fra.settings'].showIpa).toBe(false);
+    expect(Object.keys(s['fra.misses']).sort()).toEqual(data.contrasts.map((c) => `sound:${c.id}`).sort());
+    for (const id of ['sounds', 'mistakes']) expect(routes.routes.find((r) => r.id === id)?.seeds, id).toContain('sound-misses');
+    // 照稽核寫進瀏覽器的資料載入：錯題本列出每一組，例字鍵都在清單（.snd-ex）裡
+    missStore.load(s['fra.misses']);
+    settingsStore.load(s['fra.settings']);
+    expect(settingsStore.get().showIpa).toBe(false);
+    const { html, errors } = await render('/mistakes');
+    expect(errors).toEqual([]);
+    expect(html).toContain('聽錯的音');
+    expect(html.match(/<ul class="snd-ex"><li><button type="button" class="say-inline/g)).toHaveLength(data.contrasts.length);
+  });
+
+  it('有法文語音時提示「聽不到？請檢查靜音開關與音量」；沒有法文語音時不提（上面的說明卡會說怎麼下載）', async () => {
+    const none = await render('/sounds');
+    expect(none.html).not.toContain('聽不到？請檢查靜音開關與音量');
+    await loadSpeech([fakeVoice('Thomas', 'fr-FR')]);
+    const { default: Sounds } = await import('../src/pages/Sounds');
+    const html = renderToString(createElement(MemoryRouter, null, createElement(Sounds)));
+    expect(html).toContain('聽不到？請檢查靜音開關與音量');
   });
 });

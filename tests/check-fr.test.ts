@@ -792,3 +792,23 @@ describe('F-02 複驗：a → à 的時間說法加上 matin、soir、midi', () 
       expect(frRules(s), s).toEqual([]);
   });
 });
+
+describe('F-04 第一輪審查：聽寫題念法一樣的寫法要有 accept（dictation-accept）', () => {
+  const card = (id: string, lemma: string) => JSON.stringify({ id, lemma, pos: 'verb', verb: { class: 'er', aux: 'avoir' } });
+  /** 一行一句（checkLines）跑一遍，回傳每一項 [規則, 第幾行] */
+  const found = (lines: string[]) => {
+    const r = checkLines(lines.join('\n'));
+    return r.findings.map((f) => [f.rule, r.lineOf(f)]);
+  };
+  it('lemmas 漏列動詞時退回用全部的 -er 動詞卡：照樣要報（不會因為 lemmas 少寫 parler 就放過）', () => {
+    expect(found([card('sample-9801', 'parler'), JSON.stringify({ fr: 'Il parle avec le serveur.', lemmas: ['il', 'avec', 'le', 'serveur'] })])).toEqual([['dictation-accept', 2]]);
+    expect(found([card('sample-9801', 'parler'), JSON.stringify({ fr: 'Il parle avec le serveur.', accept: ['Ils parlent avec le serveur.'], lemmas: ['il', 'avec', 'le', 'serveur'] })])).toEqual([]);
+  });
+  it('geler 只在主詞是 il 時當非人稱：Elle gèle.、Ils gèlent. 要報；Il gèle.（天氣）不報', () => {
+    const geler = card('sample-9802', 'geler');
+    expect(found([geler, JSON.stringify({ fr: 'Elle gèle.', lemmas: ['elle', 'geler'] })])).toEqual([['dictation-accept', 2]]);
+    expect(found([geler, JSON.stringify({ fr: 'Ils gèlent.', lemmas: ['il', 'geler'] })])).toEqual([['dictation-accept', 2]]);
+    expect(found([geler, JSON.stringify({ fr: 'Il gèle.', lemmas: ['il', 'geler'] })])).toEqual([]);
+    expect(found([geler, JSON.stringify({ fr: 'Elle gèle.', accept: ['Elles gèlent.'], lemmas: ['elle', 'geler'] })])).toEqual([]);
+  });
+});

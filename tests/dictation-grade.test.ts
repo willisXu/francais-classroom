@@ -4,7 +4,9 @@
 // 錯：拿掉重音變成另一個字的詞對（src/data/accent-pairs.json）、-er 動詞字尾 e／é、省略的字少了撇號、拼錯、漏寫、多寫。
 // 題目的 accept（念法一樣的另一種寫法）也照樣判分。
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import accentPairs from '../src/data/accent-pairs.json';
+import * as dictationLib from '../src/lib/dictation';
 import { dictationFixes, erVerbsOf, gradeDictation, gradeWord } from '../src/lib/dictation';
 
 const PAIRS = accentPairs.pairs;
@@ -223,5 +225,123 @@ describe('accept：念法一樣的另一種寫法', () => {
     expect(grade('Il parle et elle chante.', 'Il parle et elles chantent.', accept)).toMatchObject({ verdict: 'ok', alternative: true });
     // 主詞和動詞要一起換（Ils parle 不算）
     expect(verdict('Il parle et elle chante.', 'Ils parle et elle chante.', accept)).toBe('wrong');
+  });
+});
+
+/* ---------------- F-04 第一輪（獨立驗收、第三階段審查、法文審稿：review-round1.md） ---------------- */
+
+/** 答完怎麼提 accept（念法一樣的另一種寫法）：src/lib/dictation.ts 的 acceptNotes */
+type AcceptNotes = (
+  result: { verdict: 'ok' | 'near' | 'wrong'; alternative: boolean; target: string },
+  accept?: string[],
+) => { typed: string | null; comparedWith: string | null; others: string[] };
+
+describe('F-04 第一輪審查：聽寫判分', () => {
+  it('長音符只往一個方向放行：題目是 î／û、寫成 i／u 才是 1990 新拼法；自己多加的（pû、vû、bû、plûs、sûis、Îl）照一般的重音判斷，訂正不說新拼法', () => {
+    const cases: [string, string, string][] = [
+      ['Il a pu venir.', 'Il a pû venir.', 'pû → pu（只差重音記號）'],
+      ["Je l'ai vu.", "Je l'ai vû.", 'vû → vu（只差重音記號）'],
+      ['Il a bu un café.', 'Il a bû un café.', 'bû → bu（只差重音記號）'],
+      ['Je ne sais plus.', 'Je ne sais plûs.', 'plûs → plus（只差重音記號）'],
+      ['Je suis là.', 'Je sûis là.', 'sûis → suis（只差重音記號）'],
+      ['Il est là.', 'Îl est là.', 'Îl → Il（只差重音記號）'],
+    ];
+    for (const [t, u, fix] of cases) {
+      const r = grade(t, u);
+      expect(r.verdict, u).toBe('near');
+      expect(dictationFixes(r, PAIRS), u).toEqual([fix]);
+    }
+    expect(gradeWord('pu', 'pû', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['accent'] });
+    // 題目是 î／û、寫成 i／u：照舊算對
+    expect(gradeWord('plaît', 'plait', PAIRS, VERBS)).toMatchObject({ status: 'ok', rectified: true });
+    expect(gradeWord('Île', 'Ile', PAIRS, VERBS)).toMatchObject({ status: 'ok', rectified: true });
+  });
+
+  it('彎撇號 ’（和 ‘ ʼ ＇）算對：iPhone 的智慧型標點打出來的是 ’；反引號 `、´ 才算差一點', () => {
+    for (const a of ['’', '‘', 'ʼ', '＇']) {
+      const r = grade("Je m'appelle Léa.", `Je m${a}appelle Léa.`);
+      expect(r.verdict, a).toBe('ok');
+      expect(dictationFixes(r, PAIRS), a).toEqual([]);
+    }
+    expect(verdict("Bonjour ! Je m'appelle Léa. Et vous ?", 'Bonjour ! Je m’appelle Léa. Et vous ?')).toBe('ok');
+    for (const a of ['`', '´']) {
+      const r = grade("Je m'appelle Léa.", `Je m${a}appelle Léa.`);
+      expect(r.verdict, a).toBe('near');
+      expect(r.words.find((w) => w.status === 'near')?.reasons, a).toEqual(['apostrophe']);
+    }
+  });
+
+  it('詞對認得複數形：pâtes／pâtés、roses／rosés、âges／âgés、côtes／côtés 寫成另一個算錯，說明照單數的意思', () => {
+    for (const [x, y] of [['pâtes', 'pâtés'], ['roses', 'rosés'], ['âges', 'âgés'], ['côtes', 'côtés']]) {
+      expect(gradeWord(x, y, PAIRS, VERBS), `${x} 寫成 ${y}`).toEqual({ status: 'wrong', why: 'pair' });
+      expect(gradeWord(y, x, PAIRS, VERBS), `${y} 寫成 ${x}`).toEqual({ status: 'wrong', why: 'pair' });
+    }
+    const r = grade("J'aime les pâtes.", "J'aime les pâtés.");
+    expect(r.verdict).toBe('wrong');
+    expect(dictationFixes(r, PAIRS)).toEqual(['pâtés → pâtes（pâtés：肉醬；pâtes：麵團；麵食。重音不能省，省了是另一個字）']);
+  });
+
+  it('詞對資料：補 ne／né；marché 也是「走了（marcher 的過去分詞）」、du 也是「…的、從…（de＋le）」', () => {
+    expect(PAIRS.map((p) => p.words.join('/'))).toContain('ne/né');
+    const gloss = (w: string) => {
+      const p = PAIRS.find((x) => x.words.includes(w));
+      return p ? p.zh[p.words.indexOf(w)] : '';
+    };
+    expect(gloss('marché')).toContain('走了（marcher 的過去分詞）');
+    expect(gloss('du')).toContain('…的、從…（de＋le）');
+    expect(verdict('Je ne sais pas.', 'Je né sais pas.')).toBe('wrong');
+    expect(verdict('Il est né à Paris.', 'Il est ne à Paris.')).toBe('wrong');
+  });
+
+  it('大寫字母只差重音（A demain、Ecoute）算差一點，說明大寫也要寫重音；寫成小寫的 a、重音在小寫字母上的 Ou 還是錯', () => {
+    const r = grade('À demain !', 'A demain !');
+    expect(r.verdict).toBe('near');
+    expect(dictationFixes(r, PAIRS)).toEqual(['A → À（大寫也要寫重音；A：（他、她）有；À：在、到、往）']);
+    const e = grade('Écoute !', 'Ecoute !');
+    expect(e.verdict).toBe('near');
+    expect(dictationFixes(e, PAIRS)).toEqual(['Ecoute → Écoute（大寫也要寫重音）']);
+    expect(verdict('À demain !', 'a demain !')).toBe('wrong');
+    expect(verdict('Où est la gare ?', 'Ou est la gare ?')).toBe('wrong');
+  });
+
+  it('1990 新拼法也收 -é-er 動詞未來式、條件式的 è（je préfèrerais、je cèderai），答完說明課文用傳統拼法；現在式照舊', () => {
+    const r = grade('Je préférerais un café.', 'Je préfèrerais un café.');
+    expect(r.verdict).toBe('ok');
+    expect(dictationFixes(r, PAIRS)).toEqual(['préfèrerais：1990 年的新拼法，也對（課文用傳統拼法 préférerais）']);
+    expect(verdict('Je céderai ma place.', 'Je cèderai ma place.')).toBe('ok');
+    expect(verdict('Vous préférez le thé ?', 'Vous préfèrez le thé ?')).toBe('near');
+  });
+
+  it('破折號聽不出來：— – 單獨成詞時判分不算（第 1 課的「— Oui.」）', () => {
+    const r = grade('Vous vous appelez Léa ? — Oui.', 'Vous vous appelez Léa ? Oui.');
+    expect(r.verdict).toBe('ok');
+    expect(dictationFixes(r, PAIRS)).toEqual([]);
+    expect(verdict('Vous vous appelez Léa ? — Oui.', 'Vous vous appelez Léa ? – Oui.')).toBe('ok');
+    expect(verdict('Oui, merci.', '— Oui, merci.')).toBe('ok');
+  });
+
+  it('沒傳 verbs 時用全部單字卡的 -er 動詞（不從嚴）：cafe 只差重音；單字卡有的 s\'appeler 字尾 e／é 寫錯還是錯', () => {
+    expect(gradeWord('café', 'cafe')).toEqual({ status: 'near', reasons: ['accent'] });
+    expect(gradeDictation('Un café, merci.', 'Un cafe, merci.').verdict).toBe('near');
+    expect(gradeWord('appelé', 'appele')).toEqual({ status: 'wrong', why: 'final-e' });
+  });
+
+  it('判錯時不說「也算對」，也不把使用者沒寫的 accept 說成「你寫的是」（acceptNotes）', () => {
+    const notes = (dictationLib as unknown as { acceptNotes?: AcceptNotes }).acceptNotes;
+    expect(notes, 'src/lib/dictation.ts 要匯出 acceptNotes').toBeTypeOf('function');
+    const accept = ['Ils parlent avec le serveur.'];
+    // 比對到 accept 那一句、但還是錯：只說訂正是和哪一種寫法比的
+    const r = grade('Il parle avec le serveur.', 'Ils parlent avec le serveu.', accept);
+    expect(r).toMatchObject({ verdict: 'wrong', alternative: true, target: accept[0] });
+    expect(notes!(r, accept)).toEqual({ typed: null, comparedWith: accept[0], others: [] });
+    expect(notes!({ verdict: 'wrong', alternative: false, target: 'Il parle avec le serveur.' }, accept)).toEqual({ typed: null, comparedWith: null, others: [] });
+    // 對、差一點：寫的是哪一種寫法、其他也算對的寫法
+    expect(notes!({ verdict: 'ok', alternative: true, target: accept[0] }, accept)).toEqual({ typed: accept[0], comparedWith: null, others: [] });
+    expect(notes!({ verdict: 'near', alternative: true, target: accept[0] }, accept)).toEqual({ typed: accept[0], comparedWith: null, others: [] });
+    expect(notes!({ verdict: 'ok', alternative: false, target: 'Il parle avec le serveur.' }, accept)).toEqual({ typed: null, comparedWith: null, others: accept });
+    // 聽寫頁照這個函式顯示（不再自己看 shown.alternative）
+    const src = readFileSync('src/pages/Dictation.tsx', 'utf8');
+    expect(src).toContain('acceptNotes(');
+    expect(src).not.toContain('shown.alternative ?');
   });
 });
