@@ -7,6 +7,7 @@ import { readLessonMetas } from '../scripts/fra-content.mjs';
 
 const DAY = 86_400_000;
 const VOCAB_DIR = fileURLToPath(new URL('../content/vocab/', import.meta.url));
+const SOUNDS = fileURLToPath(new URL('../src/data/sounds.json', import.meta.url));
 
 /** content/vocab 裡全部的卡片 id */
 function cardIds() {
@@ -37,6 +38,15 @@ export const SEEDS = {
   },
   /** 只有到期的單字卡（還沒上完課） */
   'due-cards': (now) => ({ 'fra.srs': dueCards(now) }),
+  /**
+   * 發音表的對比練習每一組都聽錯過（錯題本有「聽錯的音」，鍵和 src/state 的 recordSoundMiss 一樣是 sound:組的 id），發音表不顯示 IPA：
+   * 稽核量得到錯題本的例字鍵，也量 IPA 關掉時的發音表（表格少一欄、例字旁邊沒有 IPA）（F-04 第一輪審查）
+   */
+  'sound-misses': (now) => {
+    const groups = JSON.parse(readFileSync(SOUNDS, 'utf8')).contrasts.map((c) => c.id);
+    const misses = Object.fromEntries(groups.map((id, i) => [`sound:${id}`, { n: groups.length - i, t: now - (i + 1) * 60_000, ok: 0 }]));
+    return { 'fra.misses': misses, 'fra.settings': { showIpa: false } };
+  },
 };
 
 export function seedScript(name, now = Date.now()) {

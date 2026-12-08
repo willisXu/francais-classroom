@@ -1,15 +1,16 @@
 /**
  * 聽寫（#/dictation）：念一句學過的課文句子（會話與例句），聽完打出來；三級判分（對、差一點、錯）見 src/lib/dictation.ts。
- * 有 say 的句子念 say；題目附 accept（念法一樣的另一種寫法：Il parle／Ils parlent）時，寫哪一種都照樣判分。
+ * 有 say 的句子念 say；題目附 accept（念法一樣的另一種寫法：Il parle／Ils parlent）時，寫哪一種都照樣判分；
+ * 答完怎麼提 accept 照 acceptNotes（錯的時候不說「也算對」）。
  * 作答不存；每一句第一次對答案記一次學習紀錄（sound，算在「練習題」；這次打開頁面每一句只記一次）。
- * 沒有法文語音時不出題：說明要先下載法文語音（NoVoiceHint）。
+ * 沒有法文語音時不出題：說明要先下載法文語音（NoVoiceHint）；有語音時提示聽不到先看靜音開關與音量（MuteHint）。
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DECKS, LESSON_META, loadLesson } from '../data/content';
+import { LESSON_META, loadLesson } from '../data/content';
 import type { Lesson } from '../data/types';
 import accentPairs from '../data/accent-pairs.json';
-import { dictationFixes, dictationLessons, dictationSentences, erVerbsOf, gradeDictation, pickRound, type DictationItem, type DictationResult, type Verdict } from '../lib/dictation';
+import { acceptNotes, dictationFixes, dictationLessons, dictationSentences, gradeDictation, pickRound, type DictationItem, type DictationResult, type Verdict } from '../lib/dictation';
 import { onceEach } from '../lib/once';
 import { useFocusRequest } from '../lib/focus';
 import { noFrenchVoice, sayOf, speak, useSpeech } from '../lib/speech';
@@ -17,13 +18,11 @@ import { usePageTitle } from '../lib/title';
 import { lessonStore, logActivity } from '../state';
 import { useStore } from '../state/store';
 import { AccentKeys } from '../components/AccentKeys';
-import { NoVoiceHint } from '../components/NoVoiceHint';
+import { MuteHint, NoVoiceHint } from '../components/NoVoiceHint';
 import { Fr } from '../components/Fr';
 
 const VERDICT: Record<Verdict, string> = { ok: '對了！', near: '差一點', wrong: '再聽聽看' };
 const PAIRS = accentPairs.pairs;
-/** 單字卡裡的 -er 動詞：字尾 e／é 寫錯（parle／parlé）算錯 */
-const VERBS = erVerbsOf(DECKS.flatMap((d) => d.items));
 
 export default function Dictation() {
   usePageTitle('聽寫');
@@ -50,7 +49,7 @@ export default function Dictation() {
         <p className="eyebrow">聽寫</p>
         <h1>聽寫</h1>
         <p className="lede">
-          念一句學過的課文句子，聽完把它打出來。完全一樣才算對；只差重音、大小寫、撇號的寫法、標點或標點前的空格算「差一點」；
+          念一句學過的課文句子，聽完把它打出來。完全一樣才算對（手機鍵盤打出的撇號 ’ 也對，聽不出來的破折號不用打）；只差重音、大小寫、標點或標點前的空格算「差一點」；
           a 和 à、ou 和 où 這種意思不一樣的，和 parle、parlé 這種時態不一樣的算錯。
         </p>
       </header>
@@ -63,6 +62,7 @@ export default function Dictation() {
           ) : null
         }
       />
+      <MuteHint />
       {noVoice ? null : pool === null ? (
         <p className="muted">準備句子中…</p>
       ) : pool.length ? (
@@ -102,7 +102,8 @@ function Session({ pool, shouldLog }: { pool: DictationItem[]; shouldLog: (key: 
 
   const check = () => {
     if (!item || !typed.trim()) return;
-    const g = gradeDictation(item.fr, typed, { accept: item.accept, pairs: PAIRS, verbs: VERBS, respell: accentPairs.respell.words, hyphen: accentPairs.hyphen.words });
+    // -er 動詞（字尾 e／é）用全部單字卡的（gradeDictation 預設的 cardErVerbs）
+    const g = gradeDictation(item.fr, typed, { accept: item.accept, pairs: PAIRS, respell: accentPairs.respell.words, hyphen: accentPairs.hyphen.words });
     setShown(g);
     // 這一輪的結果算第一次對答案；學習紀錄整個頁面每一句只記一次
     if (results[at] === null) setResults((r) => r.map((x, i) => (i === at ? g.verdict : x)));
@@ -146,7 +147,8 @@ function Session({ pool, shouldLog }: { pool: DictationItem[]; shouldLog: (key: 
   }
 
   const fixes = shown ? dictationFixes(shown, PAIRS) : [];
-  const others = (item.accept ?? []).filter((a) => a !== shown?.target);
+  // 錯的時候不說「也算對」，也不把使用者沒寫的 accept 說成「你寫的是」
+  const notes = shown ? acceptNotes(shown, item.accept) : null;
   return (
     <div className="card dict-card">
       <p className="dq-n">
@@ -212,15 +214,20 @@ function Session({ pool, shouldLog }: { pool: DictationItem[]; shouldLog: (key: 
             <br />
             <span className="dq-zh">{item.zh}</span>
           </p>
-          {shown.alternative ? (
+          {notes?.typed ? (
             <p className="small">
-              你寫的是另一種念法一樣的寫法：<Fr text={shown.target} />，也算對。
+              你寫的是另一種念法一樣的寫法：<Fr text={notes.typed} />，也算對。
             </p>
           ) : null}
-          {others.length ? (
+          {notes?.comparedWith ? (
+            <p className="small">
+              上面列的地方是和念法一樣的另一種寫法比的：<Fr text={notes.comparedWith} />
+            </p>
+          ) : null}
+          {notes?.others.length ? (
             <p className="small">
               念法一樣、也算對的寫法：
-              {others.map((a, i) => (
+              {notes.others.map((a, i) => (
                 <span key={a}>
                   {i ? '、' : ''}
                   <Fr text={a} />

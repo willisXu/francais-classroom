@@ -1,10 +1,10 @@
 {
-  "note": "聽寫判分（src/lib/dictation.ts）：拿掉重音（或 ï、î、û）以後會變成另一個字、意思或詞性就變了的詞對，寫成另一個字算錯，不算「差一點」。-er 動詞字尾 e／é（parle／parlé、aime／aimé）由程式另外判斷，不用列；動詞以外字尾 e／é 不同的詞對（sale／salé）要列。zh 是答完說明哪裡不同時用的意思，和 words 一一對應。改這裡時 tests/dictation-grade.test.ts 會逐對檢查。",
+  "note": "聽寫判分（src/lib/dictation.ts）：拿掉重音（或 ï、î、û）以後會變成另一個字、意思或詞性就變了的詞對，寫成另一個字算錯，不算「差一點」。-er 動詞字尾 e／é（parle／parlé、aime／aimé）由程式另外判斷，不用列；動詞以外字尾 e／é 不同的詞對（sale／salé）要列。只列單數：複數形（pâtes／pâtés、côtes／côtés）程式自己認得。句首大寫字母只差重音（A demain）算差一點（說明大寫也要寫重音），不算錯。zh 是答完說明哪裡不同時用的意思，和 words 一一對應；一個字有幾個常用的意思都寫上（du、marché）。改這裡時 tests/dictation-grade.test.ts 會逐對檢查。",
   "pairs": [
     { "words": ["a", "à"], "zh": ["（他、她）有", "在、到、往"] },
     { "words": ["ou", "où"], "zh": ["或者", "哪裡"] },
     { "words": ["la", "là"], "zh": ["陰性的冠詞；她、它（受詞）", "那裡"] },
-    { "words": ["du", "dû"], "zh": ["一些（de＋le）", "欠的；devoir 的過去分詞"] },
+    { "words": ["du", "dû"], "zh": ["…的、從…（de＋le）；一些（du pain）", "欠的；devoir 的過去分詞"] },
     { "words": ["sur", "sûr"], "zh": ["在…上面", "確定的"] },
     { "words": ["mur", "mûr"], "zh": ["牆", "成熟的"] },
     { "words": ["des", "dès"], "zh": ["一些（複數的冠詞；de＋les）", "從…起；一…就"] },
@@ -13,16 +13,17 @@
     { "words": ["pêcher", "pécher"], "zh": ["釣魚；桃樹", "犯罪（宗教上的罪）"] },
     { "words": ["mais", "maïs"], "zh": ["但是", "玉米"] },
     { "words": ["cote", "côte", "côté"], "zh": ["行情、評價", "海岸；肋骨；山坡", "邊、旁邊"] },
-    { "words": ["marche", "marché"], "zh": ["走路；台階；（他）走", "市場"] },
+    { "words": ["marche", "marché"], "zh": ["走路；台階；（他）走", "市場；走了（marcher 的過去分詞）"] },
     { "words": ["votre", "vôtre"], "zh": ["您的、你們的（放在名詞前面）", "您的、你們的那一個（le vôtre）"] },
     { "words": ["notre", "nôtre"], "zh": ["我們的（放在名詞前面）", "我們的那一個（le nôtre）"] },
     { "words": ["sale", "salé"], "zh": ["髒的", "鹹的"] },
     { "words": ["pâte", "pâté"], "zh": ["麵團；麵食", "肉醬"] },
     { "words": ["rose", "rosé"], "zh": ["玫瑰；粉紅色的", "粉紅酒；淡紅色的"] },
-    { "words": ["âge", "âgé"], "zh": ["年紀", "年紀大的"] }
+    { "words": ["âge", "âgé"], "zh": ["年紀", "年紀大的"] },
+    { "words": ["ne", "né"], "zh": ["否定的 ne（ne … pas）", "出生的；naître 的過去分詞"] }
   ],
   "respell": {
-    "note": "拿掉 î、û 以外、聽寫也算對的 1990 新拼法（寫的 → 課文的傳統拼法）。拿掉 î、û 的（plait、connaitre…）由程式判斷，不用列。",
+    "note": "拿掉 î、û 以外、聽寫也算對的 1990 新拼法（寫的 → 課文的傳統拼法）。拿掉 î、û 的（plait、connaitre…）和 -é-er 動詞未來式、條件式的 è（préfèrerais、cèderai）由程式判斷，不用列；題目沒有長音符、自己多加的（pû）不算新拼法。",
     "words": { "évènement": "événement", "évènements": "événements", "ognon": "oignon", "ognons": "oignons", "weekend": "week-end", "weekends": "week-ends" }
   },
   "hyphen": {

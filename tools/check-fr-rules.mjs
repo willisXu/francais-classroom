@@ -611,14 +611,15 @@ function sayNeeded(text, ctx) {
  * 主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化（Il parle／Ils parlent、倒裝的 parle-t-il／parlent-ils）時，
  * 聽的人分不出單數複數：accept 一定要附一句每一處都換成另一個數的寫法，聽寫才會兩種都算對
  * （主詞和動詞換了就算；後面要配合的字可以一起改：Elles semblent fatiguées）。
- * ils‿aiment、ils‿habitent（連音）、Ils‿ont、Ils sont（不是 -er 動詞）、il neige（天氣）念法不一樣或沒有複數，不報；
+ * ils‿aiment、ils‿habitent（連音）、Ils‿ont、Ils sont（不是 -er 動詞）、il neige、主詞是 il 的 il gèle（天氣）念法不一樣或沒有複數，不報；
  * 非人稱的 il（Il reste des chambres）沒有複數的寫法：內容卡寫 "accept": [] 表示只收這一種，不報。
+ * 動詞看這一句的 lemmas 對到的卡；lemmas 漏列動詞時退回用這段文字看得到的全部 -er 動詞卡（allErVerbs），不會因為少寫一個 lemma 就放過。
  * 沒有建議寫法（fix）：要改的是 accept，不是句子本身。
  */
 function dictationAccept(text, ctx) {
   if (!ctx.dictation || !dictationCandidate(text)) return [];
   if (Array.isArray(ctx.accept) && ctx.accept.length === 0) return [];
-  const verbs = ctx.erVerbs ?? [];
+  const verbs = [...new Set([...(ctx.erVerbs ?? []), ...(ctx.allErVerbs ?? [])])];
   const spots = sameSoundSpots(text, verbs);
   if (!spots.length || acceptCovers(text, ctx.accept, verbs)) return [];
   const alt = sameSoundAlternative(text, verbs);
@@ -652,7 +653,7 @@ function cardIndex(cards) {
  */
 export function lemmaContext(lemmas, cards) {
   const idx = cardIndex(cards);
-  if (!Array.isArray(lemmas)) return { lexicon: idx.lexicon, fromLemmas: false, ambiguous: [], erVerbs: idx.erVerbs };
+  if (!Array.isArray(lemmas)) return { lexicon: idx.lexicon, fromLemmas: false, ambiguous: [], erVerbs: idx.erVerbs, allErVerbs: idx.erVerbs };
   const picked = [];
   const ambiguous = [];
   for (const l of lemmas) {
@@ -666,7 +667,7 @@ export function lemmaContext(lemmas, cards) {
     if (new Set(nouns.map((c) => c.gender)).size > 1) ambiguous.push({ lemma: l, cards: nouns });
     else picked.push(...same);
   }
-  return { lexicon: buildLexicon(picked), fromLemmas: true, ambiguous, erVerbs: erVerbsOf(picked) };
+  return { lexicon: buildLexicon(picked), fromLemmas: true, ambiguous, erVerbs: erVerbsOf(picked), allErVerbs: idx.erVerbs };
 }
 
 /** 單字卡裡的 -er 動詞（verb.class 是 er）的不定詞：聽寫題念法一樣的寫法（dictation-accept）用 */
@@ -692,6 +693,7 @@ export function hAspireWords(cards) {
  *   spoken、say、saySlot、isSay      這段文字會不會念、say 寫了什麼、這裡能不能寫 say、是不是 say 本身
  *   marks                            這一句的念法標記
  *   dictation、accept、erVerbs       會出在聽寫的句子（會話、例句）、它的 accept、這一句的 -er 動詞（lemmaContext 給）
+ *   allErVerbs                       看得到的全部 -er 動詞卡（lemmas 漏列動詞時 dictation-accept 退回用）
  * bad：一定要報這條規則的例子；good：任何一條法文規則都不能報的例子。
  * 例子是字串，或 { text, lemmas, cards, spoken, say, saySlot, isSay, marks, dictation, accept }（cards 是例子用的單字卡）。
  */
@@ -897,6 +899,9 @@ export const FRENCH_RULES = [
       { text: "Il n'aime pas le thé.", lemmas: ['il', 'ne', 'aimer', 'pas', 'le', 'thé'], cards: ER_VERBS, dictation: true },
       { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Il parle avec Léa !'] },
       { text: "Comment s'appelle-t-il ?", lemmas: ['comment', "s'appeler", 'il'], cards: ER_VERBS, dictation: true },
+      { text: 'Il parle avec Léa.', lemmas: ['il', 'avec'], cards: ER_VERBS, dictation: true },
+      { text: 'Elle gèle.', lemmas: ['elle', 'geler'], cards: ER_VERBS, dictation: true },
+      { text: 'Ils gèlent.', lemmas: ['il', 'geler'], cards: ER_VERBS, dictation: true },
     ],
     good: [
       { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Ils parlent avec Léa.'] },
@@ -910,6 +915,7 @@ export const FRENCH_RULES = [
       { text: 'Elle semble fatiguée.', lemmas: ['elle', 'sembler', 'fatigué'], cards: ER_VERBS, dictation: true, accept: ['Elles semblent fatiguées.'] },
       { text: 'Il reste des chambres ?', lemmas: ['il', 'rester', 'des', 'chambre'], cards: ER_VERBS, dictation: true, accept: [] },
       { text: 'Il gèle.', lemmas: ['il', 'geler'], cards: ER_VERBS, dictation: true },
+      { text: 'Elle gèle.', lemmas: ['elle', 'geler'], cards: ER_VERBS, dictation: true, accept: ['Elles gèlent.'] },
     ],
   },
 ];

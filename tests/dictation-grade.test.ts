@@ -1,7 +1,7 @@
 // 聽寫的三級判分（F-04，src/lib/dictation.ts）：對、差一點、錯。
-// 對：完全一樣（多的空白、不換行空格不算），1990 新拼法也算對。
-// 差一點：只差重音記號、撇號的寫法、標點前的空格、大小寫、句中與句尾的標點、œ 寫成 oe、連字號。
-// 錯：拿掉重音變成另一個字的詞對（src/data/accent-pairs.json）、-er 動詞字尾 e／é、省略的字少了撇號、拼錯、漏寫、多寫。
+// 對：完全一樣（多的空白、不換行空格、撇號寫 ’、破折號不算），1990 新拼法也算對（只往一個方向：題目的 î、û 寫成 i、u）。
+// 差一點：只差重音記號、撇號寫成 ` ´、標點前的空格、大小寫、句中與句尾的標點、œ 寫成 oe、連字號、大寫字母漏了重音（A demain）。
+// 錯：拿掉重音變成另一個字的詞對（src/data/accent-pairs.json，複數形也算）、-er 動詞字尾 e／é、省略的字少了撇號、拼錯、漏寫、多寫。
 // 題目的 accept（念法一樣的另一種寫法）也照樣判分。
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -77,12 +77,13 @@ describe('差一點', () => {
     expect(gradeWord('café', 'cafe', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['accent'] });
     expect(verdict('Un café, merci.', 'Un cafe, merci.')).toBe('near');
   });
-  it('撇號的寫法：彎的 ’ ‘、反引號、´ 都算差一點（網站用直的 \'）', () => {
-    for (const a of ['’', '‘', '`', '´', 'ʼ', '＇']) {
+  it('撇號寫成反引號 `、´ 算差一點（彎撇號 ’ ‘ ʼ ＇ 算對：F-04 第一輪審查的決定，見最後一組）', () => {
+    for (const a of ['`', '´']) {
       const r = grade("Je m'appelle Léa.", `Je m${a}appelle Léa.`);
       expect(r.verdict, a).toBe('near');
       expect(r.words.find((w) => w.status === 'near')?.reasons).toEqual(['apostrophe']);
     }
+    expect(dictationFixes(grade("Je m'appelle Léa.", 'Je m`appelle Léa.'), PAIRS)).toEqual(["m` → m'（撇號要寫 ' 或 ’，不是 ` 或 ´）"]);
   });
   it('標點前的空格：? ! : ; 前面沒空格、多了空格', () => {
     const r = grade('Ça va ?', 'Ça va?');
@@ -121,10 +122,10 @@ describe('差一點', () => {
   it('好幾種一起差：每一處都寫出來', () => {
     const r = grade("Bonjour ! Je m'appelle Léa. Et vous ?", 'bonjour! je m’appelle Lea. et vous?');
     expect(r.verdict).toBe('near');
+    // m’ 的彎撇號算對（F-04 第一輪審查），不列
     expect(dictationFixes(r, PAIRS)).toEqual([
       'bonjour → Bonjour（大小寫）',
       'je → Je（大小寫）',
-      "m’ → m'（撇號的寫法：網站用直的 '）",
       'Lea → Léa（只差重音記號）',
       'et → Et（大小寫）',
       '「bonjour! je」→「Bonjour ! Je」（? ! : ; 前面要空一格）',
@@ -158,9 +159,9 @@ describe('錯', () => {
     expect(dictationFixes(r, PAIRS)).toEqual(['peut être → peut-être（peut-être：也許（peut être：可以是）。連字號不能省）']);
     expect(verdict('Est-ce que tu viens ?', 'Est ce que tu viens ?')).toBe('near');
   });
-  it('句首大寫的 À、Où 也一樣（A demain、Ou est），說明大寫也要寫重音', () => {
-    expect(verdict('À demain !', 'A demain !')).toBe('wrong');
-    expect(dictationFixes(grade('À demain !', 'A demain !'), PAIRS)[0]).toContain('大寫也要寫重音');
+  it('句首的 Où 也一樣（重音在小寫的 ù 上：Ou est 算錯）；大寫字母漏了重音的 A demain 是差一點（F-04 第一輪審查，見最後一組），寫成小寫的 a 還是錯', () => {
+    expect(verdict('À demain !', 'a demain !')).toBe('wrong');
+    expect(dictationFixes(grade('À demain !', 'a demain !'), PAIRS)[0]).toContain('大寫也要寫重音');
     expect(verdict('Où est la gare ?', 'Ou est la gare ?')).toBe('wrong');
     expect(dictationFixes(grade('Où est la gare ?', 'Ou est la gare ?'), PAIRS)).toEqual(['Ou → Où（Ou：或者；Où：哪裡。重音不能省，省了是另一個字）']);
   });
@@ -173,9 +174,10 @@ describe('錯', () => {
     expect(gradeWord('parlés', 'parles', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'final-e' });
     expect(dictationFixes(grade('Il a parlé.', 'Il a parle.'), PAIRS)).toEqual(['parle → parlé（字尾的 é 要念 [e]、e 不念：寫錯就是另一個時態或詞形）']);
   });
-  it('不知道是不是動詞時（沒給單字卡的 -er 動詞）字尾 e／é 一律算錯（從嚴）', () => {
-    expect(gradeWord('café', 'cafe')).toEqual({ status: 'wrong', why: 'final-e' });
-    expect(gradeWord('parlé', 'parle')).toEqual({ status: 'wrong', why: 'final-e' });
+  it('只有給的 -er 動詞（沒給時是全部單字卡的 -er 動詞，F-04 第一輪審查）字尾 e／é 寫錯算錯；不是動詞的 cafe 只差重音記號', () => {
+    expect(gradeWord('parlé', 'parle', PAIRS, VERBS)).toEqual({ status: 'wrong', why: 'final-e' });
+    expect(gradeWord('café', 'cafe', PAIRS, VERBS)).toEqual({ status: 'near', reasons: ['accent'] });
+    expect(gradeWord('parlé', 'parle', PAIRS, new Set(['aimer']))).toEqual({ status: 'near', reasons: ['accent'] });
   });
   it('1990 新拼法也保留長音符的字（dû、sûr、mûr、jeûne）：拿掉就是另一個字', () => {
     expect(verdict("C'est sûr.", "C'est sur.")).toBe('wrong');

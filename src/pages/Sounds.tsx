@@ -3,7 +3,8 @@
  * 規則與例字在 src/data/sounds.json（程式卡維護）。對比練習聽錯的那一組收進錯題本（state 的 recordSoundMiss）；
  * 學習紀錄每一題只記一次（onceEach）。
  * 沒有法文語音時頁面照常可以看：發音鍵換成說明卡（NoVoiceHint；例字改成一般的字、對比練習先不出題）。
- * 只有加拿大法文語音時照樣念，說明卡提示口音不同。
+ * 只有加拿大法文語音時照樣念，說明卡提示口音不同。有法文語音時提示聽不到先看靜音開關與音量（MuteHint）。
+ * 例字鍵在觸控螢幕上至少 44×44（src/styles/app.css 的 .snd-ex .say-inline，tests/layout-rules.test.ts 檢查）。
  */
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,7 +17,7 @@ import { usePageTitle } from '../lib/title';
 import { logActivity, recordSoundMiss, settingsStore, updateSettings } from '../state';
 import { useStore } from '../state/store';
 import { Switch } from '../components/Controls';
-import { NoVoiceHint } from '../components/NoVoiceHint';
+import { MuteHint, NoVoiceHint } from '../components/NoVoiceHint';
 import { SayInline } from '../components/Speak';
 import { Fr } from '../components/Fr';
 
@@ -50,6 +51,7 @@ export default function Sounds() {
         </p>
       </header>
       <NoVoiceHint />
+      <MuteHint />
       <div className="sounds-tools">
         <Switch id="snd-ipa" checked={ipa} onChange={(v) => updateSettings({ showIpa: v })}>
           顯示國際音標（IPA）

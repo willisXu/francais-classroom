@@ -538,7 +538,9 @@ select { min-width: 0; text-overflow: ellipsis; }
   appearance: none; border: 1px solid var(--field-line); background: var(--sheet); color: var(--ink); border-radius: 8px; cursor: pointer;
   font-family: var(--font-fr); font-size: 18px; line-height: 1; min-width: 40px; min-height: 40px; padding: 0 8px;
 }
-.accent-key:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.accent-key:hover:not(:disabled):not([aria-disabled='true']) { border-color: var(--accent); color: var(--accent); }
+/* 輸入法還在組字時重音鍵先不插字（AccentKeys 的 composing）：看起來先變淡 */
+.accent-key[aria-disabled='true'] { opacity: 0.45; cursor: default; }
 .accent-caps { font-family: var(--font-body); font-size: 14px; }
 .accent-caps[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 @media (pointer: coarse) {
@@ -547,6 +549,14 @@ select { min-width: 0; text-overflow: ellipsis; }
   .iconbtn::after { content: ''; position: absolute; inset: -5px; }
   .say-inline { position: relative; }
   .say-inline::after { content: ''; position: absolute; inset: -11px -6px; }
+  /* 發音表、錯題本「聽錯的音」的例字鍵：一個字的鍵（tu）只有約 19px 寬，加上 ::after 也才約 31×47（F-04 第一輪審查）。
+     清單裡的鍵本體就做到 44×44（和清單裡的連結一樣）；底線改成貼著字的 text-decoration，::after 不再往外加大，免得蓋到上下一列 */
+  .snd-ex { gap: 0; }
+  .snd-ex .say-inline {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-bottom: 0;
+    text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  }
+  .snd-ex .say-inline::after { content: none; }
   .linkbtn::after { inset: -10px -5px; }
   /* 兩個字的文字鈕（取消、重排）只有約 28px 寬、高度剛好卡在 43.6：本體至少 34×24，加上 ::after 才確定到 44 */
   .linkbtn { min-width: 34px; min-height: 24px; }

@@ -16,16 +16,16 @@
 | vocab | 單字牌組 | `#/vocab` | 底部選單「單字」 | fra audit；render-smoke |
 | deck | 單一牌組 | `#/vocab/course` | 單字牌組 → 點牌組名稱 | fra audit；render-smoke；`tests/review-deck.test.ts`、`tests/text.test.ts`（搜尋：不用打重音、撇號的各種寫法）、`tests/french.test.ts`（名詞加上推導出的冠詞：le café、l'eau、le héros；單字卡背面同一套） |
 | review | 單字複習 | `#/review/all`、`#/review/lesson-1` | 「開始複習」；課文「用單字卡練這一課的單字」 | fra audit；render-smoke；`tests/srs*.test.ts`、`tests/review-limit.test.ts`、`tests/review-deck.test.ts` |
-| mistakes | 錯題本 | `#/mistakes` | 底部選單「錯題本」 | fra audit；render-smoke；`tests/sounds.test.ts`（對比練習聽錯的組：聽錯的音） |
+| mistakes | 錯題本 | `#/mistakes` | 底部選單「錯題本」 | fra audit（sound-misses：聽錯的音的例字鍵）；render-smoke；`tests/sounds.test.ts`（對比練習聽錯的組：聽錯的音）、`tests/layout-rules.test.ts`（例字鍵 44×44） |
 | stats | 學習紀錄 | `#/stats` | 頁首「學習紀錄」 | fra audit；render-smoke；`tests/stats.test.ts`、`tests/stats-dates.test.ts` |
-| sounds | 發音表 | `#/sounds` | 課程列表「發音表」；首頁「接下來」；聽寫頁「發音表」 | fra audit；render-smoke；`tests/sounds.test.ts`（規則表的資料、IPA 開關、對比練習、聽錯的組進錯題本、沒有法文語音時的說明卡）、`tests/speech.test.ts`（只剩 fr-CA 時的提示） |
-| dictation | 聽寫 | `#/dictation` | 課程列表「聽寫」；首頁「接下來」；發音表「接著練」 | fra audit；render-smoke；`tests/dictation-grade.test.ts`（三級判分）、`tests/dictation.test.ts`（題目、accept、重音按鈕、沒有法文語音時不出題）；題目的 accept 由 `tools/check-fr.mjs` 的 dictation-accept 檢查 |
+| sounds | 發音表 | `#/sounds` | 課程列表「發音表」；首頁「接下來」；聽寫頁「發音表」 | fra audit（sound-misses：IPA 關）；render-smoke；`tests/sounds.test.ts`（規則表的資料、IPA 開關、對比練習、聽錯的組進錯題本、沒有法文語音時的說明卡、靜音的提示）、`tests/speech.test.ts`（只剩 fr-CA 時的提示）、`tests/layout-rules.test.ts`（例字鍵 44×44） |
+| dictation | 聽寫 | `#/dictation` | 課程列表「聽寫」；首頁「接下來」；發音表「接著練」 | fra audit；render-smoke；`tests/dictation-grade.test.ts`（三級判分、答完怎麼提 accept）、`tests/dictation.test.ts`（題目、accept、重音按鈕與輸入法組字、沒有法文語音時不出題、靜音的提示）；題目的 accept 由 `tools/check-fr.mjs` 的 dictation-accept 檢查 |
 | settings | 設定與資料 | `#/settings` | 頁首「設定」 | fra audit；render-smoke；`tests/backup.test.ts`、`tests/import-safety.test.ts`、`tests/forward-compat.test.ts`、`tests/speech.test.ts`（法文語音）、`tests/sounds.test.ts`（發音表的 IPA 開關） |
 | notfound | 找不到頁面 | 其他網址 | 打錯網址 | fra audit；render-smoke |
 
 ## 稽核的範圍與限制
 
-- 每個網址用 `routes.json` 的 seeds 指定的瀏覽器狀態打開：fresh（沒有紀錄）、a1-done（content 裡現有的課全部上完，且有到期的單字卡）、due-cards（只有到期的單字卡），定義在 `tools/fra-seeds.mjs`。
+- 每個網址用 `routes.json` 的 seeds 指定的瀏覽器狀態打開：fresh（沒有紀錄）、a1-done（content 裡現有的課全部上完，且有到期的單字卡）、due-cards（只有到期的單字卡）、sound-misses（對比練習每一組都聽錯過、發音表不顯示 IPA：錯題本的「聽錯的音」量得到例字鍵），定義在 `tools/fra-seeds.mjs`。
 - 稽核只連 127.0.0.1，對外請求一律擋掉；已知問題列在 `docs/features/audit-baseline.json`（有到期日，只有 Willis 能加或延長），新問題才算失敗。新專案的 baseline 從 0 開始。
 - 稽核用 5499 埠和自己的瀏覽器設定檔，不會碰到平常在 5488 學習的紀錄。
 - 沒有瀏覽器的環境（例如 Cowork 沙盒）：稽核與截圖回報 inconclusive（結束碼 78、印出 INCONCLUSIVE 開頭的行），在 Mac 上補跑。

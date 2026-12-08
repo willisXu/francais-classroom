@@ -57,7 +57,8 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 `{ "fr": "Elle parle avec le serveur.", "accept": ["Elles parlent avec le serveur."] }`、`{ "fr": "Enchantée !", "accept": ["Enchanté !"] }`。
 主詞 il／elle 或 ils／elles 接念法一樣的 -er 動詞變化（parle／parlent、aime／aiment、s'appelle／s'appellent；現在式、未完成過去式、條件式；倒裝的 s'appelle-t-il／s'appellent-ils 也算）時**一定要寫**一句每一處都換成另一個數的寫法（內容檢查的 dictation-accept 會擋，訊息寫出要加的那一句）。
 主詞和動詞換了就算數，後面要配合的字一起改成對的法文：`{ "fr": "Elle semble fatiguée.", "accept": ["Elles semblent fatiguées."] }`。一句有兩處（Il parle et elle chante.）時寫全部都換的那一句，只換一處的寫法聽寫會自動算對。
-主詞後面緊接母音或 h muet 開頭的字時 ils、elles 會連音（ils‿aiment、ils‿habitent），念法不一樣，不用寫；Ils‿ont、Ils sont 這種不是 -er 動詞的、il neige、il gèle 這種天氣的也不用。
+主詞後面緊接母音或 h muet 開頭的字時 ils、elles 會連音（ils‿aiment、ils‿habitent），念法不一樣，不用寫；Ils‿ont、Ils sont 這種不是 -er 動詞的、il neige、il gèle 這種天氣的也不用（geler 只有主詞是 il 才當天氣：Elle gèle.「她冷得要命」、Ils gèlent. 照樣要寫）。
+內容檢查看這一句 `lemmas` 對到的動詞卡；`lemmas` 漏寫動詞時，照樣用這一課看得到的全部 -er 動詞卡判斷（不會因為少寫一個 lemma 就放過）。
 非人稱的 il（Il reste des places ?、Il manque un euro.）沒有複數的寫法：寫 `"accept": []`，表示聽寫只收這一種（內容檢查就不報）；不要拿它來躲真的念法一樣的句子。和 `fr` 一樣的寫法不要放進 `accept`。
 -er 以外的動詞（il voit／ils voient）、陰陽性只差不發音的 e（Enchanté／Enchantée）念法也一樣，內容檢查不擋，要自己加 `accept`（審稿會看）。
 
@@ -157,7 +158,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 | 標點的空格（punct-fr） | Ça va?、Attention: …、«Bonjour» | Ça va ?、Attention : …、« Bonjour »；14 h 30、網址不報 |
 | 念法標記（marks） | Les‿amis parl{ent}（少了句號）、et‿un、les‿haricots、les‿livres | Les‿amis parl{ent}.、vous‿êtes、ils‿ont、les‿hôtels |
 | 縮寫與符號要有 say（say-needed） | M. Martin…（沒有 say） | M. Martin…＋ say: Monsieur Martin… |
-| 聽寫題念法一樣的寫法要有 accept（dictation-accept）：會話與例句裡 il／elle、ils／elles 接念法一樣的 -er 動詞變化（倒裝也算） | Il parle avec le serveur.（沒有 accept，或 accept 寫成 Elles parlent…）、Comment s'appelle-t-il ? | ＋ accept: Ils parlent avec le serveur.、Comment s'appellent-ils ?；Elle aime le café、Ils ont un café、Ils sont ici、Il neige、Il est 8 h.（有數字，不出聽寫）不用寫；非人稱的 Il reste des places ? 寫 accept: [] |
+| 聽寫題念法一樣的寫法要有 accept（dictation-accept）：會話與例句裡 il／elle、ils／elles 接念法一樣的 -er 動詞變化（倒裝也算） | Il parle avec le serveur.（沒有 accept，或 accept 寫成 Elles parlent…）、Comment s'appelle-t-il ? | ＋ accept: Ils parlent avec le serveur.、Comment s'appellent-ils ?；Elle aime le café、Ils ont un café、Ils sont ici、Il neige、Il gèle、Il est 8 h.（有數字，不出聽寫）不用寫；Elle gèle. 要寫；非人稱的 Il reste des places ? 寫 accept: [] |
 
 `? ! : ;` 前面在內容裡寫一般的空格；網站顯示時會換成不換行空格（? ! ; 前是窄的 U+202F，: 前與 « » 內側是 U+00A0），比對、判分、語音照樣用原文。內容裡直接寫不換行空格反而會報錯。
 

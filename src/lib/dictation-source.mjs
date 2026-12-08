@@ -8,7 +8,8 @@
  * 念法一樣的寫法：il／elle 和 ils／elles 接 -er 動詞的第三人稱（Il parle／Ils parlent、Elle ne mange pas／Elles ne mangent pas、
  * 倒裝的 s'appelle-t-il／s'appellent-ils）聽起來完全一樣，聽寫時兩種都要算對：這種句子內容卡一定要附 accept（另一種寫法），內容檢查會擋。
  * 主詞後面緊接母音或 h muet 開頭的字時，ils、elles 會連音（ils‿aiment、ils‿habitent、ils‿en），念法不一樣，不算；
- * Ils‿ont、Ils sont 這類不是 -er 動詞的、il neige 這種只有非人稱的也不算。
+ * Ils‿ont、Ils sont 這類不是 -er 動詞的、il neige 這種只有非人稱的也不算。geler 只在主詞是 il 時當天氣的非人稱（Il gèle）；
+ * elle gèle（她冷得要命）、ils gèlent 照樣算。
  * accept 的寫法只要主詞和動詞都換了就算數，後面要配合的字可以一起改（Elle semble fatiguée → Elles semblent fatiguées）。
  * 還有其他念法一樣的情形（-er 以外的動詞：il voit／ils voient；陰陽性只差不發音的 e：Enchanté／Enchantée），程式不判斷，內容卡自己加 accept、審稿看。
  */
@@ -30,8 +31,10 @@ export function dictationCandidate(fr) {
 const SUBJECT_SWAP = { il: 'ils', ils: 'il', elle: 'elles', elles: 'elle' };
 /** 主詞和動詞中間可以有的小字（受詞、反身代名詞、否定的 ne、y、en） */
 const CLITICS = new Set(['ne', "n'", 'me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', "l'", 'les', 'lui', 'leur', 'nous', 'vous', 'y', 'en']);
-/** 天氣這類只當非人稱 il 用的 -er 動詞（il neige、il gèle、il tonne）：沒有 ils 的寫法，不用 accept */
-const IMPERSONAL = new Set(['neiger', 'grêler', 'bruiner', 'venter', 'geler', 'tonner']);
+/** 天氣這類只當非人稱 il 用的 -er 動詞（il neige、il tonne）：沒有 ils 的寫法，不用 accept */
+const IMPERSONAL = new Set(['neiger', 'grêler', 'bruiner', 'venter', 'tonner']);
+/** 主詞是 il 時當天氣的非人稱（Il gèle），其他主詞是一般的動詞（Elle gèle 她冷得要命、Ils gèlent）的 -er 動詞 */
+const IMPERSONAL_WITH_IL = new Set(['geler']);
 const CONSONANTS = '[^aeiouyàâäéèêëîïôöùûüœæ]+';
 
 /**
@@ -61,14 +64,18 @@ function sameCase(src, out) {
   return /^\p{Lu}/u.test(src) ? out[0].toUpperCase() + out.slice(1) : out;
 }
 
-/** 一組動詞的念法一樣的變化形：字（小寫）→ { other: 另一個數的寫法, plural: 這個字是不是複數 } */
+/**
+ * 一組動詞的念法一樣的變化形：字（小寫）→ { other: 另一個數的寫法, plural: 這個字是不是複數, impersonalIl: 主詞是 il 時是非人稱（geler） }
+ */
 function formMap(erVerbs) {
   const forms = new Map();
-  for (const v of erVerbs ?? [])
+  for (const v of erVerbs ?? []) {
+    const impersonalIl = IMPERSONAL_WITH_IL.has(wordKey(v).replace(/^(?:s'|se )/, ''));
     for (const [sg, pl] of erSameSoundForms(v)) {
-      forms.set(sg, { other: pl, plural: false });
-      forms.set(pl, { other: sg, plural: true });
+      forms.set(sg, { other: pl, plural: false, impersonalIl });
+      forms.set(pl, { other: sg, plural: true, impersonalIl });
     }
+  }
   return forms;
 }
 
@@ -88,6 +95,8 @@ export function sameSoundSpots(text, erVerbs) {
     const f = forms.get(wordKey(verb));
     const plural = pl !== '';
     if (!f || f.plural !== plural) continue;
+    // 天氣的非人稱 il（gèle-t-il）：沒有複數
+    if (f.impersonalIl && !plural && subject.toLowerCase() === 'il') continue;
     const other = sameCase(verb, f.other);
     const swap = plural ? `${other}-${/[aeiouéè]$/u.test(f.other) ? 't-' : ''}${subject}` : `${other}-${subject}s`;
     out.push({ index: m.index, end: m.index + whole.length, found: whole, swap });
@@ -108,7 +117,8 @@ export function sameSoundSpots(text, erVerbs) {
       pos += t[0].length;
       if (CLITICS.has(wordKey(word).replace(/’/g, "'"))) continue;
       const f = forms.get(wordKey(word));
-      if (f && f.plural === plural) verb = { start: pos - word.length, word, other: f.other };
+      // 天氣的非人稱 il（Il gèle）：沒有複數
+      if (f && f.plural === plural && !(f.impersonalIl && !plural && subject.toLowerCase() === 'il')) verb = { start: pos - word.length, word, other: f.other };
       break;
     }
     if (!verb) continue;

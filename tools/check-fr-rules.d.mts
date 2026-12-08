@@ -33,6 +33,11 @@ export interface FrenchContext {
   saySlot?: boolean;
   isSay?: boolean;
   marks?: string;
+  /** 會出在聽寫的句子（會話、例句）、它的 accept、這一句的 -er 動詞、看得到的全部 -er 動詞卡（dictation-accept） */
+  dictation?: boolean;
+  accept?: string[];
+  erVerbs?: string[];
+  allErVerbs?: string[];
 }
 /** 規則表的例子：字串，或帶著 lemmas、單字卡、say、marks 的句子 */
 export type FrenchExample =

@@ -108,9 +108,10 @@ describe('F-04 獨立法文審稿：說明不能讓學習者學錯', () => {
     expect(rule('vowels', 'e')!.approx).not.toContain('單音節');
     expect(rule('vowels', 'e')!.approx).toContain('後面沒有子音');
   });
-  it('不念的 -ent 只有 ils、elles 後面的動詞字尾（il vient、moment 的 -ent 照念）', () => {
+  it('不念的 -ent 只有第三人稱複數的動詞字尾（il vient、moment 的 -ent 照念；F-04 第一輪審查補上複數名詞當主詞）', () => {
     const r = data.groups.find((g) => g.id === 'silent')!.rules.find((x) => x.spell.startsWith('-ent'))!;
-    expect(r.spell).toContain('ils、elles');
+    expect(r.spell).toContain('第三人稱複數');
+    expect(r.approx).toContain('ils、elles');
     expect(r.approx).toContain('il vient');
   });
   it('滑音、省略的 IPA 不寫「不念」（子音本來就念）；les haricots 是豆子（四季豆是 haricots verts）', () => {

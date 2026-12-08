@@ -108,7 +108,7 @@ const FR_PROOFS = [
   { id: 'say-needed', mistake: '會念的句子有 M.、Mme、8 h、€ 卻沒有 say，或 say 裡還是縮寫' },
   {
     id: 'dictation-accept',
-    mistake: 'F-04 規劃：聽寫題 Il parle avec le serveur. 只收一種寫法，寫 Ils parlent（念法一樣）被判錯；accept 寫錯另一種寫法（Elles parlent）也一樣',
+    mistake: 'F-04 規劃：聽寫題 Il parle avec le serveur. 只收一種寫法，寫 Ils parlent（念法一樣）被判錯；accept 寫錯另一種寫法（Elles parlent）也一樣；F-04 第一輪審查：lemmas 漏列動詞就放過、Elle gèle. 當成天氣的非人稱',
   },
 ];
 const CHECK_IT = join(ROOT, 'tools/check-fr.mjs');

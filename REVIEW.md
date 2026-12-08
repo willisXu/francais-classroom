@@ -30,6 +30,8 @@
 - `src/lib/say.mjs` — 念法（M. → Monsieur、14 h 30 → quatorze heures trente）與照標點分段（網站與 `npm run fra -- say` 共用）；念錯學習者就跟著念錯
 - `src/lib/dictation.ts` — 聽寫三級判分（對、差一點、錯）、詞對與字尾 e／é、1990 新拼法；判太鬆學錯，太嚴挫折
 - `src/lib/dictation-source.mjs` — 聽寫出哪些句子、念法一樣的寫法（il parle／ils parlent），和內容檢查的 dictation-accept 共用
+- `src/data/accent-pairs.json` — 聽寫判分的詞對（a／à、sale／salé…）、1990 新拼法、連字號；少一對，寫成另一個字也只算「差一點」
+- `src/data/sounds.json` — 發音表的說明、例字與對比練習（錯題本的鍵是組的 id）；說明寫錯，學習者照著念錯
 - `tools/content-ids.json` — 單字卡 id 登記；改掉舊 id，學習紀錄就對不到卡片
 - `src/lib/pwa.ts` — 註冊與更新 service worker；壞掉時卡在舊版或離線打不開
 - `.claude/**` — 審批線 hook、權限、驗收與審稿 agent

@@ -23,7 +23,7 @@ tools: Read, Grep, Glob, Bash
 4. 省略與連音：l'、j'、d'、qu'、n'、m'、s'、c' 該省略的有省略、撇號後面不空格、用直的撇號 '；h muet 與 h aspiré（l'homme、l'hygiène、le héros、je hume）；先省略再縮合（à l'hôtel，不是 au hôtel）；說明裡的連音規則正確。
 5. 念法標記（`marks`，只有會話與例句）：`‿` 標的地方是不是真的該連音（les‿amis、vous‿êtes、ils‿ont 要連；et 後面、h aspiré 前面、子音開頭的字前面不連，單數名詞後面通常不連）；`{…}` 包的字母是不是真的不發音（parl{ent}、monsieu{r}、harico{ts} 的 t 也不念）。說明（note）不提畫面看不到的 ‿、{ }，改寫成「monsieur 的 r 不念，mon 念 [mə]」「vous appelez 要連音，s 念成 z：[vuzaple]」。
 6. 念法（`say`）：語音引擎照 say 念，念法對不對、和畫面上的句子意思一樣（M. Martin → Monsieur Martin、14 h 30 → quatorze heures trente、2 € → deux euros）；不需要時不寫。想聽實際送給語音的字串：`npm run fra -- say '句子'`。
-   聽寫的其他寫法（`accept`，只有會話與例句）：念法真的一樣、文法也對（Il parle／Ils parlent、Enchanté／Enchantée）；念法不一樣的（ils‿aiment 會連音）不該放；內容檢查只擋 il／ils 接 -er 動詞，其他念法一樣的（陰陽性只差不發音的 e）要自己看。
+   聽寫的其他寫法（`accept`，只有會話與例句）：念法真的一樣、文法也對（Il parle／Ils parlent、Enchanté／Enchantée）；念法不一樣的（ils‿aiment 會連音）不該放。內容檢查（dictation-accept）擋 il／elle、ils／elles 接念法一樣的 -er 動詞（倒裝的 s'appelle-t-il／s'appellent-ils 也擋；天氣的 Il neige、Il gèle 和寫了 `"accept": []` 的非人稱 il 不擋）；-er 以外的動詞（il voit／ils voient、il faisait／ils faisaient）、陰陽性只差不發音的 e（Enchanté／Enchantée）念法也一樣，內容檢查不擋，要自己看有沒有 accept。
 7. 標點前的空格：? ! : ; 前面空一格、逗號和句號前面不空格；引號用 « … » 時內側空一格。
 8. 自然度：法國人在這個情境真的會這樣說嗎（點餐、問路、旅館…）；tu／vous 用得對不對；太書面或太直譯的標出來，附更自然的說法。
 9. 程度：只用到這一課和之前教過的文法；超出的要在課文裡標成新詞或改寫。

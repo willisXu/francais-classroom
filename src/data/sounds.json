@@ -7,7 +7,7 @@
       "intro": "法文的母音念得短而清楚，從頭到尾嘴形不變，不像英文會滑成兩個音（法文的 o 不念成「歐烏」）。圓唇的音，嘴唇要往前噘。",
       "rules": [
         { "spell": "a、à、â", "approx": "像「阿」，嘴巴張開", "ipa": "a", "examples": [{ "fr": "ami", "zh": "朋友" }, { "fr": "là", "zh": "那裡" }, { "fr": "salade", "zh": "沙拉" }] },
-        { "spell": "e", "approx": "在音節結尾、後面沒有子音時（le、je、de、petit 的 pe）：像注音的ㄜ，但嘴唇稍微圓一點，輕輕帶過；字中間的 e 常常乾脆不念（samedi 念成兩個音節）。les、mes、et、mer 這種 e 後面有字母的不這樣念", "ipa": "ə", "examples": [{ "fr": "le", "zh": "陽性單數的定冠詞（像英文的 the）" }, { "fr": "petit", "zh": "小的" }, { "fr": "samedi", "zh": "星期六" }] },
+        { "spell": "e", "approx": "在音節結尾、後面沒有子音時（le、je、de、petit 的 pe）：像注音的ㄜ，但嘴唇稍微圓一點，輕輕帶過；字中間的 e 常常乾脆不念（samedi 念成兩個音節）。les、et、chez（還有 des、mes、ces）的 e 念 é 的音；merci、elle、avec 這種 e 後面接念出來的子音、或兩個一樣的子音時，e 念 è 的音（est 也念 è）", "ipa": "ə、e、ɛ", "examples": [{ "fr": "le", "zh": "陽性單數的定冠詞（像英文的 the）", "ipa": "lə" }, { "fr": "petit", "zh": "小的", "ipa": "pəti" }, { "fr": "les", "zh": "複數的定冠詞", "ipa": "le" }, { "fr": "et", "zh": "和、還有", "ipa": "e" }, { "fr": "chez", "zh": "在…家、在…店裡", "ipa": "ʃe" }, { "fr": "merci", "zh": "謝謝", "ipa": "mɛʁsi" }, { "fr": "elle", "zh": "她", "ipa": "ɛl" }, { "fr": "avec", "zh": "和…一起", "ipa": "avɛk" }] },
         { "spell": "é、-er、-ez", "approx": "像「欸」，嘴角往兩邊拉，嘴形不動（不滑成「欸伊」）", "ipa": "e", "examples": [{ "fr": "café", "zh": "咖啡" }, { "fr": "parler", "zh": "說話" }, { "fr": "nez", "zh": "鼻子" }] },
         { "spell": "è、ê、ai、ei", "approx": "也像「欸」，嘴巴比 é 張大一點", "ipa": "ɛ", "examples": [{ "fr": "mère", "zh": "母親" }, { "fr": "fête", "zh": "節日、派對" }, { "fr": "lait", "zh": "牛奶" }, { "fr": "neige", "zh": "雪" }] },
         { "spell": "i、y", "approx": "像「衣」，嘴角往兩邊拉", "ipa": "i", "examples": [{ "fr": "midi", "zh": "中午" }, { "fr": "stylo", "zh": "原子筆" }] },
@@ -21,11 +21,11 @@
     {
       "id": "nasals",
       "title": "鼻母音",
-      "intro": "鼻母音是一個母音，空氣同時從嘴巴和鼻子出來；後面的 n、m 不念出來，舌頭不要碰到上顎（不收「ㄋ」「ㄥ」的尾音）。n、m 後面再接母音，或寫成兩個 n、m 時，就不是鼻母音：bon 念鼻母音，bonne 念 o 再加 n。",
+      "intro": "鼻母音是一個母音，空氣同時從嘴巴和鼻子出來；後面的 n、m 不念出來，舌頭不要碰到上顎（不收「ㄋ」「ㄥ」的尾音）。n、m 後面再接母音，或寫成兩個 n、m 時，就不是鼻母音：bon 念鼻母音，bonne 念 o 再加 n。例外：enn-、emm- 開頭的字（ennuyeux、emmener）en、em 照樣念鼻母音。",
       "rules": [
-        { "spell": "an、am、en、em", "approx": "口型：嘴巴張大、舌頭放低，像「昂」但不收尾", "ipa": "ɑ̃", "examples": [{ "fr": "France", "zh": "法國" }, { "fr": "enfant", "zh": "小孩" }, { "fr": "temps", "zh": "時間；天氣" }, { "fr": "chambre", "zh": "房間" }] },
+        { "spell": "an、am、en、em", "approx": "口型：嘴巴張大、舌頭放低，像「昂」但不收尾。enn-、emm- 開頭的字（ennuyeux、emmener）雖然寫兩個 n、m，en、em 還是念這個鼻母音，後面再念 n、m", "ipa": "ɑ̃", "examples": [{ "fr": "France", "zh": "法國" }, { "fr": "enfant", "zh": "小孩" }, { "fr": "temps", "zh": "時間；天氣" }, { "fr": "chambre", "zh": "房間" }, { "fr": "ennuyeux", "zh": "無聊的", "ipa": "ɑ̃nɥijø" }, { "fr": "emmener", "zh": "帶（人）去", "ipa": "ɑ̃mne" }] },
         { "spell": "on、om", "approx": "口型：嘴唇圓起來往前噘，像「翁」但不收尾", "ipa": "ɔ̃", "examples": [{ "fr": "bon", "zh": "好的" }, { "fr": "nom", "zh": "名字" }, { "fr": "pont", "zh": "橋" }] },
-        { "spell": "in、im、ain、aim、ein", "approx": "口型：嘴角往兩邊拉、嘴巴半開，像「安」念到一半就停，氣從鼻子出來", "ipa": "ɛ̃", "examples": [{ "fr": "vin", "zh": "葡萄酒" }, { "fr": "pain", "zh": "麵包" }, { "fr": "faim", "zh": "餓" }, { "fr": "plein", "zh": "滿的" }] },
+        { "spell": "in、im、ain、aim、ein、ien", "approx": "口型：嘴角往兩邊拉、嘴巴半開，像「安」念到一半就停，氣從鼻子出來。字尾的 -ien（bien、chien）和 il vient、il tient 的 -ien 也是這個鼻母音，前面先帶一個很短的「衣」；client、patient 的 -ient 照一般的 en 念（上面 an、en 那一列）", "ipa": "ɛ̃、jɛ̃", "examples": [{ "fr": "vin", "zh": "葡萄酒" }, { "fr": "pain", "zh": "麵包" }, { "fr": "faim", "zh": "餓" }, { "fr": "plein", "zh": "滿的" }, { "fr": "bien", "zh": "好、很好", "ipa": "bjɛ̃" }, { "fr": "chien", "zh": "狗", "ipa": "ʃjɛ̃" }, { "fr": "il vient", "zh": "他來", "ipa": "il vjɛ̃" }] },
         { "spell": "un、um", "approx": "口型：念 in 的時候把嘴唇圓起來；現在很多法國人（尤其巴黎）就念成 in", "ipa": "œ̃", "examples": [{ "fr": "un", "zh": "一個" }, { "fr": "lundi", "zh": "星期一" }, { "fr": "parfum", "zh": "香水" }] }
       ]
     },
@@ -41,11 +41,11 @@
     {
       "id": "silent",
       "title": "不發音的字尾",
-      "intro": "字尾的子音多半不念：s、t、d、x、z、p 和 ils、elles 後面動詞的 -ent。c、r、f、l 常常要念（記法：英文 careful 裡的 c、r、f、l）。字尾的 e 也不念，但它讓前面的子音念出來：petit 的 t 不念，petite 的 t 要念。",
+      "intro": "字尾的子音多半不念：s、t、d、x、z、p 和第三人稱複數動詞的 -ent（ils parlent、les amis parlent）。c、r、f、l 常常要念（記法：英文 careful 裡的 c、r、f、l）。字尾的 e 也不念，但它讓前面的子音念出來：petit 的 t 不念，petite 的 t 要念。",
       "rules": [
         { "spell": "-s、-t、-d、-x、-z、-p", "approx": "字尾的這些子音不念", "ipa": "—", "examples": [{ "fr": "trois", "zh": "三" }, { "fr": "petit", "zh": "小的" }, { "fr": "grand", "zh": "大的" }, { "fr": "prix", "zh": "價格" }, { "fr": "beaucoup", "zh": "很多" }] },
         { "spell": "-e", "approx": "字尾的 e 不念，但前面的子音要念出來", "ipa": "—", "examples": [{ "fr": "petite", "zh": "小的（陰性，t 要念）" }, { "fr": "grande", "zh": "大的（陰性，d 要念）" }, { "fr": "porte", "zh": "門" }] },
-        { "spell": "-ent（ils、elles 的動詞）", "approx": "ils、elles 後面的動詞字尾 -ent 整個不念：ils parlent 和 il parle 念法一樣。其他的 -ent 照樣念鼻母音：名詞、副詞（moment、souvent），和 il vient、il sent 這種 -ent 本來就是字的一部分的", "ipa": "—", "examples": [{ "fr": "parlent", "zh": "（他們）說話" }, { "fr": "aiment", "zh": "（他們）喜歡" }, { "fr": "mangent", "zh": "（他們）吃" }] },
+        { "spell": "-ent（第三人稱複數的動詞）", "approx": "第三人稱複數的動詞（ils、elles 或複數名詞當主詞：les amis parlent）字尾的 -ent 整個不念：ils parlent 和 il parle 念法一樣。其他的 -ent 照樣念：名詞、副詞（moment、souvent）和 il sent 的 -ent 念 an、en 那個鼻母音；il vient、il tient 的 -ient 念 in 那個鼻母音，前面帶一個很短的「衣」（和 bien 一樣）", "ipa": "—", "examples": [{ "fr": "parlent", "zh": "（他們）說話" }, { "fr": "aiment", "zh": "（他們）喜歡" }, { "fr": "mangent", "zh": "（他們）吃" }] },
         { "spell": "-er", "approx": "-er 結尾的字多半念 é、r 不念：所有的 -er 動詞（parler）和很多名詞、形容詞（premier、boulanger）；mer、hiver、hier、fer、cher 這類字的 r 要念", "ipa": "e、ɛʁ", "examples": [{ "fr": "parler", "zh": "說話" }, { "fr": "premier", "zh": "第一個" }, { "fr": "mer", "zh": "海（r 要念）" }, { "fr": "hiver", "zh": "冬天（r 要念）" }, { "fr": "hier", "zh": "昨天（r 要念）" }] },
         { "spell": "-c、-r、-f、-l", "approx": "這幾個字尾常常要念（careful）", "ipa": "k、ʁ、f、l", "examples": [{ "fr": "sac", "zh": "包包" }, { "fr": "bonjour", "zh": "你好" }, { "fr": "neuf", "zh": "九" }, { "fr": "sel", "zh": "鹽" }] }
       ]

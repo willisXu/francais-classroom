@@ -3,6 +3,7 @@
  * - 沒有法文語音（或瀏覽器不能發音）：說明各平台怎麼下載法文語音；這一頁的發音鍵換成這張卡，其他功能照常。
  * - 只有加拿大法文（fr-CA）的語音：照樣念，提示口音和課文的法國法文不同，怎麼另外下載法國的語音。
  * 語音清單還在等（還不知道有沒有）時不顯示。
+ * 有法文語音時改放靜音的提示（MuteHint）：iPhone、iPad 開了靜音，網頁的語音可能沒有聲音，也不會出現錯誤。
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -58,5 +59,21 @@ export function NoVoiceHint({ extra }: { extra?: ReactNode }) {
       )}
       {extra}
     </div>
+  );
+}
+
+/** 靜音的提示（tests/sounds.test.ts、tests/dictation.test.ts 檢查這句話） */
+export const MUTE_HINT = '聽不到？請檢查靜音開關與音量';
+
+/**
+ * 有法文語音時，發音表、聽寫頁的一行提示：iPhone、iPad 開了靜音時，語音合成可能沒有聲音、也不會出現錯誤，使用者只覺得「按了沒反應」。
+ * 一般的文字（讀螢幕軟體照順序念得到），沒有要按的東西；沒有法文語音時不顯示（上面的說明卡會說怎麼下載）。
+ */
+export function MuteHint() {
+  if (noFrenchVoice(useSpeech())) return null;
+  return (
+    <p className="small">
+      {MUTE_HINT}：iPhone、iPad 開了靜音模式時，網頁念的法文可能沒有聲音，也不會出現錯誤訊息；關掉靜音、把音量調大，再按一次播放。
+    </p>
   );
 }
