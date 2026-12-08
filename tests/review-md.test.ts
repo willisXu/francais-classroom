@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 const TEXT = readFileSync('REVIEW.md', 'utf8');
 
 const SECTIONS = ['這個專案的失敗長什麼樣', '高風險路徑', '略過', '審查規則', '驗證指令', '合併關卡'];
-/** 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊） */
+/** 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊，F-02 的冠詞推導與省略清單） */
 const MUST_RISKY = [
   'src/state/**',
   'scripts/sw-template.js',
@@ -21,6 +21,8 @@ const MUST_RISKY = [
   'tools/prove-checks.mjs',
   'tools/content-ids.json',
   'src/lib/pwa.ts',
+  'src/lib/french.mjs',
+  'src/data/french-elision.json',
 ];
 /** 審查規則照範本的寫法（環境那一條寫這個專案自己的） */
 const RULE_POINTS = [

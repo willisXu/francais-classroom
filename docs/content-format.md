@@ -15,7 +15,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 結果要是「沒有問題」。格式的機器版在 `tools/content-schema.mjs`，規則表在 `tools/check-fr-rules.mjs`；這份說明、這兩個檔、`src/data/types.ts` 三邊一起改。
 
-> F-01 的內容檢查只有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、直的撇號、半形標點、空白）。法文的重音、冠詞、省略、? ! : ; 前面的空格由 F-02 加進規則表；在那之前，這些靠 `.claude/agents/french-reviewer.md` 審稿。
+> 內容檢查有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、直的撇號、半形標點、空白），加上 F-02 的法文規則（省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點的空格、念法標記、縮寫要有 say，見最後的「寫法規則」）。規則抓不到的（自然度、文法、中文翻譯）照樣靠 `.claude/agents/french-reviewer.md` 審稿。
 
 ## 一課
 
@@ -41,13 +41,19 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 |---|---|---|
 | `p` | `text` | 一段說明 |
 | `callout` | `label`、`items` | 提醒框；`label` 是印章上的字（例如「注意」「發音」） |
-| `dialog` | `lines`、`title?`、`scene?` | 會話；`scene` 是情境（在哪裡、跟誰）。每一行 `{ who, fr, zh, lemmas, say? }` |
-| `examples` | `items`、`title?` | 例句；每一句 `{ fr, zh, lemmas, note?, say? }` |
+| `dialog` | `lines`、`title?`、`scene?` | 會話；`scene` 是情境（在哪裡、跟誰）。每一行 `{ who, fr, zh, lemmas, say?, marks? }` |
+| `examples` | `items`、`title?` | 例句；每一句 `{ fr, zh, lemmas, note?, say?, marks? }` |
 | `vocab` | `items`、`title?`、`note?` | 這一課的單字；每一個 `{ fr, zh, id?, note? }`，`id` 對到單字卡 |
 | `table` | `head`、`rows` | 小表格；每一列和表頭一樣多欄 |
 | `drill` | `items`、`title?`、`intro?` | 練習題（下一節）；第 4、8、12 課的單元小測驗也用它 |
 
-`say`：語音要念的文字，和畫面上的不一樣時才填（很少用）。
+`say`：給語音引擎念的文字，和畫面上的不一樣時才填。縮寫與符號（`M.`、`Mme`、`Mlle`、`1er`、`1re`、`2e`、`€`、`%`、`14 h 30`）語音引擎念不好，一定要填：
+`{ "fr": "M. Martin prend un café.", "say": "Monsieur Martin prend un café." }`、`{ "fr": "Il est 8 h.", "say": "Il est huit heures." }`。
+`say` 本身寫念的樣子，不能再有縮寫。會念、但沒有 `say` 可以寫的地方（單字區塊、排列題）不要用縮寫；中文欄位裡的 `[[M. Martin|monsieur Martin]]` 用 `|` 後面寫念法。
+
+`marks`（只有會話與例句）：念法標記。`‿` 標連音，寫在兩個字中間、取代空格；`{…}` 包不發音的字母。
+`{ "fr": "Les amis parlent.", "marks": "Les‿amis parl{ent}." }`：把 `‿` 換回空格、拿掉 `{ }` 以後要和 `fr` 一字不差。
+`‿` 只標真的連音（前一個字字尾不發音的子音念到下一個字：les‿amis、vous‿êtes、ils‿ont、les‿hôtels）：`et` 後面、h aspiré 前面（les haricots）、子音開頭的字前面、以母音結尾的字後面都不能寫 `‿`。畫面上暫時不顯示 marks（之後的發音卡用）。
 
 ## 練習題
 
@@ -57,34 +63,42 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 |---|---|---|
 | `choice` | `options`、`answer`、`q?`、`fr?`、`zh?`、`say?`、`why?`、`optionsZh?`、`spellingOptions?`、`lemmas` | 選擇題。`fr` 是題目句，要填的地方寫 `___`；`q` 是中文的題目說明（兩個至少一個）。選項預設是法文；選項是中文時加 `"optionsZh": true`，這時沒有 `fr` 就不用 `lemmas`。考拼寫、選項裡故意有錯的寫法（例如少了重音的 Enchante）時加 `"spellingOptions": true`，選項就不做拼寫檢查 |
 | `order` | `zh`、`tiles`、`lemmas`、`also?`、`why?` | 排列句子。`tiles` 照正確順序寫，逗號、句號黏在詞上（`"Merci,"`、`"Léa."`）；? ! 照法文的寫法連同前面的空格黏在詞上（`"Bonjour !"`）。以撇號結尾的詞塊（`"m'"`、`"J'"`）排好後直接接下一個字（`src/lib/text.mjs`）。`also` 是別的也自然的順序 |
-| `listen` | `fr`、`options`、`answer`、`lemmas`、`q?`、`why?`、`optionsFr?` | 聽力：念 `fr`（不顯示），選出意思。選項預設是中文；選法文的回答時加 `"optionsFr": true` |
+| `listen` | `fr`、`options`、`answer`、`lemmas`、`q?`、`say?`、`why?`、`optionsFr?` | 聽力：念 `fr`（不顯示），選出意思。選項預設是中文；選法文的回答時加 `"optionsFr": true` |
 | `talk` | `q`、`lines`、`options`、`answer`、`why?`、`optionsFr?` | 對話聽力：念兩三個人的對話（每一行 `{ who, fr, lemmas, say? }`），回答 `q` |
 
 `why`：答完以後顯示的說明，寫為什麼對、容易錯在哪裡。
 
 ## lemmas（原形清單）
 
-每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`）、名詞寫單數、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）。
-內容檢查會確認每個原形都在「到這一課為止的單字卡」或功能詞清單裡（冠詞、介系詞、人稱代名詞、`et`、`ou`、`mais`、`que`、`ne`、`pas` 等，在 `tools/check-fr-rules.mjs`）。
+每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`）、名詞寫單數（人的陰性形寫陽性的原形：`étudiante` → `étudiant`）、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）、指示形容詞與所有格寫 `ce`、`mon`。
+內容檢查會確認每個原形都在「到這一課為止的單字卡」或功能詞清單裡（冠詞、介系詞、人稱代名詞、`ce`、`mon` 這類限定詞、`et`、`ou`、`mais`、`que`、`ne`、`pas` 等，在 `tools/check-fr-rules.mjs`）。
+內容檢查也用 lemmas 找到這一句的名詞是哪一張卡，檢查冠詞的陰陽性（`une café` 報錯）。**同形不同性的字**（`le livre` 書／`la livre` 磅）是兩張卡，lemmas 寫卡片 id 指明是哪一張：`"lemmas": ["je", "vouloir", "un", "a1-0123"]`；只寫 `livre` 會報「要寫卡片 id」。
 沒有卡的字會報「新詞沒有單字卡」：在這一課的單字檔加卡片並列進 `meta.words`，或改用學過的字。人名不用列。
 
 ## 單字卡
 
 ```json
-{ "id": "a1-0101", "lemma": "café", "pos": "noun", "gender": "m", "plural": "cafés", "zh": "咖啡；咖啡館",
+{ "id": "a1-0101", "lemma": "café", "pos": "noun", "gender": "m", "zh": "咖啡；咖啡館",
   "ex": { "fr": "Je voudrais un café.", "zh": "我想要一杯咖啡。" }, "level": "A1", "lesson": 9 }
+{ "id": "a1-0102", "lemma": "eau", "pos": "noun", "gender": "f", "plural": "eaux", "zh": "水", "level": "A1", "lesson": 9 }
+{ "id": "a1-0103", "lemma": "étudiant", "pos": "noun", "gender": "m", "fem": "étudiante", "zh": "大學生", "level": "A1", "lesson": 9 }
+{ "id": "a1-0104", "lemma": "héros", "pos": "noun", "gender": "m", "h_aspire": true, "zh": "英雄", "level": "A1", "lesson": 9 }
 ```
 
+- 動詞的變化表等欄位由 F-03 加（現在只有下面的 `verb`）。
 - `id`：接著最後一個號碼往下編（`a1-0101`、`a1-0102`…）。**舊卡的 id 和原形不能改、不能刪**：學習紀錄用 id 記，登記在 `tools/content-ids.json`。要換字就加一張新卡。
 - `lemma`：原形。`pos`：`noun`、`verb`、`adjective`、`adverb`、`pronoun`、`preposition`、`conjunction`、`interjection`、`expression`、`number`。
-- 名詞一定要寫 `gender`（`m`、`f`、兩性同形 `mf`）和 `plural`（單複數同形就寫一樣的字，例如 `prix`）。卡片上顯示原形和陰陽性標記（m.／f.）；**冠詞不用寫**，法文的冠詞推導（le／la／l'、un／une）由 F-02 加。
+- 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros），稱呼（monsieur、madame）不加冠詞。
+- `plural`：**不規則才寫**。規則的複數是加 s，結尾已經是 s、x、z 的不變（café → cafés、prix → prix），程式推導；寫了規則的複數會報錯。其他都要寫：eau → eaux、journal → journaux、œil → yeux；名詞片語一定要寫（pomme de terre → pommes de terre）。
+- `fem`：人的陰性形，寫在陽性的卡上（étudiant → étudiante、serveur → serveuse）。陰陽同形的人（un élève、une élève、touriste）寫 `"gender": "m"`、`fem` 寫同一個字。卡片背面顯示「un étudiant／une étudiante」。
+- `h_aspire`：h 開頭、前面不省略也不連音的字寫 `true`（le héros、la honte、les haricots）。`src/data/french-elision.json` 列過的字一定要寫；清單沒有的 h aspiré 字，寫在卡上也算（冠詞推導與內容檢查都看）。héroïne、hôtel、heure 這類 h muet 不寫。
 - 動詞加 `verb`：`{ "class": "er" | "ir" | "irregular", "aux": "avoir" | "être" | "both", "pp": "過去分詞（不規則才填）", "reflexive": true（代動詞） }`。`er` 是第一組（parler）、`ir` 是第二組（finir 這種，複數有 -iss-），其他（-re、-oir、aller、partir 這種 -ir）寫 `irregular`；代動詞的原形寫 `s'appeler`，助動詞一律 `être`。
 - `lesson`：第幾課教的（必填，和檔名一樣；沒寫的話課文用到這個字會被當成沒有卡）；`level`：`A1`、`A2`、`B1`。
 - 選填：`ex`（例句 `{ fr, zh, say? }`）、`note`（用法提醒，例如「女生說 enchantée」）、`topic`（主題，例如「打招呼」）、`say`（念法和原形不同時才填）。
 
 ## 寫法規則
 
-內容檢查會抓的（`tools/check-fr.mjs`）：
+內容檢查會抓的（`tools/check-fr.mjs`；規則表 `tools/check-fr-rules.mjs`，冠詞與省略的判斷和網站共用 `src/lib/french.mjs`）：
 
 | 規則 | 錯 | 對 |
 |---|---|---|
@@ -94,15 +108,21 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 | 空白 | Merci .、Bonjour  Léa、 Merci | Merci.、Bonjour Léa、Merci |
 | 中文用台灣繁體與台灣用語 | 我们、視頻、出租車 | 我們、影片、計程車 |
 | 選擇題的選項不重複 | ["un", "une", "un"] | ["un", "une", "des"] |
+| 省略（elision）：看緊接的下一個字，母音或 h muet 開頭就省略 | le ami、je ai、de eau、que il、si il、ce est、Je m' appelle、l'haricot | l'ami、j'ai、d'eau、qu'il、s'il、c'est、Je m'appelle、le haricot；le héros、le onze、le yaourt、la honte、l'héroïne |
+| 縮合（contraction） | à le cinéma、à les enfants、de le professeur | au cinéma、aux enfants、du professeur；Je suis content de le voir（le 是代名詞） |
+| 母音前的變形（vowel-form） | ma amie、ce homme、un beau ami、cet garçon | mon amie、cet homme、un bel ami、ce garçon；ma honte、ce héros |
+| 冠詞與陰陽性（article-gender）：看 lemmas 對到的卡 | une café、le table、la livre（書的卡） | un café、la table、la livre（磅的卡 id） |
+| 否定後的 de（negation-de） | Je n'ai pas un chat、Je ne mange pas du pain | Je n'ai pas de chat；Ce n'est pas du pain、Je ne viens pas du Japon、Pas du tout、…, mais un chien |
+| 重音與拼字（accent）；用傳統拼法 | ca va、tres、voila、garcon、soeur、mangons、a bientot、Ou est、plait、connaitre、boite、gout、maitre | ça va、très、voilà、garçon、sœur、mangeons、à bientôt、Où est、plaît、connaître、boîte、goût、maître |
+| 倒裝的 -t-（inversion） | Parle-il、A-elle、Va-on、a-t'il | Parle-t-il、A-t-elle、Va-t-on；Prend-il、Peut-il |
+| 數字（number） | quatre-vingt euros、deux cent personnes、deux milles | quatre-vingts euros、deux cents personnes、deux mille；quatre-vingt-un、deux cent un、page quatre-vingt、deux cent mille、trois milles marins |
+| 大小寫（capital） | Je travaille Lundi、en Janvier、il parle Français | lundi、janvier、il parle français；句首的 Lundi、les Français（人）、le 14 Juillet |
+| 標點的空格（punct-fr） | Ça va?、Attention: …、«Bonjour» | Ça va ?、Attention : …、« Bonjour »；14 h 30、網址不報 |
+| 念法標記（marks） | Les‿amis parl{ent}（少了句號）、et‿un、les‿haricots、les‿livres | Les‿amis parl{ent}.、vous‿êtes、ils‿ont、les‿hôtels |
+| 縮寫與符號要有 say（say-needed） | M. Martin…（沒有 say） | M. Martin…＋ say: Monsieur Martin… |
 
-審稿會抓、F-02 再變成檢查的（現在要自己注意）：
-
-| 規則 | 錯 | 對 |
-|---|---|---|
-| ? ! : ; 前面空一格，逗號、句號前面不空 | Bonjour! Et vous? | Bonjour ! Et vous ? |
-| 省略的字直接接下一個字 | Je m' appelle、le ami | Je m'appelle、l'ami |
-| 重音符號不能漏、方向不能錯 | Enchante、tres、voila | Enchanté、très、voilà |
-| 說話的人是女生時形容詞跟著變 | （Léa 說）Enchanté ! | （Léa 說）Enchantée ! |
+`? ! : ;` 前面在內容裡寫一般的空格；網站顯示時會換成不換行空格（? ! ; 前是窄的 U+202F，: 前與 « » 內側是 U+00A0），比對、判分、語音照樣用原文。內容裡直接寫不換行空格反而會報錯。
 
 重音一律用組合好的字（é è ê ë à â ç î ï ô û ù œ）。法文句子裡的引號用 « … »，不要用單引號 '…'（會被當成撇號）。
-審稿抓到的新錯誤，請開程式卡加進規則表，不要只改內容。
+考拼寫、選項裡故意有錯的寫法時加 `"spellingOptions": true`；說明裡的錯誤寫法用 `{{ }}` 標起來，這兩種都不檢查。
+內容檢查誤報時，先把那一句加進 `tests/check-fr-corpus.test.ts`（正確句語料）再開程式卡改規則；審稿抓到的新錯誤，也開程式卡加進規則表，不要只改內容。

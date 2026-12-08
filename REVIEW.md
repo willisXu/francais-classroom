@@ -1,7 +1,7 @@
 # REVIEW.md：法文自學教室（francais-classroom）
 
 ## 這個專案的失敗長什麼樣
-- 學錯的法文：重音、陰陽性、省略、? ! : ; 前面的空格錯了，或中文說明誤導（學習者會照著背）。
+- 學錯的法文：重音、陰陽性、省略、? ! : ; 前面的空格錯了，冠詞推導或內容檢查放過錯的寫法、擋掉對的寫法，或中文說明誤導（學習者會照著背）。
 - 學習紀錄被蓋掉或丟掉：兩個分頁互蓋、匯入備份只換一半、儲存鍵沒用 fra 開頭和同源的其他教室撞名。
 - 離線打不開：service worker 的預先下載清單漏了檔案、快取名稱被其他教室刪掉，飛航模式只剩白畫面。
 - iPhone 上按不到：觸控範圍小於 44×44、320 寬整頁撐開、語音只在 Mac 上測過。
@@ -17,7 +17,9 @@
 - `tools/prove-checks.mjs` — 證明每條規則在真的舊錯上會報錯；拿掉一筆，那條規則就沒人驗
 - `tools/lint-rules.mjs` — 護欄本身（計時器焦點、直接取時間、繞過 store、儲存前綴、重複記紀錄）
 - `tools/check-fr.mjs` — 內容檢查；放太鬆會讓錯的法文過關
-- `tools/check-fr-rules.mjs` — 內容檢查的規則表（F-02 起加法文的拼寫規則）
+- `tools/check-fr-rules.mjs` — 內容檢查的規則表（法文規則 FRENCH_RULES：省略、冠詞、重音、標點…）；放太鬆學錯、太嚴誤報
+- `src/lib/french.mjs` — 冠詞推導、省略、連音、顯示用的不換行空格（網站與內容檢查共用）
+- `src/data/french-elision.json` — h aspiré 與不省略清單（le héros、le onze）；少一個字就推導出 l'héros
 - `src/lib/text.mjs` — 詞塊接合與正規化（練習題和內容檢查共用）
 - `tools/content-ids.json` — 單字卡 id 登記；改掉舊 id，學習紀錄就對不到卡片
 - `src/lib/pwa.ts` — 註冊與更新 service worker；壞掉時卡在舊版或離線打不開

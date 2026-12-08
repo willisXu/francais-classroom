@@ -28,3 +28,4 @@
 | 19 | 暫存複本裡指向 /tmp 的 node_modules 連結被 git add -A 收進 commit（.gitignore 的 node_modules/ 擋不住連結），合併後會讓別的複本的 node_modules 變成壞掉的連結 | 1 | `tests/repo-hygiene.test.ts`（git 裡不能有 node_modules；.gitignore 不加斜線） | P-01、A-01 的獨立驗收抓到 I-04 的 7cf672a（已隨 A-0037、A-0038 合併進 main，P-01 的第一個 commit 拿掉） | 已下沉 |
 | 20 | 殘留檢查掃到沒進 git 的本機檔而誤報 | 1 | `tests/residue.test.ts`（只掃 git 追蹤的檔；暫存 git repo 證明沒進 git 的 .claude/settings.local.json、.claude/worktrees/ 不報，同樣的字進了 git 就報） | dc8c86d（F-01 第一次驗收） | 已下沉 |
 | 21 | 拿掉功能後今天的任務是空的，首頁卻說課程沒有內容 | 1 | `tests/render-smoke.test.ts`「首頁『今天的任務』」（課都上完、卡片 5 天後才到期：要顯示今天的任務都完成了）、`tests/today.test.ts` 的 todayStatus | dc8c86d（F-01 第一次驗收） | 已下沉 |
+| 22 | 法文的拼寫、省略、冠詞與陰陽性、標點前的空格只寫在格式說明與審稿清單（F-01 的過渡期），內容寫錯要等人看到 | 1 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（12 條）、`tools/prove-checks.mjs` 的法文 fixture（`tests/fixtures/content/fr-*.txt`）、`tests/check-fr-corpus.test.ts`（正確句 0 誤報） | F-02 實作時寫範例課的念法標記，把 thé‿et（母音結尾的字後面不能連音）寫進去也沒被擋：marks 規則補上「‿ 前面的字以母音結尾」 | 已下沉 |

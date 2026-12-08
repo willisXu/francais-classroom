@@ -11,9 +11,9 @@
 |---|---|---|---|---|
 | home | 今天的學習 | `#/` | 打開網站；底部選單「今日」 | fra audit（touch、overflow、axe）；render-smoke；`tests/today.test.ts` |
 | lessons | 課程列表 | `#/lessons` | 底部選單「課程」 | fra audit；render-smoke；`tests/progress.test.ts` |
-| lesson | 第 N 課 | `#/lessons/1` | 課程列表點一課；首頁「今天的任務」 | fra audit；render-smoke；`tests/content.test.ts`、`tests/lesson-url.test.ts`、`tests/drill.test.ts`（練習題）、`tests/text.test.ts`（詞塊接合）；內容由 `tools/check-fr.mjs` 檢查 |
+| lesson | 第 N 課 | `#/lessons/1` | 課程列表點一課；首頁「今天的任務」 | fra audit；render-smoke；`tests/content.test.ts`、`tests/lesson-url.test.ts`、`tests/drill.test.ts`（練習題）、`tests/text.test.ts`（詞塊接合）、`tests/fr-typography.test.ts`（法文的 ? ! : ; 前用不換行空格）；內容由 `tools/check-fr.mjs` 檢查 |
 | vocab | 單字牌組 | `#/vocab` | 底部選單「單字」 | fra audit；render-smoke |
-| deck | 單一牌組 | `#/vocab/course` | 單字牌組 → 點牌組名稱 | fra audit；render-smoke；`tests/review-deck.test.ts`、`tests/text.test.ts`（搜尋：不用打重音、撇號的各種寫法） |
+| deck | 單一牌組 | `#/vocab/course` | 單字牌組 → 點牌組名稱 | fra audit；render-smoke；`tests/review-deck.test.ts`、`tests/text.test.ts`（搜尋：不用打重音、撇號的各種寫法）、`tests/french.test.ts`（名詞加上推導出的冠詞：le café、l'eau、le héros；單字卡背面同一套） |
 | review | 單字複習 | `#/review/all`、`#/review/lesson-1` | 「開始複習」；課文「用單字卡練這一課的單字」 | fra audit；render-smoke；`tests/srs*.test.ts`、`tests/review-limit.test.ts`、`tests/review-deck.test.ts` |
 | mistakes | 錯題本 | `#/mistakes` | 底部選單「錯題本」 | fra audit；render-smoke |
 | stats | 學習紀錄 | `#/stats` | 頁首「學習紀錄」 | fra audit；render-smoke；`tests/stats.test.ts`、`tests/stats-dates.test.ts` |

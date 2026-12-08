@@ -13,7 +13,7 @@
 ```bash
 npm ci && npx playwright install chromium   # 第一次（沒有 Chromium 時 fra 會改用電腦上的 Google Chrome）
 npm run verify                              # 唯一的驗證入口：Node 版本、型別、單元測試（含打亂檔案順序）、規則檢查、內容檢查、建置、UI 稽核、腳本 lint
-node tools/check-fr.mjs [檔案…]             # 內容檢查：格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版（法文拼寫規則由 F-02 加）
+node tools/check-fr.mjs [檔案…]             # 內容檢查：格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版、法文規則（省略、冠詞、重音、標點…）
 npm run fra -- --help                       # 操作 CLI：routes、shot、do、audit、doctor、serve、offline
 node tools/prove-checks.mjs                 # 證明每條規則在真實的舊錯上會報錯
 node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry-run，送出要 Willis 同意）
@@ -42,7 +42,10 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 已知問題只有 Willis 能加或延長 | `docs/features/audit-baseline.json` 有到期日；改它要核准 |
 | 新檢查要先在真實的舊錯上報錯一次 | `tools/prove-checks.mjs`：新增規則或新寫法時加一筆 PROOFS 與 fixture，要報錯的行尾標「// ← 要報錯」 |
 | 每一頁畫得出來、畫的時候不出錯 | `tests/render-smoke.test.ts`（真的路由；每頁的大標題寫在 `docs/features/routes.json` 的 h1） |
-| 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑。法文的重音、冠詞、標點前空格由 F-02 加規則，在那之前靠 french-reviewer 審稿 |
+| 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑 |
+| 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（12 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報 |
+| 冠詞推導：省略看緊接的下一個字，h aspiré 與不省略清單放資料檔，同形不同性看卡片 id | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
+| 法文標點在畫面上用不換行空格（只改顯示：比對、判分、語音、check-fr 讀原文） | `src/components/Fr.tsx`、`src/lib/french.mjs` 的 displayFr；`tests/fr-typography.test.ts` |
 | 單字卡 id 只增不改；課文裡的字都有單字卡 | `tools/check-fr.mjs` 的 locked-id（`tools/content-ids.json`）與 new-word（每句的 lemmas） |
 | 拿掉功能時樣式、文案跟著拿掉；範本的名字與舊前綴不能留 | `tests/css-usage.test.ts`（每個 class 都有人用）、`tests/residue.test.ts`（日文教室的功能名稱、範本的殘留字樣；只掃 git 追蹤的檔） |
 | 宣稱完成前要獨立驗收；內容另外語言審稿 | `.claude/agents/acceptance.md`、`.claude/agents/french-reviewer.md` |
