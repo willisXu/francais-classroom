@@ -6,6 +6,7 @@ import { vocabMistakes } from '../lib/mistakes';
 import { speechText } from '../lib/vocab';
 import { SpeakIcon } from '../components/Speak';
 import { CardBack, GenderMark } from '../components/CardBack';
+import { Fr } from '../components/Fr';
 import { usePageTitle } from '../lib/title';
 
 export default function Mistakes() {
@@ -28,7 +29,7 @@ export default function Mistakes() {
               <li key={m.id} className="card mistake">
                 <div className="mistake-head">
                   <span className="v-fr">
-                    <span lang="fr">{it.lemma}</span> <GenderMark item={it} />
+                    <Fr text={it.lemma} /> <GenderMark item={it} />
                   </span>
                   <SpeakIcon text={speechText(it)} label={`播放 ${it.lemma}`} />
                   <span className="small">忘記 {m.n} 次</span>

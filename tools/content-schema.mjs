@@ -4,7 +4,7 @@
  * 格式說明給人看的版本在 docs/content-format.md；兩邊一起改。
  * 念法標記（marks）拿掉標記後和 fr 一不一樣、連音的位置對不對，由 tools/check-fr.mjs 的 marks 規則檢查（這裡只管型別）。
  */
-import { isHAspire, regularPlural } from '../src/lib/french.mjs';
+import { isHAspire, pluralDerivable, regularPlural } from '../src/lib/french.mjs';
 
 export const POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'interjection', 'expression', 'number'];
 export const BLOCK_TYPES = ['p', 'callout', 'dialog', 'examples', 'vocab', 'table', 'drill'];
@@ -226,6 +226,23 @@ function drill(c, d, p) {
 /** 名詞的陰陽性：m 陽性、f 陰性（陰陽同形的人寫 m，再把 fem 寫成同一個字：élève） */
 export const GENDERS = ['m', 'f'];
 
+/**
+ * 漏寫 h_aspire 時舉的例子：名詞照陰陽性（le héros、la honte、les haricots verts），動詞舉 je 的變化（je hurle、je harcèle、je hais），
+ * 其他詞性寫不能省略成什麼（l'huit、d'huit）。
+ */
+function hAspireExample(it) {
+  const lemma = it.lemma;
+  if (it.pos === 'noun') return `${it.number === 'pl' ? 'les' : it.gender === 'f' ? 'la' : 'le'} ${lemma}`;
+  if (it.pos === 'verb') {
+    if (lemma === 'haïr') return 'je hais';
+    if (/er$/.test(lemma)) return `je ${lemma.slice(0, -2).replace(/e([^aeiouyàâäéèêëîïôöùûüœæ]+)$/, 'è$1')}e`;
+    if (/ir$/.test(lemma)) return `je ${lemma.slice(0, -2)}is`;
+    return `je ${lemma}`;
+  }
+  const first = lemma.split(/[ -]/)[0];
+  return `不寫成 l'${first}、d'${first}`;
+}
+
 /** 一課的單字卡（content/vocab/NNN.json、content/samples/NNN-vocab.json） */
 export function validateVocab(doc) {
   const c = checker();
@@ -234,7 +251,7 @@ export function validateVocab(doc) {
   if (!Array.isArray(doc.items) || !doc.items.length) return bad('items', '至少一張卡'), c.problems;
   doc.items.forEach((it, i) => {
     const p = `items[${i}]`;
-    if (!fields(it, p, ['id', 'lemma', 'pos', 'zh'], ['gender', 'plural', 'fem', 'h_aspire', 'verb', 'ex', 'note', 'topic', 'level', 'lesson', 'say'])) return;
+    if (!fields(it, p, ['id', 'lemma', 'pos', 'zh'], ['gender', 'number', 'plural', 'fem', 'h_aspire', 'verb', 'ex', 'note', 'topic', 'level', 'lesson', 'say'])) return;
     if (typeof it.id !== 'string' || !CARD_ID.test(it.id)) bad(`${p}.id`, '格式是 a1-0001（範例課用 sample-0001）');
     str(it.lemma, `${p}.lemma`);
     str(it.zh, `${p}.zh`);
@@ -243,19 +260,26 @@ export function validateVocab(doc) {
     if (it.pos === 'noun') {
       if (it.gender === 'mf') bad(`${p}.gender`, '陰陽性寫 m 或 f；陰陽同形的人（un élève、une élève）寫 gender: "m"，fem 寫同一個字（"fem": "élève"）');
       else if (!GENDERS.includes(it.gender)) bad(`${p}.gender`, '名詞要寫陰陽性：m 或 f');
-      // 複數：不規則才寫（規則的是加 s，s、x、z 結尾不變：由 src/lib/french.mjs 推導）；名詞片語（pomme de terre）一定要寫
-      if (it.plural !== undefined) {
+      // 只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）：number: "pl"，原形就寫複數
+      if (it.number !== undefined && it.number !== 'pl') bad(`${p}.number`, '只有複數的字（toilettes、gens、vacances）寫 "number": "pl"；一般的名詞不寫 number');
+      const pluralOnly = it.number === 'pl';
+      // 複數：照法文規則推導得出來的不寫（gâteau → gâteaux、journal → journaux、bijou → bijoux 由 src/lib/french.mjs 推導）；
+      // 推導不了的才寫（œil → yeux、ciel → cieux、monsieur → messieurs）；名詞片語、有連字號的複合名詞一定要寫
+      if (pluralOnly) {
+        if (it.plural !== undefined) bad(`${p}.plural`, '只有複數的字（number: "pl"）原形就是複數（toilettes），不用再寫 plural');
+      } else if (it.plural !== undefined) {
         str(it.plural, `${p}.plural`);
-        if (typeof it.plural === 'string' && lemma && it.plural === regularPlural(lemma))
-          bad(`${p}.plural`, `規則的複數不用寫（${lemma} → ${it.plural} 由程式推導）：只有不規則的才寫，例如 eau → eaux、journal → journaux、œil → yeux`);
-      } else if (/\s/.test(lemma)) bad(`${p}.plural`, '名詞片語要寫複數（pomme de terre → pommes de terre）：程式只會在最後加 s');
+        if (typeof it.plural === 'string' && lemma && pluralDerivable(lemma) && it.plural === regularPlural(lemma))
+          bad(`${p}.plural`, `照規則推導得出來的複數不用寫（${lemma} → ${it.plural}）：推導不了的才寫，例如 œil → yeux、ciel → cieux、monsieur → messieurs`);
+      } else if (lemma && !pluralDerivable(lemma))
+        bad(`${p}.plural`, '名詞片語、有連字號的複合名詞要寫複數（pomme de terre → pommes de terre、grand-mère → grands-mères、après-midi → après-midi）：每個字變不變看意思，程式推導不了');
       // 人的陰性形：陽性的原形才有（étudiant → étudiante；陰陽同形 élève → élève）
       if (it.fem !== undefined) {
         str(it.fem, `${p}.fem`);
         if (it.gender !== 'm') bad(`${p}.fem`, 'fem 是人的陰性形：寫在陽性的卡上（étudiant 的 fem 是 étudiante）');
       }
     } else {
-      for (const k of ['gender', 'plural', 'fem']) if (it[k] !== undefined) bad(`${p}.${k}`, '只有名詞才有這個欄位');
+      for (const k of ['gender', 'number', 'plural', 'fem']) if (it[k] !== undefined) bad(`${p}.${k}`, '只有名詞才有這個欄位');
     }
     // h aspiré：h 開頭、前面不省略也不連音的字（le héros、la honte）；src/data/french-elision.json 列過的字一定要標
     if (it.h_aspire !== undefined) {
@@ -263,7 +287,7 @@ export function validateVocab(doc) {
       else if (!/^h/i.test(lemma)) bad(`${p}.h_aspire`, 'h_aspire 只給 h 開頭的字（le héros、la honte）');
     }
     if (lemma && isHAspire(lemma) && it.h_aspire !== true)
-      bad(`${p}.h_aspire`, `${lemma} 是 h aspiré（前面不省略、不連音：le ${lemma.split(/[ -]/)[0]}）：加 "h_aspire": true`);
+      bad(`${p}.h_aspire`, `${lemma} 是 h aspiré（前面不省略、不連音：${hAspireExample(it)}）：加 "h_aspire": true`);
     if (it.pos === 'verb') {
       if (!fields(it.verb, `${p}.verb`, ['class', 'aux'], ['pp', 'reflexive'])) return;
       if (!['er', 'ir', 'irregular'].includes(it.verb.class)) bad(`${p}.verb.class`, '變化類別要是 er（第一組）、ir（第二組）、irregular（第三組與不規則）');

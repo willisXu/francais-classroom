@@ -1,11 +1,16 @@
 # 母音前的變形：ma／ta／sa → mon／ton／son、ce → cet、beau／nouveau／vieux → bel／nouvel／vieil（母音或 h muet 開頭的字前面）
 # 反過來 cet、bel 後面接子音也報；h aspiré（ma honte、ce héros）照常
+# F-02 第一輪審查：bel／nouvel／vieil 只在查得到的陽性名詞前面換（下面兩張卡）；Le nouveau arrive.（nouveau 當名詞）不報；ce après-midi 要報
+{"id": "sample-9201", "lemma": "an", "pos": "noun", "gender": "m"}
+{"id": "sample-9202", "lemma": "homme", "pos": "noun", "gender": "m"}
 Voilà ma amie.  // ← 要報錯
 Ce homme est grand.  // ← 要報錯
 C'est un beau ami.  // ← 要報錯
 C'est le nouveau an.  // ← 要報錯
 C'est un vieux homme.  // ← 要報錯
 Cet garçon est grand.  // ← 要報錯
+Ce après-midi, je travaille.  // ← 要報錯
+Une bel table.  // ← 要報錯
 Voilà mon amie.
 Cet homme est grand.
 C'est un bel ami.
@@ -14,3 +19,7 @@ Ce héros est grand.
 C'est un beau garçon.
 C'est le nouvel an.
 Il fait beau aujourd'hui.
+Le nouveau arrive.
+Le vieux habite ici.
+Cet hypermarché est grand.
+Cet après-midi, je travaille.

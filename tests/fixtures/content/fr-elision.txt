@@ -1,5 +1,6 @@
 # 省略：le、la、je、me、te、se、de、ne、que、si、ce 遇到母音或 h muet 開頭的字要省略（le ami → l'ami、ce est → c'est、si il → s'il）
 # 一行一句（tools/check-fr.mjs 的 checkLines）：沒有大括號的行當作業的參考答案；行尾標「// ← 要報錯」的行要報 elision，其他行不能報任何規則
+# F-02 第一輪審查：h＋y 是母音開頭（l'hypermarché）、h aspiré 動詞的變化形（je hume、me harcèle）、à le hôtel 只報省略（à l'hôtel，不建議 au）
 Le ami de Léa arrive.  // ← 要報錯
 Je ai un café.  // ← 要報錯
 Un verre de eau, s'il vous plaît.  // ← 要報錯
@@ -11,6 +12,10 @@ Je ne aime pas le thé.  // ← 要報錯
 Je me appelle Léa.  // ← 要報錯
 Je m' appelle Léa.  // ← 要報錯
 Voilà l'haricot.  // ← 要報錯
+Le hypermarché est grand.  // ← 要報錯
+J'hume l'air.  // ← 要報錯
+Il m'harcèle.  // ← 要報錯
+Je vais à le hôtel.  // ← 要報錯
 L'ami de Léa arrive.
 Je viens si elle vient.
 Voilà le héros.
@@ -20,3 +25,9 @@ La honte !
 Les haricots sont bons.
 L'héroïne arrive.
 Puis-je entrer ?
+L'hypermarché est grand.
+L'hygiène est importante.
+Je hume l'air.
+Je hisse la voile.
+Je ne harcèle personne.
+Le hachis est chaud.

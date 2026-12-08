@@ -23,9 +23,7 @@
       "sample-0005",
       "sample-0006",
       "sample-0007",
-      "sample-0008",
       "sample-0009",
-      "sample-0010",
       "sample-0011",
       "sample-0012",
       "sample-0013",
@@ -46,7 +44,9 @@
       "sample-0028",
       "sample-0029",
       "sample-0030",
-      "sample-0031"
+      "sample-0031",
+      "sample-0032",
+      "sample-0033"
     ],
     "sample": true
   },
@@ -252,7 +252,7 @@
                 "un",
                 "café"
               ],
-              "note": "marks 是念法標記：‿ 是連音（les‿amis 念 [lezami]），{ } 裡的字母不發音（prennent 的 ent）。"
+              "note": "[[les amis]] 要連音，s 念成 z：[lezami]；[[prennent]] 字尾的 ent 不發音：[pʁɛn]。"
             },
             {
               "fr": "Je voudrais de l'eau, s'il vous plaît.",
@@ -309,6 +309,17 @@
                 "étudiant"
               ],
               "note": "女生用陰性形 [[étudiante]]，冠詞跟著用 [[une]]；說職業時 [[Elle est étudiante.]] 不加冠詞。"
+            },
+            {
+              "fr": "Les toilettes sont ici.",
+              "zh": "廁所在這裡。",
+              "lemmas": [
+                "le",
+                "toilettes",
+                "être",
+                "ici"
+              ],
+              "note": "[[toilettes]] 只有複數：[[les toilettes]]、[[des toilettes]]（單字卡寫 number: \"pl\"）。"
             },
             {
               "fr": "La plage est très petite.",
@@ -390,6 +401,12 @@
               "id": "sample-0029",
               "fr": "la livre",
               "zh": "磅（半公斤）"
+            },
+            {
+              "id": "sample-0032",
+              "fr": "les toilettes",
+              "zh": "廁所",
+              "note": "只有複數"
             }
           ]
         }

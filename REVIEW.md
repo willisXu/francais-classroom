@@ -1,5 +1,7 @@
 # REVIEW.md：法文自學教室（francais-classroom）
 
+給審查者看（review-change skill、驗收 agent）。Willis 維護，越短越好；審查者反覆抓到同一類問題，就把它寫進來。
+
 ## 這個專案的失敗長什麼樣
 - 學錯的法文：重音、陰陽性、省略、? ! : ; 前面的空格錯了，冠詞推導或內容檢查放過錯的寫法、擋掉對的寫法，或中文說明誤導（學習者會照著背）。
 - 學習紀錄被蓋掉或丟掉：兩個分頁互蓋、匯入備份只換一半、儲存鍵沒用 fra 開頭和同源的其他教室撞名。
@@ -9,6 +11,8 @@
 - 繞過審批線：改 .claude、CI、已知問題清單，或推送、合併、刪檔沒有經過 Willis。
 
 ## 高風險路徑
+改到這些就是「高」：要 Mac／真瀏覽器／iPhone 的證據，Willis 看證據卡；總舖師的任務另要核准碼。
+全域一律算高：測試與例外清單、CI 設定、`.command`、安裝／部署／排程腳本、hook 與護欄設定。
 - `src/state/**` — 學習紀錄、備份匯入匯出、兩個分頁同時開
 - `scripts/sw-template.js` — 離線快取；壞掉的版本要等使用者下次更新才救得回來
 - `scripts/fra-pwa.mjs` — 預先下載清單（離線能不能打開每一頁）
@@ -18,6 +22,7 @@
 - `tools/lint-rules.mjs` — 護欄本身（計時器焦點、直接取時間、繞過 store、儲存前綴、重複記紀錄）
 - `tools/check-fr.mjs` — 內容檢查；放太鬆會讓錯的法文過關
 - `tools/check-fr-rules.mjs` — 內容檢查的規則表（法文規則 FRENCH_RULES：省略、冠詞、重音、標點…）；放太鬆學錯、太嚴誤報
+- `tools/content-schema.mjs` — 課文與單字卡的格式（gender、plural 什麼時候要寫、number: "pl"、fem、h_aspire）；放太鬆，錯的複數、冠詞直接上畫面
 - `src/lib/french.mjs` — 冠詞推導、省略、連音、顯示用的不換行空格（網站與內容檢查共用）
 - `src/data/french-elision.json` — h aspiré 與不省略清單（le héros、le onze）；少一個字就推導出 l'héros
 - `src/lib/text.mjs` — 詞塊接合與正規化（練習題和內容檢查共用）
@@ -36,7 +41,7 @@
 - 小問題最多 3 個，只談會出錯的事，不談風格和重構。
 - 「重要」要附 file:line 和確認方式（指令與輸出，或一步步的推理）；確認不了寫「待確認」。
 - 摘要第一行寫數字：「重要 N、小問題 N、原本就有 N」；沒有就寫「沒有要修的」。
-- 不是這次改動造成的，標「原本就有」（用 git blame 或 base 版本判斷）。
+- 不是這次改動造成的，標「原本就有」。
 - 環境：Mac 的 /bin/bash 3.2、Node 22.12 以上；觸控與語音只有 iPhone／iPad 的 Safari 看得到，沙盒驗不了的寫 inconclusive。
 
 ## 驗證指令

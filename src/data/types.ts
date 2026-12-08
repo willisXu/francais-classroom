@@ -160,8 +160,13 @@ export interface VocabItem {
   pos: Pos;
   /** 名詞一定要寫 */
   gender?: Gender;
-  /** 不規則的複數才寫（eau → eaux）；規則的（加 s，s、x、z 結尾不變）由 src/lib/french.mjs 的 pluralOf 推導 */
+  /**
+   * 推導不了的複數才寫（œil → yeux、monsieur → messieurs）；照規則推導得出來的（café → cafés、gâteau → gâteaux、journal → journaux）
+   * 由 src/lib/french.mjs 的 pluralOf 推導；名詞片語、有連字號的複合名詞一定要寫（grand-mère → grands-mères）
+   */
   plural?: string;
+  /** 只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）：原形寫複數，冠詞是 les、des */
+  number?: 'pl';
   /** 人的陰性形（étudiant → étudiante；陰陽同形 élève → élève）：寫在陽性的卡上 */
   fem?: string;
   /** h aspiré：前面不省略、不連音（le héros、la honte）。src/data/french-elision.json 列過的字一定要寫 true */

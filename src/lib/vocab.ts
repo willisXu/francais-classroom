@@ -3,6 +3,7 @@
  */
 import { DECKS, DECK_META, lessonMetaById, LESSON_META, vocabById } from '../data/content';
 import type { VocabItem } from '../data/types';
+import { isEpicene } from './french.mjs';
 
 /** 課程單字的「牌組」代號：lesson-3 → 3（不是的話 null；lesson-03、lesson-0 不算，同一課只有一種網址） */
 export function lessonDeckId(deckId: string): number | null {
@@ -92,6 +93,18 @@ export function speechText(it: VocabItem): string {
 /** 名詞的陰陽性：字典的縮寫（畫面上）與中文（讀螢幕軟體、卡片背面）；陰陽同形的人（élève）看 fem */
 export const GENDER_MARK: Record<NonNullable<VocabItem['gender']>, string> = { m: 'm.', f: 'f.' };
 export const GENDER_LABEL: Record<NonNullable<VocabItem['gender']>, string> = { m: '陽性', f: '陰性' };
+
+/**
+ * 名詞卡的陰陽性：縮寫（m.、f.）與中文。陰陽同形的人（fem 和原形一樣：un élève、une élève、un enfant、une enfant）是
+ * 「m./f.」「陰陽同形」；只有複數的字（number: "pl"：les toilettes）加「pl.」。不是名詞、沒寫陰陽性時是 null。
+ */
+export function genderInfo(item: Pick<VocabItem, 'pos' | 'gender' | 'lemma' | 'fem' | 'number'>): { mark: string; label: string } | null {
+  if (item.pos !== 'noun' || !item.gender) return null;
+  if (isEpicene(item)) return { mark: 'm./f.', label: '陰陽同形' };
+  const mark = GENDER_MARK[item.gender];
+  const label = GENDER_LABEL[item.gender];
+  return item.number === 'pl' ? { mark: `${mark} pl.`, label: `${label}、只有複數` } : { mark, label };
+}
 
 /** 詞性的中文 */
 export const POS_LABEL: Record<VocabItem['pos'], string> = {

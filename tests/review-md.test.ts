@@ -8,7 +8,10 @@ import { describe, expect, it } from 'vitest';
 const TEXT = readFileSync('REVIEW.md', 'utf8');
 
 const SECTIONS = ['這個專案的失敗長什麼樣', '高風險路徑', '略過', '審查規則', '驗證指令', '合併關卡'];
-/** 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊，F-02 的冠詞推導與省略清單） */
+/**
+ * 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊，
+ * F-02 的冠詞推導與省略清單，F-02 第一輪審查補的內容格式 content-schema.mjs）
+ */
 const MUST_RISKY = [
   'src/state/**',
   'scripts/sw-template.js',
@@ -23,6 +26,7 @@ const MUST_RISKY = [
   'src/lib/pwa.ts',
   'src/lib/french.mjs',
   'src/data/french-elision.json',
+  'tools/content-schema.mjs',
 ];
 /** 審查規則照範本的寫法（環境那一條寫這個專案自己的） */
 const RULE_POINTS = [
@@ -119,7 +123,7 @@ describe('這個檢查本身', () => {
     expect(problems(swap(TEXT, 'gate: report', 'gate: auto'))).toContain('合併關卡要是 gate: report（現在：gate: auto）');
     expect(problems(TEXT.replace(/^- `tools\/fra\.mjs` — .*\n/m, ''))).toContain('高風險路徑少了 tools/fra.mjs');
     expect(problems(swap(TEXT, '確認不了寫「待確認」', '說不出怎麼確認的降成小問題')).join('\n')).toMatch(/待確認[\s\S]*改寫了範本/);
-    expect(problems(swap(TEXT, '（用 git blame 或 base 版本判斷）', '（範本 2228dae 就有的）'))).toContain(
+    expect(problems(swap(TEXT, '標「原本就有」。', '標「原本就有」（範本 2228dae 就有的）。'))).toContain(
       '審查規則改寫了範本：確認不了寫「待確認」（不是降成小問題）；「原本就有」用 git blame 或 base 版本判斷，不綁死某個版本',
     );
     expect(problems(swap(TEXT, '`npm run verify`\n', '`npm test`\n'))).toContain('驗證指令那一行要有 `npm run verify`');

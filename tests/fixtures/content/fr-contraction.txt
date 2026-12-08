@@ -1,5 +1,6 @@
 # 縮合：à le → au、à les → aux、de le → du、de les → des（後面接名詞）；le、les 是受詞代名詞、後面接動詞原形時不縮合
 # 一行一句；有大括號的行是例句（lemmas 對到單字卡：dîner 是名詞，所以 à le dîner 要報）或單字卡
+# F-02 第一輪審查：au、du 接母音或 h muet 要先省略（au aéroport → à l'aéroport、du argent → de l'argent）
 {"id": "sample-9101", "lemma": "dîner", "pos": "noun", "gender": "m"}
 {"id": "sample-9102", "lemma": "penser", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}}
 Je vais à le cinéma.  // ← 要報錯
@@ -7,6 +8,9 @@ Je parle à les enfants.  // ← 要報錯
 Le livre de le professeur.  // ← 要報錯
 La chambre de les enfants.  // ← 要報錯
 {"fr": "Je pense à le dîner.", "lemmas": ["je", "penser", "à", "le", "dîner"]}  // ← 要報錯
+Je vais au aéroport.  // ← 要報錯
+Il a du argent.  // ← 要報錯
+Le prix du hôtel.  // ← 要報錯
 Je suis content de le voir.
 Il commence à le comprendre.
 Je vais au cinéma.
@@ -15,3 +19,7 @@ Le livre du professeur.
 Je viens de la gare.
 Je bois de l'eau.
 {"fr": "Je pense au dîner.", "lemmas": ["je", "penser", "à", "le", "dîner"]}
+Je vais à l'aéroport.
+Il a de l'argent.
+Le prix du haricot.
+Le menu du onze novembre.

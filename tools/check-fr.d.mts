@@ -11,8 +11,10 @@ export type Lock = Record<string, { lemma: string; file: string }>;
 export declare const LOCK_FILE: string;
 export declare const RULES: Record<string, string>;
 export declare function kindOf(path: string): { kind: 'lesson' | 'vocab'; sample: boolean } | null;
-export declare function loadContent(root?: string): Map<string, string>;
+/** only：只讀這幾個檔（單字檔照樣全部讀，當課文的背景） */
+export declare function loadContent(root?: string, opts?: { only?: Set<string> | null }): Map<string, string>;
 export declare function readLock(root?: string): Lock;
+/** only：只檢查、只回報這些檔（單字檔照樣當背景；別課的內容不讀） */
 export declare function checkContent(files: Map<string, string>, opts?: { only?: Set<string> | null; lock?: Lock }): Finding[];
 /** 一行一句的 fixture 的行尾標記：「// ← 要報錯」 */
 export declare const MARK: string;

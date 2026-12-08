@@ -34,7 +34,7 @@ export default function Home() {
       <header className="ph">
         <p className="eyebrow">今日</p>
         <h1>
-          <span lang="fr">{greeting(now)}</span> 今天的學習
+          <Fr text={greeting(now)} /> 今天的學習
         </h1>
         <p className="lede">
           {days ? `已經連續學習 ${days} 天。` : '每天一點點：上一課、複習單字卡。'}

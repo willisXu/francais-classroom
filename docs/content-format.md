@@ -13,7 +13,7 @@
 node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 ```
 
-結果要是「沒有問題」。格式的機器版在 `tools/content-schema.mjs`，規則表在 `tools/check-fr-rules.mjs`；這份說明、這兩個檔、`src/data/types.ts` 三邊一起改。
+結果要是「沒有問題」。只給檔名時只讀、只檢查這幾個檔（單字檔全部照讀，當課文的背景），課很多時也很快。格式的機器版在 `tools/content-schema.mjs`，規則表在 `tools/check-fr-rules.mjs`；這份說明、這兩個檔、`src/data/types.ts` 三邊一起改。
 
 > 內容檢查有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、直的撇號、半形標點、空白），加上 F-02 的法文規則（省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點的空格、念法標記、縮寫要有 say，見最後的「寫法規則」）。規則抓不到的（自然度、文法、中文翻譯）照樣靠 `.claude/agents/french-reviewer.md` 審稿。
 
@@ -53,7 +53,8 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 `marks`（只有會話與例句）：念法標記。`‿` 標連音，寫在兩個字中間、取代空格；`{…}` 包不發音的字母。
 `{ "fr": "Les amis parlent.", "marks": "Les‿amis parl{ent}." }`：把 `‿` 換回空格、拿掉 `{ }` 以後要和 `fr` 一字不差。
-`‿` 只標真的連音（前一個字字尾不發音的子音念到下一個字：les‿amis、vous‿êtes、ils‿ont、les‿hôtels）：`et` 後面、h aspiré 前面（les haricots）、子音開頭的字前面、以母音結尾的字後面都不能寫 `‿`。畫面上暫時不顯示 marks（之後的發音卡用）。
+`‿` 只標真的連音（前一個字字尾不發音的子音念到下一個字：les‿amis、vous‿êtes、ils‿ont、les‿hôtels）：`et` 後面、h aspiré 前面（les haricots）、子音開頭的字前面、以母音結尾的字後面都不能寫 `‿`。`{…}` 只包真的不發音的字母（les harico{ts}：s、t 都不念）。
+畫面上暫時不顯示 marks（之後的發音卡用），所以 `note` 這些說明**不要提 `‿`、`{ }`**，直接說念法：「monsieur 的 r 不念，mon 念 [mə]」「vous appelez 要連音，s 念成 z：[vuzaple]」。
 
 ## 練習題
 
@@ -70,7 +71,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 ## lemmas（原形清單）
 
-每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`）、名詞寫單數（人的陰性形寫陽性的原形：`étudiante` → `étudiant`）、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）、指示形容詞與所有格寫 `ce`、`mon`。
+每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`）、名詞寫單數（人的陰性形寫陽性的原形：`étudiante` → `étudiant`、`amie` → `ami`；只有複數的字照卡片寫 `toilettes`）、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）、指示形容詞與所有格寫 `ce`、`mon`。
 內容檢查會確認每個原形都在「到這一課為止的單字卡」或功能詞清單裡（冠詞、介系詞、人稱代名詞、`ce`、`mon` 這類限定詞、`et`、`ou`、`mais`、`que`、`ne`、`pas` 等，在 `tools/check-fr-rules.mjs`）。
 內容檢查也用 lemmas 找到這一句的名詞是哪一張卡，檢查冠詞的陰陽性（`une café` 報錯）。**同形不同性的字**（`le livre` 書／`la livre` 磅）是兩張卡，lemmas 寫卡片 id 指明是哪一張：`"lemmas": ["je", "vouloir", "un", "a1-0123"]`；只寫 `livre` 會報「要寫卡片 id」。
 沒有卡的字會報「新詞沒有單字卡」：在這一課的單字檔加卡片並列進 `meta.words`，或改用學過的字。人名不用列。
@@ -80,18 +81,28 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 ```json
 { "id": "a1-0101", "lemma": "café", "pos": "noun", "gender": "m", "zh": "咖啡；咖啡館",
   "ex": { "fr": "Je voudrais un café.", "zh": "我想要一杯咖啡。" }, "level": "A1", "lesson": 9 }
-{ "id": "a1-0102", "lemma": "eau", "pos": "noun", "gender": "f", "plural": "eaux", "zh": "水", "level": "A1", "lesson": 9 }
+{ "id": "a1-0102", "lemma": "eau", "pos": "noun", "gender": "f", "zh": "水", "level": "A1", "lesson": 9 }
 { "id": "a1-0103", "lemma": "étudiant", "pos": "noun", "gender": "m", "fem": "étudiante", "zh": "大學生", "level": "A1", "lesson": 9 }
-{ "id": "a1-0104", "lemma": "héros", "pos": "noun", "gender": "m", "h_aspire": true, "zh": "英雄", "level": "A1", "lesson": 9 }
+{ "id": "a1-0104", "lemma": "héros", "pos": "noun", "gender": "m", "fem": "héroïne", "h_aspire": true, "zh": "英雄；主角", "level": "A1", "lesson": 9 }
+{ "id": "a1-0105", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "level": "A1", "lesson": 9 }
+{ "id": "a1-0106", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "level": "A1", "lesson": 9 }
 ```
 
 - 動詞的變化表等欄位由 F-03 加（現在只有下面的 `verb`）。
 - `id`：接著最後一個號碼往下編（`a1-0101`、`a1-0102`…）。**舊卡的 id 和原形不能改、不能刪**：學習紀錄用 id 記，登記在 `tools/content-ids.json`。要換字就加一張新卡。
 - `lemma`：原形。`pos`：`noun`、`verb`、`adjective`、`adverb`、`pronoun`、`preposition`、`conjunction`、`interjection`、`expression`、`number`。
-- 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros），稱呼（monsieur、madame）不加冠詞。
-- `plural`：**不規則才寫**。規則的複數是加 s，結尾已經是 s、x、z 的不變（café → cafés、prix → prix），程式推導；寫了規則的複數會報錯。其他都要寫：eau → eaux、journal → journaux、œil → yeux；名詞片語一定要寫（pomme de terre → pommes de terre）。
-- `fem`：人的陰性形，寫在陽性的卡上（étudiant → étudiante、serveur → serveuse）。陰陽同形的人（un élève、une élève、touriste）寫 `"gender": "m"`、`fem` 寫同一個字。卡片背面顯示「un étudiant／une étudiante」。
-- `h_aspire`：h 開頭、前面不省略也不連音的字寫 `true`（le héros、la honte、les haricots）。`src/data/french-elision.json` 列過的字一定要寫；清單沒有的 h aspiré 字，寫在卡上也算（冠詞推導與內容檢查都看）。héroïne、hôtel、heure 這類 h muet 不寫。
+- 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros、l'hypermarché、le haricot vert），稱呼（monsieur、madame）不加冠詞。
+- `plural`：**推導不了的才寫**。程式照法文規則推導（`src/lib/french.mjs` 的 regularPlural）：
+  - 結尾是 s、x、z 的不變（prix、choix、nez）；
+  - -eau、-au、-eu、-œu 加 x（gâteaux、tuyaux、jeux、vœux），pneu、bleu、landau 加 s；
+  - -al 變 -aux（journaux、chevaux），bal、carnaval、festival、chacal、récital、régal 加 s；
+  - -ail 加 s（détails），travail、vitrail、corail、émail、bail、soupirail、vantail 變 -aux；
+  - -ou 加 s（trous），bijou、caillou、chou、genou、hibou、joujou、pou 加 x；其他加 s（cafés）。
+
+  推導得出來的寫了會報錯（「不用寫」）。推導不了的一定要寫：不規則的（œil → yeux、ciel → cieux、monsieur → messieurs）、上面例外清單以外的例外（narval → narvals）、名詞片語（pomme de terre → pommes de terre）、有連字號的複合名詞（grand-mère → grands-mères、après-midi → après-midi）。
+- `number`：只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）寫 `"number": "pl"`，`lemma` 寫複數、不寫 `plural`；卡片顯示 les toilettes（不定冠詞是 des）。一般的名詞不寫 `number`。
+- `fem`：人的陰性形，**寫在陽性的卡上，一個字一張卡**（étudiant → étudiante、serveur → serveuse、ami → amie），不要另外做一張陰性的卡；句子的 lemmas 也寫陽性的原形（`étudiante` → `étudiant`）。陰陽同形的人（un élève、une élève、un enfant、une enfant、touriste）寫 `"gender": "m"`、`fem` 寫同一個字，畫面顯示「m./f. 陰陽同形」。卡片背面顯示「un étudiant／une étudiante」。
+- `h_aspire`：h 開頭、前面不省略也不連音的字寫 `true`（le héros、la honte、les haricots、je hurle）。`src/data/french-elision.json` 列過的字一定要寫（h aspiré 的 -er 動詞寫原形 hurler、humer 就好，je hume、ils hurlent 這些變化形由程式推導）；清單沒有的 h aspiré 字，寫在卡上也算（冠詞推導與內容檢查都看）。`h_aspire` 只算原形：陰性形自己判斷（héros 是 h aspiré，fem 的 héroïne 是 h muet：l'héroïne）。hôtel、heure、hygiène 這類 h muet 不寫。名詞片語看第一個字（haricot vert：le haricot vert）。
 - 動詞加 `verb`：`{ "class": "er" | "ir" | "irregular", "aux": "avoir" | "être" | "both", "pp": "過去分詞（不規則才填）", "reflexive": true（代動詞） }`。`er` 是第一組（parler）、`ir` 是第二組（finir 這種，複數有 -iss-），其他（-re、-oir、aller、partir 這種 -ir）寫 `irregular`；代動詞的原形寫 `s'appeler`，助動詞一律 `être`。
 - `lesson`：第幾課教的（必填，和檔名一樣；沒寫的話課文用到這個字會被當成沒有卡）；`level`：`A1`、`A2`、`B1`。
 - 選填：`ex`（例句 `{ fr, zh, say? }`）、`note`（用法提醒，例如「女生說 enchantée」）、`topic`（主題，例如「打招呼」）、`say`（念法和原形不同時才填）。
@@ -108,15 +119,15 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 | 空白 | Merci .、Bonjour  Léa、 Merci | Merci.、Bonjour Léa、Merci |
 | 中文用台灣繁體與台灣用語 | 我们、視頻、出租車 | 我們、影片、計程車 |
 | 選擇題的選項不重複 | ["un", "une", "un"] | ["un", "une", "des"] |
-| 省略（elision）：看緊接的下一個字，母音或 h muet 開頭就省略 | le ami、je ai、de eau、que il、si il、ce est、Je m' appelle、l'haricot | l'ami、j'ai、d'eau、qu'il、s'il、c'est、Je m'appelle、le haricot；le héros、le onze、le yaourt、la honte、l'héroïne |
-| 縮合（contraction） | à le cinéma、à les enfants、de le professeur | au cinéma、aux enfants、du professeur；Je suis content de le voir（le 是代名詞） |
-| 母音前的變形（vowel-form） | ma amie、ce homme、un beau ami、cet garçon | mon amie、cet homme、un bel ami、ce garçon；ma honte、ce héros |
-| 冠詞與陰陽性（article-gender）：看 lemmas 對到的卡 | une café、le table、la livre（書的卡） | un café、la table、la livre（磅的卡 id） |
-| 否定後的 de（negation-de） | Je n'ai pas un chat、Je ne mange pas du pain | Je n'ai pas de chat；Ce n'est pas du pain、Je ne viens pas du Japon、Pas du tout、…, mais un chien |
-| 重音與拼字（accent）；用傳統拼法 | ca va、tres、voila、garcon、soeur、mangons、a bientot、Ou est、plait、connaitre、boite、gout、maitre | ça va、très、voilà、garçon、sœur、mangeons、à bientôt、Où est、plaît、connaître、boîte、goût、maître |
+| 省略（elision）：看緊接的下一個字，母音或 h muet 開頭就省略（h＋y 也是） | le ami、je ai、de eau、que il、si il、ce est、Je m' appelle、l'haricot、le hypermarché、j'hume、à le hôtel | l'ami、j'ai、d'eau、qu'il、s'il、c'est、Je m'appelle、le haricot、l'hypermarché、je hume、à l'hôtel；le héros、le onze、le yaourt、la honte、l'héroïne |
+| 縮合（contraction）：先省略再縮合 | à le cinéma、à les enfants、de le professeur、au aéroport、du argent | au cinéma、aux enfants、du professeur、à l'aéroport、de l'argent；Je suis content de le voir（le 是代名詞） |
+| 母音前的變形（vowel-form）：bel、nouvel、vieil 只用在名詞前面 | ma amie、ce homme、un beau ami、cet garçon、ce après-midi、une bel table | mon amie、cet homme、un bel ami、ce garçon、cet après-midi、une belle table；ma honte、ce héros、Le nouveau arrive.（nouveau 是名詞） |
+| 冠詞與陰陽性（article-gender）：看 lemmas 對到的卡 | une café、le table、la livre（書的卡）、cet table | un café、la table、la livre（磅的卡 id）、cette table |
+| 否定後的 de（negation-de）：建議的寫法連下一個字一起給 | Je n'ai pas un chat、Je ne mange pas du pain、Je n'ai pas un ami、Pourquoi tu ne manges pas de la viande ? | Je n'ai pas de chat、pas de pain、pas d'ami；Ce n'est pas du pain、Je ne viens pas du Japon、Pas du tout、…, mais un chien、Je ne bois pas de lait；強調（pas un seul euro、Il n'y a pas un chat、Je n'ai pas une minute）；客氣的請求只放行 Vous n'avez pas／Tu n'as pas／Vous n'auriez pas 開頭的問句 |
+| 重音與拼字（accent）；本站統一用傳統拼法（1990 新拼法也對） | ca va、tres、voila、garcon、soeur、mangons、a bientot、Merci, a demain !、Ou est、plait、connaitre、boite、gout、maitre | ça va、très、voilà、garçon、sœur、mangeons、à bientôt、à demain、Où est、plaît、connaître、boîte、goût、maître；Il boite（boiter）、Marie, ma sœur, a ce soir un rendez-vous（a 是動詞）；「還是」寫 Ou bien est-ce que… |
 | 倒裝的 -t-（inversion） | Parle-il、A-elle、Va-on、a-t'il | Parle-t-il、A-t-elle、Va-t-on；Prend-il、Peut-il |
 | 數字（number） | quatre-vingt euros、deux cent personnes、deux milles | quatre-vingts euros、deux cents personnes、deux mille；quatre-vingt-un、deux cent un、page quatre-vingt、deux cent mille、trois milles marins |
-| 大小寫（capital） | Je travaille Lundi、en Janvier、il parle Français | lundi、janvier、il parle français；句首的 Lundi、les Français（人）、le 14 Juillet |
+| 大小寫（capital） | Je travaille Lundi、en Janvier、il parle Français、J'apprends l'Anglais | lundi、janvier、il parle français、l'anglais；句首的 Lundi、引語開頭（Il dit : « Lundi, … »）、les Français（人）、le 14 Juillet、街名（place du 14-Juillet） |
 | 標點的空格（punct-fr） | Ça va?、Attention: …、«Bonjour» | Ça va ?、Attention : …、« Bonjour »；14 h 30、網址不報 |
 | 念法標記（marks） | Les‿amis parl{ent}（少了句號）、et‿un、les‿haricots、les‿livres | Les‿amis parl{ent}.、vous‿êtes、ils‿ont、les‿hôtels |
 | 縮寫與符號要有 say（say-needed） | M. Martin…（沒有 say） | M. Martin…＋ say: Monsieur Martin… |

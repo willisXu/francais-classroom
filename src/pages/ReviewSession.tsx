@@ -14,6 +14,7 @@ import {
 } from '../lib/vocab';
 import { SpeakIcon } from '../components/Speak';
 import { CardBack, GenderMark } from '../components/CardBack';
+import { Fr } from '../components/Fr';
 import { ReviewHead } from '../components/ReviewHead';
 import { Icon } from '../components/Icon';
 import { focusLost, revealAnswer } from '../lib/flashcard';
@@ -344,7 +345,7 @@ export default function ReviewSession({
           </div>
           <div className="flash-front">
             <p className="f-main">
-              <span lang="fr">{item.lemma}</span> <GenderMark item={item} />
+              <Fr text={item.lemma} /> <GenderMark item={item} />
             </p>
             <SpeakIcon text={speechText(item)} label="再聽一次" />
           </div>

@@ -14,6 +14,8 @@ export interface NounCard {
   plural?: string;
   fem?: string;
   h_aspire?: boolean;
+  /** 只有複數的字（toilettes、gens、États-Unis）寫 'pl' */
+  number?: string;
 }
 export interface LexEntry {
   id?: string;
@@ -26,6 +28,10 @@ export interface LexEntry {
 export declare function wordKey(word: string): string;
 export declare const H_ASPIRE: Set<string>;
 export declare const NO_ELISION: Set<string>;
+/** -er 動詞的變化形（小寫）：hurler → hurle、hurlons、hurlé…（harceler 另外有 harcèle） */
+export declare function erVerbForms(infinitive: string): string[];
+/** h aspiré 的 -er 動詞推導出來的變化形 */
+export declare const H_ASPIRE_FORMS: Set<string>;
 export declare function isHAspire(word: string, extra?: Set<string>): boolean;
 export declare function elisionBefore(word: string, opts?: ArticleOpts): boolean;
 export declare function liaisonBefore(word: string, opts?: ArticleOpts): boolean;
@@ -37,10 +43,15 @@ export declare function contract(prep: string, article: string): string | null;
 export declare function demonstrative(gender: Gender, next?: string, opts?: ArticleOpts): 'ce' | 'cet' | 'cette' | 'ces';
 export declare function possessive(which: 'mon' | 'ton' | 'son', gender: Gender, next?: string, opts?: ArticleOpts): string | null;
 export declare const VOWEL_FORMS: Record<string, string>;
+export declare const FEMININE_FORMS: Record<string, string>;
 export declare function prenominal(lemma: string, gender: Gender, next?: string, opts?: ArticleOpts): string | null;
 export declare function joinArticle(article: string, word: string): string;
 export declare function regularPlural(word: string): string;
-export declare function pluralOf(item: { lemma: string; plural?: string }): string;
+/** 推導得出複數嗎（名詞片語、有連字號的複合名詞推導不了） */
+export declare function pluralDerivable(lemma: string): boolean;
+export declare function pluralOf(item: { lemma: string; plural?: string; number?: string }): string;
+/** 陰陽同形的人（fem 和原形一樣：élève） */
+export declare function isEpicene(item: { lemma: string; fem?: string } | null | undefined): boolean;
 export declare function nounWithArticle(item: NounCard, opts?: { definite?: boolean; number?: GramNumber; feminine?: boolean }): string | null;
 export declare const TITLES: Set<string>;
 export declare function cardWithArticle(item: NounCard, opts?: { definite?: boolean; number?: GramNumber; feminine?: boolean }): string | null;

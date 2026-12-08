@@ -6,10 +6,8 @@
     {"id": "sample-0004", "lemma": "chocolat", "pos": "noun", "gender": "m", "zh": "巧克力", "note": "un chocolat chaud：一杯熱巧克力", "level": "A1", "lesson": 0},
     {"id": "sample-0005", "lemma": "sucre", "pos": "noun", "gender": "m", "zh": "糖", "level": "A1", "lesson": 0},
     {"id": "sample-0006", "lemma": "table", "pos": "noun", "gender": "f", "zh": "桌子", "level": "A1", "lesson": 0},
-    {"id": "sample-0007", "lemma": "serveur", "pos": "noun", "gender": "m", "zh": "（男）服務生", "level": "A1", "lesson": 0},
-    {"id": "sample-0008", "lemma": "serveuse", "pos": "noun", "gender": "f", "zh": "（女）服務生", "level": "A1", "lesson": 0},
-    {"id": "sample-0009", "lemma": "ami", "pos": "noun", "gender": "m", "zh": "（男性）朋友", "level": "A1", "lesson": 0},
-    {"id": "sample-0010", "lemma": "amie", "pos": "noun", "gender": "f", "zh": "（女性）朋友", "note": "母音開頭：mon amie、une amie", "level": "A1", "lesson": 0},
+    {"id": "sample-0007", "lemma": "serveur", "pos": "noun", "gender": "m", "fem": "serveuse", "zh": "服務生", "note": "女生是 serveuse：un serveur、une serveuse", "level": "A1", "lesson": 0},
+    {"id": "sample-0009", "lemma": "ami", "pos": "noun", "gender": "m", "fem": "amie", "zh": "朋友", "note": "女生是 amie，念法一樣；母音開頭：l'ami、mon amie、une amie", "level": "A1", "lesson": 0},
     {"id": "sample-0011", "lemma": "élève", "pos": "noun", "gender": "m", "fem": "élève", "zh": "學生（中小學、語言學校）", "note": "陰陽同形：un élève、une élève", "level": "A1", "lesson": 0},
     {"id": "sample-0012", "lemma": "prix", "pos": "noun", "gender": "m", "zh": "價格；獎", "note": "單複數同形：le prix、les prix", "level": "A1", "lesson": 0},
     {"id": "sample-0013", "lemma": "vouloir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "voulu"}, "zh": "想要（je voudrais：我想要，比較客氣）", "level": "A1", "lesson": 0},
@@ -23,13 +21,15 @@
     {"id": "sample-0021", "lemma": "ici", "pos": "adverb", "zh": "這裡", "level": "A1", "lesson": 0},
     {"id": "sample-0022", "lemma": "très", "pos": "adverb", "zh": "很", "level": "A1", "lesson": 0},
     {"id": "sample-0023", "lemma": "s'il vous plaît", "pos": "expression", "zh": "請；麻煩您（點東西、拜託別人時加在句尾）", "level": "A1", "lesson": 0},
-    {"id": "sample-0024", "lemma": "eau", "pos": "noun", "gender": "f", "plural": "eaux", "zh": "水", "ex": {"fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "麻煩給我一瓶水。"}, "note": "母音開頭：l'eau、de l'eau；複數不規則 eaux", "level": "A1", "lesson": 0},
+    {"id": "sample-0024", "lemma": "eau", "pos": "noun", "gender": "f", "zh": "水", "ex": {"fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "麻煩給我一瓶水。"}, "note": "母音開頭：l'eau、de l'eau；複數 eaux（-eau 結尾加 x，程式照規則推導，不用寫 plural）", "level": "A1", "lesson": 0},
     {"id": "sample-0025", "lemma": "plage", "pos": "noun", "gender": "f", "zh": "海灘", "level": "A1", "lesson": 0},
     {"id": "sample-0026", "lemma": "héros", "pos": "noun", "gender": "m", "h_aspire": true, "zh": "英雄；主角", "note": "h aspiré：le héros（不省略）、les héros（不連音）；héroïne 是 h muet：l'héroïne", "level": "A1", "lesson": 0},
     {"id": "sample-0027", "lemma": "étudiant", "pos": "noun", "gender": "m", "fem": "étudiante", "zh": "大學生", "note": "女生是 étudiante：un étudiant、une étudiante", "level": "A1", "lesson": 0},
     {"id": "sample-0028", "lemma": "livre", "pos": "noun", "gender": "m", "zh": "書", "note": "同形不同性：le livre（書）、la livre（磅、半公斤）", "level": "A1", "lesson": 0},
     {"id": "sample-0029", "lemma": "livre", "pos": "noun", "gender": "f", "zh": "磅（半公斤）", "note": "同形不同性：la livre（磅）、le livre（書）；句子的 lemmas 寫卡片 id 分開", "level": "A1", "lesson": 0},
     {"id": "sample-0030", "lemma": "bouteille", "pos": "noun", "gender": "f", "zh": "瓶子；一瓶", "level": "A1", "lesson": 0},
-    {"id": "sample-0031", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；…點（鐘）", "note": "h muet：l'heure；時間寫成 8 h、14 h 30，念 huit heures、quatorze heures trente（課文裡寫 say）", "level": "A1", "lesson": 0}
+    {"id": "sample-0031", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；…點（鐘）", "note": "h muet：l'heure；時間寫成 8 h、14 h 30，念 huit heures、quatorze heures trente（課文裡寫 say）", "level": "A1", "lesson": 0},
+    {"id": "sample-0032", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "note": "只有複數：les toilettes（Où sont les toilettes ?）", "level": "A1", "lesson": 0},
+    {"id": "sample-0033", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "note": "複數不規則：les yeux（推導不出來，卡片寫 plural）；les‿yeux 要連音", "level": "A1", "lesson": 0}
   ]
 }

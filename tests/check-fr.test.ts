@@ -8,11 +8,14 @@ import { spawnSync } from 'node:child_process';
 import { checkContent, checkLines, kindOf, loadContent, readLock, RULES } from '../tools/check-fr.mjs';
 import { FRENCH_RULES, FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, exampleContext, frenchProblems } from '../tools/check-fr-rules.mjs';
 
-/** 拿一個檔換掉內容裡的某個路徑，只回報那個檔的問題 */
+/** 全部內容只讀一次（課多的時候，每一句都重讀、重查全部內容會逾時：F-02 第一輪審查） */
+const BASE = loadContent();
+const LOCK = readLock();
+/** 拿一個檔換掉內容裡的某個路徑，只檢查、只回報那個檔（別課不讀） */
 function checkAs(path: string, doc: unknown) {
-  const files = loadContent();
+  const files = new Map(BASE);
   files.set(path, typeof doc === 'string' ? doc : JSON.stringify(doc));
-  return checkContent(files, { only: new Set([path]), lock: readLock() });
+  return checkContent(files, { only: new Set([path]), lock: LOCK });
 }
 const rulesOf = (findings: { rule: string }[]) => [...new Set(findings.map((f) => f.rule))];
 const SAMPLE = 'content/samples/000-sample.json';
@@ -196,9 +199,8 @@ describe('第一次驗收發現的漏報與誤報（範本留下來的、語言�
 
 describe('現在的內容', () => {
   it('課文、單字、範例課全部通過；範例課與範例單字不進課程', () => {
-    const files = loadContent();
-    expect([...files.keys()].filter((f) => kindOf(f)?.sample)).toEqual(['content/samples/000-sample.json', 'content/samples/000-vocab.json']);
-    expect(checkContent(files, { lock: readLock() })).toEqual([]);
+    expect([...BASE.keys()].filter((f) => kindOf(f)?.sample)).toEqual(['content/samples/000-sample.json', 'content/samples/000-vocab.json']);
+    expect(checkContent(BASE, { lock: LOCK })).toEqual([]);
   });
 
   it('登記過的舊 id 都還在（tools/content-ids.json），原形一樣', () => {
@@ -217,7 +219,18 @@ describe('現在的內容', () => {
     const run = (...args: string[]) => spawnSync(process.execPath, ['tools/check-fr.mjs', ...args], { encoding: 'utf8' });
     const ok = run();
     expect(ok.status).toBe(0);
-    expect(ok.stdout).toMatch(/沒有問題（4 個檔：課文 1、單字 1、範例 2）/);
+    // 檔數照現在的內容算（不寫死：加課就會變）
+    const n = { lesson: 0, vocab: 0, sample: 0 };
+    for (const f of BASE.keys()) {
+      const k = kindOf(f)!;
+      if (k.sample) n.sample++;
+      else n[k.kind]++;
+    }
+    expect(ok.stdout).toContain(`沒有問題（${BASE.size} 個檔：課文 ${n.lesson}、單字 ${n.vocab}、範例 ${n.sample}）`);
+    // 只檢查一課：摘要只算那一課
+    const one = run('content/lessons/001.json');
+    expect(one.status).toBe(0);
+    expect(one.stdout).toContain('沒有問題（1 個檔：課文 1、單字 0、範例 0）');
     const bad = run('--files', 'tests/fixtures/content/apostrophe.json', '--as', SAMPLE);
     expect(bad.status).toBe(1);
     expect(bad.stdout).toContain('[apostrophe-typographic] 用直的撇號');
@@ -246,6 +259,19 @@ describe('法文規則表（tools/check-fr-rules.mjs 的 FRENCH_RULES）', () =>
       }
       for (const ex of r.good) expect(frRules(ex).map((x) => `[${x.rule}] ${x.found}`), `${r.id} 誤報：${JSON.stringify(ex)}`).toEqual([]);
     }
+  });
+
+  it('同一個位置最多一條規則（不重複、不矛盾：F-02 第一輪審查的 cet table、ma ami、à le hôtel、pas du eau）', () => {
+    const clashes: string[] = [];
+    for (const r of FRENCH_RULES)
+      for (const ex of [...r.bad, ...r.good]) {
+        const f = frRules(ex).filter((x) => x.index >= 0);
+        for (const a of f)
+          for (const b of f)
+            if (a !== b && a.rule !== b.rule && a.index < b.index + b.found.length && b.index < a.index + a.found.length)
+              clashes.push(`${JSON.stringify(ex)}：[${a.rule}] ${a.found} ／ [${b.rule}] ${b.found}`);
+      }
+    expect(clashes).toEqual([]);
   });
 
   it('有建議寫法的，換成建議的寫法以後這一條就不報了', () => {
@@ -311,7 +337,8 @@ describe('任務卡 T-0035 列的寫法：每條法文規則會報錯的例子�
 
   it("否定後的 de：Je n'ai pas un chat.、Je ne mange pas du pain.", () => {
     onlyRule('negation-de', ["Je n'ai pas un chat.", 'Je ne mange pas du pain.']);
-    expect(checkAs(SAMPLE, answersDoc(['Je ne mange pas du pain.']))[0]).toMatchObject({ found: 'du', fix: 'de' });
+    // 建議的寫法連下一個字一起給（換上去就對：pas de pain、pas d'ami）
+    expect(checkAs(SAMPLE, answersDoc(['Je ne mange pas du pain.']))[0]).toMatchObject({ found: 'du pain', fix: 'de pain' });
   });
 
   it('重音與拼字：ca va、deja、voila、tres、francais、garcon、lecon、recu、soeur、coeur、oeuf、mangons、commencons、a bientot、Ou est、Ou sont；plait、connaitre、boite、gout、maitre', () => {
@@ -382,8 +409,9 @@ describe('F-02 的內容格式：單字卡的 gender、plural、fem、h_aspire�
     expect(withCard({ id: 'sample-0901', lemma: 'touriste', pos: 'noun', gender: 'm', fem: 'touriste' })).toEqual([]);
   });
 
-  it('plural 不規則才寫：規則的（加 s；s、x、z 結尾不變）寫了算錯；名詞片語一定要寫', () => {
-    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'gâteau', pos: 'noun', gender: 'm', plural: 'gâteaux' }))).toEqual([]);
+  it('plural 推導不了才寫：照規則推導得出來的（加 s；s、x、z 結尾不變；-eau 加 x）寫了算錯；名詞片語一定要寫', () => {
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'œil', pos: 'noun', gender: 'm', plural: 'yeux' }))).toEqual([]);
+    expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'gâteau', pos: 'noun', gender: 'm', plural: 'gâteaux' }))).toEqual(['schema']);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'pomme', pos: 'noun', gender: 'f', plural: 'pommes' }))).toEqual(['schema']);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'nez', pos: 'noun', gender: 'm', plural: 'nez' }))).toEqual(['schema']);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'pomme de terre', pos: 'noun', gender: 'f' }))).toEqual(['schema']);
@@ -405,10 +433,10 @@ describe('F-02 的內容格式：單字卡的 gender、plural、fem、h_aspire�
   it('卡片標了 h_aspire 的字，課文裡也不省略（清單以外的字）', () => {
     const v = vocab();
     v.items.push({ id: 'sample-0901', lemma: 'hippie', pos: 'noun', gender: 'm', h_aspire: true, zh: '嬉皮', level: 'A1', lesson: 0 });
-    const files = loadContent();
+    const files = new Map(BASE);
     files.set(VOCAB, JSON.stringify(v));
     files.set(SAMPLE, JSON.stringify(answersDoc(["Voilà l'hippie.", 'Voilà le hippie.'])));
-    expect(checkContent(files, { only: new Set([SAMPLE]), lock: readLock() }).map((f) => `${f.rule} ${f.found}`)).toEqual(["elision l'hippie"]);
+    expect(checkContent(files, { only: new Set([SAMPLE]), lock: LOCK }).map((f) => `${f.rule} ${f.found}`)).toEqual(["elision l'hippie"]);
   });
 
   it('lemmas 可以寫卡片 id；沒有那張卡（或還沒教到）照樣報新詞', () => {
@@ -644,7 +672,7 @@ describe('F-02 第一輪審查：只檢查一個檔時不會讀其他檔（44 �
   }
 
   it('checkContent：別課的內容不讀（值都沒取）也不檢查；結果照樣只有那個檔的問題', () => {
-    const files = new Watched(loadContent());
+    const files = new Watched(BASE);
     // 多放幾課壞掉的 JSON：讀了就會被記下來
     for (const n of [2, 3, 4]) files.set(`content/lessons/00${n}.json`, '{ 壞掉的 JSON');
     expect(checkContent(files, { only: new Set([SAMPLE]), lock: readLock() })).toEqual([]);

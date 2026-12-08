@@ -2,13 +2,14 @@
  * 法文的冠詞推導、省略、連音與顯示用的標點空格（網站與 tools/check-fr.mjs 共用，所以寫成純 JS；型別在 french.d.mts）。
  *
  * 省略看「緊接的下一個字」，不是看名詞：l'ami、l'hôtel、l'héroïne、le nouvel an、cet homme、mon amie。
- * 母音或 h muet 開頭就省略；h aspiré（le héros、la honte、les haricots）與不省略清單（le onze、le oui、le yaourt、le yoga）
- * 不省略，兩份清單在 src/data/french-elision.json；單字卡的 h_aspire: true 另外算（opts.hAspire）。
+ * 母音或 h muet 開頭就省略（h 後面接 y 也是：l'hygiène、l'hypermarché）；h aspiré（le héros、la honte、les haricots、je hume）
+ * 與不省略清單（le onze、le oui、le yaourt、le yoga）不省略，清單在 src/data/french-elision.json（h aspiré 的 -er 動詞只寫原形，
+ * 變化形在這裡推導）；單字卡的 h_aspire: true 另外算（opts.hAspire）。名詞片語（haricot vert、hockey sur glace）看第一個字。
  * 名詞的陰陽性看單字卡的 gender；同形不同性的字（le livre「書」／la livre「磅」）是兩張卡，各自用自己的 gender。
  */
 import ELISION from '../data/french-elision.json' with { type: 'json' };
 
-/** 母音字母（含重音、合字）：y 另外看（y＋母音當子音：le yaourt；y＋子音當母音：l'ypérite、j'y） */
+/** 母音字母（含重音、合字）：y 另外看（y＋母音當子音：le yaourt；y＋子音當母音：l'ypérite、j'y；h＋y 當母音：l'hygiène） */
 const VOWELS = 'aeiouàâäéèêëîïôöùûüœæ';
 const isVowel = (c) => !!c && VOWELS.includes(c);
 
@@ -26,23 +27,47 @@ export const H_ASPIRE = new Set(ELISION.h_aspire.map(wordKey));
 export const NO_ELISION = new Set(ELISION.no_elision.map(wordKey));
 const LIAISON_Y = new Set(ELISION.liaison_y.map(wordKey));
 
+/**
+ * -er 動詞的字尾：現在式、未完成過去式、簡單過去式、未來式、條件式、虛擬式、命令式、分詞（je hume、nous humons、il humait、
+ * il huma、je humerai、humé、humant）。多推出幾個不存在的字沒關係：只拿來判斷 h aspiré。
+ */
+const ER_ENDINGS = [
+  'er', 'e', 'es', 'ent', 'ons', 'ez', 'ais', 'ait', 'ions', 'iez', 'aient', 'ai', 'as', 'a', 'âmes', 'âtes', 'èrent',
+  'asse', 'asses', 'ât', 'assions', 'assiez', 'assent', 'erai', 'eras', 'era', 'erons', 'erez', 'eront',
+  'erais', 'erait', 'erions', 'eriez', 'eraient', 'é', 'ée', 'és', 'ées', 'ant',
+];
+
+/** -er 動詞的變化形（小寫）：hurler → hurle、hurlons、hurlé…；harceler、haleter 另外有 è 的寫法（je harcèle、il halète） */
+export function erVerbForms(infinitive) {
+  const inf = wordKey(infinitive);
+  if (!inf.endsWith('er')) return [];
+  const stem = inf.slice(0, -2);
+  const stems = new Set([stem, stem.replace(/e([^aeiouyàâäéèêëîïôöùûüœæ]+)$/, 'è$1')]);
+  return [...stems].flatMap((st) => ER_ENDINGS.map((e) => st + e));
+}
+
+/** h aspiré 的 -er 動詞（資料檔的 h_aspire_er）推導出來的變化形：je hume、ils hurlent、je harcèle */
+export const H_ASPIRE_FORMS = new Set((ELISION.h_aspire_er ?? []).flatMap(erVerbForms));
+
+/** 名詞片語、連字號的字看第一個字：haricot vert → haricot、haut-parleur → haut、hors-d'œuvre → hors */
+const firstWord = (w) => w.split(/[\s-]/)[0];
+
 /** 字尾的複數、陰性（haricots、hautes、honteuse）：去掉以後在清單裡也算 */
 const SUFFIXES = ['', 's', 'x', 'e', 'es'];
 function listed(set, w) {
-  const first = w.split('-')[0];
-  for (const cand of new Set([w, first]))
+  for (const cand of new Set([w, firstWord(w)]))
     for (const suf of SUFFIXES) if (cand.endsWith(suf) && cand.length > suf.length && set.has(cand.slice(0, cand.length - suf.length))) return true;
   return false;
 }
 
 /**
- * 這個字是不是 h aspiré（不省略、不連音）：資料檔的清單，或 extra（單字卡標了 h_aspire 的字，小寫）。
- * héros 是 h aspiré（le héros），héroïne 是 h muet（l'héroïne）：清單只列 héros。
+ * 這個字是不是 h aspiré（不省略、不連音）：資料檔的清單（含 -er 動詞的變化形），或 extra（單字卡標了 h_aspire 的字，小寫）。
+ * héros 是 h aspiré（le héros），héroïne 是 h muet（l'héroïne）：清單只列 héros。名詞片語看第一個字（le haricot vert）。
  */
 export function isHAspire(word, extra) {
   const w = wordKey(word);
   if (!w.startsWith('h')) return false;
-  return listed(H_ASPIRE, w) || (!!extra && listed(extra, w));
+  return H_ASPIRE_FORMS.has(w) || H_ASPIRE_FORMS.has(firstWord(w)) || listed(H_ASPIRE, w) || (!!extra && listed(extra, w));
 }
 
 /** opts.hAspire：true（單字卡標了 h_aspire）或一組 h aspiré 的字（Set，小寫） */
@@ -50,14 +75,15 @@ const aspire = (w, opts = {}) => (opts.hAspire === true ? true : isHAspire(w, op
 
 /**
  * 前面的 le、la、de、je、que、ne、me、si… 要不要省略（l'ami、j'ai、qu'il）、ce 要不要變成 cet、ma 要不要變成 mon：
- * 下一個字是母音或 h muet 開頭就是 true；h aspiré、不省略清單（onze、oui、yaourt、yoga）、y＋母音（yacht）是 false。
+ * 下一個字是母音或 h muet 開頭就是 true（h 後面接 y 也是：l'hygiène、l'hypermarché、l'hymne）；
+ * h aspiré、不省略清單（onze、oui、yaourt、yoga）、y＋母音（yacht）是 false。
  */
 export function elisionBefore(word, opts = {}) {
   const w = wordKey(word).replace(/^[^\p{L}]+/u, '');
   if (!w) return false;
   if (listed(NO_ELISION, w)) return false;
   const c0 = w[0];
-  if (c0 === 'h') return isVowel(w[1]) && !aspire(w, opts);
+  if (c0 === 'h') return (isVowel(w[1]) || w[1] === 'y') && !aspire(w, opts);
   if (c0 === 'y') return w.length === 1 || !isVowel(w[1]);
   return isVowel(c0);
 }
@@ -136,7 +162,8 @@ export function possessive(which, gender, next = '', opts = {}) {
 
 /** 放在名詞前面、陽性單數遇到母音要換形的形容詞：un bel ami、le nouvel an、un vieil homme（fou → fol、mou → mol 也一樣） */
 export const VOWEL_FORMS = { beau: 'bel', nouveau: 'nouvel', vieux: 'vieil', fou: 'fol', mou: 'mol' };
-const FEMININE_FORMS = { beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', fou: 'folle', mou: 'molle' };
+/** 同一組形容詞的陰性單數：une belle amie、une nouvelle voiture */
+export const FEMININE_FORMS = { beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', fou: 'folle', mou: 'molle' };
 const PLURAL_FORMS = { beau: 'beaux', nouveau: 'nouveaux', vieux: 'vieux', fou: 'fous', mou: 'mous' };
 
 /** beau、nouveau、vieux（fou、mou）放在名詞前面的寫法：un beau garçon、un bel ami、une belle amie、de beaux amis */
@@ -156,31 +183,65 @@ export function joinArticle(article, word) {
 
 /* ---------------- 單字卡 ---------------- */
 
-/** 規則的複數：加 s；結尾已經是 s、x、z 的不變（prix、choix、nez）。其他（eau → eaux、journal → journaux）寫在單字卡的 plural */
+/* 複數的例外（照一般文法書的清單）：-eu、-au 加 s 的；-al 加 s 的；-ail 變 -aux 的；-ou 加 x 的 */
+const PLURAL_EU_AU_S = new Set(['pneu', 'bleu', 'landau']);
+const PLURAL_AL_S = new Set(['bal', 'carnaval', 'festival', 'chacal', 'récital', 'régal']);
+const PLURAL_AIL_AUX = new Set(['travail', 'vitrail', 'corail', 'émail', 'bail', 'soupirail', 'vantail']);
+const PLURAL_OU_X = new Set(['bijou', 'caillou', 'chou', 'genou', 'hibou', 'joujou', 'pou']);
+
+/**
+ * 照法文規則推導的複數（一個字）：
+ *   -s、-x、-z 不變（prix、choix、nez）；-eau、-au、-eu、-œu 加 x（gâteaux、tuyaux、jeux、vœux；pneu、bleu、landau 加 s）；
+ *   -al 變 -aux（journaux；bal、carnaval、festival、chacal、récital、régal 加 s）；
+ *   -ail 加 s（détails；travail、vitrail、corail、émail、bail、soupirail、vantail 變 -aux）；
+ *   -ou 加 s（trous；bijou、caillou、chou、genou、hibou、joujou、pou 加 x）；其他加 s。
+ * 推導不出來的（œil → yeux、ciel → cieux、monsieur → messieurs）寫在單字卡的 plural。
+ */
 export function regularPlural(word) {
   const w = String(word);
-  return /[sxz]$/i.test(w) ? w : `${w}s`;
+  const k = wordKey(w);
+  if (/[sxz]$/.test(k)) return w;
+  if (/(?:au|eu|œu)$/.test(k)) return PLURAL_EU_AU_S.has(k) ? `${w}s` : `${w}x`;
+  if (/al$/.test(k)) return PLURAL_AL_S.has(k) ? `${w}s` : `${w.slice(0, -2)}aux`;
+  if (/ail$/.test(k)) return PLURAL_AIL_AUX.has(k) ? `${w.slice(0, -3)}aux` : `${w}s`;
+  if (/ou$/.test(k)) return PLURAL_OU_X.has(k) ? `${w}x` : `${w}s`;
+  return `${w}s`;
 }
 
-/** 名詞的複數：單字卡有寫 plural（不規則）就用它，沒寫就是規則的複數 */
+/**
+ * 推導得出複數嗎：名詞片語（pomme de terre → pommes de terre）、有連字號的複合名詞（grand-mère → grands-mères、
+ * après-midi 不變）每個字變不變看意思，推導不了，單字卡一定要寫 plural。
+ */
+export function pluralDerivable(lemma) {
+  return !/[\s-]/.test(String(lemma).trim());
+}
+
+/** 名詞的複數：只有複數的字（number: "pl"：toilettes）就是原形；單字卡有寫 plural（推導不了的）就用它，沒寫就照規則推導 */
 export function pluralOf(item) {
+  if (item.number === 'pl') return item.lemma;
   return item.plural ?? regularPlural(item.lemma);
 }
+
+/** 陰陽同形的人（un élève、une élève）：fem 和原形一樣 */
+export const isEpicene = (item) => typeof item?.fem === 'string' && wordKey(item.fem) === wordKey(item.lemma);
 
 /**
  * 單字卡上的名詞加冠詞：「le café」「l'eau」「la plage」「le héros」「les cafés」「un étudiant」「l'étudiante」。
  * opts.definite（預設 true）、opts.number（'sg'、'pl'）、opts.feminine（人的陰性形 fem：étudiant → l'étudiante）。
+ * 只有複數的字（number: "pl"：toilettes、gens、États-Unis）一律是 les、des。
+ * h_aspire 是原形的：陰性形自己判斷（le héros、l'héroïne），陰陽同形的人照原形。
  * 不是名詞、沒寫陰陽性、要陰性形但卡片沒有 fem 時回傳 null。
  */
 export function nounWithArticle(item, opts = {}) {
   if (!item || item.pos !== 'noun' || (item.gender !== 'm' && item.gender !== 'f')) return null;
   const feminine = !!opts.feminine;
   if (feminine && !item.fem) return null;
-  const number = opts.number ?? 'sg';
+  const pluralOnly = item.number === 'pl';
+  const number = pluralOnly ? 'pl' : opts.number ?? 'sg';
   const gender = feminine ? 'f' : item.gender;
   const base = feminine ? item.fem : item.lemma;
-  const word = number === 'pl' ? (feminine ? regularPlural(base) : pluralOf(item)) : base;
-  const o = { number, hAspire: item.h_aspire === true };
+  const word = number === 'pl' && !pluralOnly ? (feminine ? regularPlural(base) : pluralOf(item)) : base;
+  const o = { number, hAspire: item.h_aspire === true && (!feminine || isEpicene(item)) };
   const article = opts.definite === false ? indefiniteArticle(gender, o) : definiteArticle(gender, word, o);
   return joinArticle(article, word);
 }
@@ -198,8 +259,9 @@ export function cardWithArticle(item, opts = {}) {
 
 /**
  * 由單字卡做出 tools/check-fr.mjs 用的字典：字（小寫）→ [{ id, lemma, pos, gender?, number? }]。
- * 名詞收原形、複數、人的陰性形（fem）與它的複數；陰陽同形的人（élève：fem 和原形一樣）兩種陰陽性都收。
- * 其他詞性收原形（動詞的原形就是不定詞）。同一個字有好幾張卡時都留著（同形不同性：livre 書、livre 磅）。
+ * 名詞收原形、複數、人的陰性形（fem）與它的複數；陰陽同形的人（élève：fem 和原形一樣）兩種陰陽性都收；
+ * 只有複數的字（toilettes）收成複數。其他詞性收原形（動詞的原形就是不定詞）。
+ * 同一個字有好幾張卡時都留著（同形不同性：livre 書、livre 磅）。
  */
 export function buildLexicon(cards) {
   const lex = new Map();
@@ -213,7 +275,8 @@ export function buildLexicon(cards) {
   for (const c of cards) {
     if (!c || typeof c.lemma !== 'string') continue;
     const base = { id: c.id, lemma: c.lemma, pos: c.pos };
-    if (c.pos === 'noun' && (c.gender === 'm' || c.gender === 'f')) {
+    if (c.pos === 'noun' && (c.gender === 'm' || c.gender === 'f') && c.number === 'pl') put(c.lemma, { ...base, gender: c.gender, number: 'pl' });
+    else if (c.pos === 'noun' && (c.gender === 'm' || c.gender === 'f')) {
       const pl = pluralOf(c);
       put(c.lemma, { ...base, gender: c.gender, number: pl === c.lemma ? 'both' : 'sg' });
       if (pl !== c.lemma) put(pl, { ...base, gender: c.gender, number: 'pl' });

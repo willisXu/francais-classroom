@@ -88,15 +88,15 @@ const CONTENT_PROOFS = [
  * 做錯的句子行尾標「// ← 要報錯」，同一份裡放幾句不能報錯的正確句子（le héros、Ce n'est pas du pain…）。
  */
 const FR_PROOFS = [
-  { id: 'elision', mistake: '該省略沒省略、撇號後面空格、h aspiré 前面省略（le ami、je ai、ce est、si il、Je m\' appelle、l\'haricot）' },
-  { id: 'contraction', mistake: 'à le、à les、de le、de les 接名詞沒有縮合（à le cinéma；de le voir 的 le 是代名詞不報）' },
-  { id: 'vowel-form', mistake: '母音前沒換形（ma amie、ce homme、un beau ami），或子音前用了 cet、bel' },
-  { id: 'article-gender', mistake: '冠詞和單字卡的陰陽性不合（une café、le table），同形不同性的 livre 用錯卡或沒寫卡片 id' },
-  { id: 'negation-de', mistake: '否定以後還用 un、du、de la（Je n\'ai pas un chat）；être、venir du、pas du tout、對比句不報' },
-  { id: 'accent', mistake: '漏了重音、ç、œ 與傳統拼法的 î、û（ca va、tres、soeur、mangons、Ou est、plait、connaitre）' },
+  { id: 'elision', mistake: '該省略沒省略、撇號後面空格、h aspiré 前面省略（le ami、je ai、ce est、si il、Je m\' appelle、l\'haricot）；F-02 第一輪審查：le hypermarché、j\'hume、à le hôtel' },
+  { id: 'contraction', mistake: 'à le、à les、de le、de les 接名詞沒有縮合（à le cinéma；de le voir 的 le 是代名詞不報）；F-02 第一輪審查：au aéroport、du argent' },
+  { id: 'vowel-form', mistake: '母音前沒換形（ma amie、ce homme、un beau ami），或子音前用了 cet、bel；F-02 第一輪審查：ce après-midi、une bel table（Le nouveau arrive 不報）' },
+  { id: 'article-gender', mistake: '冠詞和單字卡的陰陽性不合（une café、le table），同形不同性的 livre 用錯卡或沒寫卡片 id；F-02 第一輪審查：cet table 只報 cette' },
+  { id: 'negation-de', mistake: '否定以後還用 un、du、de la（Je n\'ai pas un chat）；être、venir du、pas du tout、對比句不報；F-02 第一輪審查：pas une voiture、Pourquoi … pas de la viande ?（de lait、強調、客氣的請求不報）' },
+  { id: 'accent', mistake: '漏了重音、ç、œ 與傳統拼法的 î、û（ca va、tres、soeur、mangons、Ou est、plait、connaitre）；F-02 第一輪審查：Merci, a demain !（Marie, ma sœur, a ce soir… 不報）' },
   { id: 'inversion', mistake: '倒裝少了 -t-（parle-il、a-elle、va-on），或寫成 -t\'' },
   { id: 'number', mistake: 'quatre-vingt、deux cent 在最後沒加 s、mille 加了 s（page quatre-vingt、deux cent mille 不報）' },
-  { id: 'capital', mistake: '句中的星期、月份、parler 後面的語言名大寫（Lundi、Janvier、il parle Français）' },
+  { id: 'capital', mistake: '句中的星期、月份、parler 後面的語言名大寫（Lundi、Janvier、il parle Français）；F-02 第一輪審查：J\'apprends l\'Anglais（引語、14-Juillet 不報）' },
   { id: 'punct-fr', mistake: '? ! : ; 前面沒空格、« » 內側沒空格（Ça va?、«Bonjour»）' },
   { id: 'marks', mistake: '念法標記拿掉標記後和 fr 不同、et‿、h aspiré 前與子音前的連音（les‿haricots、les‿croissants）' },
   { id: 'say-needed', mistake: '會念的句子有 M.、Mme、8 h、€ 卻沒有 say，或 say 裡還是縮寫' },

@@ -1,9 +1,13 @@
 # 大小寫：句中的星期與月份小寫（lundi、janvier）；parler、apprendre 後面的語言名小寫（il parle français）
-# 句首、名詞的國民（les Français）、節日（le 14 Juillet）大寫
+# 句首、名詞的國民（les Français）、節日（le 14 Juillet）大寫；F-02 第一輪審查：冒號後的引語、街名的 14-Juillet 不報
 Je travaille Lundi.  // ← 要報錯
 Mon anniversaire est en Janvier.  // ← 要報錯
 Il parle Français.  // ← 要報錯
+J'apprends l'Anglais.  // ← 要報錯
 Lundi, je travaille.
 Les Français aiment le pain.
 Le 14 Juillet, il y a un défilé.
 Il parle français.
+Il dit : « Lundi, je travaille. »
+Rendez-vous place du 14-Juillet.
+Il habite rue du 8-Mai-1945.

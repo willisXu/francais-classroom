@@ -1,14 +1,15 @@
 # 冠詞與陰陽性：冠詞要和單字卡的 gender 一樣（用這一句的 lemmas 找到卡片）；同形不同性的字（livre 書 sample-0028／livre 磅 sample-0029）lemmas 寫卡片 id
-# 原形 livre 對到兩張陰陽性不同的卡、沒寫 id 也報（不知道是哪一張）
+# 原形 livre 對到兩張陰陽性不同的卡、沒寫 id 也報（不知道是哪一張）；cet table 只報這一條（cette table），母音前的變形不另外報 ce
 {"fr": "Je voudrais une café.", "lemmas": ["je", "vouloir", "un", "café"]}  // ← 要報錯
 {"fr": "Voilà le table.", "lemmas": ["voilà", "le", "table"]}  // ← 要報錯
 {"fr": "Je voudrais la livre.", "lemmas": ["je", "vouloir", "le", "sample-0028"]}  // ← 要報錯
 {"fr": "C'est un étudiante.", "lemmas": ["ce", "être", "un", "étudiant"]}  // ← 要報錯
 {"fr": "Je voudrais un livre.", "lemmas": ["je", "vouloir", "un", "livre"]}  // ← 要報錯
+{"fr": "Cet table est petite.", "lemmas": ["ce", "table", "être", "petit"]}  // ← 要報錯
 {"fr": "Je voudrais un café.", "lemmas": ["je", "vouloir", "un", "café"]}
 {"fr": "Voilà la table.", "lemmas": ["voilà", "le", "table"]}
 {"fr": "Je voudrais le livre.", "lemmas": ["je", "vouloir", "le", "sample-0028"]}
 {"fr": "Je voudrais une livre de sucre.", "lemmas": ["je", "vouloir", "un", "sample-0029", "de", "sucre"]}
 {"fr": "C'est une étudiante.", "lemmas": ["ce", "être", "un", "étudiant"]}
-{"fr": "Voilà mon amie.", "lemmas": ["voilà", "mon", "amie"]}
+{"fr": "Voilà mon amie.", "lemmas": ["voilà", "mon", "ami"]}
 {"fr": "C'est un élève et une élève.", "lemmas": ["ce", "être", "un", "élève", "et"]}

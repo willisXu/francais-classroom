@@ -55,6 +55,8 @@ export declare function lemmaContext(
 export declare function hAspireWords(cards: { lemma?: string; h_aspire?: boolean }[]): Set<string>;
 export declare function matchCase(src: string, out: string): string;
 export declare const ACCENT_WORDS: Record<string, string>;
+/** 1990 新拼法拿掉 ^ 的字 → 傳統拼法（本站統一用傳統拼法，新拼法也對） */
+export declare const TRADITIONAL_SPELLING: Record<string, string>;
 export declare const NEGATION_DE_VERBS: Set<string>;
 export declare const LANGUAGES: string;
 export declare const ABBREVIATION: RegExp;

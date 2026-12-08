@@ -1,14 +1,25 @@
 # 否定後的 de：avoir、manger、boire、prendre、vouloir、acheter 這類動詞否定以後，un、une、des、du、de la、de l' 變成 de／d'
 # être 後面、du 是 de＋le（venir de）、pas du tout、對比句（…, mais un chien）照寫
+# F-02 第一輪審查：de lait 不是 de la；強調（pas une seule、Il n'y a pas un chat、pas une minute）與客氣的請求（Vous n'avez pas…?）照寫；其他問句照樣報
 Je n'ai pas un chat.  // ← 要報錯
 Je ne mange pas du pain.  // ← 要報錯
 Il ne boit pas de la bière.  // ← 要報錯
 Je ne bois pas de l'eau.  // ← 要報錯
 Je n'ai pas mangé du pain.  // ← 要報錯
 Je ne veux pas des frites.  // ← 要報錯
+Je n'ai pas une voiture.  // ← 要報錯
+Je n'ai pas un ami.  // ← 要報錯
+Pourquoi tu ne manges pas de la viande ?  // ← 要報錯
 Ce n'est pas un livre.
 Ce n'est pas du pain.
 Je ne viens pas du Japon.
 Pas du tout.
 Je n'ai pas un chat, mais un chien.
 Je n'ai pas de chat.
+Je ne bois pas de lait.
+Je n'ai pas d'ami.
+Il n'y a pas un chat.
+Je n'ai pas une minute.
+Je n'ai pas une seule minute.
+Tu n'as pas un stylo ?
+Vous n'auriez pas une chambre ?

@@ -88,7 +88,7 @@ export function VocabRow({ item, status }: { item: VocabItem; status: { label: s
       <SpeakIcon text={speechText(item)} label={`播放 ${item.lemma}`} />
       <div>
         <p className="v-fr">
-          <span lang="fr">{cardWithArticle(item) ?? item.lemma}</span> <GenderMark item={item} />
+          <Fr text={cardWithArticle(item) ?? item.lemma} /> <GenderMark item={item} />
         </p>
         <p className="v-zh">
           {item.zh} <span className="small">· {POS_LABEL[item.pos]}</span>

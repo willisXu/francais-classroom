@@ -45,15 +45,21 @@ export function kindOf(path) {
 }
 const fileNo = (path) => Number(/(\d{3})[^/]*\.json$/.exec(path)?.[1] ?? NaN);
 
-/** 讀進全部內容：路徑（相對 repo）→ 檔案文字 */
-export function loadContent(root = ROOT) {
+/**
+ * 讀進內容：路徑（相對 repo）→ 檔案文字。
+ * only：只要檢查這幾個檔時給。單字檔照樣全部讀（課文的背景：單字卡、課次、舊 id），課文只讀 only 裡的，別課不讀
+ * （課多的時候只檢查一課也要讀、查全部課文太慢）。
+ */
+export function loadContent(root = ROOT, { only = null } = {}) {
   const files = new Map();
   for (const dir of ['content/lessons', 'content/vocab', 'content/samples']) {
     const abs = join(root, dir);
     if (!existsSync(abs)) continue;
     for (const name of readdirSync(abs).sort()) {
       const path = `${dir}/${name}`;
-      if (kindOf(path)) files.set(path, readFileSync(join(abs, name), 'utf8'));
+      const k = kindOf(path);
+      if (!k || (only && k.kind === 'lesson' && !only.has(path))) continue;
+      files.set(path, readFileSync(join(abs, name), 'utf8'));
     }
   }
   return files;
@@ -214,17 +220,20 @@ function textProblems(t, cards, hAspire) {
 
 /**
  * 檢查內容：files 是「路徑 → 檔案文字」（loadContent 讀進來的，可以換掉其中幾個檔）。
- * only：只回報這些檔的問題（其他檔照樣當背景）。lock：舊 id 登記表（id → { lemma, file }）。
- * 回傳 [{ file, path, rule, found?, fix?, message }]
+ * only：只檢查、只回報這些檔（單字檔照樣讀進來當背景：單字卡、課次、舊 id；別課的內容不讀也不檢查）。
+ * lock：舊 id 登記表（id → { lemma, file }）。回傳 [{ file, path, rule, found?, fix?, message }]
  */
 export function checkContent(files, { only = null, lock = {} } = {}) {
   const findings = [];
   const add = (file, path, f) => findings.push({ file, path, ...f });
+  const checked = (file) => !only || only.has(file);
   const docs = new Map();
-  for (const [file, text] of files) {
+  // 只列檔名（keys），要用到的檔才取內容：課文不在 only 裡就不讀
+  for (const file of files.keys()) {
     const k = kindOf(file);
-    if (!k) continue;
-    if (text !== text.normalize('NFC')) add(file, '', { rule: 'nfc', message: '有分開的重音符號：存檔時用組合好的字（NFC）' });
+    if (!k || (k.kind === 'lesson' && !checked(file))) continue;
+    const text = files.get(file);
+    if (checked(file) && text !== text.normalize('NFC')) add(file, '', { rule: 'nfc', message: '有分開的重音符號：存檔時用組合好的字（NFC）' });
     let doc;
     try {
       doc = JSON.parse(text);
@@ -232,8 +241,7 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
       add(file, '', { rule: 'json', message: `不是正確的 JSON：${e.message}` });
       continue;
     }
-    const schema = k.kind === 'lesson' ? validateLesson(doc) : validateVocab(doc);
-    for (const p of schema) add(file, p.path, { rule: 'schema', message: p.message });
+    if (checked(file)) for (const p of k.kind === 'lesson' ? validateLesson(doc) : validateVocab(doc)) add(file, p.path, { rule: 'schema', message: p.message });
     docs.set(file, { ...k, doc, n: fileNo(file) });
   }
   // 全部單字卡（範例課的另外標 sample）
@@ -257,6 +265,8 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
   // h aspiré：資料檔（src/data/french-elision.json）以外，單字卡標了 h_aspire 的字也算
   const hAspire = hAspireWords(cards);
   for (const [file, d] of docs) {
+    // 背景的單字檔（only 以外）只提供單字卡，不檢查文字
+    if (!checked(file)) continue;
     const n = d.doc.meta?.id;
     const visible = (c) => (d.sample ? true : !c.sample);
     // 這個檔看得到的單字卡：課文是到這一課為止（範例課看得到範例的卡）；單字檔是全部
@@ -333,7 +343,7 @@ export const MARK = '// ← 要報錯';
  *   其他                   一句作業的參考答案（不會念、沒有 lemmas：只看拼寫與排版）
  * 行尾寫「// ← 要報錯」的是 marked（第幾行）。回傳 { findings, marked, lineOf(finding) → 第幾行（對不到是 0） }。
  */
-export function checkLines(text, { files = loadContent(), lock = readLock() } = {}) {
+export function checkLines(text, { files = loadContent(ROOT, { only: new Set([SAMPLE_LESSON, SAMPLE_VOCAB]) }), lock = readLock() } = {}) {
   const items = [];
   const homework = [];
   const cards = [];
@@ -408,23 +418,26 @@ function main(argv) {
       return 2;
     } else files.push(a);
   }
-  const content = loadContent();
   let only = null;
+  let content;
   if (as) {
     if (files.length !== 1 || !kindOf(as)) {
       console.error('--as 要接一個 content/ 底下的路徑（例如 content/lessons/001.json），而且只能配一個檔');
       return 2;
     }
-    content.set(as, readFileSync(resolve(files[0]), 'utf8'));
     only = new Set([as]);
+    content = loadContent(ROOT, { only });
+    content.set(as, readFileSync(resolve(files[0]), 'utf8'));
   } else if (files.length) {
     only = new Set(files.map((f) => relative(ROOT, resolve(f)).split('\\').join('/')));
-    const bad = [...only].filter((f) => !content.has(f));
+    const bad = [...only].filter((f) => !kindOf(f) || !existsSync(join(ROOT, f)));
     if (bad.length) {
       console.error(`不是 content/ 裡的課文、單字或範例檔：${bad.join('、')}`);
       return 2;
     }
-  }
+    // 只讀要檢查的檔與全部單字檔（背景），別課不讀
+    content = loadContent(ROOT, { only });
+  } else content = loadContent();
   const lockData = readLock();
   const findings = checkContent(content, { only, lock: lockData });
   const checked = only ? [...only] : [...content.keys()];
