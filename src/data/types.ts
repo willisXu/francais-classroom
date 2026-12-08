@@ -162,7 +162,7 @@ export interface VocabItem {
   gender?: Gender;
   /**
    * 推導不了的複數才寫（œil → yeux、monsieur → messieurs）；照規則推導得出來的（café → cafés、gâteau → gâteaux、journal → journaux）
-   * 由 src/lib/french.mjs 的 pluralOf 推導；名詞片語、有連字號的複合名詞一定要寫（grand-mère → grands-mères）
+   * 由 src/lib/french.mjs 的 pluralOf 推導；名詞片語、有連字號的複合名詞、IRREGULAR_PLURALS 列的字一定要寫（grand-mère → grands-mères）
    */
   plural?: string;
   /** 只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）：原形寫複數，冠詞是 les、des */

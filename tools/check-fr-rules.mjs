@@ -165,6 +165,20 @@ function elision(text, ctx) {
 const PRONOUNS_AFTER = new Set(['lui', 'leur', 'y', 'en']);
 /** au et à la、du un au deux（數字）：au、du 後面不是名詞，不檢查 */
 const NOT_NOUN_NEXT = new Set(['et', 'ou', 'à', 'au', 'aux', 'en', 'avec', 'a', 'est', 'était', 'un', 'une']);
+/** 地名前面的 à、de（au、du 接大寫開頭的地名時的訊息） */
+const PLACE_AU = '地名前面：複數用 aux（aux États-Unis），陰性或母音開頭的國名用 en（en Italie、en Iran），城市用 à（à Amsterdam）';
+const PLACE_DU = "地名前面：複數用 des（des États-Unis），母音開頭的國名、城市用 d'（Je viens d'Italie、d'Iran、d'Amsterdam；「…的」要冠詞時寫 de l'Italie）";
+/** 複數的地名（母音開頭）：查不到單字卡時看這張表（Émirats arabes unis 只比得到第一個字） */
+const PLURAL_PLACES = new Set(['émirats', 'antilles', 'açores', 'indes', 'îles']);
+/**
+ * 這個地名是不是複數：單字卡寫了 number: "pl"（États-Unis）、在 PLURAL_PLACES，或有連字號、頭尾都是 s 結尾（États-Unis）。
+ * Aix-en-Provence、Athènes 這類城市不算（結尾的 s、x 不一定是複數）。
+ */
+function pluralPlace(name, nouns) {
+  if (nouns.some((e) => e.number === 'pl')) return true;
+  const parts = wordKey(name).split('-');
+  return PLURAL_PLACES.has(parts[0]) || (parts.length > 1 && /s$/.test(parts[0]) && /s$/.test(parts[parts.length - 1]));
+}
 function contraction(text, ctx) {
   const out = [];
   for (const m of text.matchAll(rx(`${START}(à|de)( +)(le|les)${NEXT}`))) {
@@ -185,15 +199,30 @@ function contraction(text, ctx) {
       message: 'à＋le → au、à＋les → aux、de＋le → du、de＋les → des（le、les 是代名詞、後面接動詞原形時不縮合：de le voir）',
     });
   }
-  // au、du 接母音或 h muet：le 要先省略成 l'，就不能縮合（au aéroport → à l'aéroport、du argent → de l'argent）
+  // au、du 接母音或 h muet：le 要先省略成 l'，就不能縮合（au aéroport → à l'aéroport、du argent → de l'argent）；
+  // 大寫開頭的地名另外看：複數用 aux／des（aux États-Unis），陰性或母音開頭的國名用 en／d'（en Italie、d'Italie）
   for (const m of text.matchAll(rx(`${START}(au|du)${NEXT}`))) {
     const [, w, next] = m;
     if (NOT_NOUN_NEXT.has(head(next)) || !vowelNext(next, ctx)) continue;
     const lw = w.toLowerCase();
+    const found = through(text, m.index, next);
+    const nouns = (ctx.lexicon?.get(wordKey(next)) ?? []).filter((e) => e.pos === 'noun');
+    // 大寫開頭、又不是單字卡上的普通名詞（opéra 的卡是小寫：au Opéra → à l'Opéra 照一般名詞）：當成地名
+    if (/^\p{Lu}/u.test(next) && !nouns.some((e) => /^\p{Ll}/u.test(e.lemma))) {
+      const rule = lw === 'au' ? PLACE_AU : PLACE_DU;
+      if (pluralPlace(next, nouns)) {
+        const right = lw === 'au' ? 'aux' : 'des';
+        out.push({ index: m.index, found, fix: `${matchCase(w, right)} ${next}`, message: `${next} 是複數的地名：${lw} 要改成 ${right}（${right} ${next}）。${rule}` });
+      } else {
+        const right = lw === 'au' ? 'en ' : "d'";
+        out.push({ index: m.index, found, fix: `${matchCase(w, right)}${next}`, message: `${next} 是母音開頭的地名，前面不用 ${lw}（${lw} 是 ${lw === 'au' ? 'à＋le' : 'de＋le'}）。${rule}` });
+      }
+      continue;
+    }
     const right = lw === 'au' ? "à l'" : "de l'";
     out.push({
       index: m.index,
-      found: through(text, m.index, next),
+      found,
       fix: `${matchCase(w, right)}${next}`,
       message: `${lw} 是 ${lw === 'au' ? 'à le' : 'de le'} 縮合來的；${next} 是母音或 h muet 開頭，le 要先省略成 l'，就不縮合：${right}${next}（à l'aéroport、de l'argent）`,
     });
@@ -384,7 +413,9 @@ const ACCENT_RE = rx(`(?<![${LETTER}])(${Object.keys(ACCENT_WORDS).join('|')})(?
 const OU_VERBS = 'est|sont|es|va|vas|vont|allez|allons|habite|habites|habitez|habitent|se|sommes|êtes|travaille|travailles|travaillez|trouve';
 /** 句子的開頭：整段的開頭，或 . ! ? … 後面（中間可以有引號、破折號） */
 const SENTENCE_START = '(?:^|(?<=[.!?…] ))[«"“(—–\\- ]*';
-const A_TIME = "bientôt|bientot|demain|plus tard|tout à l'heure|tout de suite|ce soir|la prochaine|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche";
+const A_TIME = "bientôt|bientot|demain|plus tard|tout à l'heure|tout de suite|ce soir|ce midi|midi|la prochaine|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche";
+/** 時間說法後面再接一天裡的時段：à demain matin、à lundi soir、à demain midi、à demain après-midi */
+const DAY_PART = 'matin|soir|midi|après-midi';
 /** boite、boites 前面是主詞（或 ne、qui）時是動詞 boiter：Il boite、Tu boites、Elle ne boite plus、le chien qui boite */
 const BOITER_SUBJECT = /(?:^|[^\p{L}'’])(?:je|tu|il|elle|on|ne|qui)\s+$/iu;
 function accent(text) {
@@ -413,9 +444,10 @@ function accent(text) {
   // 句首的 A → À（A bientôt、A demain、A la gare）；逗號後面的 a bientôt、a demain 也是介系詞 à
   for (const m of text.matchAll(rx(`${SENTENCE_START}A(?= +(?!(?:comme|et|ou)(?![${LETTER}]))\\p{Ll})`, 'gu')))
     out.push({ index: m.index + m[0].length - 1, found: 'A', fix: 'À', message: '句首的介系詞 à 寫成 À（大寫也要加重音：À bientôt、À demain）' });
-  // 逗號後面的 a＋時間說法直接到句尾才是道別的 à（Merci, à demain !）；Marie, ma sœur, a ce soir un rendez-vous. 的 a 是動詞 avoir
-  for (const m of text.matchAll(rx(`(?<=, )a(?= +(?:${A_TIME}) *(?:[.!?…]|$))`, 'gu')))
-    out.push({ index: m.index, found: 'a', fix: 'à', message: '「à bientôt」「à demain」的 à 是介系詞，有重音（a 是動詞 avoir）' });
+  // 逗號後面的 a＋時間說法（可以再接 matin、soir、midi）直接到句尾才是道別的 à（Merci, à demain matin !）；
+  // Marie, ma sœur, a ce soir un rendez-vous.、Paul, mon frère, a demain matin un examen. 的 a 是動詞 avoir
+  for (const m of text.matchAll(rx(`(?<=, )a(?= +(?:${A_TIME})(?: +(?:${DAY_PART}))? *(?:[.!?…]|$))`, 'gu')))
+    out.push({ index: m.index, found: 'a', fix: 'à', message: '「à bientôt」「à demain matin」「à ce soir」的 à 是介系詞，有重音（a 是動詞 avoir）' });
   return out;
 }
 
@@ -655,10 +687,14 @@ export const FRENCH_RULES = [
     id: 'contraction',
     title: '縮合（au、aux、du、des）',
     find: contraction,
-    bad: ['Je vais à le cinéma.', 'Je parle à les enfants.', 'Le livre de le professeur.', 'La chambre de les enfants.', 'Je vais au aéroport.', 'Il a du argent.', 'Le prix du hôtel.'],
+    bad: [
+      'Je vais à le cinéma.', 'Je parle à les enfants.', 'Le livre de le professeur.', 'La chambre de les enfants.', 'Je vais au aéroport.', 'Il a du argent.', 'Le prix du hôtel.',
+      'Je vais au États-Unis.', 'Il vient du États-Unis.', 'Je vais au Italie.', 'Je viens du Italie.',
+    ],
     good: [
       'Je suis content de le voir.', 'Il commence à le comprendre.', 'Je vais au cinéma.', 'Je parle aux enfants.', 'Le livre du professeur.', 'Je viens de la gare.', "Je bois de l'eau.",
       "Je vais à l'aéroport.", "Il a de l'argent.", 'Le prix du haricot.', 'Le menu du onze novembre.', 'Il est passé du un au deux.',
+      'Je vais aux États-Unis.', 'Il vient des États-Unis.', 'Je vais en Italie.', "Je viens d'Italie.", 'Je vais au Havre.',
     ],
   },
   {
@@ -715,11 +751,12 @@ export const FRENCH_RULES = [
     bad: [
       'Ca va ?', 'Il est deja là.', 'Voila le café.', "C'est tres bon.", 'Je parle francais.', 'Un garcon.', 'La lecon.', "J'ai recu.", 'Ma soeur.', 'Le coeur.', 'Un oeuf.', 'Nous mangons.', 'Nous commencons.',
       'Merci, a bientot !', 'Ou est la gare ?', 'Ou sont les toilettes ?', "S'il vous plait.", 'Je veux connaitre Paris.', 'Une boite.', 'Le gout du café.', 'Le maitre.', 'A demain !', 'Merci, a demain !',
-      'Ou est-ce que tu habites ?',
+      'Ou est-ce que tu habites ?', 'Merci, a demain matin !', 'Merci, a midi !', 'Salut, a lundi soir !',
     ],
     good: [
       'Tu veux du thé ou du café ?', 'Ça va ?', 'Où est la gare ?', "S'il vous plaît.", 'À bientôt !', 'Il a bientôt dix-huit ans.', 'Voilà.', 'Ma sœur et mon cœur.',
       'Marie, ma sœur, a ce soir un rendez-vous.', 'Il boite un peu.', 'Tu boites ?', 'Elle ne boite plus.', 'Où est-ce que tu habites ?', 'Ou bien est-ce que tu viens ?',
+      'Merci, à demain matin !', 'Paul, mon frère, a demain matin un examen.',
     ],
   },
   {

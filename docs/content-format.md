@@ -99,13 +99,29 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
   - -ail 加 s（détails），travail、vitrail、corail、émail、bail、soupirail、vantail 變 -aux；
   - -ou 加 s（trous），bijou、caillou、chou、genou、hibou、joujou、pou 加 x；其他加 s（cafés）。
 
-  推導得出來的寫了會報錯（「不用寫」）。推導不了的一定要寫：不規則的（œil → yeux、ciel → cieux、monsieur → messieurs）、上面例外清單以外的例外（narval → narvals）、名詞片語（pomme de terre → pommes de terre）、有連字號的複合名詞（grand-mère → grands-mères、après-midi → après-midi）。
+  推導得出來的寫了會報錯（「不用寫」）。推導不了的一定要寫：
+  - 不規則的：清單在 `src/lib/french.mjs` 的 IRREGULAR_PLURALS（œil → yeux、ciel → cieux、aïeul → aïeux、bonhomme → bonshommes、gentilhomme → gentilshommes、monsieur → messieurs、madame → mesdames、mademoiselle → mesdemoiselles、monseigneur → messeigneurs）。沒寫、或寫的不是清單裡的複數（œils）會報錯，訊息寫出正確的複數；網站推導時也照這份清單，不會自己加 s。意思不同時另一個複數也收：ciel → ciels（畫裡的天空、天氣：des ciels gris）、aïeul → aïeuls（祖父母）。清單要加字開程式卡。
+  - 上面例外清單以外的例外（narval → narvals）：內容檢查不知道，漏寫時網站照規則推成 narvaux，審稿要看。
+  - 名詞片語（pomme de terre → pommes de terre）、有連字號的複合名詞（grand-mère → grands-mères、après-midi → après-midi）：沒寫會報錯。
 - `number`：只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）寫 `"number": "pl"`，`lemma` 寫複數、不寫 `plural`；卡片顯示 les toilettes（不定冠詞是 des）。一般的名詞不寫 `number`。
 - `fem`：人的陰性形，**寫在陽性的卡上，一個字一張卡**（étudiant → étudiante、serveur → serveuse、ami → amie），不要另外做一張陰性的卡；句子的 lemmas 也寫陽性的原形（`étudiante` → `étudiant`）。陰陽同形的人（un élève、une élève、un enfant、une enfant、touriste）寫 `"gender": "m"`、`fem` 寫同一個字，畫面顯示「m./f. 陰陽同形」。卡片背面顯示「un étudiant／une étudiante」。
 - `h_aspire`：h 開頭、前面不省略也不連音的字寫 `true`（le héros、la honte、les haricots、je hurle）。`src/data/french-elision.json` 列過的字一定要寫（h aspiré 的 -er 動詞寫原形 hurler、humer 就好，je hume、ils hurlent 這些變化形由程式推導）；清單沒有的 h aspiré 字，寫在卡上也算（冠詞推導與內容檢查都看）。`h_aspire` 只算原形：陰性形自己判斷（héros 是 h aspiré，fem 的 héroïne 是 h muet：l'héroïne）。hôtel、heure、hygiène 這類 h muet 不寫。名詞片語看第一個字（haricot vert：le haricot vert）。
 - 動詞加 `verb`：`{ "class": "er" | "ir" | "irregular", "aux": "avoir" | "être" | "both", "pp": "過去分詞（不規則才填）", "reflexive": true（代動詞） }`。`er` 是第一組（parler）、`ir` 是第二組（finir 這種，複數有 -iss-），其他（-re、-oir、aller、partir 這種 -ir）寫 `irregular`；代動詞的原形寫 `s'appeler`，助動詞一律 `être`。
 - `lesson`：第幾課教的（必填，和檔名一樣；沒寫的話課文用到這個字會被當成沒有卡）；`level`：`A1`、`A2`、`B1`。
 - 選填：`ex`（例句 `{ fr, zh, say? }`）、`note`（用法提醒，例如「女生說 enchantée」）、`topic`（主題，例如「打招呼」）、`say`（念法和原形不同時才填）。
+
+### 畫面上的說明寫給學習者看
+
+單字卡的 `lemma`、`zh`、`note`、`topic`、`plural`、`fem`、例句（`ex`），和課文的中文、說明（`note`、`why`、`q`、`text`…）都會照字面出現在畫面上：寫意思、用法、念法、常見的錯，**不寫給作者的格式說明**（「不用寫 plural」「number: "pl"」「lemmas 寫卡片 id」「加 say」「gender、fem」），也不提畫面看不到的 `‿`、`{ }`。單字卡沒有迷你標記：`{{ }}`、`[[ ]]`、`**` 都會原樣出現；課文只有說明類的欄位（`text`、`note`、`why`、`q`、提醒框、表格、作業）可以用迷你標記。`tests/content.test.ts` 會擋 `‿`、`{ }` 與這些欄位名稱。
+
+範例單字（`content/samples/000-vocab.json`）在示範下面這些寫法；給作者看的說明寫在這裡，不寫在卡片上：
+- `eau`：複數 eaux 由程式推導（-eau 加 x），卡上不寫 `plural`。
+- `œil`：複數 yeux 推導不出來（IRREGULAR_PLURALS），卡上一定要寫 `"plural": "yeux"`。
+- `toilettes`：只有複數，寫 `"number": "pl"`，`lemma` 寫複數。
+- `livre`：同形不同性，書（sample-0028）和磅（sample-0029）是兩張卡；句子的 `lemmas` 寫卡片 id。
+- `héros`：h aspiré，寫 `"h_aspire": true`（héroïne 是 h muet，不算）。
+- `serveur`、`ami`、`étudiant`：人的陰性形寫在同一張卡的 `fem`；`élève` 陰陽同形，`fem` 寫同一個字。
+- `heure` 與範例課的 `M. Martin prend un café.`、`Il est 8 h.`：縮寫、時間要寫 `say`（Monsieur Martin…、Il est huit heures.）。
 
 ## 寫法規則
 
@@ -120,11 +136,11 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 | 中文用台灣繁體與台灣用語 | 我们、視頻、出租車 | 我們、影片、計程車 |
 | 選擇題的選項不重複 | ["un", "une", "un"] | ["un", "une", "des"] |
 | 省略（elision）：看緊接的下一個字，母音或 h muet 開頭就省略（h＋y 也是） | le ami、je ai、de eau、que il、si il、ce est、Je m' appelle、l'haricot、le hypermarché、j'hume、à le hôtel | l'ami、j'ai、d'eau、qu'il、s'il、c'est、Je m'appelle、le haricot、l'hypermarché、je hume、à l'hôtel；le héros、le onze、le yaourt、la honte、l'héroïne |
-| 縮合（contraction）：先省略再縮合 | à le cinéma、à les enfants、de le professeur、au aéroport、du argent | au cinéma、aux enfants、du professeur、à l'aéroport、de l'argent；Je suis content de le voir（le 是代名詞） |
+| 縮合（contraction）：先省略再縮合；大寫開頭的地名複數用 aux／des，陰性或母音開頭的國名用 en／d' | à le cinéma、à les enfants、de le professeur、au aéroport、du argent、au États-Unis、au Italie、du Italie | au cinéma、aux enfants、du professeur、à l'aéroport、de l'argent、aux États-Unis、en Italie、d'Italie；Je suis content de le voir（le 是代名詞）、au Havre（h aspiré） |
 | 母音前的變形（vowel-form）：bel、nouvel、vieil 只用在名詞前面 | ma amie、ce homme、un beau ami、cet garçon、ce après-midi、une bel table | mon amie、cet homme、un bel ami、ce garçon、cet après-midi、une belle table；ma honte、ce héros、Le nouveau arrive.（nouveau 是名詞） |
 | 冠詞與陰陽性（article-gender）：看 lemmas 對到的卡 | une café、le table、la livre（書的卡）、cet table | un café、la table、la livre（磅的卡 id）、cette table |
 | 否定後的 de（negation-de）：建議的寫法連下一個字一起給 | Je n'ai pas un chat、Je ne mange pas du pain、Je n'ai pas un ami、Pourquoi tu ne manges pas de la viande ? | Je n'ai pas de chat、pas de pain、pas d'ami；Ce n'est pas du pain、Je ne viens pas du Japon、Pas du tout、…, mais un chien、Je ne bois pas de lait；強調（pas un seul euro、Il n'y a pas un chat、Je n'ai pas une minute）；客氣的請求只放行 Vous n'avez pas／Tu n'as pas／Vous n'auriez pas 開頭的問句 |
-| 重音與拼字（accent）；本站統一用傳統拼法（1990 新拼法也對） | ca va、tres、voila、garcon、soeur、mangons、a bientot、Merci, a demain !、Ou est、plait、connaitre、boite、gout、maitre | ça va、très、voilà、garçon、sœur、mangeons、à bientôt、à demain、Où est、plaît、connaître、boîte、goût、maître；Il boite（boiter）、Marie, ma sœur, a ce soir un rendez-vous（a 是動詞）；「還是」寫 Ou bien est-ce que… |
+| 重音與拼字（accent）；本站統一用傳統拼法（1990 新拼法也對） | ca va、tres、voila、garcon、soeur、mangons、a bientot、Merci, a demain !、Merci, a demain matin !、Ou est、plait、connaitre、boite、gout、maitre | ça va、très、voilà、garçon、sœur、mangeons、à bientôt、à demain、à demain matin、Où est、plaît、connaître、boîte、goût、maître；Il boite（boiter）、Marie, ma sœur, a ce soir un rendez-vous（a 是動詞）；「還是」寫 Ou bien est-ce que… |
 | 倒裝的 -t-（inversion） | Parle-il、A-elle、Va-on、a-t'il | Parle-t-il、A-t-elle、Va-t-on；Prend-il、Peut-il |
 | 數字（number） | quatre-vingt euros、deux cent personnes、deux milles | quatre-vingts euros、deux cents personnes、deux mille；quatre-vingt-un、deux cent un、page quatre-vingt、deux cent mille、trois milles marins |
 | 大小寫（capital） | Je travaille Lundi、en Janvier、il parle Français、J'apprends l'Anglais | lundi、janvier、il parle français、l'anglais；句首的 Lundi、引語開頭（Il dit : « Lundi, … »）、les Français（人）、le 14 Juillet、街名（place du 14-Juillet） |

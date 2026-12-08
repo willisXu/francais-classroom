@@ -183,6 +183,30 @@ export function joinArticle(article, word) {
 
 /* ---------------- 單字卡 ---------------- */
 
+/**
+ * 推導不了的複數（不規則的、複合字前半也變的）：字（小寫）→ [一般的複數, 意思不同時另一個也對的複數…]。
+ * 單字卡一定要寫 plural（tools/content-schema.mjs 檢查，沒寫時訊息寫出這裡的複數）；推導時也照這裡，卡片漏寫 plural 也不會自己加 s
+ * （les yeux，不是 les œils）。ciel：cieux（天、天堂：sous d'autres cieux）、ciels（畫裡的天空、天氣：des ciels gris）；
+ * aïeul：aïeux（祖先）、aïeuls（祖父母）。加字要在 tests/french.test.ts 與 docs/content-format.md 一起加。
+ */
+export const IRREGULAR_PLURALS = {
+  œil: ['yeux'],
+  ciel: ['cieux', 'ciels'],
+  aïeul: ['aïeux', 'aïeuls'],
+  bonhomme: ['bonshommes'],
+  gentilhomme: ['gentilshommes'],
+  monsieur: ['messieurs'],
+  madame: ['mesdames'],
+  mademoiselle: ['mesdemoiselles'],
+  monseigneur: ['messeigneurs', 'nosseigneurs'],
+};
+
+/** 推導不了的複數：IRREGULAR_PLURALS 裡的字回傳 [一般的複數, 另一個…]（複本），其他的字回傳 null */
+export function irregularPlurals(word) {
+  const k = wordKey(word);
+  return Object.hasOwn(IRREGULAR_PLURALS, k) ? [...IRREGULAR_PLURALS[k]] : null;
+}
+
 /* 複數的例外（照一般文法書的清單）：-eu、-au 加 s 的；-al 加 s 的；-ail 變 -aux 的；-ou 加 x 的 */
 const PLURAL_EU_AU_S = new Set(['pneu', 'bleu', 'landau']);
 const PLURAL_AL_S = new Set(['bal', 'carnaval', 'festival', 'chacal', 'récital', 'régal']);
@@ -195,11 +219,13 @@ const PLURAL_OU_X = new Set(['bijou', 'caillou', 'chou', 'genou', 'hibou', 'jouj
  *   -al 變 -aux（journaux；bal、carnaval、festival、chacal、récital、régal 加 s）；
  *   -ail 加 s（détails；travail、vitrail、corail、émail、bail、soupirail、vantail 變 -aux）；
  *   -ou 加 s（trous；bijou、caillou、chou、genou、hibou、joujou、pou 加 x）；其他加 s。
- * 推導不出來的（œil → yeux、ciel → cieux、monsieur → messieurs）寫在單字卡的 plural。
+ * 推導不出來的（IRREGULAR_PLURALS：œil → yeux、ciel → cieux、monsieur → messieurs）回傳清單的複數，不會自己加 s；
+ * 這些字的單字卡照樣要寫 plural。
  */
 export function regularPlural(word) {
   const w = String(word);
   const k = wordKey(w);
+  if (Object.hasOwn(IRREGULAR_PLURALS, k)) return IRREGULAR_PLURALS[k][0];
   if (/[sxz]$/.test(k)) return w;
   if (/(?:au|eu|œu)$/.test(k)) return PLURAL_EU_AU_S.has(k) ? `${w}s` : `${w}x`;
   if (/al$/.test(k)) return PLURAL_AL_S.has(k) ? `${w}s` : `${w.slice(0, -2)}aux`;
@@ -216,7 +242,10 @@ export function pluralDerivable(lemma) {
   return !/[\s-]/.test(String(lemma).trim());
 }
 
-/** 名詞的複數：只有複數的字（number: "pl"：toilettes）就是原形；單字卡有寫 plural（推導不了的）就用它，沒寫就照規則推導 */
+/**
+ * 名詞的複數：只有複數的字（number: "pl"：toilettes）就是原形；單字卡有寫 plural（推導不了的）就用它，
+ * 沒寫就照規則推導（推導不了的字照 IRREGULAR_PLURALS：卡片漏寫也是 yeux，不是 œils）
+ */
 export function pluralOf(item) {
   if (item.number === 'pl') return item.lemma;
   return item.plural ?? regularPlural(item.lemma);

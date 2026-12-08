@@ -228,7 +228,7 @@
                 "un",
                 "café"
               ],
-              "note": "縮寫和符號（[[M.|monsieur]]、[[Mme|madame]]、€、14 h 30）語音引擎念不好：加 say 寫成念的樣子。"
+              "note": "[[M.|monsieur]] 是 [[monsieur]] 的縮寫（女士是 [[Mme|madame]]）：提到別人、寫在姓前面時才縮寫；念的時候照全文念：[[M. Martin|monsieur Martin]]。"
             },
             {
               "fr": "Il est 8 h.",
@@ -276,7 +276,7 @@
                 "un",
                 "sample-0028"
               ],
-              "note": "[[livre]] 有兩張卡（書、磅）：lemmas 寫卡片 id（sample-0028 是書）。"
+              "note": "[[un livre]] 是一本書，[[une livre]] 是一磅（半公斤）：同一個字，陰陽性不同，意思也不同。"
             },
             {
               "fr": "Une livre de sucre, s'il vous plaît.",
@@ -319,7 +319,7 @@
                 "être",
                 "ici"
               ],
-              "note": "[[toilettes]] 只有複數：[[les toilettes]]、[[des toilettes]]（單字卡寫 number: \"pl\"）。"
+              "note": "[[toilettes]] 只用複數：一間廁所也說 [[les toilettes]]，動詞跟著用複數 [[sont]]。"
             },
             {
               "fr": "La plage est très petite.",
@@ -342,7 +342,7 @@
       "blocks": [
         {
           "type": "vocab",
-          "note": "名詞的陰陽性寫在單字卡上（gender：m、f；人的陰性形寫 fem）；冠詞不用寫，單字卡會自動加上（le café、l'eau、la plage、le héros）。",
+          "note": "名詞連冠詞一起記：[[le café]]、[[la plage]]、[[le héros]]；省略成 l' 的字看不出陰陽性，要另外記（[[l'eau]] 是陰性）。",
           "items": [
             {
               "id": "sample-0001",

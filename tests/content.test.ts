@@ -122,9 +122,9 @@ describe('F-02 複驗：畫面上的字是寫給學習者看的（單字卡的 n
     ...lessonPaths.flatMap((f) => strings(JSON.parse(readFileSync(f, 'utf8'))).filter(([p]) => !LESSON_HIDDEN.test(p)).map(([p, t]): [string, string, string] => [f, p, t])),
   ];
 
-  it('畫面上沒有 ‿、{ }：單字卡照字面顯示（{{ }} 也會原樣出現）；課文只有用迷你標記的說明欄位可以寫 {{ }}', () => {
+  it('畫面上沒有 ‿、{ }：單字卡照字面顯示（{{ }}、[[ ]]、** 也會原樣出現）；課文只有用迷你標記的說明欄位可以寫 {{ }}', () => {
     const found = shown()
-      .filter(([f, p, t]) => /‿/.test(t) || (f.includes('vocab') ? /[{}]/.test(t) : RICH.test(p) ? /(?<!\{)\{[^{}]*\}(?!\})/.test(t) : /[{}]/.test(t)))
+      .filter(([f, p, t]) => /‿/.test(t) || (f.includes('vocab') ? /[{}]|\[\[|\]\]|\*\*/.test(t) : RICH.test(p) ? /(?<!\{)\{[^{}]*\}(?!\})/.test(t) : /[{}]/.test(t)))
       .map(([f, p, t]) => `${f} ${p}：${t}`);
     expect(found).toEqual([]);
   });

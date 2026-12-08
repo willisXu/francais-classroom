@@ -78,6 +78,12 @@ const CONTENT_PROOFS = [
   { id: 'locked-id', fixture: 'locked-id.json', as: 'content/vocab/001.json', mistake: '改了舊的單字卡（a1-0003 的原形 au revoir）' },
   { id: 'new-word', fixture: 'new-word.json', as: 'content/lessons/001.json', mistake: '第 1 課的會話用了還沒有單字卡的字（café）' },
   { id: 'schema', fixture: 'schema.json', as: SAMPLE, mistake: '例句沒附 lemmas（原形清單）' },
+  {
+    id: 'schema',
+    fixture: 'irregular-plural.json',
+    as: 'content/samples/000-vocab.json',
+    mistake: 'F-02 複驗：œil 的卡沒寫 plural，check-fr 回「沒有問題」、背面推成 les œils（推導不了的複數一定要寫：œil → yeux）',
+  },
   { id: 'mainland-term', fixture: 'mainland-term.json', as: SAMPLE, mistake: '中文寫「出租車」（台灣說計程車）' },
   { id: 'apostrophe-typographic', fixture: 'apostrophe.json', as: SAMPLE, mistake: "法文句子用了彎的撇號（J’aime，要寫 J'aime）" },
   { id: 'apostrophe-typographic', fixture: 'apostrophe-fullwidth.json', as: SAMPLE, mistake: '換個寫法：全形撇號（J＇aime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },
@@ -89,11 +95,11 @@ const CONTENT_PROOFS = [
  */
 const FR_PROOFS = [
   { id: 'elision', mistake: '該省略沒省略、撇號後面空格、h aspiré 前面省略（le ami、je ai、ce est、si il、Je m\' appelle、l\'haricot）；F-02 第一輪審查：le hypermarché、j\'hume、à le hôtel' },
-  { id: 'contraction', mistake: 'à le、à les、de le、de les 接名詞沒有縮合（à le cinéma；de le voir 的 le 是代名詞不報）；F-02 第一輪審查：au aéroport、du argent' },
+  { id: 'contraction', mistake: 'à le、à les、de le、de les 接名詞沒有縮合（à le cinéma；de le voir 的 le 是代名詞不報）；F-02 第一輪審查：au aéroport、du argent；F-02 複驗：au États-Unis、au Italie、du Italie（地名：aux、en、d\'）' },
   { id: 'vowel-form', mistake: '母音前沒換形（ma amie、ce homme、un beau ami），或子音前用了 cet、bel；F-02 第一輪審查：ce après-midi、une bel table（Le nouveau arrive 不報）' },
   { id: 'article-gender', mistake: '冠詞和單字卡的陰陽性不合（une café、le table），同形不同性的 livre 用錯卡或沒寫卡片 id；F-02 第一輪審查：cet table 只報 cette' },
   { id: 'negation-de', mistake: '否定以後還用 un、du、de la（Je n\'ai pas un chat）；être、venir du、pas du tout、對比句不報；F-02 第一輪審查：pas une voiture、Pourquoi … pas de la viande ?（de lait、強調、客氣的請求不報）' },
-  { id: 'accent', mistake: '漏了重音、ç、œ 與傳統拼法的 î、û（ca va、tres、soeur、mangons、Ou est、plait、connaitre）；F-02 第一輪審查：Merci, a demain !（Marie, ma sœur, a ce soir… 不報）' },
+  { id: 'accent', mistake: '漏了重音、ç、œ 與傳統拼法的 î、û（ca va、tres、soeur、mangons、Ou est、plait、connaitre）；F-02 第一輪審查：Merci, a demain !（Marie, ma sœur, a ce soir… 不報）；F-02 複驗：Merci, a demain matin !、Merci, a midi !' },
   { id: 'inversion', mistake: '倒裝少了 -t-（parle-il、a-elle、va-on），或寫成 -t\'' },
   { id: 'number', mistake: 'quatre-vingt、deux cent 在最後沒加 s、mille 加了 s（page quatre-vingt、deux cent mille 不報）' },
   { id: 'capital', mistake: '句中的星期、月份、parler 後面的語言名大寫（Lundi、Janvier、il parle Français）；F-02 第一輪審查：J\'apprends l\'Anglais（引語、14-Juillet 不報）' },

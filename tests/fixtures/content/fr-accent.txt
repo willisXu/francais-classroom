@@ -1,6 +1,7 @@
 # 重音與拼字：漏了重音、ç、œ（ca va、deja、voila、tres、francais、garcon、lecon、recu、soeur、coeur、oeuf、mangons、commencons、a bientot）
 # 句首問地點的 Ou est／Ou sont；本站統一用傳統拼法（新拼法也對）：plait、connaitre、boite、gout、maitre 要寫 î、û
 # F-02 第一輪審查：a → à 只在時間說法直接到句尾時報；主詞後的 boite 是 boiter，不報
+# F-02 複驗：時間說法後面再接 matin、soir、midi 也要報（Merci, a demain matin !）
 Ca va bien.  // ← 要報錯
 Il est deja là.  // ← 要報錯
 Voila le café.  // ← 要報錯
@@ -24,6 +25,9 @@ Le gout du café.  // ← 要報錯
 Le maitre est là.  // ← 要報錯
 Merci, a demain !  // ← 要報錯
 Ou est-ce que tu habites ?  // ← 要報錯
+Merci, a demain matin !  // ← 要報錯
+Merci, a midi !  // ← 要報錯
+Salut, a lundi soir !  // ← 要報錯
 Tu veux du thé ou du café ?
 Où est la gare ?
 Un café, s'il vous plaît.
@@ -32,3 +36,5 @@ Ma sœur est là.
 Marie, ma sœur, a ce soir un rendez-vous.
 Il boite un peu.
 Elle ne boite plus.
+Merci, à demain matin !
+Paul, mon frère, a demain matin un examen.

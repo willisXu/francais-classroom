@@ -273,9 +273,12 @@ describe('單字卡背面（CardBack）與單字牌組（Deck）顯示推導出�
     expect(await shown(createElement(CardBack, { item: enfant }))).toContain('名詞 · m./f. 陰陽同形');
   });
 
-  it('只有複數的字（number: "pl"）：背面是 les toilettes，標「只有複數」', async () => {
+  it('只有複數的字（number: "pl"）：背面是 les toilettes，「只有複數」標在陰陽性那一段（F-02 複驗：不再另外寫一次）', async () => {
     const toilettes = { id: 'x-toilettes', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'pl', zh: '廁所' } as VocabItem;
-    expect(articleFacts(toilettes)).toEqual(['les toilettes', '只有複數']);
+    expect(articleFacts(toilettes)).toEqual(['les toilettes']);
+    expect(await shown(createElement(CardBack, { item: toilettes }))).toContain('名詞 · f. pl. 陰性、只有複數 · les toilettes');
+    // 範例單字的 toilettes（有 note）背面也只出現一次
+    expect((await shown(createElement(CardBack, { item: card('toilettes') }))).match(/只有複數/g) ?? []).toHaveLength(1);
     expect(await shown(createElement(VocabRow, { item: toilettes, status: { label: '新卡', cls: 's-new' } }))).toContain('les toilettes f.');
   });
 });

@@ -21,15 +21,15 @@
     {"id": "sample-0021", "lemma": "ici", "pos": "adverb", "zh": "這裡", "level": "A1", "lesson": 0},
     {"id": "sample-0022", "lemma": "très", "pos": "adverb", "zh": "很", "level": "A1", "lesson": 0},
     {"id": "sample-0023", "lemma": "s'il vous plaît", "pos": "expression", "zh": "請；麻煩您（點東西、拜託別人時加在句尾）", "level": "A1", "lesson": 0},
-    {"id": "sample-0024", "lemma": "eau", "pos": "noun", "gender": "f", "zh": "水", "ex": {"fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "麻煩給我一瓶水。"}, "note": "母音開頭：l'eau、de l'eau；複數 eaux（-eau 結尾加 x，程式照規則推導，不用寫 plural）", "level": "A1", "lesson": 0},
+    {"id": "sample-0024", "lemma": "eau", "pos": "noun", "gender": "f", "zh": "水", "ex": {"fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "麻煩給我一瓶水。"}, "note": "母音開頭：l'eau、de l'eau；複數 les eaux（-eau 結尾的字複數加 x，像 gâteau → gâteaux）", "level": "A1", "lesson": 0},
     {"id": "sample-0025", "lemma": "plage", "pos": "noun", "gender": "f", "zh": "海灘", "level": "A1", "lesson": 0},
     {"id": "sample-0026", "lemma": "héros", "pos": "noun", "gender": "m", "h_aspire": true, "zh": "英雄；主角", "note": "h aspiré：le héros（不省略）、les héros（不連音）；héroïne 是 h muet：l'héroïne", "level": "A1", "lesson": 0},
     {"id": "sample-0027", "lemma": "étudiant", "pos": "noun", "gender": "m", "fem": "étudiante", "zh": "大學生", "note": "女生是 étudiante：un étudiant、une étudiante", "level": "A1", "lesson": 0},
     {"id": "sample-0028", "lemma": "livre", "pos": "noun", "gender": "m", "zh": "書", "note": "同形不同性：le livre（書）、la livre（磅、半公斤）", "level": "A1", "lesson": 0},
-    {"id": "sample-0029", "lemma": "livre", "pos": "noun", "gender": "f", "zh": "磅（半公斤）", "note": "同形不同性：la livre（磅）、le livre（書）；句子的 lemmas 寫卡片 id 分開", "level": "A1", "lesson": 0},
+    {"id": "sample-0029", "lemma": "livre", "pos": "noun", "gender": "f", "zh": "磅（半公斤）", "note": "同形不同性：la livre（磅）、le livre（書）；陰陽性不同，意思也不同", "level": "A1", "lesson": 0},
     {"id": "sample-0030", "lemma": "bouteille", "pos": "noun", "gender": "f", "zh": "瓶子；一瓶", "level": "A1", "lesson": 0},
-    {"id": "sample-0031", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；…點（鐘）", "note": "h muet：l'heure；時間寫成 8 h、14 h 30，念 huit heures、quatorze heures trente（課文裡寫 say）", "level": "A1", "lesson": 0},
-    {"id": "sample-0032", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "note": "只有複數：les toilettes（Où sont les toilettes ?）", "level": "A1", "lesson": 0},
-    {"id": "sample-0033", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "note": "複數不規則：les yeux（推導不出來，卡片寫 plural）；les‿yeux 要連音", "level": "A1", "lesson": 0}
+    {"id": "sample-0031", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；…點（鐘）", "note": "h muet：l'heure；時間寫成 8 h、14 h 30，念 huit heures、quatorze heures trente", "level": "A1", "lesson": 0},
+    {"id": "sample-0032", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "note": "問廁所在哪裡：Où sont les toilettes ?（動詞跟著用複數 sont）", "level": "A1", "lesson": 0},
+    {"id": "sample-0033", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "note": "複數不規則：un œil、des yeux；les yeux 要連音，s 念成 z：[lezjø]", "level": "A1", "lesson": 0}
   ]
 }

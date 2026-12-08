@@ -46,6 +46,11 @@ export declare const VOWEL_FORMS: Record<string, string>;
 export declare const FEMININE_FORMS: Record<string, string>;
 export declare function prenominal(lemma: string, gender: Gender, next?: string, opts?: ArticleOpts): string | null;
 export declare function joinArticle(article: string, word: string): string;
+/** 推導不了的複數：字（小寫）→ [一般的複數, 意思不同時另一個也對的複數…]（œil → yeux、ciel → cieux／ciels） */
+export declare const IRREGULAR_PLURALS: Record<string, string[]>;
+/** IRREGULAR_PLURALS 裡的字回傳複數的清單（複本），其他的字回傳 null */
+export declare function irregularPlurals(word: string): string[] | null;
+/** 照規則推導的複數；IRREGULAR_PLURALS 的字回傳清單的複數（不會自己加 s） */
 export declare function regularPlural(word: string): string;
 /** 推導得出複數嗎（名詞片語、有連字號的複合名詞推導不了） */
 export declare function pluralDerivable(lemma: string): boolean;

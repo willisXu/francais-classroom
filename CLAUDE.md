@@ -45,7 +45,8 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑 |
 | 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say；同一個位置只報一條規則 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（12 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報（審稿點名的誤報都加進去），`tests/check-fr.test.ts` 擋同一處兩條規則 |
 | 冠詞推導：省略看緊接的下一個字（h＋y 是母音），名詞片語看第一個字，h aspiré（含 -er 動詞的變化形）與不省略清單放資料檔，h_aspire 只算原形，同形不同性看卡片 id；複數照法文規則推導 | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
-| 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞），只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`；`tests/check-fr.test.ts`、`tests/content.test.ts` |
+| 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts` |
+| 畫面上的說明寫給學習者：單字卡與課文會顯示的欄位不提 ‿、{ }（單字卡沒有迷你標記），不寫格式說明（plural、number、lemmas、卡片 id、say…）；作者說明寫在 `docs/content-format.md` | `tests/content.test.ts` |
 | 法文標點在畫面上用不換行空格（只改顯示：比對、判分、語音、check-fr 讀原文）；畫面上的法文一律經過 `Fr`，不直接寫 `<span lang="fr">` | `src/components/Fr.tsx`、`src/lib/french.mjs` 的 displayFr；`tests/fr-typography.test.ts` |
 | 只檢查幾個檔時不讀、不查別課（課多了照樣快） | `tools/check-fr.mjs` 的 loadContent／checkContent 的 only；`tests/check-fr.test.ts`「只檢查一個檔時不會讀其他檔」 |
 | 單字卡 id 只增不改；課文裡的字都有單字卡 | `tools/check-fr.mjs` 的 locked-id（`tools/content-ids.json`）與 new-word（每句的 lemmas） |

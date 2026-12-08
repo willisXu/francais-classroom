@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import routes from '../docs/features/routes.json';
+import { IRREGULAR_PLURALS } from '../src/lib/french.mjs';
 
 const README = readFileSync('README.md', 'utf8');
 const CHECKLIST = readFileSync('docs/device-checklist.md', 'utf8');
@@ -35,5 +36,13 @@ describe('法文審稿 agent（.claude/agents/french-reviewer.md）跟著內容�
   it('不再寫 gender 的 mf；寫到陰陽同形、plural 只填不規則、number: "pl"、fem、h_aspire、marks 的 ‿ 與 {…}、say', () => {
     expect(AGENT).not.toMatch(/(?<![A-Za-z])mf(?![A-Za-z])/);
     for (const must of ['陰陽同形', '不規則', 'number: "pl"', 'fem', 'h_aspire', '‿', '{…}', 'say']) expect(AGENT, must).toContain(must);
+  });
+});
+
+describe('格式說明（docs/content-format.md）跟著程式的清單（F-02 複驗）', () => {
+  const FORMAT = readFileSync('docs/content-format.md', 'utf8');
+  it('列出每一個推導不了的複數（src/lib/french.mjs 的 IRREGULAR_PLURALS），內容卡才知道哪些字一定要寫 plural', () => {
+    for (const [word, [plural]] of Object.entries(IRREGULAR_PLURALS)) expect(FORMAT, word).toContain(`${word} → ${plural}`);
+    expect(FORMAT).toContain('IRREGULAR_PLURALS');
   });
 });

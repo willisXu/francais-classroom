@@ -4,7 +4,7 @@
  * 格式說明給人看的版本在 docs/content-format.md；兩邊一起改。
  * 念法標記（marks）拿掉標記後和 fr 一不一樣、連音的位置對不對，由 tools/check-fr.mjs 的 marks 規則檢查（這裡只管型別）。
  */
-import { isHAspire, pluralDerivable, regularPlural } from '../src/lib/french.mjs';
+import { irregularPlurals, isHAspire, pluralDerivable, regularPlural } from '../src/lib/french.mjs';
 
 export const POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'interjection', 'expression', 'number'];
 export const BLOCK_TYPES = ['p', 'callout', 'dialog', 'examples', 'vocab', 'table', 'drill'];
@@ -264,9 +264,19 @@ export function validateVocab(doc) {
       if (it.number !== undefined && it.number !== 'pl') bad(`${p}.number`, '只有複數的字（toilettes、gens、vacances）寫 "number": "pl"；一般的名詞不寫 number');
       const pluralOnly = it.number === 'pl';
       // 複數：照法文規則推導得出來的不寫（gâteau → gâteaux、journal → journaux、bijou → bijoux 由 src/lib/french.mjs 推導）；
-      // 推導不了的才寫（œil → yeux、ciel → cieux、monsieur → messieurs）；名詞片語、有連字號的複合名詞一定要寫
+      // 推導不了的才寫（œil → yeux、ciel → cieux、monsieur → messieurs）；名詞片語、有連字號的複合名詞一定要寫。
+      // src/lib/french.mjs 的 IRREGULAR_PLURALS 列的字一定要寫，寫的要是清單裡的複數（ciel、aïeul 意思不同時有兩種）
+      const irregular = lemma ? irregularPlurals(lemma) : null;
       if (pluralOnly) {
         if (it.plural !== undefined) bad(`${p}.plural`, '只有複數的字（number: "pl"）原形就是複數（toilettes），不用再寫 plural');
+      } else if (irregular) {
+        const forms = irregular.join(' 或 ');
+        if (it.plural === undefined) bad(`${p}.plural`, `${lemma} 的複數不規則，推導不出來（${lemma} → ${forms}）：卡上要寫 "plural": "${irregular[0]}"`);
+        else {
+          str(it.plural, `${p}.plural`);
+          if (typeof it.plural === 'string' && !irregular.includes(it.plural))
+            bad(`${p}.plural`, `${lemma} 的複數是 ${forms}（不規則）：寫成 "plural": "${irregular[0]}"`);
+        }
       } else if (it.plural !== undefined) {
         str(it.plural, `${p}.plural`);
         if (typeof it.plural === 'string' && lemma && pluralDerivable(lemma) && it.plural === regularPlural(lemma))

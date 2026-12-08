@@ -139,6 +139,17 @@ const REVIEW_R1 = [
   'Il boite un peu.', 'Elle ne boite plus.',
 ];
 
+/** F-02 複驗：地名前的 aux、en、d'、des 與時間說法的 à（改規則以後不能誤報） */
+const REVIEW_R3 = [
+  // 地名：複數用 aux／des，陰性或母音開頭的國名用 en／d'，城市用 à／d'；h aspiré 的地名照樣 au（au Havre）
+  'Je vais aux États-Unis.', 'Il vient des États-Unis.', 'Le président des États-Unis.', 'Je vais en Italie.', "Je viens d'Italie.", 'Il habite en Iran.',
+  "Elle vient d'Iran.", 'Nous allons aux Antilles.', 'Je vais à Amsterdam.', "Je viens d'Amsterdam.", 'Je vais au Havre.', 'Je vais au Japon.', 'Je viens du Canada.',
+  // 一般名詞照舊：先省略再縮合
+  "Je vais à l'aéroport.", "Il a de l'argent.", "Je vais à l'Opéra ce soir.",
+  // à＋時間說法（可以再接 matin、soir、midi）；a 是動詞的句子
+  'À demain matin !', 'Merci, à demain matin !', 'À ce soir !', 'À bientôt, à ce soir !', 'À midi !', 'Salut, à lundi soir !', 'Paul, mon frère, a demain matin un examen.',
+];
+
 /** 整個流程（tools/check-fr.mjs 的 checkLines）跑一組句子：每一項問題寫成「第幾行 [規則] 找到的字：說明」 */
 function problems(lines: string[]) {
   const r = checkLines(lines.join('\n'));
@@ -157,6 +168,7 @@ describe('正確句語料：0 誤報', () => {
   });
 
   it(`第一輪法文審稿點名的誤報（${REVIEW_R1.length} 句）`, () => expect(problems(REVIEW_R1)).toEqual([]));
+  it(`複驗：地名前的 aux、en、d'、des 與時間說法的 à（${REVIEW_R3.length} 句）`, () => expect(problems(REVIEW_R3)).toEqual([]));
 
   it('語料本身會報錯：同一批句子改錯一個字，就報那一條（確認語料真的有跑到法文規則）', () => {
     const broken = ['Je suis content de le voir.', 'Parle-il français ?', 'Il parle Français.', 'Ça va?'];
