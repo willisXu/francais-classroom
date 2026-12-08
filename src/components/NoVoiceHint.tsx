@@ -1,0 +1,60 @@
+/**
+ * 要聽聲音的頁面（發音表、聽寫）放在頁面裡的語音說明卡（頁首的提醒按過「知道了」就不再出現，這張一直在）：
+ * - 沒有法文語音（或瀏覽器不能發音）：說明各平台怎麼下載法文語音；這一頁的發音鍵換成這張卡，其他功能照常。
+ * - 只有加拿大法文（fr-CA）的語音：照樣念，提示口音和課文的法國法文不同，怎麼另外下載法國的語音。
+ * 語音清單還在等（還不知道有沒有）時不顯示。
+ */
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { noFrenchVoice, useSpeech, type SpeechState } from '../lib/speech';
+
+/** 這張卡要說什麼：none 不顯示、unsupported 瀏覽器不能發音、no-french 沒有法文語音、canadian 只有加拿大法文 */
+export type VoiceHintKind = 'none' | 'unsupported' | 'no-french' | 'canadian';
+
+export function voiceHintKind(sp: Pick<SpeechState, 'ready' | 'supported' | 'hasFrench' | 'canadianOnly'>): VoiceHintKind {
+  if (noFrenchVoice(sp)) return sp.supported ? 'no-french' : 'unsupported';
+  return sp.ready && sp.canadianOnly ? 'canadian' : 'none';
+}
+
+/** 只有加拿大法文語音時的提示（tests/speech.test.ts 檢查這句話） */
+export const CANADIAN_ONLY = '這台裝置只有加拿大法文語音，口音和課文的法國法文不同。';
+
+/** 各平台下載法文語音的位置：iPhone、iPad 一行，Mac、Windows、Android 各一行 */
+export function InstallSteps() {
+  return (
+    <ul className="vnote-steps">
+      <li>iPhone、iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 法文，下載一個「法文（法國）」的聲音。</li>
+      <li>Mac：系統設定 → 輔助使用 → 朗讀內容 → 系統語音 → 管理語音，加入法文（法國）。</li>
+      <li>Windows：設定 → 時間與語言 → 語音 → 新增語音，加入「法文（法國）」。</li>
+      <li>Android：設定 → 系統 → 語言（或「語言與輸入設定」）→ 文字轉語音輸出 → 偏好的引擎旁的設定 → 安裝語音資料 → 法文（法國）。</li>
+    </ul>
+  );
+}
+
+/** extra：這一頁自己的說明（例如聽寫頁「下載語音以後再回來」），接在說明卡的最後 */
+export function NoVoiceHint({ extra }: { extra?: ReactNode }) {
+  const kind = voiceHintKind(useSpeech());
+  if (kind === 'none') return null;
+  return (
+    <div className="vnote vnote-inline" role="status">
+      {kind === 'unsupported' ? (
+        <p>這個瀏覽器不支援語音合成，這一頁聽不到聲音，建議改用最新版的 Chrome、Edge 或 Safari。課文、單字卡等其他功能照常可以用。</p>
+      ) : kind === 'no-french' ? (
+        <>
+          <p>這台裝置沒有找到法文語音，所以這一頁的發音鍵先換成這張說明。下載法文語音以後，重新開啟這一頁就聽得到：</p>
+          <InstallSteps />
+          <p>
+            課文、單字卡、練習題照常可以用（課文的聽力題改成看字作答）；語音的選擇在<Link to="/settings">設定</Link>。
+          </p>
+        </>
+      ) : (
+        <p>
+          {CANADIAN_ONLY}
+          發音照樣念得出來；想聽法國的念法，iPhone、iPad 到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 法文」下載一個「法文（法國）」的聲音，再到
+          <Link to="/settings">設定</Link>選它（或用「自動挑選」）。
+        </p>
+      )}
+      {extra}
+    </div>
+  );
+}

@@ -112,13 +112,20 @@ describe('學習紀錄頁', () => {
     expect(some.html).toContain('練習題（題）');
   });
 
-  it('練習題那張圖給讀螢幕軟體的說明，只寫現在真的有的練習（課文、單元小測驗），不寫 F-01 拿掉的發音、冠詞', async () => {
+  it('練習題那張圖給讀螢幕軟體的說明，只寫現在真的有的練習（課文、單元小測驗、F-04 的對比練習與聽寫），不寫還沒有的冠詞', async () => {
     activityStore.load({ [studyDayKey(Date.now())]: { review: 3, drill: 2 } });
     const { html, errors } = await render('/stats');
     expect(errors).toEqual([]);
     const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
-    expect(labels).toContain('每週練習題題數（課文、單元小測驗）');
-    expect(labels.filter((l) => /發音|冠詞/.test(l))).toEqual([]);
+    expect(labels).toContain('每週練習題題數（課文、單元小測驗、對比練習、聽寫）');
+    expect(labels.filter((l) => /冠詞/.test(l))).toEqual([]);
+  });
+
+  it('只做過對比練習、聽寫（sound）也算練習題：畫練習題的圖、表格有練習題那一欄', async () => {
+    activityStore.load({ [studyDayKey(Date.now())]: { review: 1, sound: 4 } });
+    const { html, errors } = await render('/stats');
+    expect(errors).toEqual([]);
+    expect(html).toContain('練習題（題）');
   });
 });
 

@@ -109,7 +109,7 @@ describe('練習題畫得出來；作答記進學習紀錄', () => {
   });
   afterEach(() => resetAllProgress());
 
-  it('範例課的四種題型都畫得出來：題號、題目、選項、播放鈕', async () => {
+  it('範例課的四種題型都畫得出來：題號、題目、選項（測試環境不能發音：聽力題看字作答；有語音時的播放鈕見 tests/speech.test.ts）', async () => {
     const blocks = sample.sections.flatMap((s) => s.blocks as { type: string }[]);
     const drill = blocks.find((b) => b.type === 'drill') as unknown as { items: DrillItem[] };
     expect(new Set(drill.items.map((d) => d.kind))).toEqual(new Set(['choice', 'order', 'listen', 'talk']));
@@ -121,7 +121,8 @@ describe('練習題畫得出來；作答記進學習紀錄', () => {
     expect(errors).toEqual([]);
     for (let n = 1; n <= 4; n++) expect(plain).toContain(`第 ${n} 題`);
     expect(plain).toContain('排成句子：我喜歡咖啡。');
-    expect(plain).toContain('播放對話');
+    expect(plain).toContain('看句子，選出意思');
+    expect(plain).toContain('對話先看字作答');
     expect(plain).toContain('做了 0／4 題');
     // 選擇題的題目句與選項標成法文
     expect(html).toMatch(/<span lang="fr">Je voudrais ___ croissant, s&#x27;il vous plaît\.<\/span>/);

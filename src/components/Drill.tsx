@@ -4,10 +4,11 @@
  * 每一題第一次作答記一次學習紀錄（連續天數、學習日曆）。
  * （照日文教室的練習題搬過來，只留這裡用得到的題型；法文是一般文字，排列題用空格接起來，撇號結尾的詞塊直接接下一個字）
  * 畫面上的法文都經過 Fr（? ! : ; 前換成不換行空格）；判分（grade、orderCorrect）、念的（speak）用的是內容的原文。
+ * 這台裝置沒有法文語音時（noFrenchVoice），聽力題、對話聽力改成看字作答：題目的句子直接顯示，其他照常。
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { DrillItem } from '../data/types';
-import { speak, stopSpeaking } from '../lib/speech';
+import { noFrenchVoice, speak, stopSpeaking, useSpeech } from '../lib/speech';
 import { elides, joinTiles } from '../lib/text.mjs';
 import { logActivity } from '../state';
 import { Rich } from './Rich';
@@ -327,20 +328,32 @@ function ListenQ({ item, n, onAnswer }: QProps<'listen'>) {
   const ok = picked === item.answer;
   const say = item.say ?? item.fr;
   const [order] = useState(() => optionOrder(item.options.length));
+  // 沒有法文語音：看字作答（句子直接顯示）
+  const read = noFrenchVoice(useSpeech());
   return (
     <div className="dq" role="group" aria-labelledby={qid} tabIndex={-1}>
       <div id={qid} className="dq-q">
         <span className="dq-n">第 {n} 題</span>
-        <p className="dq-ask">{item.q ? <Rich text={item.q} /> : '聽聽看，選出意思'}</p>
+        <p className="dq-ask">{item.q ? <Rich text={item.q} /> : read ? '看句子，選出意思' : '聽聽看，選出意思'}</p>
+        {read ? (
+          <>
+            <p className="dq-fr">
+              <Fr text={item.fr} />
+            </p>
+            <p className="dq-hint">這台裝置沒有法文語音，聽力題先看字作答。</p>
+          </>
+        ) : null}
       </div>
-      <div className="btn-row">
-        <button type="button" className="btn btn-sm" onClick={() => speak(say)}>
-          <Icon name="speaker" size={17} /> 播放
-        </button>
-        <button type="button" className="btn btn-sm" onClick={() => speak(say, { rate: 0.6 })}>
-          慢速
-        </button>
-      </div>
+      {read ? null : (
+        <div className="btn-row">
+          <button type="button" className="btn btn-sm" onClick={() => speak(say)}>
+            <Icon name="speaker" size={17} /> 播放
+          </button>
+          <button type="button" className="btn btn-sm" onClick={() => speak(say, { rate: 0.6 })}>
+            慢速
+          </button>
+        </div>
+      )}
       <Options
         options={item.options}
         fr={!!item.optionsFr}
@@ -384,6 +397,20 @@ export function talkPitch(lines: { who: string }[]): number[] {
   return lines.map(({ who }) => given.get(who) ?? 1);
 }
 
+/** 對話的每一行（答完顯示；沒有法文語音時答之前就顯示） */
+function TalkLines({ lines }: { lines: { who: string; fr: string }[] }) {
+  return (
+    <ul className="dq-talk">
+      {lines.map((ln, i) => (
+        <li key={i}>
+          <span className="dq-who">{ln.who}</span>
+          <Fr text={ln.fr} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function TalkQ({ item, n, onAnswer }: QProps<'talk'>) {
   const [picked, setPicked] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -392,6 +419,8 @@ function TalkQ({ item, n, onAnswer }: QProps<'talk'>) {
   const ok = picked === item.answer;
   const [order] = useState(() => optionOrder(item.options.length));
   const pitch = useMemo(() => talkPitch(item.lines), [item.lines]);
+  // 沒有法文語音：看字作答（對話直接顯示）
+  const read = noFrenchVoice(useSpeech());
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -419,25 +448,33 @@ function TalkQ({ item, n, onAnswer }: QProps<'talk'>) {
         <p className="dq-ask">
           <Rich text={item.q} />
         </p>
+        {read && !done ? (
+          <>
+            <TalkLines lines={item.lines} />
+            <p className="dq-hint">這台裝置沒有法文語音，對話先看字作答。</p>
+          </>
+        ) : null}
       </div>
-      <div className="btn-row">
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => {
-            if (playing) {
-              stopSpeaking();
-              setPlaying(false);
-            } else play();
-          }}
-          aria-pressed={playing}
-        >
-          <Icon name={playing ? 'stop' : 'speaker'} size={17} /> {playing ? '停止' : '播放對話'}
-        </button>
-        <button type="button" className="btn btn-sm" onClick={() => play(0.6)}>
-          慢速
-        </button>
-      </div>
+      {read ? null : (
+        <div className="btn-row">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => {
+              if (playing) {
+                stopSpeaking();
+                setPlaying(false);
+              } else play();
+            }}
+            aria-pressed={playing}
+          >
+            <Icon name={playing ? 'stop' : 'speaker'} size={17} /> {playing ? '停止' : '播放對話'}
+          </button>
+          <button type="button" className="btn btn-sm" onClick={() => play(0.6)}>
+            慢速
+          </button>
+        </div>
+      )}
       <Options
         options={item.options}
         fr={!!item.optionsFr}
@@ -451,14 +488,7 @@ function TalkQ({ item, n, onAnswer }: QProps<'talk'>) {
       />
       {done ? (
         <Verdict ok={ok}>
-          <ul className="dq-talk">
-            {item.lines.map((ln, i) => (
-              <li key={i}>
-                <span className="dq-who">{ln.who}</span>
-                <Fr text={ln.fr} />
-              </li>
-            ))}
-          </ul>
+          <TalkLines lines={item.lines} />
           {!ok ? <p>答案：{item.optionsFr ? <Fr text={item.options[item.answer]} /> : item.options[item.answer]}</p> : null}
           {item.why ? (
             <p>

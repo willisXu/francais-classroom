@@ -5,9 +5,16 @@
  * 這次開網頁之後都先用內建的（重新連上網路時再試線上語音）。
  * 自動挑語音先看地區（學的是法國的法文：fr-FR 優先，加拿大的 fr-CA 最後），同一個地區裡再看品質。
  * 語音的名稱各平台不同，品質的排序不寫死人名：先挑裝置內建的進階、增強版，其次線上的自然語音，再其次內建的一般語音。
+ * 只剩加拿大法文（fr-CA）的語音時照樣念，發音表、聽寫頁提示口音不同（canadianOnly）；完全沒有法文語音時，
+ * 發音表、聽寫換成說明卡、課文的聽力題改成看字作答（noFrenchVoice，見 src/components/NoVoiceHint.tsx）。
+ * 念的文字先換成念法（src/lib/say.mjs 的 spokenFr：M. → Monsieur、14 h 30 → quatorze heures trente），再照標點分段。
  */
 import { useSyncExternalStore } from 'react';
 import { settingsStore } from '../state';
+import { spokenChunks } from './say.mjs';
+
+// 念法（縮寫與符號換成念的樣子）與分段在 src/lib/say.mjs，和 `npm run fra -- say` 共用
+export { SPLIT_OVER, sayOf, speechChunks, speechFor, splitLimit, spokenChunks, spokenFr } from './say.mjs';
 
 export interface SpeechState {
   supported: boolean;
@@ -18,10 +25,12 @@ export interface SpeechState {
   hasFrench: boolean;
   /** 線上語音這次念不出來（離線、連不到），之後先用內建語音 */
   remoteFailed: boolean;
+  /** 法文語音只有加拿大法文（fr-CA）：照樣念，發音表、聽寫頁提示口音和課文的法國法文不同 */
+  canadianOnly: boolean;
 }
 
 const supported = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-let state: SpeechState = { supported, ready: !supported, voices: [], hasFrench: false, remoteFailed: false };
+let state: SpeechState = { supported, ready: !supported, voices: [], hasFrench: false, remoteFailed: false, canadianOnly: false };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -79,8 +88,22 @@ export function refreshVoices() {
   const fr = frenchVoices(all);
   // ready（可以判斷有沒有法文語音了）：找到法文語音，或等夠久了（見 initSpeech 的 VOICE_WAIT_MS）。
   // 清單裡只有別的語言時還不算：有的瀏覽器先給內建語音，線上語音過幾秒才出來
-  state = { ...state, ready: fr.length > 0 || state.ready, voices: fr, hasFrench: fr.length > 0 };
+  state = { ...state, ready: fr.length > 0 || state.ready, voices: fr, hasFrench: fr.length > 0, canadianOnly: onlyCanadian(fr) };
   emit();
+}
+
+/** 法文語音全部是加拿大法文（fr-CA、fr_CA）：一個都沒有時不算 */
+export function onlyCanadian(voices: readonly Pick<SpeechSynthesisVoice, 'lang'>[]): boolean {
+  const fr = frenchVoices(voices);
+  return fr.length > 0 && fr.every((v) => regionRank(v.lang) === 3);
+}
+
+/**
+ * 這台裝置確定沒有法文語音（或瀏覽器不能發音）：發音表、聽寫換成說明卡，聽力題改成看字作答。
+ * 語音清單還在等（ready 是 false）時不算：清單晚到的裝置不會先閃一下說明卡。
+ */
+export function noFrenchVoice(sp: Pick<SpeechState, 'ready' | 'supported' | 'hasFrench'>): boolean {
+  return sp.ready && (!sp.supported || !sp.hasFrench);
 }
 
 /**
@@ -170,17 +193,6 @@ export function pickVoice(
     if (chosen) return chosen;
   }
   return [...pool].sort((a, b) => regionRank(a.lang) - regionRank(b.lang) || voiceRank(a) - voiceRank(b))[0];
-}
-
-/**
- * 實際念的字：念之前把排版用的符號換成語音引擎念得自然的寫法（例如破折號念成停頓）。
- * 不換行空格（畫面上 ? ! : ; 前面的 U+202F、U+00A0）當一般空格：念的結果和原文一樣。
- */
-export function speechFor(text: string): string {
-  return text
-    .replace(/[\u00A0\u202F]/g, ' ')
-    .replace(/\s*[—–]\s*/g, ', ')
-    .trim();
 }
 
 /** 線上語音多久沒開始念，就當成念不出來 */
@@ -288,71 +300,6 @@ export function endTimeout(text: string, rate: number): number {
   return 2 * estimateSpeechMs(text, rate) + 2000;
 }
 
-/**
- * 長句一次念完，Chrome 的線上語音念到約 15 秒會自己停掉、也不觸發 end：超過這個長度（一般語速 0.9 時的字數）就分開念。
- * 慢速念得久，門檻照語速縮短（見 splitLimit）。
- */
-export const SPLIT_OVER = 160;
-
-/** 這個語速下超過幾個字就拆開念：一般語速（0.9）是 SPLIT_OVER；比一般快也不放寬 */
-export function splitLimit(rate: number): number {
-  return Math.max(40, Math.round((SPLIT_OVER * Math.min(rate, 0.9)) / 0.9));
-}
-
-/** 是不是夾在兩個數字中間（2,50 €、1.300）：小數點和千位符號不切 */
-const between = (chars: string[], i: number) => /\d/.test(chars[i - 1] ?? '') && /\d/.test(chars[i + 1] ?? '');
-
-/** 一句還是太長：照逗號、分號分成不超過 limit 個字的幾段（數字裡的逗號不切；一段本身就太長的照樣念） */
-function splitClauses(sentence: string, limit: number): string[] {
-  const chars = [...sentence];
-  const clauses: string[] = [];
-  let buf = '';
-  chars.forEach((c, i) => {
-    buf += c;
-    if (/[,;:]/.test(c) && !between(chars, i)) {
-      clauses.push(buf);
-      buf = '';
-    }
-  });
-  if (buf) clauses.push(buf);
-  const out: string[] = [];
-  for (const cl of clauses) {
-    const last = out.length - 1;
-    if (last >= 0 && (!/[\p{L}\p{N}]/u.test(cl) || out[last].length + cl.length <= limit)) out[last] += cl;
-    else out.push(cl);
-  }
-  return out.map((x) => x.trim()).filter(Boolean);
-}
-
-/**
- * 拆成一句一句念：句尾的「. ! ? …」後面切開（數字裡的點不切，例如 1.300）；連在一起的句尾符號算同一個句尾。
- * 一句本身還是超過門檻的，再照逗號分開（見 splitClauses）。rate：語速（慢速時門檻比較短）。
- */
-export function speechChunks(text: string, rate = 0.9): string[] {
-  const limit = splitLimit(rate);
-  if (text.length <= limit) return [text];
-  const chars = [...text];
-  const out: string[] = [];
-  let buf = '';
-  for (let i = 0; i < chars.length; i++) {
-    const c = chars[i];
-    buf += c;
-    if (/[.!?…]/.test(c) && !between(chars, i)) {
-      while (i + 1 < chars.length && /[.!?…»"”)]/.test(chars[i + 1])) buf += chars[++i];
-      out.push(buf);
-      buf = '';
-    }
-  }
-  if (buf) out.push(buf);
-  const merged: string[] = [];
-  for (const part of out.map((p) => p.trim()).filter(Boolean)) {
-    if (merged.length && !/[\p{L}\p{N}]/u.test(part)) merged[merged.length - 1] += part;
-    else merged.push(part);
-  }
-  if (!merged.length) return [text];
-  return merged.flatMap((x) => (x.length > limit ? splitClauses(x, limit) : [x]));
-}
-
 /** 正在念的那一句的 onStop（念完就清掉） */
 let onStopped: (() => void) | undefined;
 
@@ -366,7 +313,8 @@ function stopped() {
 /** 念出法文。回傳 false 表示這台裝置不能發音（這時 onEnd 不會被呼叫）。 */
 /** pitch：音高（1 是正常；之後的對話聽力用來分出兩個人） */
 /** onStop：還沒念完就被別的 speak()、stopSpeaking() 取代時呼叫（和 onEnd 只會呼叫其中一個） */
-/** 長的文字照句號分開、一句接一句念（見 speechChunks）；被取代時後面的句子就不念了 */
+/** 長的文字照標點分段、一段接一段念（見 say.mjs 的 spokenChunks）；被取代時後面的段落就不念了 */
+/** 念之前先換成念法（say.mjs 的 spokenFr：M. → Monsieur、14 h 30 → quatorze heures trente）；有 say 的句子由呼叫的地方先挑 say（sayOf） */
 export function speak(text: string, opts: { rate?: number; pitch?: number; onEnd?: () => void; onStop?: () => void } = {}): boolean {
   if (!text || !supported) return false;
   // 語音清單晚到、又沒觸發 voiceschanged：念之前再讀一次
@@ -379,7 +327,7 @@ export function speak(text: string, opts: { rate?: number; pitch?: number; onEnd
     onEnd?.();
   };
   const rate = opts.rate ?? (settingsStore.get().slow ? 0.6 : 0.9);
-  const chunks = speechChunks(speechFor(text), rate);
+  const chunks = spokenChunks(text, rate);
   // 前一句念完才念下一句；被取消的那一句不會呼叫 onEnd（見 utter），後面的就停在那裡
   const sayFrom = (i: number): boolean => utter(chunks[i], rate, i < chunks.length - 1 ? () => void sayFrom(i + 1) : ended, opts.pitch);
   try {

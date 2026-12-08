@@ -30,6 +30,7 @@
     {"id": "sample-0030", "lemma": "bouteille", "pos": "noun", "gender": "f", "zh": "瓶子；一瓶", "level": "A1", "lesson": 0},
     {"id": "sample-0031", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；…點（鐘）", "note": "h muet：l'heure；時間寫成 8 h、14 h 30，念 huit heures、quatorze heures trente", "level": "A1", "lesson": 0},
     {"id": "sample-0032", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "note": "問廁所在哪裡：Où sont les toilettes ?（動詞跟著用複數 sont）", "level": "A1", "lesson": 0},
-    {"id": "sample-0033", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "note": "複數不規則：un œil、des yeux；les yeux 要連音，s 念成 z：[lezjø]", "level": "A1", "lesson": 0}
+    {"id": "sample-0033", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "note": "複數不規則：un œil、des yeux；les yeux 要連音，s 念成 z：[lezjø]", "level": "A1", "lesson": 0},
+    {"id": "sample-0034", "lemma": "parler", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "說話；講（某種語言）", "note": "il parle、ils parlent 念法一樣：字尾的 -ent 不念", "level": "A1", "lesson": 0}
   ]
 }

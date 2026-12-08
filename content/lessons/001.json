@@ -53,6 +53,9 @@
               "who": "Willis",
               "fr": "Je m'appelle Willis. Enchanté.",
               "zh": "我叫 Willis。很高興認識您。",
+              "accept": [
+                "Je m'appelle Willis. Enchantée."
+              ],
               "lemmas": [
                 "je",
                 "s'appeler",
@@ -63,6 +66,9 @@
               "who": "Léa",
               "fr": "Enchantée !",
               "zh": "很高興認識您！",
+              "accept": [
+                "Enchanté !"
+              ],
               "lemmas": [
                 "enchanté"
               ]

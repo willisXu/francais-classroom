@@ -20,6 +20,9 @@ export default function Lessons() {
         <p className="lede">
           從打招呼開始，一路學到 A1、A2 兩個程度，主題是旅遊和日常生活。完成 {lessonsDone(progress)}／{LESSON_META.length} 課。
         </p>
+        <p>
+          還不熟字母怎麼念？先看<Link to="/sounds">發音表</Link>；上過的課可以拿來<Link to="/dictation">聽寫</Link>。
+        </p>
       </header>
       {units.map((unit) => (
         <section className="block" key={unit} aria-labelledby={`u-${unit}`}>

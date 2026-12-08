@@ -121,6 +121,31 @@ const EXAMPLES = [
   { fr: 'Le train part à 14 h 30.', say: 'Le train part à quatorze heures trente.', lemmas: ['le', 'train', 'partir', 'à', 'heure'] },
 ];
 
+/** F-04：會出在聽寫的例句（會話、例句）。念法一樣的寫法有寫 accept；連音、不是 -er 動詞、只有非人稱、有數字（不出聽寫）的不用寫 */
+const DICTATION_CARDS = [
+  { id: 'sample-0921', lemma: 'parler', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'sample-0922', lemma: 'habiter', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'sample-0923', lemma: 'manger', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'sample-0924', lemma: 'regarder', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'sample-0925', lemma: 'aller', pos: 'verb', verb: { class: 'irregular', aux: 'être' } },
+  { id: 'sample-0926', lemma: 'neiger', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'sample-0927', lemma: "s'appeler", pos: 'verb', verb: { class: 'er', aux: 'être', reflexive: true } },
+];
+const DICTATION = [
+  { fr: 'Il parle avec le serveur.', accept: ['Ils parlent avec le serveur.'], lemmas: ['il', 'parler', 'avec', 'le', 'serveur'] },
+  { fr: "Elle s'appelle Léa.", accept: ["Elles s'appellent Léa."], lemmas: ['elle', "s'appeler"] },
+  { fr: 'Ils ne mangent pas de pain.', accept: ['Il ne mange pas de pain.'], lemmas: ['il', 'ne', 'manger', 'pas', 'de', 'pain'] },
+  { fr: 'Elle les regarde.', accept: ['Elles les regardent.'], lemmas: ['elle', 'le', 'regarder'] },
+  { fr: 'Elle aime le café.', lemmas: ['elle', 'aimer', 'le', 'café'] },
+  { fr: 'Ils habitent à Paris.', lemmas: ['il', 'habiter', 'à'], marks: 'Ils‿habit{ent} à Paris.' },
+  { fr: 'Ils vont à Paris.', lemmas: ['il', 'aller', 'à'] },
+  { fr: 'Il neige.', lemmas: ['il', 'neiger'] },
+  { fr: 'Je les regarde.', lemmas: ['je', 'le', 'regarder'] },
+  { fr: 'Parle-t-il avec le serveur ?', lemmas: ['parler', 'il', 'avec', 'le', 'serveur'] },
+  { fr: 'Il regarde le train à 8 h.', say: 'Il regarde le train à huit heures.', lemmas: ['il', 'regarder', 'le', 'train', 'à', 'heure'] },
+  { fr: 'Enchantée !', accept: ['Enchanté !'], lemmas: ['enchanté'] },
+];
+
 /** F-02 第一輪法文審稿點名的誤報（每一句都是對的法文） */
 const REVIEW_R1 = [
   // 否定後的 de：de lait 不是 de la；強調；客氣的否定問句
@@ -167,6 +192,15 @@ describe('正確句語料：0 誤報', () => {
     expect(problems(lines)).toEqual([]);
   });
 
+  it(`F-04：會出在聽寫的例句（${DICTATION.length} 句：念法一樣的有 accept；連音、不是 -er 動詞、非人稱、有數字的不用寫）`, () => {
+    const lines = [...CARDS, ...DICTATION_CARDS, { id: 'sample-0928', lemma: 'enchanté', pos: 'adjective' }].map((c) => JSON.stringify(c)).concat(DICTATION.map((e) => JSON.stringify(e)));
+    expect(problems(lines)).toEqual([]);
+  });
+  it('F-04：同一批聽寫的例句拿掉 accept，念法一樣的那幾句就報 dictation-accept（確認語料真的有跑到這條規則）', () => {
+    const lines = [...CARDS, ...DICTATION_CARDS].map((c) => JSON.stringify(c)).concat(DICTATION.slice(0, 4).map(({ accept: _a, ...e }) => JSON.stringify(e)));
+    expect(problems(lines).map((p) => /\[([\w-]+)\]/.exec(p)?.[1])).toEqual(['dictation-accept', 'dictation-accept', 'dictation-accept', 'dictation-accept']);
+  });
+
   it(`第一輪法文審稿點名的誤報（${REVIEW_R1.length} 句）`, () => expect(problems(REVIEW_R1)).toEqual([]));
   it(`複驗：地名前的 aux、en、d'、des 與時間說法的 à（${REVIEW_R3.length} 句）`, () => expect(problems(REVIEW_R3)).toEqual([]));
 
@@ -177,6 +211,6 @@ describe('正確句語料：0 誤報', () => {
 });
 
 it('語料的總數（回報用）', () => {
-  const total = CARD.length + DAILY.length + H_AND_VOWELS.length + GRAMMAR.length + SPELLING.length + EXAMPLES.length;
+  const total = CARD.length + DAILY.length + H_AND_VOWELS.length + GRAMMAR.length + SPELLING.length + EXAMPLES.length + DICTATION.length;
   expect(total).toBeGreaterThan(250);
 });

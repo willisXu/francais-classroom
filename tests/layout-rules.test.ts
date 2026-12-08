@@ -39,6 +39,15 @@ describe('版面規則', () => {
     expect(hit[0].body).toMatch(/min-height:\s*44px/);
   });
 
+  it('觸控螢幕：聽寫的重音按鈕（é à ç…、大寫）高、寬都至少 44；平常也至少 40（F-04）', () => {
+    const hit = find(/(^|,\s*)\.accent-key(\s*,|$)/, /min-width:\s*44px/).filter((r) => /pointer:\s*coarse/.test(r.media));
+    expect(hit.length).toBeGreaterThan(0);
+    expect(hit[0].body).toMatch(/min-height:\s*44px/);
+    const base = find(/^\.accent-key$/, /min-width:\s*40px/);
+    expect(base).toHaveLength(1);
+    expect(base[0].body).toMatch(/min-height:\s*40px/);
+  });
+
   it('頁面還在載入（「載入中…」）時不顯示頁尾：內容出來時頁尾才不會被推走（版面位移）', () => {
     expect(find(/:has\([^)]*\.loading\)[^,]*\.site-foot/, /display:\s*none/)).toHaveLength(1);
   });

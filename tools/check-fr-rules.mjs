@@ -1,12 +1,18 @@
 /**
  * 內容檢查的規則表（tools/check-fr.mjs 用）：語言中立的排版規則（SPELLING_RULES）、法文規則（FRENCH_RULES）、簡體字、大陸用語、功能詞。
  * 法文規則（F-02）：省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝的 -t-、數字、大小寫、
- * 標點前的空格與 « »、念法標記、縮寫與符號要有 say。冠詞、省略、連音的判斷和網站共用 src/lib/french.mjs。
+ * 標點前的空格與 « »、念法標記、縮寫與符號要有 say；F-04 加聽寫題念法一樣的寫法要有 accept。
+ * 冠詞、省略、連音的判斷和網站共用 src/lib/french.mjs；縮寫的清單和語音的念法共用 src/lib/say.mjs；
+ * 聽寫出哪些句子、念法一樣的寫法和網站的聽寫共用 src/lib/dictation-source.mjs。
  * 審稿抓到的錯一律加進這裡：每條附做錯的例子（bad）和不能報錯的例子（good），tests/check-fr.test.ts 會跑；
  * 正確的句子放 tests/check-fr-corpus.test.ts（0 誤報），做錯的 fixture 放 tests/fixtures/content/fr-*.txt（tools/prove-checks.mjs）。
  */
 import { OTHER_APOSTROPHES } from '../src/lib/text.mjs';
 import { FEMININE_FORMS, VOWEL_FORMS, buildLexicon, contract, elisionBefore, erVerbForms, isHAspire, liaisonBefore, negativeDe, wordKey } from '../src/lib/french.mjs';
+import { ABBREVIATION } from '../src/lib/say.mjs';
+import { dictationCandidate, sameSentence, sameSoundAlternative, sameSoundSpots } from '../src/lib/dictation-source.mjs';
+
+export { ABBREVIATION };
 
 /**
  * 文字規則：pattern 找到的地方用 fix 換掉就是對的寫法。只套用在法文欄位（fr、選項、[[ ]] 裡的字）。
@@ -578,11 +584,10 @@ function marksRule(text, ctx) {
 }
 
 /* ---------- 縮寫與符號要有 say ---------- */
-/** 語音引擎念不好的縮寫與符號：M.、MM.、Mme、Mlle、Dr、1er、1re、2e、2nd、14 h 30、14:30、n°、€、$、£、%、° */
-export const ABBREVIATION = rx(
-  `(?<![${LETTER}\\d])(?:M\\.(?= *\\p{Lu})|MM\\.|Mmes?(?![${LETTER}])|Mlles?(?![${LETTER}])|Dr(?![${LETTER}])|\\d+(?:er|re|ère|e|ème|nd|nde)s?(?![${LETTER}])|\\d{1,2} ?h(?: ?\\d{2})?(?![${LETTER}\\d])|\\d{1,2}:\\d{2}|[nN]°)|[€$£%°]`,
-  'gu',
-);
+/*
+ * 語音引擎念不好的縮寫與符號（M.、MM.、Mme、Mlle、Dr、1er、1re、2e、2nd、14 h 30、14:30、n°、€、$、£、%、°）：
+ * 清單是 src/lib/say.mjs 的 ABBREVIATION，網站念的時候也照同一份換成念法（spokenFr）；內容照樣要寫 say（審稿看得到念法）。
+ */
 function sayNeeded(text, ctx) {
   if (!ctx.spoken) return [];
   const out = [];
@@ -600,6 +605,31 @@ function sayNeeded(text, ctx) {
   return out;
 }
 
+/* ---------- 聽寫題念法一樣的寫法要有 accept ---------- */
+/**
+ * 會話與例句會出在聽寫（src/lib/dictation-source.mjs 的 dictationCandidate：不太長、沒有數字與縮寫）。
+ * 主詞 il／elle、ils／elles 接念法一樣的 -er 動詞變化（Il parle／Ils parlent）時，聽的人分不出單數複數：
+ * accept 一定要附另一種寫法（每一處都換成另一個數），聽寫才會兩種都算對。
+ * ils‿aiment、ils‿habitent（連音）、Ils‿ont、Ils sont（不是 -er 動詞）念法不一樣，不報。
+ * 沒有建議寫法（fix）：要改的是 accept，不是句子本身。
+ */
+function dictationAccept(text, ctx) {
+  if (!ctx.dictation || !dictationCandidate(text)) return [];
+  const verbs = ctx.erVerbs ?? [];
+  const spots = sameSoundSpots(text, verbs);
+  if (!spots.length) return [];
+  const alt = sameSoundAlternative(text, verbs);
+  if ((ctx.accept ?? []).some((a) => sameSentence(a, alt))) return [];
+  const pairs = spots.map((sp) => `${sp.found}／${sp.swap}`).join('、');
+  return [
+    {
+      index: spots[0].index,
+      found: spots[0].found,
+      message: `聽寫會出這一句：${pairs} 念法一樣，聽的人分不出單數、複數。加 accept 寫另一種寫法：「${alt}」`,
+    },
+  ];
+}
+
 /* ---------- 句子的字典 ---------- */
 /** 同一組單字卡（同一個陣列）只整理一次：id、原形 → 卡，和全部的卡做的字典（課很多時每一句都重做太慢） */
 const INDEXES = new WeakMap();
@@ -609,7 +639,7 @@ function cardIndex(cards) {
   const usable = cards.filter((c) => c && typeof c.lemma === 'string');
   const byLemma = new Map();
   for (const c of usable) byLemma.set(wordKey(c.lemma), [...(byLemma.get(wordKey(c.lemma)) ?? []), c]);
-  idx = { byId: new Map(usable.map((c) => [c.id, c])), byLemma, lexicon: buildLexicon(usable) };
+  idx = { byId: new Map(usable.map((c) => [c.id, c])), byLemma, lexicon: buildLexicon(usable), erVerbs: erVerbsOf(usable) };
   INDEXES.set(cards, idx);
   return idx;
 }
@@ -620,7 +650,7 @@ function cardIndex(cards) {
  */
 export function lemmaContext(lemmas, cards) {
   const idx = cardIndex(cards);
-  if (!Array.isArray(lemmas)) return { lexicon: idx.lexicon, fromLemmas: false, ambiguous: [] };
+  if (!Array.isArray(lemmas)) return { lexicon: idx.lexicon, fromLemmas: false, ambiguous: [], erVerbs: idx.erVerbs };
   const picked = [];
   const ambiguous = [];
   for (const l of lemmas) {
@@ -634,7 +664,12 @@ export function lemmaContext(lemmas, cards) {
     if (new Set(nouns.map((c) => c.gender)).size > 1) ambiguous.push({ lemma: l, cards: nouns });
     else picked.push(...same);
   }
-  return { lexicon: buildLexicon(picked), fromLemmas: true, ambiguous };
+  return { lexicon: buildLexicon(picked), fromLemmas: true, ambiguous, erVerbs: erVerbsOf(picked) };
+}
+
+/** 單字卡裡的 -er 動詞（verb.class 是 er）的不定詞：聽寫題念法一樣的寫法（dictation-accept）用 */
+function erVerbsOf(cards) {
+  return cards.filter((c) => c && c.pos === 'verb' && c.verb?.class === 'er' && typeof c.lemma === 'string').map((c) => c.lemma);
 }
 
 /** 單字卡標了 h_aspire 的字（小寫；複數、陰性由 src/lib/french.mjs 自動算進去；-er 動詞連變化形：je hue、ils huent） */
@@ -654,12 +689,24 @@ export function hAspireWords(cards) {
  *   hAspire                          單字卡標了 h_aspire 的字（hAspireWords）
  *   spoken、say、saySlot、isSay      這段文字會不會念、say 寫了什麼、這裡能不能寫 say、是不是 say 本身
  *   marks                            這一句的念法標記
+ *   dictation、accept、erVerbs       會出在聽寫的句子（會話、例句）、它的 accept、這一句的 -er 動詞（lemmaContext 給）
  * bad：一定要報這條規則的例子；good：任何一條法文規則都不能報的例子。
- * 例子是字串，或 { text, lemmas, cards, spoken, say, saySlot, isSay, marks }（cards 是例子用的單字卡）。
+ * 例子是字串，或 { text, lemmas, cards, spoken, say, saySlot, isSay, marks, dictation, accept }（cards 是例子用的單字卡）。
  */
 const LIVRES = [
   { id: 'x-livre-1', lemma: 'livre', pos: 'noun', gender: 'm', zh: '書' },
   { id: 'x-livre-2', lemma: 'livre', pos: 'noun', gender: 'f', zh: '磅' },
+];
+/** 例子用的動詞卡（聽寫題念法一樣的寫法：-er 動詞才算） */
+const ER_VERBS = [
+  { id: 'x-parler', lemma: 'parler', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-aimer', lemma: 'aimer', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-appeler', lemma: "s'appeler", pos: 'verb', verb: { class: 'er', aux: 'être', reflexive: true } },
+  { id: 'x-neiger', lemma: 'neiger', pos: 'verb', verb: { class: 'er', aux: 'avoir' } },
+  { id: 'x-avoir', lemma: 'avoir', pos: 'verb', verb: { class: 'irregular', aux: 'avoir', pp: 'eu' } },
+  { id: 'x-etre', lemma: 'être', pos: 'verb', verb: { class: 'irregular', aux: 'avoir', pp: 'été' } },
+  { id: 'x-the', lemma: 'thé', pos: 'noun', gender: 'm' },
+  { id: 'x-livre', lemma: 'livre', pos: 'noun', gender: 'm' },
 ];
 /** 例子用的名詞卡（bel／nouvel／vieil 只在查得到的名詞前面換形；cet table 要知道 table 是陰性） */
 const NOUNS = [
@@ -830,6 +877,28 @@ export const FRENCH_RULES = [
       { text: 'Mme Martin.', spoken: false },
     ],
   },
+  {
+    id: 'dictation-accept',
+    title: '聽寫題念法一樣的寫法要有 accept',
+    find: dictationAccept,
+    bad: [
+      { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true },
+      { text: 'Elles parlent avec Léa.', lemmas: ['elle', 'parler', 'avec'], cards: ER_VERBS, dictation: true },
+      { text: 'Il ne parle pas.', lemmas: ['il', 'ne', 'parler', 'pas'], cards: ER_VERBS, dictation: true },
+      { text: "Elle s'appelle Léa.", lemmas: ['elle', "s'appeler"], cards: ER_VERBS, dictation: true },
+      { text: "Il n'aime pas le thé.", lemmas: ['il', 'ne', 'aimer', 'pas', 'le', 'thé'], cards: ER_VERBS, dictation: true },
+      { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Il parle avec Léa !'] },
+    ],
+    good: [
+      { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS, dictation: true, accept: ['Ils parlent avec Léa.'] },
+      { text: 'Elle aime le thé.', lemmas: ['elle', 'aimer', 'le', 'thé'], cards: ER_VERBS, dictation: true },
+      { text: 'Ils ont un livre.', lemmas: ['il', 'avoir', 'un', 'livre'], cards: ER_VERBS, dictation: true },
+      { text: 'Ils sont ici.', lemmas: ['il', 'être', 'ici'], cards: ER_VERBS, dictation: true },
+      { text: 'Il parle avec Léa.', lemmas: ['il', 'parler', 'avec'], cards: ER_VERBS },
+      { text: 'Il neige.', lemmas: ['il', 'neiger'], cards: ER_VERBS, dictation: true },
+      { text: 'Il parle à 8 h.', lemmas: ['il', 'parler', 'à', 'heure'], cards: ER_VERBS, dictation: true },
+    ],
+  },
 ];
 
 /**
@@ -852,5 +921,5 @@ export function exampleContext(ex) {
   if (typeof ex === 'string') return [ex, {}];
   const cards = ex.cards ?? [];
   const lc = ex.lemmas || cards.length ? lemmaContext(ex.lemmas, cards) : {};
-  return [ex.text, { ...lc, hAspire: hAspireWords(cards), spoken: ex.spoken, say: ex.say, saySlot: ex.saySlot, isSay: ex.isSay, marks: ex.marks }];
+  return [ex.text, { ...lc, hAspire: hAspireWords(cards), spoken: ex.spoken, say: ex.say, saySlot: ex.saySlot, isSay: ex.isSay, marks: ex.marks, dictation: ex.dictation, accept: ex.accept }];
 }

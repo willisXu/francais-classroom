@@ -508,6 +508,39 @@ select { min-width: 0; text-overflow: ellipsis; }
 .drill-score.is-perfect { color: var(--ok); }
 /* 說明裡的錯誤寫法：{{un table}} */
 .wrong-form { color: var(--mark); text-decoration-thickness: 2px; }
+/* ============ 發音表、聽寫（F-04） ============ */
+/* 頁面裡的語音說明卡：一段一段往下排（頁首的提醒是一行字加「知道了」） */
+.vnote-inline { display: grid; gap: 6px; justify-content: stretch; margin-bottom: 16px; }
+.vnote-steps { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+.sounds-tools { margin: 4px 0 8px; }
+.sound-table { width: 100%; border-collapse: collapse; }
+.sound-table th, .sound-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sound-table thead th { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.sound-table th[scope='row'] { white-space: nowrap; font-family: var(--font-fr); font-weight: 600; }
+.snd-ipa { font-family: var(--font-fr); color: var(--ink-2); white-space: nowrap; }
+.snd-ex { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.snd-fr { font-family: var(--font-fr); font-weight: 600; }
+.snd-zh { color: var(--ink-2); font-size: 14px; }
+.contrast { display: grid; gap: 12px; max-width: 760px; }
+.contrast-zh { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--ink-2); }
+.contrast-word { font-family: var(--font-fr); font-weight: 700; }
+.dict-card { display: grid; gap: 12px; max-width: 760px; }
+.dict-form { display: grid; gap: 8px; }
+.dict-label { font-size: 14px; color: var(--ink-2); }
+/* 輸入框的框線用 --field-line（和背景有 3:1 的對比，看得出可以輸入） */
+.dict-form input { font-family: var(--font-fr); font-size: 18px; padding: 8px 12px; border: 1.5px solid var(--field-line); border-radius: 8px; background: var(--sheet); color: var(--ink); width: 100%; }
+.dict-form .btn { justify-self: start; }
+.dict-answer { font-family: var(--font-fr); font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.dict-fixes { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.dict-done { font-size: 16px; }
+.accent-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.accent-key {
+  appearance: none; border: 1px solid var(--field-line); background: var(--sheet); color: var(--ink); border-radius: 8px; cursor: pointer;
+  font-family: var(--font-fr); font-size: 18px; line-height: 1; min-width: 40px; min-height: 40px; padding: 0 8px;
+}
+.accent-key:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.accent-caps { font-family: var(--font-body); font-size: 14px; }
+.accent-caps[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 @media (pointer: coarse) {
   /* 觸控螢幕：每個按鈕、連結、開關的可按範圍至少 44×44（fra audit touch 量的就是這個） */
   .iconbtn { position: relative; }
@@ -518,7 +551,7 @@ select { min-width: 0; text-overflow: ellipsis; }
   /* 兩個字的文字鈕（取消、重排）只有約 28px 寬、高度剛好卡在 43.6：本體至少 34×24，加上 ::after 才確定到 44 */
   .linkbtn { min-width: 34px; min-height: 24px; }
   .switch, .hw-check { min-height: 44px; }
-  .dq-opt, .tile { min-height: 44px; min-width: 44px; }
+  .dq-opt, .tile, .accent-key { min-height: 44px; min-width: 44px; }
   .hw-answer summary { display: flex; align-items: center; min-height: 44px; }
   input[type='search'], input[type='text'], input[type='time'] { min-height: 44px; }
   /* 兩個字的連結只有約 33 寬：寬度也要 44（A-0035 在 Mac 的 UI 稽核抓到範本首頁的兩個字的連結） */

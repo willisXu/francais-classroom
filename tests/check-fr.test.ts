@@ -45,7 +45,7 @@ describe('規則表', () => {
 
   it('語言中立的排版規則照舊；法文規則（F-02）是另一張表，範本帶來的規則名稱都沒有', () => {
     expect(SPELLING_RULES.map((r) => r.id)).toEqual(['fullwidth-punct', 'punct-space', 'apostrophe-typographic', 'spacing']);
-    expect(FRENCH_RULES.map((r) => r.id)).toEqual(['elision', 'contraction', 'vowel-form', 'article-gender', 'negation-de', 'accent', 'inversion', 'number', 'capital', 'punct-fr', 'marks', 'say-needed']);
+    expect(FRENCH_RULES.map((r) => r.id)).toEqual(['elision', 'contraction', 'vowel-form', 'article-gender', 'negation-de', 'accent', 'inversion', 'number', 'capital', 'punct-fr', 'marks', 'say-needed', 'dictation-accept']);
     for (const r of FRENCH_RULES) expect(RULES[r.id], r.id).toBe(r.title);
     for (const gone of ['article', 'un-apostrophe', 'possessive', 'accent-che', 'accent-tre', 'po', 'qual-e', 'accent-e-verb', 'accent-apostrophe', 'accent-direction', 'missing-accent', 'apostrophe-space'])
       expect(Object.keys(RULES), gone).not.toContain(gone);

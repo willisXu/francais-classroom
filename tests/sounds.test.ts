@@ -1,0 +1,198 @@
+// 發音表與對比練習（F-04）：資料完整（例字附中文、IPA、拼寫通過內容檢查的規則、中文是台灣繁體）、規劃要的組與說明方式、
+// 對比練習是任務卡列的那幾組、出題不重複上一題、聽錯的組進錯題本（錯題本與首頁的題數）；
+// 沒有法文語音（測試環境不能發音）時頁面照常畫出來：發音鍵換成說明卡、對比練習先不出題；有語音時有播放鍵。IPA 預設顯示、設定可以關。
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
+import { prerender } from 'react-dom/static';
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import data from '../src/data/sounds.json';
+import { ipaText, nextContrast } from '../src/lib/sounds';
+import { mistakeCount, soundMistakes } from '../src/lib/mistakes';
+import { clearSoundMiss, lastExportStore, missStore, recordSoundMiss, resetAllProgress, settingsStore, updateSettings } from '../src/state';
+import { MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, frenchProblems } from '../tools/check-fr-rules.mjs';
+import { AppRoutes } from '../src/App';
+import { fakeStorage } from './fakeStorage';
+import { fakeVoice, loadSpeech } from './fakeSpeech';
+
+const HAN = /\p{Script=Han}/u;
+type Word = { fr: string; zh: string; ipa?: string };
+const rule = (group: string, spell: string) => data.groups.find((g) => g.id === group)?.rules.find((r) => r.spell === spell);
+
+describe('發音表的資料', () => {
+  it('六組：母音、鼻母音、R、不發音的字尾、ch／gn／ill／qu／ç／g、連音滑音省略；每一條都有寫法、說明、IPA、至少兩個例字（附中文）', () => {
+    expect(data.groups.map((g) => g.id)).toEqual(['vowels', 'nasals', 'r', 'silent', 'letters', 'linking']);
+    for (const g of data.groups) {
+      expect(g.title && g.intro, g.id).toBeTruthy();
+      for (const r of g.rules) {
+        expect(r.spell && r.approx && r.ipa, `${g.id} ${r.spell}`).toBeTruthy();
+        expect(r.examples.length, `${g.id} ${r.spell}`).toBeGreaterThanOrEqual(2);
+        for (const e of r.examples as Word[]) {
+          expect(e.fr, r.spell).toMatch(/^[\p{L}' -]+$/u);
+          expect(e.zh, `${e.fr} 要附中文`).toMatch(HAN);
+        }
+      }
+    }
+  });
+
+  it('寫法照任務卡：ch、gn、ill、qu、ç、g 與 ge／gu 都有一列', () => {
+    const spells = data.groups.find((g) => g.id === 'letters')!.rules.map((r) => r.spell);
+    for (const s of ['ch', 'gn', 'ill、il', 'qu', 'ç', 'g（e、i、y 前）', 'g（a、o、u 和子音前）', 'gu（e、i 前）', 'ge（a、o 前）']) expect(spells).toContain(s);
+  });
+
+  it('中文說明是起點：u 用注音ㄩ記；鼻母音、eu、R 用口型說明', () => {
+    expect(rule('vowels', 'u、û')?.approx).toContain('ㄩ');
+    expect(rule('vowels', 'eu、œu')?.approx).toContain('口型');
+    for (const r of data.groups.find((g) => g.id === 'nasals')!.rules) expect(r.approx, r.spell).toContain('口型');
+    expect(rule('r', 'r、rr')?.approx).toContain('口型');
+  });
+
+  it('連音分三類（一定要連、可連可不連、不能連）各有例子，另有滑音、省略；連音的例子附 IPA', () => {
+    const linking = data.groups.find((g) => g.id === 'linking')!.rules;
+    expect(linking.map((r) => r.spell)).toEqual(['連音：一定要連', '連音：可連可不連', '連音：不能連', '滑音', '省略']);
+    for (const r of linking) for (const e of r.examples as Word[]) expect(e.ipa, e.fr).toBeTruthy();
+  });
+
+  it('不發音的字尾：-er 的 r 多半不念（parler、premier），mer、hiver 才念', () => {
+    const er = rule('silent', '-er')!;
+    const ex = (er.examples as Word[]).map((e) => e.fr);
+    expect(ex).toEqual(expect.arrayContaining(['parler', 'premier', 'mer', 'hiver']));
+    expect(er.approx).toMatch(/r 不念/);
+    expect(er.approx).toMatch(/mer、hiver/);
+  });
+
+  it('例字和對比詞的拼寫通過內容檢查的規則（ça 不是 ca、sœur 不是 soeur、l\'ami 不是 le ami）', () => {
+    const words = [...data.groups.flatMap((g) => g.rules.flatMap((r) => r.examples.map((e) => e.fr))), ...data.contrasts.flatMap((c) => c.words.map((w) => w.fr))];
+    for (const w of words) {
+      for (const r of SPELLING_RULES) {
+        r.pattern.lastIndex = 0;
+        expect(r.pattern.test(w), `${w} 被 ${r.id} 抓到`).toBe(false);
+      }
+      expect(frenchProblems(w, {}).map((f) => f.rule), w).toEqual([]);
+    }
+  });
+
+  it('中文是台灣繁體、台灣用語（和內容檢查用同一份字表）', () => {
+    const zh = JSON.stringify(data);
+    expect([...zh].filter((c) => SIMPLIFIED_ONLY.includes(c))).toEqual([]);
+    expect(Object.keys(MAINLAND_TERMS).filter((t) => zh.includes(t))).toEqual([]);
+  });
+
+  it('對比練習是任務卡列的那幾組：tu／tout、rue／roue、le／les、un／une、vent／vin／vont、deux／de、poisson／poison、bon／bonne', () => {
+    expect(data.contrasts.map((c) => c.words.map((w) => w.fr).join('／'))).toEqual([
+      'tu／tout', 'rue／roue', 'le／les', 'un／une', 'vent／vin／vont', 'deux／de', 'poisson／poison', 'bon／bonne',
+    ]);
+    for (const c of data.contrasts) {
+      expect(c.id, c.id).toMatch(/^[a-z-]+$/);
+      expect(c.hint).toMatch(HAN);
+      expect(new Set(c.words.map((w) => w.zh)).size, c.id).toBe(c.words.length);
+      for (const w of c.words) expect(w.ipa, w.fr).toBeTruthy();
+    }
+    expect(new Set(data.contrasts.map((c) => c.id)).size).toBe(data.contrasts.length);
+  });
+});
+
+describe('對比練習', () => {
+  const seq = (...xs: number[]) => {
+    let i = 0;
+    return () => xs[i++ % xs.length];
+  };
+  it('下一題不和上一題一樣；三個字的組（vent／vin／vont）三個字都會出', () => {
+    const sizes = data.contrasts.map((c) => c.words.length);
+    expect(nextContrast(sizes, { group: 3, which: 0 }, seq(0.4, 0.2, 0.4, 0.9))).toEqual({ group: 3, which: 1 });
+    const three = data.contrasts.findIndex((c) => c.id === 'vent-vin-vont');
+    const seen = new Set<number>();
+    for (let k = 0; k < 30; k++) seen.add(nextContrast(sizes, null, seq((three + 0.5) / sizes.length, k / 30)).which);
+    expect([...seen].sort()).toEqual([0, 1, 2]);
+  });
+  it('IPA：[o]、[ɔ]；— 是不念', () => {
+    expect(ipaText('o、ɔ')).toBe('[o]、[ɔ]');
+    expect(ipaText('—')).toBe('不念');
+  });
+});
+
+describe('聽錯的組進錯題本', () => {
+  beforeEach(() => {
+    vi.stubGlobal('localStorage', fakeStorage());
+    resetAllProgress();
+    settingsStore.reset();
+  });
+  afterEach(() => {
+    resetAllProgress();
+    settingsStore.reset();
+    lastExportStore.reset();
+  });
+  it('記在錯題本的紀錄（fra.misses 的 sound:組，格式和單字一樣）；按「記住了」拿掉，再聽錯才回來；首頁的題數算進去', () => {
+    recordSoundMiss('tu-tout');
+    recordSoundMiss('tu-tout');
+    recordSoundMiss('no-such-group');
+    expect(missStore.get()['sound:tu-tout']).toMatchObject({ n: 2, ok: 0 });
+    expect(soundMistakes(missStore.get())).toEqual([{ id: 'tu-tout', n: 2, t: expect.any(Number), words: [{ fr: 'tu', zh: '你' }, { fr: 'tout', zh: '全部；所有的' }] }]);
+    expect(mistakeCount(missStore.get(), {})).toBe(1);
+    clearSoundMiss('tu-tout');
+    expect(soundMistakes(missStore.get())).toEqual([]);
+    expect(mistakeCount(missStore.get(), {})).toBe(0);
+  });
+  it('錯題本頁列出聽錯的組（可以點字聽、按「記住了」）', async () => {
+    recordSoundMiss('vent-vin-vont');
+    const { html, errors } = await render('/mistakes');
+    expect(errors).toEqual([]);
+    expect(html).toContain('聽錯的音');
+    for (const w of ['vent', 'vin', 'vont']) expect(html).toContain(`>${w}</`);
+    expect(html).toContain('聽錯 1 次');
+  });
+});
+
+async function render(path: string) {
+  const errors: string[] = [];
+  const { prelude } = await prerender(createElement(MemoryRouter, { initialEntries: [path] }, createElement(AppRoutes)), {
+    progressiveChunkSize: Infinity,
+    onError: (e: unknown) => void errors.push(String(e)),
+  });
+  return { html: (await new Response(prelude).text()).replace(/<!--[\s\S]*?-->/g, ''), errors };
+}
+
+describe('發音表頁', () => {
+  beforeEach(() => {
+    vi.stubGlobal('localStorage', fakeStorage());
+    settingsStore.reset();
+  });
+  afterEach(() => {
+    settingsStore.reset();
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it('沒有法文語音（測試環境不能發音）：畫得出來，說明聽不到、其他功能照常；例字是一般的字，對比練習先不出題', async () => {
+    const { html, errors } = await render('/sounds');
+    expect(errors).toEqual([]);
+    expect(html).toContain('法文怎麼念');
+    expect(html).toContain('這個瀏覽器不支援語音合成');
+    expect(html).toContain('其他功能照常可以用');
+    expect(html).not.toContain('say-inline');
+    expect(html).toContain('對比練習要聽得到法文語音');
+    expect(html).not.toContain('你聽到的是');
+  });
+
+  it('IPA 預設顯示；設定關掉就不顯示（設定頁也有同一個開關）', async () => {
+    const on = await render('/sounds');
+    expect(on.html).toContain('[ʁ]');
+    expect(on.html).toContain('顯示國際音標（IPA）');
+    updateSettings({ showIpa: false });
+    const off = await render('/sounds');
+    expect(off.html).not.toContain('[ʁ]');
+    const settings = await render('/settings');
+    expect(settings.html).toContain('發音表顯示國際音標（IPA）');
+  });
+
+  it('有法文語音：例字點了會念、對比練習出題（播放、慢速、選項）', async () => {
+    await loadSpeech([fakeVoice('Thomas', 'fr-FR')]);
+    const { default: Sounds } = await import('../src/pages/Sounds');
+    const html = renderToString(createElement(MemoryRouter, null, createElement(Sounds))).replace(/<!--[\s\S]*?-->/g, '');
+    expect(html).toContain('say-inline');
+    expect(html).toContain('你聽到的是');
+    expect(html).toContain('>播放<');
+    expect(html).toContain('>慢速<');
+    expect(html).not.toContain('對比練習要聽得到法文語音');
+  });
+});

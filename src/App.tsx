@@ -15,6 +15,8 @@ const Review = lazy(() => import('./pages/Review'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Mistakes = lazy(() => import('./pages/Mistakes'));
 const Stats = lazy(() => import('./pages/Stats'));
+const Sounds = lazy(() => import('./pages/Sounds'));
+const Dictation = lazy(() => import('./pages/Dictation'));
 
 /** 網址列、安裝後 App 標題列的顏色（和 index.html、tokens.css 的紙張顏色一樣） */
 const BAR_COLOR = { light: '#f5f8f3', dark: '#1a2e28' };
@@ -58,6 +60,8 @@ export function AppRoutes() {
         <Route path="review/:deck" element={<Review />} />
         <Route path="mistakes" element={<Mistakes />} />
         <Route path="stats" element={<Stats />} />
+        <Route path="sounds" element={<Sounds />} />
+        <Route path="dictation" element={<Dictation />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>

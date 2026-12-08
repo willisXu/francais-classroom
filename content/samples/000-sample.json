@@ -46,7 +46,8 @@
       "sample-0030",
       "sample-0031",
       "sample-0032",
-      "sample-0033"
+      "sample-0033",
+      "sample-0034"
     ],
     "sample": true
   },
@@ -218,6 +219,21 @@
                 "le",
                 "thé"
               ]
+            },
+            {
+              "fr": "Elle parle avec le serveur.",
+              "zh": "她在跟服務生說話。",
+              "accept": [
+                "Elles parlent avec le serveur."
+              ],
+              "lemmas": [
+                "elle",
+                "parler",
+                "avec",
+                "le",
+                "serveur"
+              ],
+              "note": "[[parle]] 和 [[parlent]] 念法一樣（字尾的 -ent 不念），[[elle parle]] 和 [[elles parlent]] 聽起來完全一樣。"
             },
             {
               "fr": "M. Martin prend un café.",

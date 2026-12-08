@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 內容檢查：content/ 的課文、單字卡、範例課。內容卡（工作 bot）交件前一定要過；審稿抓到的錯一律加進規則表。
 // 語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版）加上 F-02 的法文規則（tools/check-fr-rules.mjs 的
-// FRENCH_RULES：省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點、念法標記、縮寫要有 say）。
+// FRENCH_RULES：省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點、念法標記、縮寫要有 say、
+// F-04 的聽寫題念法一樣的寫法要有 accept）。
 // 用法：node tools/check-fr.mjs                       檢查全部內容
 //       node tools/check-fr.mjs content/lessons/009.json …   只報這幾個檔的問題（其他內容照樣當作背景：單字卡、課次）
 //       node tools/check-fr.mjs --files <檔> --as <路徑>      拿一個檔當成某個路徑檢查（prove-checks 用 fixture）
@@ -81,15 +82,22 @@ const inlineFrench = (text) => [...String(text).matchAll(/\[\[([^\]|]+)(?:\|([^\
 /**
  * 一課裡的每一段文字：{ path, text, fr: 是不是法文, lemmas?: 這一句的原形, ... }
  * 法文另外帶著：spoken（網站會念出來）、say（這一句的 say）、saySlot（這裡能不能寫 say）、isSay（這段就是 say）、
- * marks（念法標記）。中文欄位裡 [[ ]] 標起來的部分也當法文檢查。
+ * marks（念法標記）、dictation 與 accept（會話與例句會出在聽寫：念法一樣的另一種寫法）。中文欄位裡 [[ ]] 標起來的部分也當法文檢查。
  */
 function* lessonTexts(doc) {
   const zh = (path, text) => ({ path, text, fr: false });
   const fr = (path, text, lemmas, extra = {}) => ({ path, text, fr: true, lemmas, ...extra });
-  /** 會念的一句（會話、例句、聽力、對話聽力）：自己的 say、marks；say 本身也檢查 */
-  const sayable = (path, v, lemmas = v.lemmas, marks = false) => [
-    fr(`${path}.fr`, v.fr, lemmas, { spoken: true, saySlot: true, say: v.say, marks: marks ? v.marks : undefined }),
+  /** 會念的一句（會話、例句、聽力、對話聽力）：自己的 say、marks；say 本身也檢查。會話與例句（lessonLine）另外會出在聽寫：accept 也檢查 */
+  const sayable = (path, v, lemmas = v.lemmas, lessonLine = false) => [
+    fr(`${path}.fr`, v.fr, lemmas, {
+      spoken: true,
+      saySlot: true,
+      say: v.say,
+      marks: lessonLine ? v.marks : undefined,
+      ...(lessonLine ? { dictation: true, accept: Array.isArray(v.accept) ? v.accept : [] } : {}),
+    }),
     ...(v.say !== undefined ? [fr(`${path}.say`, v.say, undefined, { spoken: true, isSay: true })] : []),
+    ...(lessonLine && Array.isArray(v.accept) ? v.accept.map((a, i) => fr(`${path}.accept[${i}]`, a)) : []),
   ];
   const m = doc.meta ?? {};
   yield fr('meta.title', m.title);
@@ -201,7 +209,7 @@ function textProblems(t, cards, hAspire) {
       if (t.text.replace(/\{\{[^}]*\}\}|\[\[[^\]]*\]\]/g, '').includes(cn)) out.push({ rule: 'mainland-term', found: cn, fix: tw, message: `台灣說「${tw}」` });
   // 法文：整段（fr 欄位），或中文欄位裡的 [[顯示|念法]]（點了會念：念法當 say）
   const french = t.fr
-    ? [{ text: t.text, ctx: { spoken: t.spoken, say: t.say, saySlot: t.saySlot, isSay: t.isSay, marks: t.marks }, lemmas: t.lemmas }]
+    ? [{ text: t.text, ctx: { spoken: t.spoken, say: t.say, saySlot: t.saySlot, isSay: t.isSay, marks: t.marks, dictation: t.dictation, accept: t.accept }, lemmas: t.lemmas }]
     : inlineFrench(t.text).flatMap((x) => [
         { text: x.text, ctx: { spoken: true, say: x.say, saySlot: true } },
         ...(x.say ? [{ text: x.say, ctx: { spoken: true, isSay: true } }] : []),

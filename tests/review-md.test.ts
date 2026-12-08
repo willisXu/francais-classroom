@@ -10,7 +10,7 @@ const TEXT = readFileSync('REVIEW.md', 'utf8');
 const SECTIONS = ['這個專案的失敗長什麼樣', '高風險路徑', '略過', '審查規則', '驗證指令', '合併關卡'];
 /**
  * 高風險路徑一定要有的 glob（卡片要的 7 個，加上 F-01 第一次審查補的 UI 稽核、prove-checks、單字卡 id 登記、service worker 的註冊，
- * F-02 的冠詞推導與省略清單，F-02 第一輪審查補的內容格式 content-schema.mjs）
+ * F-02 的冠詞推導與省略清單，F-02 第一輪審查補的內容格式 content-schema.mjs，F-04 的語音、念法、聽寫判分）
  */
 const MUST_RISKY = [
   'src/state/**',
@@ -27,6 +27,11 @@ const MUST_RISKY = [
   'src/lib/french.mjs',
   'src/data/french-elision.json',
   'tools/content-schema.mjs',
+  // F-04：語音（挑語音、念法、退回內建）、念法與分段、聽寫判分、聽寫的出題來源與念法一樣的寫法
+  'src/lib/speech.ts',
+  'src/lib/say.mjs',
+  'src/lib/dictation.ts',
+  'src/lib/dictation-source.mjs',
 ];
 /** 審查規則照範本的寫法（環境那一條寫這個專案自己的） */
 const RULE_POINTS = [

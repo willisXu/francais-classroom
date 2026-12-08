@@ -13,11 +13,13 @@ describe('README', () => {
     expect(section, 'README 少了「## 加到主畫面、離線使用」').not.toBe('');
     for (const must of ['加入主畫面', '匯出備份', '匯入備份', '法文語音', 'npm run fra -- offline', 'docs/device-checklist.md']) expect(section).toContain(must);
   });
-  it('首頁今天的任務、功能列表跟著現在的功能（F-01 拿掉的功能不寫成已經有）', () => {
-    // F-01 拿掉的功能（發音表、聽寫、冠詞練習）不寫在 README 的功能列表裡，等之後的卡做好再寫
+  it('首頁今天的任務、功能列表跟著現在的功能（F-01 拿掉、還沒加回來的功能不寫成已經有）', () => {
+    // F-01 拿掉的功能：發音表、聽寫在 F-04 加回來（功能列表要寫）；冠詞練習還沒有，等之後的卡做好再寫
     const features = README.split('\n---')[0].split('\n').filter((l) => l.startsWith('- **'));
     expect(features.length).toBeGreaterThan(3);
-    expect(features.join('\n')).not.toMatch(/發音表|聽寫|冠詞練習/);
+    expect(features.join('\n')).not.toMatch(/冠詞練習/);
+    expect(features.join('\n')).toContain('`#/sounds`');
+    expect(features.join('\n')).toContain('`#/dictation`');
     expect(features.join('\n')).toContain('上課與單字卡');
     // Z-02（T-0007）加的那句話留著：總舖師的驗收用它
     expect(README).toContain('學習紀錄只存在這台裝置的瀏覽器');
@@ -35,7 +37,7 @@ describe('法文審稿 agent（.claude/agents/french-reviewer.md）跟著內容�
   const AGENT = readFileSync('.claude/agents/french-reviewer.md', 'utf8');
   it('不再寫 gender 的 mf；寫到陰陽同形、plural 只填不規則、number: "pl"、fem、h_aspire、marks 的 ‿ 與 {…}、say', () => {
     expect(AGENT).not.toMatch(/(?<![A-Za-z])mf(?![A-Za-z])/);
-    for (const must of ['陰陽同形', '不規則', 'number: "pl"', 'fem', 'h_aspire', '‿', '{…}', 'say']) expect(AGENT, must).toContain(must);
+    for (const must of ['陰陽同形', '不規則', 'number: "pl"', 'fem', 'h_aspire', '‿', '{…}', 'say', 'accept']) expect(AGENT, must).toContain(must);
   });
 });
 

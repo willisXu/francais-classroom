@@ -17,7 +17,7 @@ export function keyStart(key: string): number {
 export interface DayActivity {
   review: number;
   lesson: number;
-  /** 練習題的題數：課文練習題、單元小測驗（之後的卡加發音、聽寫等練習時，加進這個合計） */
+  /** 練習題的題數：課文練習題、單元小測驗、發音表的對比練習、聽寫（之後的卡加冠詞、動詞等練習時，加進這個合計） */
   drill: number;
   /** 全部加起來的練習次數 */
   total: number;
@@ -27,7 +27,7 @@ export function dayActivity(activity: Activity, key: string): DayActivity {
   const d = activity[key] ?? {};
   const review = d.review ?? 0;
   const lesson = d.lesson ?? 0;
-  const drill = d.drill ?? 0;
+  const drill = (d.drill ?? 0) + (d.sound ?? 0);
   return { review, lesson, drill, total: review + lesson + drill };
 }
 

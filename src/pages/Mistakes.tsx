@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { vocabById } from '../data/content';
-import { clearVocabMiss, missStore, srsStore } from '../state';
+import { clearSoundMiss, clearVocabMiss, missStore, srsStore } from '../state';
 import { useStore } from '../state/store';
-import { vocabMistakes } from '../lib/mistakes';
+import { soundMistakes, vocabMistakes } from '../lib/mistakes';
 import { speechText } from '../lib/vocab';
-import { SpeakIcon } from '../components/Speak';
+import { SayInline, SpeakIcon } from '../components/Speak';
 import { CardBack, GenderMark } from '../components/CardBack';
 import { Fr } from '../components/Fr';
 import { usePageTitle } from '../lib/title';
@@ -14,6 +14,7 @@ export default function Mistakes() {
   const misses = useStore(missStore);
   const srs = useStore(srsStore);
   const list = vocabMistakes(misses, srs.cards).filter((m) => vocabById(m.id));
+  const sounds = soundMistakes(misses);
   return (
     <div className="wrap mistakes-page">
       <header className="ph">
@@ -47,6 +48,31 @@ export default function Mistakes() {
           目前沒有常忘的單字。去<Link to="/review/all">複習單字卡</Link>吧。
         </p>
       )}
+      {sounds.length ? (
+        <section className="block" aria-labelledby="h-sound-miss">
+          <h2 id="h-sound-miss">聽錯的音</h2>
+          <p className="small">
+            發音表的對比練習聽錯的組。點字聽聽看差在哪裡，再到<Link to="/sounds">發音表</Link>練一次。
+          </p>
+          <ul className="mistake-list">
+            {sounds.map((m) => (
+              <li key={m.id} className="card mistake">
+                <ul className="snd-ex">
+                  {m.words.map((w) => (
+                    <li key={w.fr}>
+                      <SayInline text={w.fr} /> <span className="snd-zh">{w.zh}</span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="small">聽錯 {m.n} 次</span>
+                <button type="button" className="btn btn-sm" onClick={() => clearSoundMiss(m.id)}>
+                  記住了
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

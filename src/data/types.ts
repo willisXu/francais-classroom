@@ -28,6 +28,12 @@ export type Lemmas = string[];
  */
 export type Marks = string;
 
+/**
+ * 聽寫時也算對的寫法：念法一樣、寫法不同的另一種寫法（Il parle avec Léa. → Ils parlent avec Léa.）。
+ * 會話與例句會出在聽寫（#/dictation）；il／elle、ils／elles 接念法一樣的 -er 動詞變化時一定要寫（tools/check-fr-rules.mjs 的 dictation-accept）。
+ */
+export type Accept = FrText[];
+
 export interface Example {
   fr: FrText;
   zh: string;
@@ -35,6 +41,8 @@ export interface Example {
   say?: string;
   /** 念法標記（選填） */
   marks?: Marks;
+  /** 聽寫時也算對的寫法（選填） */
+  accept?: Accept;
   note?: Inline;
   lemmas: Lemmas;
 }
@@ -46,6 +54,7 @@ export interface DialogLine {
   zh: string;
   say?: string;
   marks?: Marks;
+  accept?: Accept;
   lemmas: Lemmas;
 }
 

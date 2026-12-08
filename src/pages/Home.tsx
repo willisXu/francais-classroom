@@ -90,6 +90,12 @@ export default function Home() {
           <li>
             <Link to="/vocab">單字牌組</Link>
           </li>
+          <li>
+            <Link to="/sounds">發音表與對比練習</Link>
+          </li>
+          <li>
+            <Link to="/dictation">聽寫</Link>
+          </li>
           {mistakes ? (
             <li>
               <Link to="/mistakes">錯題本（{mistakes} 題）</Link>

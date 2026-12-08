@@ -106,6 +106,10 @@ const FR_PROOFS = [
   { id: 'punct-fr', mistake: '? ! : ; 前面沒空格、« » 內側沒空格（Ça va?、«Bonjour»）' },
   { id: 'marks', mistake: '念法標記拿掉標記後和 fr 不同、et‿、h aspiré 前與子音前的連音（les‿haricots、les‿croissants）' },
   { id: 'say-needed', mistake: '會念的句子有 M.、Mme、8 h、€ 卻沒有 say，或 say 裡還是縮寫' },
+  {
+    id: 'dictation-accept',
+    mistake: 'F-04 規劃：聽寫題 Il parle avec le serveur. 只收一種寫法，寫 Ils parlent（念法一樣）被判錯；accept 寫錯另一種寫法（Elles parlent）也一樣',
+  },
 ];
 const CHECK_IT = join(ROOT, 'tools/check-fr.mjs');
 const runCheckIt = (args) => spawnSync(process.execPath, [CHECK_IT, ...args], { cwd: ROOT, encoding: 'utf8' });

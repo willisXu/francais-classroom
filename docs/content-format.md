@@ -15,7 +15,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 結果要是「沒有問題」。只給檔名時只讀、只檢查這幾個檔（單字檔全部照讀，當課文的背景），課很多時也很快。格式的機器版在 `tools/content-schema.mjs`，規則表在 `tools/check-fr-rules.mjs`；這份說明、這兩個檔、`src/data/types.ts` 三邊一起改。
 
-> 內容檢查有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、直的撇號、半形標點、空白），加上 F-02 的法文規則（省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點的空格、念法標記、縮寫要有 say，見最後的「寫法規則」）。規則抓不到的（自然度、文法、中文翻譯）照樣靠 `.claude/agents/french-reviewer.md` 審稿。
+> 內容檢查有語言中立的規則（格式、簡體字與大陸用語、選項重複、舊 id、新詞、直的撇號、半形標點、空白），加上 F-02 的法文規則（省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與拼字、倒裝、數字、大小寫、標點的空格、念法標記、縮寫要有 say）與 F-04 的聽寫題念法一樣的寫法要有 accept，見最後的「寫法規則」。規則抓不到的（自然度、文法、中文翻譯）照樣靠 `.claude/agents/french-reviewer.md` 審稿。
 
 ## 一課
 
@@ -41,8 +41,8 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 |---|---|---|
 | `p` | `text` | 一段說明 |
 | `callout` | `label`、`items` | 提醒框；`label` 是印章上的字（例如「注意」「發音」） |
-| `dialog` | `lines`、`title?`、`scene?` | 會話；`scene` 是情境（在哪裡、跟誰）。每一行 `{ who, fr, zh, lemmas, say?, marks? }` |
-| `examples` | `items`、`title?` | 例句；每一句 `{ fr, zh, lemmas, note?, say?, marks? }` |
+| `dialog` | `lines`、`title?`、`scene?` | 會話；`scene` 是情境（在哪裡、跟誰）。每一行 `{ who, fr, zh, lemmas, say?, marks?, accept? }` |
+| `examples` | `items`、`title?` | 例句；每一句 `{ fr, zh, lemmas, note?, say?, marks?, accept? }` |
 | `vocab` | `items`、`title?`、`note?` | 這一課的單字；每一個 `{ fr, zh, id?, note? }`，`id` 對到單字卡 |
 | `table` | `head`、`rows` | 小表格；每一列和表頭一樣多欄 |
 | `drill` | `items`、`title?`、`intro?` | 練習題（下一節）；第 4、8、12 課的單元小測驗也用它 |
@@ -50,6 +50,13 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 `say`：給語音引擎念的文字，和畫面上的不一樣時才填。縮寫與符號（`M.`、`Mme`、`Mlle`、`1er`、`1re`、`2e`、`€`、`%`、`14 h 30`）語音引擎念不好，一定要填：
 `{ "fr": "M. Martin prend un café.", "say": "Monsieur Martin prend un café." }`、`{ "fr": "Il est 8 h.", "say": "Il est huit heures." }`。
 `say` 本身寫念的樣子，不能再有縮寫。會念、但沒有 `say` 可以寫的地方（單字區塊、排列題）不要用縮寫；中文欄位裡的 `[[M. Martin|monsieur Martin]]` 用 `|` 後面寫念法。
+網站念的時候也會把這些縮寫換成念法（`src/lib/say.mjs`：M. → Monsieur、14 h 30 → quatorze heures trente、2,50 € → deux euros cinquante），但內容照樣要寫 `say`：審稿看得到念法，換不好的（人名、少見的縮寫）也由 `say` 決定。想知道一句實際念成什麼：`npm run fra -- say 'M. Dupont arrive à 14 h 30.'`（這一句在課文裡有 `say` 就印 `say`）。
+
+`accept`（只有會話與例句）：聽寫時也算對的寫法，念法一樣、寫法不同的另一種寫法。會話與例句會出在聽寫（`#/dictation`：不超過 60 個字母、沒有數字與縮寫的句子），
+聽的人只聽得到聲音，分不出 il parle 和 ils parlent、Enchanté 和 Enchantée。這種句子把另一種寫法寫在 `accept`：
+`{ "fr": "Elle parle avec le serveur.", "accept": ["Elles parlent avec le serveur."] }`、`{ "fr": "Enchantée !", "accept": ["Enchanté !"] }`。
+主詞 il／elle 或 ils／elles 接念法一樣的 -er 動詞變化（parle／parlent、aime／aiment、s'appelle／s'appellent；現在式、未完成過去式、條件式）時**一定要寫**，每一處都換成另一個數（內容檢查的 dictation-accept 會擋，訊息寫出要加的那一句）。
+主詞後面緊接母音或 h muet 開頭的字時 ils、elles 會連音（ils‿aiment、ils‿habitent），念法不一樣，不用寫；Ils‿ont、Ils sont 這種不是 -er 動詞的也不用。和 `fr` 一樣的寫法不要放進 `accept`。
 
 `marks`（只有會話與例句）：念法標記。`‿` 標連音，寫在兩個字中間、取代空格；`{…}` 包不發音的字母。
 `{ "fr": "Les amis parlent.", "marks": "Les‿amis parl{ent}." }`：把 `‿` 換回空格、拿掉 `{ }` 以後要和 `fr` 一字不差。
@@ -147,6 +154,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 | 標點的空格（punct-fr） | Ça va?、Attention: …、«Bonjour» | Ça va ?、Attention : …、« Bonjour »；14 h 30、網址不報 |
 | 念法標記（marks） | Les‿amis parl{ent}（少了句號）、et‿un、les‿haricots、les‿livres | Les‿amis parl{ent}.、vous‿êtes、ils‿ont、les‿hôtels |
 | 縮寫與符號要有 say（say-needed） | M. Martin…（沒有 say） | M. Martin…＋ say: Monsieur Martin… |
+| 聽寫題念法一樣的寫法要有 accept（dictation-accept）：會話與例句裡 il／elle、ils／elles 接念法一樣的 -er 動詞變化 | Il parle avec le serveur.（沒有 accept，或 accept 寫成 Elles parlent…） | ＋ accept: Ils parlent avec le serveur.；Elle aime le café、Ils ont un café、Ils sont ici、Il est 8 h.（有數字，不出聽寫）不用寫 |
 
 `? ! : ;` 前面在內容裡寫一般的空格；網站顯示時會換成不換行空格（? ! ; 前是窄的 U+202F，: 前與 « » 內側是 U+00A0），比對、判分、語音照樣用原文。內容裡直接寫不換行空格反而會報錯。
 

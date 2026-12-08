@@ -5,6 +5,7 @@
  * 念法標記（marks）拿掉標記後和 fr 一不一樣、連音的位置對不對，由 tools/check-fr.mjs 的 marks 規則檢查（這裡只管型別）。
  */
 import { irregularPlurals, isHAspire, pluralDerivable, regularPlural } from '../src/lib/french.mjs';
+import { sameSentence } from '../src/lib/dictation-source.mjs';
 
 export const POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'interjection', 'expression', 'number'];
 export const BLOCK_TYPES = ['p', 'callout', 'dialog', 'examples', 'vocab', 'table', 'drill'];
@@ -88,13 +89,19 @@ export function validateLesson(doc) {
 
 /**
  * 一句法文（會話的一行、例句、練習題）：fr 必填，lemmas 是這句用到的字的原形；say 是給語音引擎的念法（選填）。
- * 會話與例句另外可以有 marks（念法標記：‿ 連音、{…} 不發音的字母），由 optional 帶進來。
+ * 會話與例句另外可以有 marks（念法標記：‿ 連音、{…} 不發音的字母）、accept（聽寫時也算對、念法一樣的另一種寫法），
+ * 由 optional 帶進來。
  */
 function line(c, v, p, required, optional) {
   if (!c.fields(v, p, [...required, 'fr', 'lemmas'], ['say', ...optional])) return false;
   c.str(v.fr, `${p}.fr`);
   c.str(v.say, `${p}.say`, { optional: true });
   if (optional.includes('marks')) c.str(v.marks, `${p}.marks`, { optional: true });
+  if (optional.includes('accept')) {
+    c.strs(v.accept, `${p}.accept`, { optional: true, min: 1 });
+    if (Array.isArray(v.accept) && typeof v.fr === 'string')
+      v.accept.forEach((a, i) => typeof a === 'string' && sameSentence(a, v.fr) && c.bad(`${p}.accept[${i}]`, 'accept 寫的是另一種也算對的寫法，和 fr 一樣就不用寫'));
+  }
   // 沒填時上面的欄位檢查已經報過「必填」
   if (v.lemmas !== undefined) lemmas(c, v.lemmas, `${p}.lemmas`);
   return true;
@@ -128,13 +135,13 @@ function block(c, b, p) {
       str(b.title, `${p}.title`, { optional: true });
       str(b.scene, `${p}.scene`, { optional: true });
       if (!Array.isArray(b.lines) || b.lines.length < 2) return bad(`${p}.lines`, '會話至少兩行');
-      return b.lines.forEach((ln, i) => line(c, ln, `${p}.lines[${i}]`, ['who', 'zh'], ['marks']) && (str(ln.who, `${p}.lines[${i}].who`), str(ln.zh, `${p}.lines[${i}].zh`)));
+      return b.lines.forEach((ln, i) => line(c, ln, `${p}.lines[${i}]`, ['who', 'zh'], ['marks', 'accept']) && (str(ln.who, `${p}.lines[${i}].who`), str(ln.zh, `${p}.lines[${i}].zh`)));
     case 'examples':
       fields(b, p, ['type', 'items'], ['title']);
       str(b.title, `${p}.title`, { optional: true });
       if (!Array.isArray(b.items) || !b.items.length) return bad(`${p}.items`, '至少一句');
       return b.items.forEach((ex, i) => {
-        if (!line(c, ex, `${p}.items[${i}]`, ['zh'], ['note', 'marks'])) return;
+        if (!line(c, ex, `${p}.items[${i}]`, ['zh'], ['note', 'marks', 'accept'])) return;
         str(ex.zh, `${p}.items[${i}].zh`);
         str(ex.note, `${p}.items[${i}].note`, { optional: true });
       });

@@ -129,8 +129,8 @@ describe('F-02 複驗：畫面上的字是寫給學習者看的（單字卡的 n
     expect(found).toEqual([]);
   });
 
-  it('說明不寫給作者看的格式說明（plural、number: "pl"、fem、h_aspire、lemmas、卡片 id、say）：照抄進正式卡就會上畫面', () => {
-    const AUTHOR = /(?<![\p{L}\d_-])(?:plural|number|gender|fem|h_aspire|lemmas?|marks|say|id|(?:a1|a2|b1|sample)-\d{4})(?![\p{L}\d_-])|"pl"/u;
+  it('說明不寫給作者看的格式說明（plural、number: "pl"、fem、h_aspire、lemmas、卡片 id、say、accept）：照抄進正式卡就會上畫面', () => {
+    const AUTHOR = /(?<![\p{L}\d_-])(?:plural|number|gender|fem|h_aspire|lemmas?|marks|say|accept|id|(?:a1|a2|b1|sample)-\d{4})(?![\p{L}\d_-])|"pl"/u;
     const found = shown()
       .filter(([, , t]) => AUTHOR.test(t))
       .map(([f, p, t]) => `${f} ${p}：${t}`);

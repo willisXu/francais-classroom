@@ -4,12 +4,13 @@
 // 結束碼對齊總舖師：0 通過、1 失敗、2 用法錯誤、78 無法判斷（並印出 INCONCLUSIVE 開頭的行）
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEEDS, seedScript } from './fra-seeds.mjs';
 import { groupNewProblems, summaryLines } from './report-lines.mjs';
+import { spokenChunks } from '../src/lib/say.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(process.env.FRA_DIST || join(ROOT, 'dist'));
@@ -41,6 +42,8 @@ const HELP = () => `fra：法文自學教室的操作 CLI（稽核用 ${PORT} �
        步驟：--click "按鈕或連結的文字"、--click "css=選擇器"、--fill "標籤=內容"、--press Enter、--wait 500
   offline [--no-build] [--json]    離線實測：開一次讓 service worker 裝好，切成離線後走過功能地圖的每一頁
                                    （每頁都要畫出自己的大標題、沒有頁面錯誤；其他指令都擋掉 service worker）
+  say '<句子>' [--slow] [--json]     印出實際送給語音引擎的字串（縮寫、時間、價錢換成念法：M. → Monsieur、14 h 30 → quatorze heures trente；
+                                   課文裡這一句有 say 就念 say；長的段落照標點分段，一行一段）。不用瀏覽器
   audit [--checks touch,overflow,axe] [--only id,id] [--path /網址]… [--json] [--out 資料夾] [--no-build]
        touch    觸控螢幕（390×844）上每個按鈕、連結、下拉選單的可按範圍至少 44×44（::after 加大的範圍也算）
        overflow 320 寬時整頁不能左右撐開（--widths 320,360,390 可多量幾種）
@@ -63,7 +66,8 @@ const HELP = () => `fra：法文自學教室的操作 CLI（稽核用 ${PORT} �
   node tools/fra.mjs audit --only vocab --checks touch
   node tools/fra.mjs shot /review/all --touch --out /tmp/review.png
   node tools/fra.mjs do /settings --click "匯出備份" --shot /tmp/after.png
-  node tools/fra.mjs offline                        # 飛航模式下每一頁都打得開嗎`;
+  node tools/fra.mjs offline                        # 飛航模式下每一頁都打得開嗎
+  npm run fra -- say 'M. Dupont arrive à 14 h 30.'  # Monsieur Dupont arrive à quatorze heures trente.`;
 
 class Inconclusive extends Error {}
 class Usage extends Error {}
@@ -80,6 +84,7 @@ function parseArgs(argv) {
     if (a === '--help' || a === '-h') opts.help = true;
     else if (a === '--json') opts.json = true;
     else if (a === '--no-build') opts.noBuild = true;
+    else if (a === '--slow') opts.slow = true;
     else if (a === '--no-baseline') opts.noBaseline = true;
     else if (a === '--print-baseline') opts.printBaseline = true;
     else if (a === '--touch') opts.touch = true;
@@ -490,6 +495,55 @@ function printRowClassified(row) {
 
 /* ---------- 其他指令 ---------- */
 
+/** 比對內容裡的句子用的寫法：組合好的字、空白一個 */
+const sayKey = (t) => String(t).normalize('NFC').replace(/\s+/g, ' ').trim();
+
+/**
+ * 課文、範例課、單字卡裡這一句有沒有 say（內容卡寫的念法）：有的話回傳 { say, file }。
+ * 會話、例句、練習題（fr＋say）、單字卡（lemma＋say、例句 ex.fr＋ex.say）都找。
+ */
+function sayInContent(text) {
+  const want = sayKey(text);
+  for (const dir of ['content/lessons', 'content/samples', 'content/vocab']) {
+    const abs = join(ROOT, dir);
+    if (!existsSync(abs)) continue;
+    for (const name of readdirSync(abs).sort()) {
+      if (!name.endsWith('.json')) continue;
+      let found = null;
+      const walk = (v) => {
+        if (found || !v || typeof v !== 'object') return;
+        if (Array.isArray(v)) return v.forEach(walk);
+        if (typeof v.say === 'string' && [v.fr, v.lemma].some((x) => typeof x === 'string' && sayKey(x) === want)) found = v.say;
+        Object.values(v).forEach(walk);
+      };
+      try {
+        walk(JSON.parse(readFileSync(join(abs, name), 'utf8')));
+      } catch {
+        continue;
+      }
+      if (found) return { say: found, file: `${dir}/${name}` };
+    }
+  }
+  return null;
+}
+
+/**
+ * say：印出實際送給語音引擎的字串，一行一段。網站的 speak 用同一套（src/lib/say.mjs 的 spokenChunks：縮寫與符號換成念法、照標點分段）；
+ * 課文裡這一句有 say 就念 say（和網站一樣）。--slow 用慢速的分段門檻。
+ */
+async function cmdSay(opts) {
+  const text = opts._.slice(1).join(' ').trim();
+  if (!text) throw new Usage("say 後面要接一句法文，例如 npm run fra -- say 'M. Dupont arrive à 14 h 30.'");
+  const found = sayInContent(text);
+  const chunks = spokenChunks(found ? found.say : text, opts.slow ? 0.6 : 0.9);
+  if (opts.json) console.log(JSON.stringify({ text, say: found?.say ?? null, from: found?.file ?? null, chunks }, null, 2));
+  else {
+    if (found) console.error(`（${found.file} 裡這一句有 say，念 say）`);
+    for (const c of chunks) console.log(c);
+  }
+  return EXIT.ok;
+}
+
 async function cmdRoutes(opts) {
   const map = featureMap();
   if (opts.json) console.log(JSON.stringify(map, null, 2));
@@ -742,7 +796,7 @@ async function main() {
     console.log(HELP());
     return cmd || opts.help ? EXIT.ok : EXIT.usage;
   }
-  const table = { routes: cmdRoutes, doctor: cmdDoctor, serve: cmdServe, shot: cmdShot, do: cmdDo, audit: runAudit, offline: cmdOffline };
+  const table = { routes: cmdRoutes, doctor: cmdDoctor, serve: cmdServe, shot: cmdShot, do: cmdDo, audit: runAudit, offline: cmdOffline, say: cmdSay };
   if (!table[cmd]) {
     console.error(`不認得的指令 ${cmd}；看 node tools/fra.mjs --help`);
     return EXIT.usage;

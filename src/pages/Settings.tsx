@@ -166,6 +166,9 @@ export default function Settings() {
         <Switch id="set-slow" checked={settings.slow} onChange={(v) => updateSettings({ slow: v })}>
           慢速發音
         </Switch>
+        <Switch id="set-ipa" checked={settings.showIpa} onChange={(v) => updateSettings({ showIpa: v })}>
+          發音表顯示國際音標（IPA）
+        </Switch>
         <div className="set-row">
           <label className="set-l wide" htmlFor="voice">
             法文語音

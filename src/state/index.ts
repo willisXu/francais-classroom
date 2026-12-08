@@ -32,6 +32,8 @@ export interface Settings {
   showTranslation: boolean;
   /** 每天提醒的時間（HH:MM），產生行事曆提醒用 */
   remindAt: string;
+  /** 發音表顯示國際音標（IPA） */
+  showIpa: boolean;
 }
 
 const defaultSettings = (): Settings => ({
@@ -43,6 +45,7 @@ const defaultSettings = (): Settings => ({
   reviewPerDay: 100,
   showTranslation: true,
   remindAt: '20:30',
+  showIpa: true,
 });
 
 export const settingsStore = createStore<Settings>('fra.settings', defaultSettings, (raw) => {
@@ -59,6 +62,7 @@ export const settingsStore = createStore<Settings>('fra.settings', defaultSettin
     reviewPerDay: review >= 0 ? Math.min(9999, Math.round(review)) : d.reviewPerDay,
     showTranslation: bool(raw.showTranslation, d.showTranslation),
     remindAt: typeof raw.remindAt === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.remindAt) ? raw.remindAt : d.remindAt,
+    showIpa: bool(raw.showIpa, d.showIpa),
   };
 });
 
@@ -231,13 +235,27 @@ export function clearVocabMiss(id: string) {
   });
 }
 
+/**
+ * 對比練習聽錯的那一組（tu／tout…）也進錯題本：和單字卡的紀錄存在同一個地方（fra.misses），鍵是「sound:組的 id」，
+ * 格式一樣（次數、最後一次的時間、按「記住了」的時間），備份格式不變；不認得這種鍵的版本照樣留著、不顯示（錯題本的單字只列認得的卡片 id）。
+ */
+export const SOUND_MISS_TAG = 'sound:';
+
+export function recordSoundMiss(groupId: string) {
+  recordVocabMiss(`${SOUND_MISS_TAG}${groupId}`);
+}
+
+export function clearSoundMiss(groupId: string) {
+  clearVocabMiss(`${SOUND_MISS_TAG}${groupId}`);
+}
+
 /* ---------------- 每日活動（連續天數） ---------------- */
 /**
- * review 單字卡的作答、lesson 完成一課；drill 課文的練習題、單元小測驗（每一題第一次作答記一次）。
- * 學習紀錄頁把 drill 算「練習題」。發音、聽寫、冠詞、動詞這類練習由之後的卡加種類（加的時候學習紀錄頁的合計一起改）。
+ * review 單字卡的作答、lesson 完成一課；drill 課文的練習題、單元小測驗；sound 發音表的對比練習、聽寫（練習都是每一題第一次作答記一次）。
+ * 學習紀錄頁把 drill、sound 都算「練習題」（lib/stats.ts 的 dayActivity）。冠詞、動詞這類練習由之後的卡加種類（加的時候合計一起改）。
  */
-export type ActivityKind = 'review' | 'lesson' | 'drill';
-export const ACTIVITY_KINDS: readonly ActivityKind[] = ['review', 'lesson', 'drill'];
+export type ActivityKind = 'review' | 'lesson' | 'drill' | 'sound';
+export const ACTIVITY_KINDS: readonly ActivityKind[] = ['review', 'lesson', 'drill', 'sound'];
 export type Activity = Record<string, Partial<Record<ActivityKind, number>>>;
 
 export const activityStore = createStore<Activity>('fra.activity', () => ({}), (raw) => {

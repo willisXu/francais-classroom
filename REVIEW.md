@@ -26,6 +26,10 @@
 - `src/lib/french.mjs` — 冠詞推導、省略、連音、顯示用的不換行空格（網站與內容檢查共用）
 - `src/data/french-elision.json` — h aspiré 與不省略清單（le héros、le onze）；少一個字就推導出 l'héros
 - `src/lib/text.mjs` — 詞塊接合與正規化（練習題和內容檢查共用）
+- `src/lib/speech.ts` — 挑語音（法國的法文優先、只剩 fr-CA 時提示）、線上語音失敗退回內建、沒有法文語音時的判斷；壞了全站聽不到或念成別的口音
+- `src/lib/say.mjs` — 念法（M. → Monsieur、14 h 30 → quatorze heures trente）與照標點分段（網站與 `npm run fra -- say` 共用）；念錯學習者就跟著念錯
+- `src/lib/dictation.ts` — 聽寫三級判分（對、差一點、錯）、詞對與字尾 e／é、1990 新拼法；判太鬆學錯，太嚴挫折
+- `src/lib/dictation-source.mjs` — 聽寫出哪些句子、念法一樣的寫法（il parle／ils parlent），和內容檢查的 dictation-accept 共用
 - `tools/content-ids.json` — 單字卡 id 登記；改掉舊 id，學習紀錄就對不到卡片
 - `src/lib/pwa.ts` — 註冊與更新 service worker；壞掉時卡在舊版或離線打不開
 - `.claude/**` — 審批線 hook、權限、驗收與審稿 agent

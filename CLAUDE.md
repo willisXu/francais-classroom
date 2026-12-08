@@ -14,7 +14,8 @@
 npm ci && npx playwright install chromium   # 第一次（沒有 Chromium 時 fra 會改用電腦上的 Google Chrome）
 npm run verify                              # 唯一的驗證入口：Node 版本、型別、單元測試（含打亂檔案順序）、規則檢查、內容檢查、建置、UI 稽核、腳本 lint
 node tools/check-fr.mjs [檔案…]             # 內容檢查：格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版、法文規則（省略、冠詞、重音、標點…）
-npm run fra -- --help                       # 操作 CLI：routes、shot、do、audit、doctor、serve、offline
+npm run fra -- --help                       # 操作 CLI：routes、shot、do、audit、doctor、serve、offline、say
+npm run fra -- say '<句子>'                 # 印出實際送給語音引擎的字串（縮寫、時間換成念法；課文裡有 say 就念 say）
 node tools/prove-checks.mjs                 # 證明每條規則在真實的舊錯上會報錯
 node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry-run，送出要 Willis 同意）
 ```
@@ -28,7 +29,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 規則 | 由什麼強制 |
 |---|---|
 | 新增、改名、拿掉路由時更新功能地圖 | `tests/feature-map.test.ts`（npm test） |
-| 觸控螢幕上每個按鈕、連結、下拉選單可按範圍至少 44×44 | `fra audit` touch（npm run verify） |
+| 觸控螢幕上每個按鈕、連結、下拉選單可按範圍至少 44×44 | `fra audit` touch（npm run verify）；`tests/layout-rules.test.ts`（清單裡的連結、聽寫的重音按鈕） |
 | 320 寬時整頁不能左右撐開 | `fra audit` overflow |
 | axe 無障礙 0 項 | `fra audit` axe |
 | 不准用計時器放焦點 | `tools/lint-rules.mjs` focus-timer（改用 `src/lib/focus.ts`） |
@@ -43,7 +44,9 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 新檢查要先在真實的舊錯上報錯一次 | `tools/prove-checks.mjs`：新增規則或新寫法時加一筆 PROOFS 與 fixture，要報錯的行尾標「// ← 要報錯」 |
 | 每一頁畫得出來、畫的時候不出錯 | `tests/render-smoke.test.ts`（真的路由；每頁的大標題寫在 `docs/features/routes.json` 的 h1） |
 | 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑 |
-| 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say；同一個位置只報一條規則 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（12 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報（審稿點名的誤報都加進去），`tests/check-fr.test.ts` 擋同一處兩條規則 |
+| 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say、聽寫題念法一樣的寫法（il parle／ils parlent）要有 accept；同一個位置只報一條規則 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（13 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報（審稿點名的誤報都加進去），`tests/check-fr.test.ts` 擋同一處兩條規則 |
+| 語音：有 say 念 say；縮寫與符號念之前換成念法、只在標點切段（網站與 `npm run fra -- say` 同一個函式）；自動挑法國的法文，只剩 fr-CA 時發音表、聽寫頁提示口音不同；沒有法文語音時發音表的發音鍵換成說明卡、聽寫不出題、課文的聽力題看字作答，其他功能照常 | `src/lib/say.mjs`、`src/lib/speech.ts`、`src/components/NoVoiceHint.tsx`；`tests/speech.test.ts`（假的語音合成 `tests/fakeSpeech.ts`：fr-CA、沒有法文語音、線上語音失敗退回內建、念的地方先挑 say）、`tests/sounds.test.ts`、`tests/dictation.test.ts` |
+| 聽寫判分三級：完全對＝對（1990 新拼法也對、accept 的寫法也對）；只差重音、撇號的寫法、標點前的空格、大小寫、標點、œ 寫成 oe＝差一點；詞對（a／à、ou／où…）、-er 動詞字尾 e／é、省略少了撇號＝錯；答完寫出哪裡不同 | `src/lib/dictation.ts`、`src/data/accent-pairs.json`；`tests/dictation-grade.test.ts` |
 | 冠詞推導：省略看緊接的下一個字（h＋y 是母音），名詞片語看第一個字，h aspiré（含 -er 動詞的變化形）與不省略清單放資料檔，h_aspire 只算原形，同形不同性看卡片 id；複數照法文規則推導 | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
 | 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts` |
 | 畫面上的說明寫給學習者：單字卡與課文會顯示的欄位不提 ‿、{ }（單字卡沒有迷你標記），不寫格式說明（plural、number、lemmas、卡片 id、say…）；作者說明寫在 `docs/content-format.md` | `tests/content.test.ts` |
