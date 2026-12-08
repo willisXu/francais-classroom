@@ -242,7 +242,7 @@
             },
             {
               "fr": "Les amis de Léa prennent un café.",
-              "zh": "Léa 的朋友們點了咖啡。",
+              "zh": "Léa 的朋友們點咖啡。",
               "marks": "Les‿amis de Léa prenn{ent} un café.",
               "lemmas": [
                 "le",
@@ -300,13 +300,15 @@
               "note": "[[héros]] 是 h aspiré：[[le héros]] 不省略。"
             },
             {
-              "fr": "Léa est une étudiante.",
-              "zh": "Léa 是大學生。",
+              "fr": "C'est une étudiante.",
+              "zh": "她是大學生。",
               "lemmas": [
+                "ce",
                 "être",
                 "un",
                 "étudiant"
-              ]
+              ],
+              "note": "女生用陰性形 [[étudiante]]，冠詞跟著用 [[une]]；說職業時 [[Elle est étudiante.]] 不加冠詞。"
             },
             {
               "fr": "La plage est très petite.",
