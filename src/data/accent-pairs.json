@@ -1,0 +1,21 @@
+{
+  "note": "聽寫判分：去掉重音（或軟音符）後會變成另一個字的詞對，寫成另一個字算錯、不算「差一點」（où 寫成 ou、à 寫成 a）。改這裡時 tests/dictation-grade.test.ts 會逐對檢查。",
+  "pairs": [
+    ["a", "à"],
+    ["ou", "où"],
+    ["la", "là"],
+    ["du", "dû"],
+    ["sur", "sûr"],
+    ["mur", "mûr"],
+    ["des", "dès"],
+    ["tache", "tâche"],
+    ["cote", "côte"],
+    ["cote", "côté"],
+    ["côte", "côté"],
+    ["jeune", "jeûne"],
+    ["mais", "maïs"],
+    ["notre", "nôtre"],
+    ["votre", "vôtre"],
+    ["pecheur", "pêcheur"]
+  ]
+}

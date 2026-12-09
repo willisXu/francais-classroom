@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "id": 0,
+    "unit": "範例",
+    "title": "Fixture",
+    "headline": "故意做錯的例子",
+    "summary": "tools/prove-checks.mjs 用的 fixture：只錯一個地方。",
+    "minutes": 10,
+    "goals": [
+      "證明這條規則會報錯"
+    ],
+    "grammar": [],
+    "words": [],
+    "sample": true
+  },
+  "sections": [
+    {
+      "id": "s",
+      "title": "例句",
+      "blocks": [
+        {
+          "type": "drill",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Où est ___ sucre ?",
+              "zh": "糖在哪裡？",
+              "options": [
+                "le",
+                "la",
+                "le"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "où",
+                "être",
+                "le",
+                "sucre"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": []
+}

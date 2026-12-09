@@ -1,0 +1,9 @@
+// 日文教室 Settings.tsx 的 focusSoon、Practice.tsx 的 setTimeout(() => nextBtn.current?.focus())：r1～r4 每輪審查都有「焦點掉到頁首」
+import { useRef } from 'react';
+export function Fixture() {
+  const next = useRef<HTMLButtonElement>(null);
+  const done = () => {
+    setTimeout(() => next.current?.focus(), 0); // ← 要報錯
+  };
+  return <button ref={next} onClick={done}>下一題</button>;
+}

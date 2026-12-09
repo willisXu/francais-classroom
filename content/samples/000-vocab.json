@@ -1,0 +1,29 @@
+{
+  "items": [
+    {"id": "sample-0001", "lemma": "café", "pos": "noun", "gender": "m", "plural": "cafés", "zh": "咖啡", "level": "A1", "lesson": 0},
+    {"id": "sample-0002", "lemma": "sucre", "pos": "noun", "gender": "m", "plural": "sucres", "zh": "糖", "level": "A1", "lesson": 0},
+    {"id": "sample-0003", "lemma": "eau", "pos": "noun", "gender": "f", "plural": "eaux", "zh": "水", "level": "A1", "lesson": 0},
+    {"id": "sample-0004", "lemma": "jus", "pos": "noun", "gender": "m", "plural": "jus", "zh": "果汁（jus d'orange：柳橙汁）", "level": "A1", "lesson": 0},
+    {"id": "sample-0005", "lemma": "croissant", "pos": "noun", "gender": "m", "plural": "croissants", "zh": "可頌", "level": "A1", "lesson": 0},
+    {"id": "sample-0006", "lemma": "table", "pos": "noun", "gender": "f", "plural": "tables", "zh": "桌子", "level": "A1", "lesson": 0},
+    {"id": "sample-0007", "lemma": "étudiant", "pos": "noun", "gender": "m", "plural": "étudiants", "zh": "（男性）學生", "level": "A1", "lesson": 0},
+    {"id": "sample-0008", "lemma": "amie", "pos": "noun", "gender": "f", "plural": "amies", "zh": "（女性）朋友", "level": "A1", "lesson": 0},
+    {"id": "sample-0009", "lemma": "ami", "pos": "noun", "gender": "m", "plural": "amis", "zh": "（男性）朋友", "level": "A1", "lesson": 0},
+    {"id": "sample-0010", "lemma": "hôtel", "pos": "noun", "gender": "m", "plural": "hôtels", "zh": "飯店（h 不發音：l'hôtel）", "level": "A1", "lesson": 0},
+    {"id": "sample-0011", "lemma": "mère", "pos": "noun", "gender": "f", "plural": "mères", "zh": "母親", "level": "A1", "lesson": 0},
+    {"id": "sample-0012", "lemma": "haricot", "pos": "noun", "gender": "m", "plural": "haricots", "zh": "四季豆（h 嘘音：le haricot）", "level": "A1", "lesson": 0},
+    {"id": "sample-0013", "lemma": "parent", "pos": "noun", "gender": "m", "plural": "parents", "zh": "父母之一（複數 parents 是爸媽）", "level": "A1", "lesson": 0},
+    {"id": "sample-0014", "lemma": "thé", "pos": "noun", "gender": "m", "plural": "thés", "zh": "茶", "level": "A1", "lesson": 0},
+    {"id": "sample-0015", "lemma": "grand", "pos": "adjective", "zh": "大的", "level": "A1", "lesson": 0},
+    {"id": "sample-0016", "lemma": "mon", "pos": "adjective", "zh": "我的（ma、mes；母音開頭的陰性字也用 mon）", "level": "A1", "lesson": 0},
+    {"id": "sample-0017", "lemma": "vouloir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "voulu"}, "zh": "想要（je voudrais：我想要，比較客氣）", "level": "A1", "lesson": 0},
+    {"id": "sample-0018", "lemma": "prendre", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "pris"}, "zh": "拿；點（餐）；搭（車）", "level": "A1", "lesson": 0},
+    {"id": "sample-0019", "lemma": "boire", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "bu"}, "zh": "喝", "level": "A1", "lesson": 0},
+    {"id": "sample-0020", "lemma": "être", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "été"}, "zh": "是；在", "level": "A1", "lesson": 0},
+    {"id": "sample-0021", "lemma": "attendre", "pos": "verb", "verb": {"class": "re", "aux": "avoir"}, "zh": "等", "level": "A1", "lesson": 0},
+    {"id": "sample-0022", "lemma": "désirer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "想要（店員問 Vous désirez ? 您要什麼？）", "level": "A1", "lesson": 0},
+    {"id": "sample-0023", "lemma": "voici", "pos": "adverb", "zh": "這就是；…來了", "level": "A1", "lesson": 0},
+    {"id": "sample-0024", "lemma": "non", "pos": "adverb", "zh": "不；不要", "level": "A1", "lesson": 0},
+    {"id": "sample-0025", "lemma": "où", "pos": "adverb", "zh": "哪裡", "level": "A1", "lesson": 0}
+  ]
+}

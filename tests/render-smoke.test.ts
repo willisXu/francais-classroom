@@ -1,0 +1,112 @@
+// 每一頁都畫得出來、畫的時候沒有出錯（沙盒沒有瀏覽器時的最低保證；版面與觸控目標由 fra audit 在有瀏覽器的環境量）。
+// 用 src/App.tsx 真的路由（AppRoutes），懶載入的頁面也等它載完；頁面出錯時 Layout 的 Suspense 只會顯示「載入中…」，
+// 所以要收 onError 的錯誤，並確認主要內容有這一頁自己的大標題（docs/features/routes.json 的 h1）。
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
+import { prerender } from 'react-dom/static';
+import { MemoryRouter } from 'react-router-dom';
+import { AppRoutes } from '../src/App';
+import { activityStore, lastExportStore, resetAllProgress, settingsStore } from '../src/state';
+import { studyDayKey } from '../src/lib/date';
+import routes from '../docs/features/routes.json';
+import { fakeStorage } from './fakeStorage';
+
+type Entry = { id: string; paths: string[]; h1?: string };
+
+async function render(path: string): Promise<{ html: string; errors: string[] }> {
+  const errors: string[] = [];
+  const { prelude } = await prerender(createElement(MemoryRouter, { initialEntries: [path] }, createElement(AppRoutes)), {
+    // 內容很多的頁面（學習紀錄的圖表）React 預設會先放「載入中…」、內容放到頁尾再換上去：這裡要一次畫在原位
+    progressiveChunkSize: Infinity,
+    onError(e: unknown) {
+      errors.push(e instanceof Error ? `${e.message}\n${(e.stack ?? '').split('\n').slice(1, 4).join('\n')}` : String(e));
+    },
+  });
+  return { html: await new Response(prelude).text(), errors };
+}
+
+/** HTML → 畫面上的字（拿掉標籤、React 的 <!-- --> 分隔） */
+const text = (html: string) =>
+  html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+beforeEach(() => {
+  vi.stubGlobal('localStorage', fakeStorage());
+  resetAllProgress();
+  settingsStore.reset();
+  lastExportStore.reset();
+});
+afterEach(() => {
+  resetAllProgress();
+  settingsStore.reset();
+  lastExportStore.reset();
+});
+
+describe('每一頁都畫得出來', () => {
+  for (const r of routes.routes as Entry[]) {
+    for (const path of r.paths) {
+      it(`${r.id}：#${path}`, async () => {
+        expect(r.h1, `docs/features/routes.json 的 ${r.id} 沒有 h1：寫上這一頁大標題要包含的字`).toBeTruthy();
+        const { html, errors } = await render(path);
+        expect(errors, `#${path} 畫的時候出錯（在瀏覽器裡會變成錯誤畫面或一直「載入中…」）`).toEqual([]);
+        expect(html).toContain('法文自學教室');
+        const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? '';
+        const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1];
+        expect(h1, `#${path} 的主要內容沒有 h1：頁面沒畫出來（只剩「${text(main).slice(0, 40)}」）`).toBeDefined();
+        expect(text(h1 ?? '')).toContain(r.h1);
+      });
+    }
+  }
+
+  it('這個檢查本身抓得到壞掉的頁面：Suspense 裡丟錯時 onError 收得到，畫面上沒有 h1', async () => {
+    const { Suspense } = await import('react');
+    const Broken = () => {
+      throw new Error('壞掉的頁面');
+    };
+    const errors: string[] = [];
+    const { prelude } = await prerender(createElement(Suspense, { fallback: createElement('p', null, '載入中…') }, createElement(Broken)), {
+      onError: (e: unknown) => void errors.push(String(e)),
+    });
+    const html = await new Response(prelude).text();
+    expect(errors.join('')).toContain('壞掉的頁面');
+    expect(html).not.toContain('<h1');
+  });
+});
+
+describe('沒有瀏覽器的 navigator 也畫得出來', () => {
+  // Node 20 沒有全域的 navigator（Node 21 以後才有）；12/3 Mac 上用 Node 20 跑驗收時，設定頁因為畫的時候直接讀 navigator 而出錯。
+  // 這裡每一頁都把 navigator 拿掉再畫一次，以後不管用哪一版 Node 都抓得到。
+  for (const path of (routes.routes as Entry[]).flatMap((r) => r.paths)) {
+    it(`#${path}`, async () => {
+      // 要真的拿掉（delete），不能設成 undefined：設成 undefined 時 navigator?.x 照樣能跑，Node 20 卻會 ReferenceError
+      const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+      delete (globalThis as { navigator?: unknown }).navigator;
+      try {
+        expect('navigator' in globalThis).toBe(false);
+        const { html, errors } = await render(path);
+        expect(errors, `#${path} 在沒有 navigator 時畫的時候出錯`).toEqual([]);
+        expect(html).toContain('法文自學教室');
+      } finally {
+        if (saved) Object.defineProperty(globalThis, 'navigator', saved);
+      }
+    });
+  }
+});
+
+describe('學習紀錄頁', () => {
+  it('還沒做過練習題：不畫練習題的圖、表格沒有練習題那一欄；做過才出現', async () => {
+    const today = studyDayKey(Date.now());
+    activityStore.load({ [today]: { review: 3, lesson: 1 } });
+    const none = await render('/stats');
+    expect(none.errors).toEqual([]);
+    expect(none.html).toContain('單字卡複習（次）');
+    expect(none.html).not.toContain('練習題');
+    activityStore.load({ [today]: { review: 3, drill: 2 } });
+    const some = await render('/stats');
+    expect(some.errors).toEqual([]);
+    expect(some.html).toContain('練習題（題）');
+  });
+});

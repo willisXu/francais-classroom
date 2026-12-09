@@ -1,0 +1,532 @@
+{
+  "note": "發音表（#/sounds）的資料：程式卡維護，不是內容卡。中文近似音只是起點，IPA 在頁面上可以打開（預設關）。每個例字都要附中文；tests/sounds.test.ts 會檢查。對比詞是只差一個音（u／ou、鼻音、e／é）的兩個字。",
+  "groups": [
+    {
+      "id": "vowels",
+      "title": "母音",
+      "intro": "法文的母音念得短、清楚，嘴形固定不滑動。e 上面的記號會改變念法：é 閉口、è 和 ê 開口；沒有記號的 e 常常輕輕帶過或不念。",
+      "rules": [
+        {
+          "spell": "a、à",
+          "approx": "像「阿」",
+          "ipa": "a",
+          "examples": [
+            {
+              "fr": "ami",
+              "zh": "朋友"
+            },
+            {
+              "fr": "papa",
+              "zh": "爸爸"
+            }
+          ]
+        },
+        {
+          "spell": "é",
+          "approx": "閉口的 e，像「欸」但嘴角往兩邊拉",
+          "ipa": "e",
+          "examples": [
+            {
+              "fr": "café",
+              "zh": "咖啡"
+            },
+            {
+              "fr": "été",
+              "zh": "夏天"
+            }
+          ]
+        },
+        {
+          "spell": "è、ê",
+          "approx": "開口的 e，嘴巴再張大一點",
+          "ipa": "ɛ",
+          "examples": [
+            {
+              "fr": "mère",
+              "zh": "母親"
+            },
+            {
+              "fr": "fête",
+              "zh": "節日、派對"
+            }
+          ]
+        },
+        {
+          "spell": "i、y",
+          "approx": "像「衣」",
+          "ipa": "i",
+          "examples": [
+            {
+              "fr": "midi",
+              "zh": "中午"
+            },
+            {
+              "fr": "stylo",
+              "zh": "原子筆"
+            }
+          ]
+        },
+        {
+          "spell": "o、ô",
+          "approx": "像「喔」",
+          "ipa": "o、ɔ",
+          "examples": [
+            {
+              "fr": "vélo",
+              "zh": "腳踏車"
+            },
+            {
+              "fr": "hôtel",
+              "zh": "飯店"
+            }
+          ]
+        },
+        {
+          "spell": "u",
+          "approx": "嘴唇圓起來念「衣」，像注音的ㄩ",
+          "ipa": "y",
+          "examples": [
+            {
+              "fr": "tu",
+              "zh": "你"
+            },
+            {
+              "fr": "rue",
+              "zh": "街道"
+            }
+          ]
+        },
+        {
+          "spell": "e（沒有記號）",
+          "approx": "輕輕的「ㄜ」，字尾和很多字中間不念",
+          "ipa": "ə",
+          "examples": [
+            {
+              "fr": "petit",
+              "zh": "小的"
+            },
+            {
+              "fr": "samedi",
+              "zh": "星期六"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "title": "母音組合",
+      "intro": "兩三個字母合起來念一個音，不要分開念。",
+      "rules": [
+        {
+          "spell": "ou",
+          "approx": "像「烏」",
+          "ipa": "u",
+          "examples": [
+            {
+              "fr": "vous",
+              "zh": "您、你們"
+            },
+            {
+              "fr": "rouge",
+              "zh": "紅色的"
+            }
+          ]
+        },
+        {
+          "spell": "ai、ei",
+          "approx": "開口的 e，像 è",
+          "ipa": "ɛ",
+          "examples": [
+            {
+              "fr": "lait",
+              "zh": "牛奶"
+            },
+            {
+              "fr": "neige",
+              "zh": "雪"
+            }
+          ]
+        },
+        {
+          "spell": "au、eau",
+          "approx": "像「喔」",
+          "ipa": "o",
+          "examples": [
+            {
+              "fr": "eau",
+              "zh": "水"
+            },
+            {
+              "fr": "chaud",
+              "zh": "熱的"
+            }
+          ]
+        },
+        {
+          "spell": "oi",
+          "approx": "像「哇」",
+          "ipa": "wa",
+          "examples": [
+            {
+              "fr": "moi",
+              "zh": "我"
+            },
+            {
+              "fr": "trois",
+              "zh": "三"
+            }
+          ]
+        },
+        {
+          "spell": "eu、œu",
+          "approx": "嘴唇圓起來念「欸」",
+          "ipa": "ø、œ",
+          "examples": [
+            {
+              "fr": "deux",
+              "zh": "二"
+            },
+            {
+              "fr": "sœur",
+              "zh": "姊妹"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nasal",
+      "title": "鼻母音",
+      "intro": "母音後面接 n 或 m（再後面不是母音）時，n、m 不念出來，改成讓氣從鼻子出來。",
+      "rules": [
+        {
+          "spell": "an、en、am、em",
+          "approx": "嘴巴張開的鼻音「昂」",
+          "ipa": "ɑ̃",
+          "examples": [
+            {
+              "fr": "France",
+              "zh": "法國"
+            },
+            {
+              "fr": "enfant",
+              "zh": "小孩"
+            }
+          ]
+        },
+        {
+          "spell": "on、om",
+          "approx": "嘴唇圓的鼻音「翁」",
+          "ipa": "ɔ̃",
+          "examples": [
+            {
+              "fr": "bonjour",
+              "zh": "你好"
+            },
+            {
+              "fr": "nom",
+              "zh": "名字"
+            }
+          ]
+        },
+        {
+          "spell": "in、ain、ein、un",
+          "approx": "嘴角拉開的鼻音，接近「安」",
+          "ipa": "ɛ̃",
+          "examples": [
+            {
+              "fr": "vin",
+              "zh": "葡萄酒"
+            },
+            {
+              "fr": "pain",
+              "zh": "麵包"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consonants",
+      "title": "子音",
+      "intro": "c、g 後面接 e、i、y 時變軟；ç 不管後面接什麼都念 s。",
+      "rules": [
+        {
+          "spell": "ch",
+          "approx": "像英文 she 的 sh",
+          "ipa": "ʃ",
+          "examples": [
+            {
+              "fr": "chat",
+              "zh": "貓"
+            },
+            {
+              "fr": "chocolat",
+              "zh": "巧克力"
+            }
+          ]
+        },
+        {
+          "spell": "gn",
+          "approx": "像「妞」的 ni",
+          "ipa": "ɲ",
+          "examples": [
+            {
+              "fr": "montagne",
+              "zh": "山"
+            },
+            {
+              "fr": "champagne",
+              "zh": "香檳"
+            }
+          ]
+        },
+        {
+          "spell": "qu",
+          "approx": "k，u 不念",
+          "ipa": "k",
+          "examples": [
+            {
+              "fr": "qui",
+              "zh": "誰"
+            },
+            {
+              "fr": "quatre",
+              "zh": "四"
+            }
+          ]
+        },
+        {
+          "spell": "ç、ce、ci",
+          "approx": "s",
+          "ipa": "s",
+          "examples": [
+            {
+              "fr": "garçon",
+              "zh": "男孩"
+            },
+            {
+              "fr": "merci",
+              "zh": "謝謝"
+            }
+          ]
+        },
+        {
+          "spell": "ge、gi、j",
+          "approx": "像英文 measure 的 s",
+          "ipa": "ʒ",
+          "examples": [
+            {
+              "fr": "manger",
+              "zh": "吃"
+            },
+            {
+              "fr": "jour",
+              "zh": "天、日子"
+            }
+          ]
+        },
+        {
+          "spell": "r",
+          "approx": "喉嚨後面輕輕摩擦，像要漱口",
+          "ipa": "ʁ",
+          "examples": [
+            {
+              "fr": "Paris",
+              "zh": "巴黎"
+            },
+            {
+              "fr": "rue",
+              "zh": "街道"
+            }
+          ]
+        },
+        {
+          "spell": "h",
+          "approx": "不發音",
+          "ipa": "—",
+          "examples": [
+            {
+              "fr": "homme",
+              "zh": "男人"
+            },
+            {
+              "fr": "hôtel",
+              "zh": "飯店"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silent",
+      "title": "不念的字尾",
+      "intro": "字尾的子音大多不念：petit、beaucoup、Paris。c、r、f、l 常常要念（記法：英文 careful 的四個子音），例如 avec、bonjour、neuf、avril；但動詞字尾的 -er 不念 r。",
+      "rules": [
+        {
+          "spell": "字尾的 t、d、s、x、p",
+          "approx": "不念",
+          "ipa": "—",
+          "examples": [
+            {
+              "fr": "petit",
+              "zh": "小的"
+            },
+            {
+              "fr": "beaucoup",
+              "zh": "很多"
+            }
+          ]
+        },
+        {
+          "spell": "字尾的 c、r、f、l",
+          "approx": "大多要念",
+          "ipa": "k、ʁ、f、l",
+          "examples": [
+            {
+              "fr": "avec",
+              "zh": "和、跟"
+            },
+            {
+              "fr": "neuf",
+              "zh": "九"
+            }
+          ]
+        },
+        {
+          "spell": "動詞字尾 -er、名詞字尾 -ez",
+          "approx": "念成閉口的 é",
+          "ipa": "e",
+          "examples": [
+            {
+              "fr": "parler",
+              "zh": "說話"
+            },
+            {
+              "fr": "nez",
+              "zh": "鼻子"
+            }
+          ]
+        },
+        {
+          "spell": "動詞字尾 -ent",
+          "approx": "不念（ils parlent 和 il parle 念起來一樣）",
+          "ipa": "—",
+          "examples": [
+            {
+              "fr": "parlent",
+              "zh": "他們說"
+            },
+            {
+              "fr": "mangent",
+              "zh": "他們吃"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": {
+        "fr": "tu",
+        "zh": "你"
+      },
+      "b": {
+        "fr": "tout",
+        "zh": "全部"
+      }
+    },
+    {
+      "a": {
+        "fr": "rue",
+        "zh": "街道"
+      },
+      "b": {
+        "fr": "roue",
+        "zh": "輪子"
+      }
+    },
+    {
+      "a": {
+        "fr": "dessus",
+        "zh": "上面"
+      },
+      "b": {
+        "fr": "dessous",
+        "zh": "下面"
+      }
+    },
+    {
+      "a": {
+        "fr": "vin",
+        "zh": "葡萄酒"
+      },
+      "b": {
+        "fr": "vent",
+        "zh": "風"
+      }
+    },
+    {
+      "a": {
+        "fr": "bon",
+        "zh": "好的"
+      },
+      "b": {
+        "fr": "banc",
+        "zh": "長椅"
+      }
+    },
+    {
+      "a": {
+        "fr": "le",
+        "zh": "（陽性單數的）這個、那個"
+      },
+      "b": {
+        "fr": "les",
+        "zh": "（複數的）這些、那些"
+      }
+    },
+    {
+      "a": {
+        "fr": "pain",
+        "zh": "麵包"
+      },
+      "b": {
+        "fr": "pont",
+        "zh": "橋"
+      }
+    },
+    {
+      "a": {
+        "fr": "lu",
+        "zh": "讀了（lire 的過去分詞）"
+      },
+      "b": {
+        "fr": "loup",
+        "zh": "狼"
+      }
+    },
+    {
+      "a": {
+        "fr": "deux",
+        "zh": "二"
+      },
+      "b": {
+        "fr": "doux",
+        "zh": "柔和的、甜的"
+      }
+    },
+    {
+      "a": {
+        "fr": "su",
+        "zh": "知道了（savoir 的過去分詞）"
+      },
+      "b": {
+        "fr": "sous",
+        "zh": "在…下面"
+      }
+    }
+  ]
+}

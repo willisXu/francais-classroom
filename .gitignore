@@ -1,0 +1,18 @@
+node_modules
+dist/
+*.log
+.DS_Store
+Thumbs.db
+# 啟動檔準備網站時的鎖檔（scripts/start-lib.mjs）
+.fra-start.lock
+.vite/
+coverage/
+# fra CLI 與 verify 的證據（截圖、報告）
+.fra-evidence/
+.env
+.env.*
+
+# Xcode 個人設定與建置產物（iOS App：ios/）
+xcuserdata/
+*.xcuserstate
+DerivedData/

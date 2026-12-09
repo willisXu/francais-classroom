@@ -1,0 +1,4 @@
+{
+  "note": "fra audit 的已知問題（例外）。列在這裡的不算新失敗，其他都會讓 audit 失敗。每一筆要有 check、element、example、reason、until（到期日）；到期後 audit 會失敗，逼大家決定修或延長。agent 不要自己新增或延長，請 Willis 決定（.claude/settings.json 會要求核准）。新專案從 0 筆開始。",
+  "known": []
+}

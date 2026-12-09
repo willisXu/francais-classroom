@@ -1,0 +1,20 @@
+// 換個寫法放焦點也要抓到：計時器呼叫的函式才放焦點、queueMicrotask、多行的箭頭函式（I-01 獨立驗收第 6 條）
+import { useRef } from 'react';
+export function Fixture() {
+  const next = useRef<HTMLButtonElement>(null);
+  const go = () => next.current?.focus();
+  function later() {
+    next.current?.focus();
+  }
+  const done = () => {
+    setTimeout(go, 0); // ← 要報錯
+    requestAnimationFrame(later); // ← 要報錯
+    queueMicrotask(() => next.current?.focus()); // ← 要報錯
+    setTimeout(() => { // ← 要報錯
+      console.log('x');
+      next.current?.focus();
+    }, 0);
+    setTimeout(() => console.log('沒有放焦點的計時器照常可以用'), 0);
+  };
+  return <button ref={next} onClick={done}>下一題</button>;
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="零基礎法文自學：旅遊與日常生活、A1 到 A2，單字間隔複習，可離線使用。" />
+    <meta name="theme-color" content="#f5f8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a2e28" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- 加到主畫面／安裝成 App：manifest、iPhone 的主畫面圖示與名稱 -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="法文教室" />
+    <!-- 日期、數字不要被 iPhone 自動變成電話連結 -->
+    <meta name="format-detection" content="telephone=no" />
+    <title>法文自學教室</title>
+    <script>
+      // 在畫面出現前套用使用者選的主題，避免閃一下
+      try {
+        var s = JSON.parse(localStorage.getItem('fra.settings') || '{}');
+        if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>這個網站需要啟用 JavaScript。</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

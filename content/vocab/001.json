@@ -1,0 +1,14 @@
+{
+  "items": [
+    {"id": "a1-0001", "lemma": "bonjour", "pos": "interjection", "zh": "你好、早安（白天見面時）", "ex": {"fr": "Bonjour, madame !", "zh": "您好，女士！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0002", "lemma": "bonsoir", "pos": "interjection", "zh": "晚上好（傍晚以後見面時；睡前道晚安是 bonne nuit）", "ex": {"fr": "Bonsoir à tous !", "zh": "大家晚上好！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0003", "lemma": "salut", "pos": "interjection", "zh": "嗨；再見（熟人之間）", "ex": {"fr": "Salut, Léa !", "zh": "嗨，Léa！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0004", "lemma": "merci", "pos": "interjection", "zh": "謝謝", "ex": {"fr": "Merci beaucoup !", "zh": "非常感謝！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0005", "lemma": "de rien", "pos": "expression", "zh": "不客氣", "ex": {"fr": "Merci ! — De rien.", "zh": "謝謝！——不客氣。"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0006", "lemma": "au revoir", "pos": "expression", "zh": "再見（比較正式）", "ex": {"fr": "Au revoir et merci !", "zh": "再見，謝謝！"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0007", "lemma": "comment", "pos": "adverb", "zh": "怎麼；如何", "ex": {"fr": "Comment allez-vous ?", "zh": "您好嗎？（比較正式）"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0008", "lemma": "aller", "pos": "verb", "verb": {"class": "irregular", "aux": "être", "pp": "allé"}, "zh": "去；（身體、近況）過得…", "ex": {"fr": "Ça va bien, merci.", "zh": "我很好，謝謝。"}, "note": "現在式：je vais、tu vas、il va、nous allons、vous allez、ils vont；問候常說 Ça va ?", "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0009", "lemma": "bien", "pos": "adverb", "zh": "好；很好", "ex": {"fr": "Très bien, merci.", "zh": "很好，謝謝。"}, "level": "A1", "lesson": 1, "topic": "打招呼"},
+    {"id": "a1-0010", "lemma": "aussi", "pos": "adverb", "zh": "也", "ex": {"fr": "Moi aussi !", "zh": "我也是！"}, "level": "A1", "lesson": 1, "topic": "打招呼"}
+  ]
+}

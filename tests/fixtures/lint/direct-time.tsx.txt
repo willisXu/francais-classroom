@@ -1,0 +1,5 @@
+// 日文教室的換日與手機時間錯亂修了四輪（2a07ace、05ea030、783397f、2fc88f4）：都是頁面各自取時間
+export function Fixture() {
+  const today = new Date(); // ← 要報錯
+  return <p>{today.getDate()}／{Date.now()}</p>; // ← 要報錯
+}

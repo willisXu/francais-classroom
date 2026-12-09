@@ -1,0 +1,103 @@
+/*
+ * 設計概念：筆記本（紙張、格線、螢光筆）。
+ * 淺色 = 綠格線的筆記紙＋藍黑墨水，深色 = 教室黑板＋黃色與紅色粉筆。
+ * 所有顏色都從這裡的 token 取用，元件不寫死顏色。
+ */
+:root {
+  --paper: #f5f8f3;       /* 筆記紙，帶一點綠 */
+  --sheet: #ffffff;       /* 卡片、格子等浮起的表面 */
+  --ink: #1c2440;         /* 藍黑墨水 */
+  --ink-2: #4a5470;
+  --ink-3: #5e6780;
+  --grid: #8dbaa3;        /* 原稿紙的綠格線 */
+  --line: #dae5dd;
+  --field-line: #848f9f;  /* 輸入框的框線：和卡片、紙張都有 3:1 的對比 */
+  --accent: #2c4f94;      /* 藍：所有可以按的東西 */
+  --accent-soft: #e4ebf7;
+  --on-accent: #ffffff;
+  --mark: #bf3328;        /* 老師的紅筆（淺紅底上的小字也要有 4.5:1 對比） */
+  --mark-soft: #fbe6e2;
+  --ok: #2f7d4f;          /* 答對、熟悉（語意色） */
+  --ok-soft: #dcefe2;
+  --ok-ink: #286e44;      /* 淺綠底上的綠字（練習題「答對了」）：4.5:1 以上 */
+  --knob: #ffffff;
+  --lift: 0 1px 0 rgba(28, 36, 64, 0.04), 0 6px 18px -10px rgba(28, 36, 64, 0.22);
+  --scrim: rgba(28, 36, 64, 0.35);
+  /* 圖表（學習紀錄頁）：多寡用一個色相由淺到深；兩條線用綠和藍。都用色盲模擬和對比檢查過 */
+  --heat-0: #e3ece6;
+  --heat-1: #79c592;
+  --heat-2: #57a271;
+  --heat-3: #348052;
+  --heat-4: #086034;
+  --series-1: #348052;
+  --series-2: #2a78d6;
+
+  /* 字型都用系統內建的：法文用好讀的襯線字，標題用楷書（沒有就用一般襯線字） */
+  --font-it: 'Iowan Old Style', 'Palatino', 'Palatino Linotype', 'Georgia', serif;
+  --font-display: 'Kaiti TC', 'BiauKai', 'DFKai-SB', 'Iowan Old Style', 'Georgia', serif;
+  --font-body: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', 'Heiti TC', system-ui, sans-serif;
+
+  --r: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1a2e28;
+    --sheet: #213932;
+    --ink: #eaf0eb;
+    --ink-2: #bdcec4;
+    --ink-3: #98afa3;
+    --grid: #5c8c77;
+    --line: #2c4740;
+    --field-line: #5c8c77;
+    --accent: #f0d06a;
+    --accent-soft: rgba(240, 208, 106, 0.15);
+    --on-accent: #1a2e28;
+    --mark: #f3998b;
+    --mark-soft: rgba(243, 153, 139, 0.14);
+    --ok: #8fd6a8;
+    --ok-soft: rgba(143, 214, 168, 0.16);
+    --ok-ink: #8fd6a8;
+    --knob: #eaf0eb;
+    --lift: none;
+    --scrim: rgba(0, 0, 0, 0.5);
+    --heat-0: #2c4740;
+    --heat-1: #307a4f;
+    --heat-2: #539b6e;
+    --heat-3: #75be8f;
+    --heat-4: #98e2b1;
+    --series-1: #539b6e;
+    --series-2: #3987e5;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #1a2e28;
+  --sheet: #213932;
+  --ink: #eaf0eb;
+  --ink-2: #bdcec4;
+  --ink-3: #98afa3;
+  --grid: #5c8c77;
+  --line: #2c4740;
+  --field-line: #5c8c77;
+  --accent: #f0d06a;
+  --accent-soft: rgba(240, 208, 106, 0.15);
+  --on-accent: #1a2e28;
+  --mark: #f3998b;
+  --mark-soft: rgba(243, 153, 139, 0.14);
+  --ok: #8fd6a8;
+  --ok-soft: rgba(143, 214, 168, 0.16);
+  --ok-ink: #8fd6a8;
+  --knob: #eaf0eb;
+  --lift: none;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --heat-0: #2c4740;
+  --heat-1: #307a4f;
+  --heat-2: #539b6e;
+  --heat-3: #75be8f;
+  --heat-4: #98e2b1;
+  --series-1: #539b6e;
+  --series-2: #3987e5;
+  color-scheme: dark;
+}

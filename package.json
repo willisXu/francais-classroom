@@ -1,0 +1,40 @@
+{
+  "name": "francais-classroom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "法文自學教室：零基礎、旅遊與日常生活、A1 到 A2，單字間隔複習，可離線使用",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint:rules": "node tools/lint-rules.mjs",
+    "check:content": "node tools/check-fr.mjs",
+    "verify": "node tools/verify.mjs",
+    "fra": "node tools/fra.mjs",
+    "postinstall": "node scripts/stamp.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "1.64.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

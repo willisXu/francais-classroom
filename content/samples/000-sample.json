@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "id": 0,
+    "unit": "範例",
+    "title": "Au café",
+    "headline": "格式範例：在咖啡館",
+    "summary": "給內容卡參考的範例課：每種區塊、每種練習題都有一個例子，也通過全部內容檢查。這一課不會出現在課程列表。",
+    "minutes": 15,
+    "goals": [
+      "用 [[Je voudrais un café]] 點東西",
+      "分清楚 [[le]]、[[la]]、[[l']]、[[les]] 的用法"
+    ],
+    "grammar": [
+      "定冠詞",
+      "à、de 和定冠詞縮合",
+      "所有格"
+    ],
+    "words": [
+      "sample-0001",
+      "sample-0002",
+      "sample-0003",
+      "sample-0004",
+      "sample-0005",
+      "sample-0006",
+      "sample-0007",
+      "sample-0008",
+      "sample-0009",
+      "sample-0010",
+      "sample-0011",
+      "sample-0012",
+      "sample-0013",
+      "sample-0014",
+      "sample-0015",
+      "sample-0016",
+      "sample-0017",
+      "sample-0018",
+      "sample-0019",
+      "sample-0020",
+      "sample-0021",
+      "sample-0022",
+      "sample-0023",
+      "sample-0024",
+      "sample-0025"
+    ],
+    "sample": true
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "早上在巴黎的咖啡館，Julie 第一次帶朋友 Marc 來。",
+          "lines": [
+            {
+              "who": "Julie",
+              "fr": "Bonjour ! Je voudrais un café et un croissant.",
+              "zh": "早安！我想要一杯咖啡和一個可頌。",
+              "lemmas": [
+                "bonjour",
+                "je",
+                "vouloir",
+                "un",
+                "café",
+                "et",
+                "croissant"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Voici le café. Le sucre est sur la table.",
+              "zh": "咖啡來了。糖在桌上。",
+              "lemmas": [
+                "voici",
+                "le",
+                "café",
+                "sucre",
+                "être",
+                "sur",
+                "table"
+              ]
+            },
+            {
+              "who": "Marc",
+              "fr": "Pour moi, de l'eau, merci.",
+              "zh": "我要水，謝謝。",
+              "lemmas": [
+                "pour",
+                "moi",
+                "de",
+                "le",
+                "eau",
+                "merci"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Voici l'eau. Vous voulez aussi un croissant ?",
+              "zh": "水來了。您也要可頌嗎？",
+              "lemmas": [
+                "voici",
+                "le",
+                "eau",
+                "vous",
+                "vouloir",
+                "aussi",
+                "un",
+                "croissant"
+              ]
+            },
+            {
+              "who": "Julie",
+              "fr": "Non, merci. Ma mère nous attend.",
+              "zh": "不用了，謝謝。我媽媽在等我們。",
+              "lemmas": [
+                "non",
+                "merci",
+                "mon",
+                "mère",
+                "nous",
+                "attendre"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：定冠詞",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "定冠詞看**緊接的下一個字**：[[le café]]、[[la table]]；母音或不發音的 h 開頭時省略成 [[l']]：[[l'eau]]、[[l'hôtel]]；h 嘘音不省略：[[le haricot]]。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "冠詞",
+            "用在",
+            "例子"
+          ],
+          "rows": [
+            [
+              "le",
+              "子音開頭的陽性單數字",
+              "[[le café]]、[[le sucre]]"
+            ],
+            [
+              "la",
+              "子音開頭的陰性單數字",
+              "[[la table]]、[[la mère]]"
+            ],
+            [
+              "l'",
+              "母音或不發音的 h 開頭的單數字（陰陽性都一樣）",
+              "[[l'ami]]、[[l'eau]]、[[l'hôtel]]"
+            ],
+            [
+              "les",
+              "所有的複數字（母音開頭要連音：les‿amis）",
+              "[[les cafés]]、[[les amies]]"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "縮合",
+          "items": [
+            "[[à]]、[[de]] 接 [[le]]、[[les]] 要合寫：[[au café]]、[[aux amis]]、[[du sucre]]、[[des croissants]]",
+            "[[la]]、[[l']] 不合寫：[[à la table]]、[[de l'eau]]"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "所有格",
+          "items": [
+            "所有格前面不加冠詞：[[ma mère]]、[[mes parents]]",
+            "母音開頭的陰性字也用 [[mon]]：[[mon amie]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "例句",
+          "items": [
+            {
+              "fr": "L'étudiant prend un café.",
+              "zh": "那個學生點一杯咖啡。",
+              "lemmas": [
+                "le",
+                "étudiant",
+                "prendre",
+                "un",
+                "café"
+              ]
+            },
+            {
+              "fr": "L'étudiant est avec une amie.",
+              "zh": "那個學生和一位女性朋友在一起。",
+              "note": "[[une amie]] 是陰性，[[un ami]] 是陽性；un、une 都不省略。",
+              "lemmas": [
+                "le",
+                "étudiant",
+                "être",
+                "avec",
+                "un",
+                "amie"
+              ]
+            },
+            {
+              "fr": "Mes parents boivent du thé.",
+              "zh": "我爸媽喝茶。",
+              "lemmas": [
+                "mon",
+                "parent",
+                "boire",
+                "de",
+                "le",
+                "thé"
+              ]
+            },
+            {
+              "fr": "Mon amie prend un grand café.",
+              "zh": "我的朋友點一杯大杯咖啡。",
+              "lemmas": [
+                "mon",
+                "amie",
+                "prendre",
+                "un",
+                "grand",
+                "café"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "note": "名詞的冠詞由程式推導，單字卡上不填（例外才填 article）。",
+          "items": [
+            {
+              "id": "sample-0001",
+              "fr": "le café",
+              "zh": "咖啡"
+            },
+            {
+              "id": "sample-0002",
+              "fr": "le sucre",
+              "zh": "糖"
+            },
+            {
+              "id": "sample-0003",
+              "fr": "l'eau",
+              "zh": "水"
+            },
+            {
+              "id": "sample-0007",
+              "fr": "l'étudiant",
+              "zh": "學生",
+              "note": "複數 [[les étudiants]]"
+            },
+            {
+              "id": "sample-0017",
+              "fr": "vouloir",
+              "zh": "想要",
+              "note": "[[Je voudrais…]] 我想要…（比較客氣）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力、對話聽力各一題。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Où est ___ sucre ?",
+              "zh": "糖在哪裡？",
+              "options": [
+                "le",
+                "la",
+                "l'"
+              ],
+              "answer": 0,
+              "why": "[[sucre]] 是子音開頭的陽性字，用 [[le]]。",
+              "lemmas": [
+                "où",
+                "être",
+                "le",
+                "sucre"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "我想要一杯咖啡。",
+              "tiles": [
+                "Je",
+                "voudrais",
+                "un",
+                "café."
+              ],
+              "lemmas": [
+                "je",
+                "vouloir",
+                "un",
+                "café"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Voici l'eau.",
+              "options": [
+                "水來了。",
+                "糖在這裡。",
+                "咖啡來了。"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "voici",
+                "le",
+                "eau"
+              ]
+            },
+            {
+              "kind": "talk",
+              "q": "Marc 最後點了什麼？",
+              "lines": [
+                {
+                  "who": "Serveur",
+                  "fr": "Vous désirez ?",
+                  "lemmas": [
+                    "vous",
+                    "désirer"
+                  ]
+                },
+                {
+                  "who": "Marc",
+                  "fr": "Un croissant et une eau, merci.",
+                  "lemmas": [
+                    "un",
+                    "croissant",
+                    "et",
+                    "eau",
+                    "merci"
+                  ]
+                }
+              ],
+              "options": [
+                "可頌和水",
+                "咖啡和可頌",
+                "果汁和水"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，每次先聽再跟著說。",
+    {
+      "text": "用法文寫：「我想要一杯咖啡。」",
+      "answers": [
+        "Je voudrais un café."
+      ],
+      "check": [
+        "[[un café]]：café 是陽性，用 un"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "note": "登記過的單字卡 id 與原形：只增不改（學習紀錄用 id 記）。node tools/check-fr.mjs --lock 補登新的 id。",
+  "ids": {
+    "a1-0001": {"lemma":"bonjour","file":"content/vocab/001.json"},
+    "a1-0002": {"lemma":"bonsoir","file":"content/vocab/001.json"},
+    "a1-0003": {"lemma":"salut","file":"content/vocab/001.json"},
+    "a1-0004": {"lemma":"merci","file":"content/vocab/001.json"},
+    "a1-0005": {"lemma":"de rien","file":"content/vocab/001.json"},
+    "a1-0006": {"lemma":"au revoir","file":"content/vocab/001.json"},
+    "a1-0007": {"lemma":"comment","file":"content/vocab/001.json"},
+    "a1-0008": {"lemma":"aller","file":"content/vocab/001.json"},
+    "a1-0009": {"lemma":"bien","file":"content/vocab/001.json"},
+    "a1-0010": {"lemma":"aussi","file":"content/vocab/001.json"}
+  }
+}
