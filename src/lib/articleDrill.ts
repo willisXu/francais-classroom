@@ -11,7 +11,7 @@ import nounData from '../data/article-nouns.json';
 import { DECKS } from '../data/content';
 import type { Gender, VocabItem } from '../data/types';
 import {
-  contract, definiteArticle, elisionBefore, indefiniteArticle, joinArticle, liaisonBefore, negativeDe, partitiveArticle, pluralOf, TITLES, wordKey,
+  contract, definiteArticle, elisionBefore, indefiniteArticle, isEpicene, joinArticle, liaisonBefore, negativeDe, partitiveArticle, pluralOf, TITLES, wordKey,
 } from './french.mjs';
 
 export type Num = 'sg' | 'pl';
@@ -19,11 +19,13 @@ export type Prep = 'à' | 'de';
 /** 否定後的 de 題用哪個句子：Il n'y a pas de pain.／Il n'y a pas de gare ici.／Je n'ai pas de stylo. */
 export type NegFrame = 'il-y-a' | 'ici' | 'avoir';
 
-/** 練習用的名詞（欄位照單字卡：lemma、gender、zh、plural、number、h_aspire；另外有練習用的 count、partitive、neg） */
+/** 練習用的名詞（欄位照單字卡：lemma、gender、zh、plural、number、fem、h_aspire；另外有練習用的 count、partitive、neg） */
 export interface ArticleNoun {
   lemma: string;
   gender: Gender;
   zh: string;
+  /** 人的陰性形；和原形一樣是陰陽同形（un enfant、une enfant：單數的 un／une、le／la 兩個都對，只出複數） */
+  fem?: string;
   /** 推導不了的複數（œil → yeux、名詞片語） */
   plural?: string;
   /** 只有複數的字（toilettes） */
@@ -35,6 +37,8 @@ export interface ArticleNoun {
   partitive?: boolean;
   /** 出否定後的 de 題時用的句子；沒寫就不出 */
   neg?: NegFrame;
+  /** 不定冠詞題的中文提示用的量詞（un café 是一杯咖啡）；沒寫是「個」 */
+  unit?: string;
 }
 
 export type ArticleKind = 'definite' | 'indefinite' | 'partitive' | 'negation' | 'contraction' | 'gender';
@@ -65,6 +69,12 @@ export const KIND_LABEL: Record<ArticleKind, string> = {
 };
 
 export const PREPS: readonly Prep[] = ['à', 'de'];
+
+/**
+ * à 加這些字通常不用冠詞或換別的介系詞（à côté de、à vélo、en été、en hiver、en train、en bus、en avion、en métro、en voiture、
+ * en vacances）：不出 à 的縮合題，免得學成「au côté」「à l'été」（文法上有，但不是「在旁邊」「在夏天」的說法）。de 照樣出（du côté）。
+ */
+export const NO_A_CONTRACTION: ReadonlySet<string> = new Set(['côté', 'vélo', 'été', 'hiver', 'train', 'bus', 'avion', 'métro', 'voiture', 'vacances']);
 
 /** 每一種題目的選項（同一組的冠詞，只有一個對） */
 const OPTIONS = {
@@ -110,7 +120,7 @@ export function onsetLabel(word: string, hAspire = false): string {
   const w = wordKey(word);
   if (elisionBefore(word, { hAspire })) return w.startsWith('h') ? 'h 不發音（h muet），當母音開頭' : '母音開頭';
   if (/^h[aeiouyàâäéèêëîïôöùûüœæ]/.test(w)) return 'h aspiré（h 不發音，但當子音開頭：不省略、不連音）';
-  if (w.startsWith('y')) return 'y 開頭，但前面不省略（例外）';
+  if (/^y[aeiouàâäéèêëîïôöùûü]/.test(w)) return 'y＋母音開頭，y 念 [j]，當子音開頭（不省略、不連音）';
   if (VOWEL_START.test(w)) return '母音開頭，但前面不省略（例外）';
   return '子音開頭';
 }
@@ -127,13 +137,17 @@ export function canAsk(kind: ArticleKind, n: ArticleNoun): boolean {
   if (kind === 'indefinite') return n.count !== false;
   if (kind === 'partitive') return n.partitive === true && n.number !== 'pl';
   if (kind === 'negation') return !!n.neg;
-  if (kind === 'gender') return n.count !== false && n.number !== 'pl' && !!endingRule(n.lemma);
+  if (kind === 'gender') return n.count !== false && n.number !== 'pl' && !isEpicene(n) && !!endingRule(n.lemma);
   return true;
 }
 
-/** 這一題用單數還是複數：只有複數的字一律複數；不可數的、部分冠詞、否定、猜陰陽性一律單數 */
+/**
+ * 這一題用單數還是複數：只有複數的字一律複數；陰陽同形的人（enfant）的定冠詞、不定冠詞、縮合一律複數（單數兩個都對）；
+ * 不可數的、部分冠詞、否定、猜陰陽性一律單數
+ */
 function numFor(kind: ArticleKind, n: ArticleNoun, want: Num): Num {
   if (n.number === 'pl') return 'pl';
+  if (isEpicene(n) && (kind === 'definite' || kind === 'indefinite' || kind === 'contraction')) return 'pl';
   if (n.count === false || kind === 'partitive' || kind === 'negation' || kind === 'gender') return 'sg';
   return want;
 }
@@ -178,6 +192,7 @@ const fill = (prompt: string, answer: string, word: string) => prompt.replace(`_
  */
 export function articleQuestion(kind: ArticleKind, n: ArticleNoun, opt: { num?: Num; prep?: Prep; rand?: () => number } = {}): ArticleQuestion | null {
   if (!canAsk(kind, n)) return null;
+  if (kind === 'contraction' && (opt.prep ?? 'à') === 'à' && NO_A_CONTRACTION.has(n.lemma)) return null;
   const rand = opt.rand ?? Math.random;
   const num = numFor(kind, n, opt.num ?? 'sg');
   const word = wordOf(n, num);
@@ -207,7 +222,10 @@ export function articleQuestion(kind: ArticleKind, n: ArticleNoun, opt: { num?: 
         ? `（${n.lemma} 是 h aspiré：${answer} 和 ${word} 不連音）`
         : '';
     const why = plural ? `${word} ${pluralOnly ? '只有複數' : '是複數'} → ${full}（複數不分陰陽性${pluralNote('des', word, n)}）` : `${n.lemma} 是${G(n.gender)} → ${full}${note}`;
-    return { ...base, prompt: `___ ${word}`, zh: `${n.zh}${plural ? '（好幾個，不特定的）' : '（一個，不特定的）'}`, options: shuffle(OPTIONS.indefinite, rand), answer, full, why };
+    // 只有複數的字（des lunettes 是一副眼鏡）不說「好幾個」；量詞照名詞表（un café 是一杯咖啡），沒寫是「個」
+    const unit = n.unit ?? '個';
+    const zh = pluralOnly ? '（不特定的；這個字只有複數形）' : plural ? `（好幾${unit}，不特定的）` : `（一${unit}，不特定的）`;
+    return { ...base, prompt: `___ ${word}`, zh: `${n.zh}${zh}`, options: shuffle(OPTIONS.indefinite, rand), answer, full, why };
   }
 
   if (kind === 'partitive') {
@@ -226,7 +244,7 @@ export function articleQuestion(kind: ArticleKind, n: ArticleNoun, opt: { num?: 
     const answer = negativeDe(word, o);
     const full = fill(f.prompt, answer, word);
     const options = [...new Set(['de', "d'", affirmative, affirmative === 'des' ? 'les' : 'des'])];
-    const why = `否定句（ne…pas）裡，un、une、des、du、de la、de l' 都換成 de；${word} ${isLabel(label)} → ${joinArticle(answer, word)}（肯定句：${f.aff}）`;
+    const why = `否定句（ne…pas）裡，un、une、des、du、de la、de l' 都換成 de（être 後面不換：Ce n'est pas un problème.）；${word} ${isLabel(label)} → ${joinArticle(answer, word)}（肯定句：${f.aff}）`;
     return { ...base, prompt: f.prompt, zh: f.zh(n.zh), options: shuffle(options, rand), answer, full, why };
   }
 
@@ -256,11 +274,11 @@ export function articleQuestion(kind: ArticleKind, n: ArticleNoun, opt: { num?: 
   const full = joinArticle(answer, word);
   const others = rule.exceptions.filter((e) => e.lemma !== n.lemma).map((e) => joinArticle(definiteArticle(e.gender, e.lemma), e.lemma));
   const def = definiteArticle(n.gender, word, o);
-  const notes = [def === "l'" ? `定冠詞寫成 ${joinArticle(def, word)}，看不出陰陽性` : '', others.length && n.gender !== rule.gender ? `其他例外：${others.join('、')}` : ''].filter(Boolean);
+  const notes = [def === "l'" ? `定冠詞寫成 ${joinArticle(def, word)}，看不出陰陽性` : '', others.length && n.gender !== rule.gender ? `其他常見的例外：${others.join('、')}` : ''].filter(Boolean);
   const tail = notes.length ? `（${notes.join('；')}）` : '';
   const why =
     n.gender === rule.gender
-      ? `-${rule.ending} 結尾的名詞多半是${G(rule.gender)}${others.length ? `（例外：${others.join('、')}）` : ''} → ${full}${tail}`
+      ? `-${rule.ending} 結尾的名詞多半是${G(rule.gender)}${others.length ? `（常見的例外：${others.join('、')}）` : ''} → ${full}${tail}`
       : `-${rule.ending} 結尾的名詞多半是${G(rule.gender)}，但 ${n.lemma} 是例外，是${G(n.gender)} → ${full}${tail}`;
   return { ...base, prompt: `___ ${word}`, zh: n.zh, options: shuffle(OPTIONS.gender, rand), answer, full, why };
 }
@@ -301,6 +319,7 @@ export function articleNouns(builtin: readonly ArticleNoun[], vocab: readonly Vo
       zh: v.zh,
       ...(v.plural ? { plural: v.plural } : {}),
       ...(v.number === 'pl' ? { number: 'pl' as const } : {}),
+      ...(v.fem ? { fem: v.fem } : {}),
       ...(v.h_aspire ? { h_aspire: true } : {}),
     };
     if (!out.has(nounKey(n))) out.set(nounKey(n), n);

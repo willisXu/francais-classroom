@@ -36,9 +36,9 @@ const KINDS: ArticleKind[] = ['definite', 'indefinite', 'partitive', 'negation',
 
 describe('內建名詞表（src/data/article-nouns.json）', () => {
   it('照單字卡的格式：陰陽性、推導不了的複數（œil → yeux、名詞片語）、只有複數的 number、h aspiré 的 h_aspire（tools/content-schema.mjs 一樣的檢查）', () => {
-    const items = NOUNS.map(({ count: _c, partitive: _p, neg: _n, ...n }, i) => ({ id: `sample-${String(i + 1).padStart(4, '0')}`, pos: 'noun', ...n }));
+    const items = NOUNS.map(({ count: _c, partitive: _p, neg: _n, unit: _u, ...n }, i) => ({ id: `sample-${String(i + 1).padStart(4, '0')}`, pos: 'noun', ...n }));
     expect(validateVocab({ items })).toEqual([]);
-    for (const n of NOUNS) expect(Object.keys(n).every((k) => ['lemma', 'gender', 'zh', 'plural', 'number', 'h_aspire', 'count', 'partitive', 'neg'].includes(k)), n.lemma).toBe(true);
+    for (const n of NOUNS) expect(Object.keys(n).every((k) => ['lemma', 'gender', 'zh', 'plural', 'number', 'fem', 'h_aspire', 'count', 'partitive', 'neg', 'unit'].includes(k)), n.lemma).toBe(true);
     // h aspiré 和資料檔（src/data/french-elision.json）一致：清單裡的字要標，標了的要在清單裡
     for (const n of NOUNS.filter((x) => /^h/.test(x.lemma))) expect(n.h_aspire === true, n.lemma).toBe(isHAspire(n.lemma));
   });
@@ -60,6 +60,7 @@ describe('內建名詞表（src/data/article-nouns.json）', () => {
       if (n.count !== undefined) expect(n.count, n.lemma).toBe(false);
       if (n.partitive !== undefined) expect(n.partitive, n.lemma).toBe(true);
       if (n.neg !== undefined) expect(['il-y-a', 'ici', 'avoir'], n.lemma).toContain(n.neg);
+      if (n.unit !== undefined) expect(n.unit, n.lemma).toMatch(/^\p{Script=Han}$/u);
       // 只有複數的字不出部分冠詞（des pâtes 那種另外教）
       if (n.number === 'pl') expect(n.partitive, n.lemma).toBeUndefined();
     }
@@ -144,7 +145,7 @@ describe('答完的說明', () => {
     expect(why('definite', 'eau')).toMatch(/^eau 是陰性、母音開頭 → l'eau/);
     expect(why('definite', 'hôtel')).toContain('h 不發音（h muet），當母音開頭 → l\'hôtel');
     expect(why('definite', 'héros')).toContain('h aspiré（h 不發音，但當子音開頭：不省略、不連音） → le héros');
-    expect(why('definite', 'yaourt')).toContain('前面不省略（例外） → le yaourt');
+    expect(why('definite', 'yaourt')).toContain('y＋母音開頭，y 念 [j]，當子音開頭（不省略、不連音） → le yaourt');
     expect(why('definite', 'pain')).toBe('pain 是陽性、子音開頭 → le pain');
     expect(why('definite', 'œil', 'pl')).toBe('yeux 是複數 → les yeux（複數不分陰陽性；les 和 yeux 要連音，s 念 z）');
     expect(why('definite', 'héros', 'pl')).toContain('les 和 héros 不連音');
@@ -152,13 +153,13 @@ describe('答完的說明', () => {
   it('部分冠詞說「一些」；否定題寫出肯定句；縮合題說縮不縮合；猜陰陽性說規則和例外', () => {
     expect(why('partitive', 'pain')).toContain('du pain（du 是 de＋le）');
     expect(why('partitive', 'eau')).toContain("de l'eau（母音前的 du、de la 都寫成 de l'）");
-    expect(why('negation', 'eau')).toBe("否定句（ne…pas）裡，un、une、des、du、de la、de l' 都換成 de；eau 是母音開頭 → d'eau（肯定句：Il y a de l'eau.）");
+    expect(why('negation', 'eau')).toBe("否定句（ne…pas）裡，un、une、des、du、de la、de l' 都換成 de（être 後面不換：Ce n'est pas un problème.）；eau 是母音開頭 → d'eau（肯定句：Il y a de l'eau.）");
     expect(why('negation', 'stylo')).toContain('（肯定句：J\'ai un stylo.）');
     expect(why('contraction', 'cinéma')).toBe('cinéma 是陽性、子音開頭 → le cinéma；à＋le 縮合成 au → au cinéma');
     expect(why('contraction', 'plage')).toContain('à＋la 不縮合 → à la plage');
     expect(why('gender', 'station')).toBe('-tion 結尾的名詞多半是陰性 → une station');
-    expect(why('gender', 'été')).toBe("-té 結尾的名詞多半是陰性，但 été 是例外，是陽性 → un été（定冠詞寫成 l'été，看不出陰陽性；其他例外：le côté）");
-    expect(why('gender', 'fromage')).toBe("-age 結尾的名詞多半是陽性（例外：la plage、la page、l'image） → un fromage");
+    expect(why('gender', 'été')).toBe("-té 結尾的名詞多半是陰性，但 été 是例外，是陽性 → un été（定冠詞寫成 l'été，看不出陰陽性；其他常見的例外：le côté）");
+    expect(why('gender', 'fromage')).toBe("-age 結尾的名詞多半是陽性（常見的例外：la plage、la page、l'image） → un fromage");
   });
   it('題目的中文提示不夾法文；題型名稱照規劃', () => {
     for (const n of NOUNS)
