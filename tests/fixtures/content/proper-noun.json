@@ -1,0 +1,6 @@
+{
+  "items": [
+    {"id": "sample-0036", "lemma": "États-Unis", "pos": "noun", "gender": "m", "number": "pl", "zh": "美國", "level": "A1", "lesson": 0},
+    {"id": "sample-0037", "lemma": "français", "pos": "noun", "gender": "m", "zh": "法文（語言）", "level": "A1", "lesson": 0}
+  ]
+}

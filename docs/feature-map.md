@@ -20,7 +20,7 @@
 | stats | 學習紀錄 | `#/stats` | 頁首「學習紀錄」 | fra audit；render-smoke；`tests/stats.test.ts`、`tests/stats-dates.test.ts` |
 | sounds | 發音表 | `#/sounds` | 課程列表「發音表」；首頁「今天的任務」與「接下來」；聽寫頁「發音表」 | fra audit（sound-misses：IPA 關）；render-smoke；`tests/sounds.test.ts`（規則表的資料、IPA 開關、對比練習、聽錯的組進錯題本、沒有法文語音時的說明卡、靜音的提示）、`tests/speech.test.ts`（只剩 fr-CA 時的提示）、`tests/layout-rules.test.ts`（例字鍵 44×44） |
 | dictation | 聽寫 | `#/dictation` | 課程列表「聽寫」；首頁「今天的任務」與「接下來」；發音表「接著練」 | fra audit；render-smoke；`tests/dictation-grade.test.ts`（三級判分、答完怎麼提 accept）、`tests/dictation.test.ts`（題目、accept、重音按鈕與輸入法組字、沒有法文語音時不出題、靜音的提示）；題目的 accept 由 `tools/check-fr.mjs` 的 dictation-accept 檢查 |
-| articles | 冠詞練習 | `#/articles` | 首頁「今天的任務」與「接下來」；課程列表「冠詞練習」 | fra audit；render-smoke；`tests/articles.test.ts`（答案和 `src/lib/french.mjs` 的推導一致：定冠詞、不定冠詞、部分冠詞、否定後的 de、à／de 的縮合、看字尾猜陰陽性）、`tests/article-drill.test.ts`（名詞表、一輪 12 題、答完的說明、每題只記一次、答錯進錯題本） |
+| articles | 冠詞練習 | `#/articles` | 首頁「今天的任務」與「接下來」；課程列表「冠詞練習」 | fra audit；render-smoke；`tests/articles.test.ts`（答案和 `src/lib/french.mjs` 的推導一致：定冠詞、不定冠詞、部分冠詞、否定後的 de、à／de 的縮合、看字尾猜陰陽性）、`tests/article-drill.test.ts`（名詞表、一輪 12 題、答完的說明、每題只記一次、答錯進錯題本；專有名詞與語言名不出、不可數名詞不出 un／une／des 與複數、中文量詞） |
 | settings | 設定與資料 | `#/settings` | 頁首「設定」 | fra audit；render-smoke；`tests/backup.test.ts`、`tests/import-safety.test.ts`、`tests/forward-compat.test.ts`、`tests/speech.test.ts`（法文語音）、`tests/sounds.test.ts`（發音表的 IPA 開關） |
 | notfound | 找不到頁面 | 其他網址 | 打錯網址 | fra audit；render-smoke |
 

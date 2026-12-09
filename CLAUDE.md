@@ -12,7 +12,7 @@
 
 ```bash
 npm ci && npx playwright install chromium   # 第一次（沒有 Chromium 時 fra 會改用電腦上的 Google Chrome）
-npm run verify                              # 唯一的驗證入口：Node 版本、型別、單元測試（含打亂檔案順序）、規則檢查、內容檢查、建置、UI 稽核、腳本 lint
+npm run verify                              # 唯一的驗證入口：Node 版本、型別、單元測試（含打亂檔案順序）、44 課假資料（scale-check）、規則檢查、內容檢查、建置、UI 稽核、腳本 lint
 node tools/check-fr.mjs [檔案…]             # 內容檢查：格式、簡體字與大陸用語、選項重複、舊 id、新詞、排版、法文規則（省略、冠詞、重音、標點…）
 npm run fra -- --help                       # 操作 CLI：routes、shot、do、audit、doctor、serve、offline、say
 npm run fra -- say '<句子>'                 # 印出實際送給語音引擎的字串（縮寫、時間換成念法；課文裡有 say 就念 say）
@@ -37,7 +37,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | localStorage 只經過 `src/state/store.ts` | `tools/lint-rules.mjs` local-storage |
 | 儲存的鍵、快取名稱以 fra 開頭（和日文教室、義大利文教室同源） | `tools/lint-rules.mjs` storage-prefix、`tests/storage-prefix.test.ts` |
 | 練習的學習紀錄每一題只記一次（全部重做、再來一輪不再記） | `tools/lint-rules.mjs` log-once（用 `drillSession()` 或 `src/lib/once.ts` 的 `onceEach()`） |
-| 測試不寫死課數、卡數、檔數（照 content 算；內容卡加課時不會一加就紅） | `node tools/scale-check.mjs`（commit 以後跑：匯出 HEAD、用第 1 課補到 44 課、跑全部測試；結束碼 0／1）、`tests/scale-check.test.ts`（補出來的假課過內容檢查） |
+| 測試不寫死課數、卡數、檔數（照 content 算；內容卡加課時不會一加就紅） | npm run verify 的「44 課假資料（scale-check）」（`tools/scale-check.mjs`：工作區現在的檔案複製到暫存資料夾、用第 1 課補到 44 課、跑全部測試；失敗 verify 就失敗；中斷時也刪暫存資料夾，vitest 的快取不寫進真的 node_modules）、`tests/scale-check.test.ts`（補出來的假課過內容檢查、工作區的檔案、node_modules 與快取、verify 有這一步、Ctrl+C 與 kill） |
 | 測試檔之間不外漏（換檔案順序也要過） | `tests/setup.ts`、`tests/test-isolation.test.ts`、`npm run verify` 的「單元測試（打亂檔案順序）」 |
 | 腳本變數一律 `${VAR}`（macOS bash 3.2） | `npm run verify` 的腳本 lint、`tests/script-vars.test.ts`（沒加大括號的變數也擋） |
 | 推送、合併、刪檔、改 baseline／.claude／CI 要 Willis 核准 | `.claude/hooks/guard.mjs`（`tests/guard.test.ts`）、`.claude/settings.json` |
@@ -49,9 +49,9 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 語音：有 say 念 say；縮寫與符號念之前換成念法、只在標點切段（網站與 `npm run fra -- say` 同一個函式）；自動挑法國的法文，只剩 fr-CA 時發音表、聽寫頁提示口音不同；沒有法文語音時發音表的發音鍵換成說明卡、聽寫不出題、課文的聽力題看字作答，其他功能照常 | `src/lib/say.mjs`、`src/lib/speech.ts`、`src/components/NoVoiceHint.tsx`；`tests/speech.test.ts`（假的語音合成 `tests/fakeSpeech.ts`：fr-CA、沒有法文語音、線上語音失敗退回內建、念的地方先挑 say）、`tests/sounds.test.ts`、`tests/dictation.test.ts` |
 | 聽寫判分三級：完全對＝對（撇號寫 ’ 也對、破折號不算；accept 的寫法也對；1990 新拼法只往一個方向：題目的 î、û 寫成 i、u（長音符只在陽性單數的 dû、mûr、sûr 保留：sûre 寫成 sure 對、sûr 寫成 sur 錯），-é-er 動詞未來式與條件式的 è）；只差重音、ç 的尾巴、撇號寫成 ` ´、標點前的空格、大小寫、標點、œ 寫成 oe、連字號、大寫字母漏了重音（A demain）＝差一點；詞對（a／à、ou／où、sale／salé…，複數形也算）、單字卡 -er 動詞字尾 e／é、省略少了撇號、peut-être 少了連字號、自己加長音符變成另一個字（dû）＝錯；答完寫出哪裡不同，錯的時候不說「也算對」 | `src/lib/dictation.ts`、`src/data/accent-pairs.json`（詞對、respell、hyphen）；`tests/dictation-grade.test.ts` |
 | 冠詞推導：省略看緊接的下一個字（h＋y 是母音），名詞片語看第一個字，h aspiré（含 -er 動詞的變化形）與不省略清單放資料檔，h_aspire 只算原形，同形不同性看卡片 id；複數照法文規則推導 | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
-| 冠詞練習（`#/articles`）的答案一律由 `src/lib/french.mjs` 推導（定冠詞、不定冠詞、部分冠詞、否定後的 de、à／de 的縮合、看字尾猜陰陽性），選項只有一個對，答完說明為什麼；名詞表照單字卡的格式（陰陽性、h_aspire、plural、number），另外標不可數、部分冠詞、否定題的句子；答錯進錯題本（`article:題目的 id`，備份格式不變） | `src/lib/articleDrill.ts`、`src/data/article-nouns.json`；`tests/articles.test.ts`（每一題和推導一致、完整的寫法過 check-fr 的法文規則、容易錯的字寫出正確的法文）、`tests/article-drill.test.ts`（名詞表、一輪 12 題、說明、每題只記一次、錯題本） |
+| 冠詞練習（`#/articles`）的答案一律由 `src/lib/french.mjs` 推導（定冠詞、不定冠詞、部分冠詞、否定後的 de、à／de 的縮合、看字尾猜陰陽性），選項只有一個對，答完說明為什麼；名詞表照單字卡的格式（陰陽性、h_aspire、plural、number、count），另外標部分冠詞、否定題的句子與中文量詞（可數的都要寫：一本書、一張票）；單字卡的專有名詞（proper：國名、城市、語言名）不出，不可數（count: mass）不出 un／une／des、複數與猜陰陽性，沒有量詞的提示寫單數、複數；答錯進錯題本（`article:題目的 id`，備份格式不變） | `src/lib/articleDrill.ts`、`src/data/article-nouns.json`；`tests/articles.test.ts`（每一題和推導一致、完整的寫法過 check-fr 的法文規則、容易錯的字寫出正確的法文）、`tests/article-drill.test.ts`（名詞表、一輪 12 題、說明、每題只記一次、錯題本） |
 | 今天的任務：有課就有發音、聽寫、冠詞（練到每天的題數自動打勾）；沒有法文語音時發音、聽寫改成「先下載法文語音」的說明、不擋完成；空任務時的完成狀態照舊（課程有內容就是完成，一課都沒有才說課程還沒有內容）；種子 a1-done 的首頁有上課、單字複習、發音、聽寫、冠詞 | `src/lib/today.ts`、`tools/fra-seeds.mjs`；`tests/today.test.ts`、`tests/render-smoke.test.ts`「首頁『今天的任務』」 |
-| 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts` |
+| 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡）；大寫開頭的名詞（國名、城市）與語言名一定要寫 `proper: true`，不可數寫 `count: "mass"`（只能寫 mass） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural、proper-noun fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts`、`tests/article-drill.test.ts`（proper、count） |
 | 畫面上的說明寫給學習者：單字卡與課文會顯示的欄位不提 ‿、{ }（單字卡沒有迷你標記），不寫格式說明（plural、number、lemmas、卡片 id、say…）；作者說明寫在 `docs/content-format.md` | `tests/content.test.ts` |
 | 法文標點在畫面上用不換行空格（只改顯示：比對、判分、語音、check-fr 讀原文）；畫面上的法文一律經過 `Fr`，不直接寫 `<span lang="fr">` | `src/components/Fr.tsx`、`src/lib/french.mjs` 的 displayFr；`tests/fr-typography.test.ts` |
 | 只檢查幾個檔時不讀、不查別課（課多了照樣快） | `tools/check-fr.mjs` 的 loadContent／checkContent 的 only；`tests/check-fr.test.ts`「只檢查一個檔時不會讀其他檔」 |

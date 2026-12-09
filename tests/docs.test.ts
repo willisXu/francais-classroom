@@ -109,6 +109,14 @@ describe('F-05 第一輪審查：實機清單', () => {
   });
 });
 
+describe('F-05 第一輪審查：審稿 agent 跟著格式寫到 proper、count', () => {
+  it('french-reviewer.md 寫到 "proper": true（國名、城市、語言名）與 "count": "mass"（不可數：內容檢查擋不到，要審稿看）', () => {
+    const AGENT = readFileSync('.claude/agents/french-reviewer.md', 'utf8');
+    const line = AGENT.split('\n').find((l) => l.includes('"proper": true')) ?? '';
+    for (const must of ['"proper": true', '"count": "mass"', 'États-Unis', 'farine']) expect(line, must).toContain(must);
+  });
+});
+
 describe('F-05 第一輪審查：格式說明寫清楚單字卡什麼時候要寫 proper、count', () => {
   const FORMAT = readFileSync('docs/content-format.md', 'utf8');
   it('冠詞練習那一條：專有名詞（國名、城市、語言名）寫 "proper": true、不可數寫 "count": "mass"，不再說內容卡「不用寫」', () => {

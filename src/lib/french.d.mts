@@ -16,6 +16,10 @@ export interface NounCard {
   h_aspire?: boolean;
   /** 只有複數的字（toilettes、gens、États-Unis）寫 'pl' */
   number?: string;
+  /** 專有名詞（國名、城市、語言名） */
+  proper?: boolean;
+  /** 不可數：'mass' */
+  count?: string;
 }
 export interface LexEntry {
   id?: string;
@@ -59,6 +63,12 @@ export declare function pluralOf(item: { lemma: string; plural?: string; number?
 export declare function isEpicene(item: { lemma: string; fem?: string } | null | undefined): boolean;
 export declare function nounWithArticle(item: NounCard, opts?: { definite?: boolean; number?: GramNumber; feminine?: boolean }): string | null;
 export declare const TITLES: Set<string>;
+/** 語言名（小寫：français、anglais…）：單字卡要寫 proper: true */
+export declare const LANGUAGE_NAMES: Set<string>;
+/** 大寫開頭的字（國名、城市） */
+export declare function isCapitalized(word: string | null | undefined): boolean;
+/** 專有名詞：proper: true，或大寫開頭、是語言名（冠詞練習不出、單字卡背面不加推導的冠詞） */
+export declare function isProperNoun(item: { lemma: string; proper?: boolean } | null | undefined): boolean;
 export declare function cardWithArticle(item: NounCard, opts?: { definite?: boolean; number?: GramNumber; feminine?: boolean }): string | null;
 export declare function buildLexicon(cards: NounCard[]): Map<string, LexEntry[]>;
 export declare function displayFr(text: string): string;

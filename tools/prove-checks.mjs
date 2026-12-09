@@ -84,6 +84,12 @@ const CONTENT_PROOFS = [
     as: 'content/samples/000-vocab.json',
     mistake: 'F-02 複驗：œil 的卡沒寫 plural，check-fr 回「沒有問題」、背面推成 les œils（推導不了的複數一定要寫：œil → yeux）',
   },
+  {
+    id: 'schema',
+    fixture: 'proper-noun.json',
+    as: 'content/samples/000-vocab.json',
+    mistake: 'F-05 第一輪審查：國名（États-Unis）、語言名（français）的卡沒寫 proper，冠詞練習出 des États-Unis、un français（大寫開頭的名詞與語言名要寫 "proper": true）',
+  },
   { id: 'mainland-term', fixture: 'mainland-term.json', as: SAMPLE, mistake: '中文寫「出租車」（台灣說計程車）' },
   { id: 'apostrophe-typographic', fixture: 'apostrophe.json', as: SAMPLE, mistake: "法文句子用了彎的撇號（J’aime，要寫 J'aime）" },
   { id: 'apostrophe-typographic', fixture: 'apostrophe-fullwidth.json', as: SAMPLE, mistake: '換個寫法：全形撇號（J＇aime）；F-01 第一次審查發現內容檢查不擋、詞塊接合也不認得' },

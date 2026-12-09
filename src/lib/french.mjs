@@ -279,10 +279,33 @@ export function nounWithArticle(item, opts = {}) {
 export const TITLES = new Set((ELISION.titles ?? []).map(wordKey));
 
 /**
- * 單字卡背面、單字牌組顯示的「冠詞＋名詞」：和 nounWithArticle 一樣，但稱呼（madame、monsieur）不加冠詞，回傳 null。
+ * 語言名（小寫的名詞：le français「法文」、l'anglais「英文」）：當成語言的名字用，冠詞看句子（Je parle français 常不加、
+ * Le français est facile. 要加），也不說 un français（「一個法國人」是大寫的 un Français）。
+ * 單字卡要寫 proper: true（tools/content-schema.mjs 檢查），冠詞練習不出、單字卡背面不加推導的冠詞。
+ */
+export const LANGUAGE_NAMES = new Set(
+  ['français', 'anglais', 'allemand', 'espagnol', 'italien', 'portugais', 'néerlandais', 'russe', 'arabe', 'chinois', 'japonais', 'coréen', 'vietnamien', 'thaï'].map(wordKey),
+);
+
+/** 大寫開頭的字（國名、城市：France、Taïwan、Paris、États-Unis） */
+export const isCapitalized = (word) => /^\p{Lu}/u.test(String(word ?? '').trim());
+
+/**
+ * 專有名詞：單字卡寫了 proper: true，或原形大寫開頭（國名、城市）、是語言名（漏寫 proper 時也算，內容檢查另外要求寫）。
+ * 冠詞練習不出這些字（des États-Unis、à la France、le Taïwan、un français 都不對；國名的冠詞與 en、au、aux 之後的課另外教），
+ * 單字卡背面也不加推導的冠詞。
+ */
+export function isProperNoun(item) {
+  if (!item || typeof item.lemma !== 'string') return false;
+  return item.proper === true || isCapitalized(item.lemma) || LANGUAGE_NAMES.has(wordKey(item.lemma));
+}
+
+/**
+ * 單字卡背面、單字牌組顯示的「冠詞＋名詞」：和 nounWithArticle 一樣，但稱呼（madame、monsieur）與專有名詞（France、Taïwan、
+ * les États-Unis、le français 這種語言名）不加推導的冠詞，回傳 null。
  */
 export function cardWithArticle(item, opts = {}) {
-  if (!item || TITLES.has(wordKey(item.lemma))) return null;
+  if (!item || TITLES.has(wordKey(item.lemma)) || isProperNoun(item)) return null;
   return nounWithArticle(item, opts);
 }
 

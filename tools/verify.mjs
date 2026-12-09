@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// 唯一的驗證入口：npm run verify。Node 版本、型別、單元測試、單元測試（打亂檔案順序）、規則檢查、內容檢查、建置、UI 稽核、腳本 lint 依序跑，最後印一張表。
+// 唯一的驗證入口：npm run verify。Node 版本、型別、單元測試、單元測試（打亂檔案順序）、44 課假資料（scale-check）、規則檢查、
+// 內容檢查、建置、UI 稽核、腳本 lint 依序跑，最後印一張表。
 // 結束碼對齊總舖師：0 全部通過、1 有項目失敗、78 沒有失敗但有項目無法判斷（例如沒有瀏覽器），並印出 INCONCLUSIVE 開頭的行。
 // CI 綠燈不等於這裡通過。
 import { spawnSync } from 'node:child_process';
@@ -65,6 +66,9 @@ const STEPS = [
     args: [bin('vitest/vitest.mjs'), 'run', '--sequence.shuffle.files', '--sequence.seed=6', '--maxWorkers=1'],
     pick: /^\s*×\s/,
   },
+  // 課多了測試照樣全過（糾正紀錄第 29 條）：工作區現在的檔案複製到暫存資料夾、用第 1 課補到 44 課，再跑一次全部測試；
+  // 寫死課數、卡數、檔數的測試在這裡失敗（結束碼 1 → FAIL，verify 跟著失敗）。暫存資料夾與 vitest 的快取跑完就刪
+  { name: '44 課假資料（scale-check）', cmd: process.execPath, args: [join(ROOT, 'tools/scale-check.mjs')], pick: /^\s*×\s/ },
   { name: '規則檢查', cmd: process.execPath, args: [join(ROOT, 'tools/lint-rules.mjs')] },
   { name: '內容檢查', cmd: process.execPath, args: [join(ROOT, 'tools/check-fr.mjs')] },
   { name: '建置', cmd: process.execPath, args: [bin('vite/bin/vite.js'), 'build', '--logLevel', 'error'] },

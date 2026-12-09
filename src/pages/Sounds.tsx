@@ -1,7 +1,7 @@
 /**
  * 發音表（#/sounds）：規則表（中文說明當起點，國際音標 IPA 預設顯示、開關記在設定）＋對比練習（聽一個字選是哪一個）。
  * 規則與例字在 src/data/sounds.json（程式卡維護）。對比練習聽錯的那一組收進錯題本（state 的 recordSoundMiss）；
- * 學習紀錄每一題只記一次（onceEach）。
+ * 學習紀錄每一題只記一次（onceEach）；同一輪不重複出同一題（src/lib/sounds.ts 的 nextContrast），答幾題就記幾次。
  * 沒有法文語音時頁面照常可以看：發音鍵換成說明卡（NoVoiceHint；例字改成一般的字、對比練習先不出題）。
  * 只有加拿大法文語音時照樣念，說明卡提示口音不同。有法文語音時提示聽不到先看靜音開關與音量（MuteHint）。
  * 例字鍵在觸控螢幕上至少 44×44（src/styles/app.css 的 .snd-ex .say-inline，tests/layout-rules.test.ts 檢查）。
@@ -114,7 +114,9 @@ export default function Sounds() {
 function ContrastPractice({ groups, ipa }: { groups: Contrast[]; ipa: boolean }) {
   const focus = useFocusRequest();
   const sizes = groups.map((g) => g.words.length);
-  const [q, setQ] = useState<ContrastQuestion>(() => nextContrast(sizes, null));
+  // 這次打開頁面出過的題目（照順序）：同一輪不重複出同一題，今天的任務「對比練習 5 題」答 5 題就記滿 5 次
+  const [asked, setAsked] = useState<ContrastQuestion[]>(() => [nextContrast(sizes, [])]);
+  const q = asked[asked.length - 1];
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
   // 這次打開頁面已經記過學習紀錄的題目：隨機又出到同一題不再記
@@ -137,8 +139,8 @@ function ContrastPractice({ groups, ipa }: { groups: Contrast[]; ipa: boolean })
     focus(resultRef);
   };
   const next = () => {
-    const nq = nextContrast(sizes, q);
-    setQ(nq);
+    const nq = nextContrast(sizes, asked);
+    setAsked((a) => [...a, nq]);
     setPicked(null);
     // 按「下一題」是使用者的操作，可以直接出聲：馬上念下一題
     play(groups[nq.group].words[nq.which]);

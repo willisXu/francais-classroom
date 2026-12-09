@@ -4,7 +4,7 @@
  * 格式說明給人看的版本在 docs/content-format.md；兩邊一起改。
  * 念法標記（marks）拿掉標記後和 fr 一不一樣、連音的位置對不對，由 tools/check-fr.mjs 的 marks 規則檢查（這裡只管型別）。
  */
-import { irregularPlurals, isHAspire, pluralDerivable, regularPlural } from '../src/lib/french.mjs';
+import { LANGUAGE_NAMES, irregularPlurals, isCapitalized, isHAspire, pluralDerivable, regularPlural, wordKey } from '../src/lib/french.mjs';
 import { sameSentence } from '../src/lib/dictation-source.mjs';
 
 export const POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'interjection', 'expression', 'number'];
@@ -259,7 +259,7 @@ export function validateVocab(doc) {
   if (!Array.isArray(doc.items) || !doc.items.length) return bad('items', '至少一張卡'), c.problems;
   doc.items.forEach((it, i) => {
     const p = `items[${i}]`;
-    if (!fields(it, p, ['id', 'lemma', 'pos', 'zh'], ['gender', 'number', 'plural', 'fem', 'h_aspire', 'verb', 'ex', 'note', 'topic', 'level', 'lesson', 'say'])) return;
+    if (!fields(it, p, ['id', 'lemma', 'pos', 'zh'], ['gender', 'number', 'plural', 'fem', 'h_aspire', 'proper', 'count', 'verb', 'ex', 'note', 'topic', 'level', 'lesson', 'say'])) return;
     if (typeof it.id !== 'string' || !CARD_ID.test(it.id)) bad(`${p}.id`, '格式是 a1-0001（範例課用 sample-0001）');
     str(it.lemma, `${p}.lemma`);
     str(it.zh, `${p}.zh`);
@@ -296,8 +296,23 @@ export function validateVocab(doc) {
         str(it.fem, `${p}.fem`);
         if (it.gender !== 'm') bad(`${p}.fem`, 'fem 是人的陰性形：寫在陽性的卡上（étudiant 的 fem 是 étudiante）');
       }
+      // 專有名詞（F-05 第一輪審查）：國名、城市與當成名字用的語言名寫 proper: true，冠詞練習不出（des États-Unis、à la France、
+      // le Taïwan、un français 都不對）、單字卡背面不加推導的冠詞。大寫開頭的名詞、語言名（src/lib/french.mjs 的 LANGUAGE_NAMES）一定要寫
+      if (it.proper !== undefined && it.proper !== true) bad(`${p}.proper`, '專有名詞寫 "proper": true；不是專有名詞就不寫這個欄位');
+      else if (it.proper !== true && lemma && (isCapitalized(lemma) || LANGUAGE_NAMES.has(wordKey(lemma))))
+        bad(
+          `${p}.proper`,
+          `${lemma} 是${isCapitalized(lemma) ? '大寫開頭的名詞（國名、城市）' : '語言名'}：加 "proper": true（冠詞練習不出這個字、單字卡背面不加推導的冠詞；國名的冠詞與 en、au、aux 之後的課另外教）`,
+        );
+      // 不可數（F-05 第一輪審查）：count: "mass"，冠詞練習只出定冠詞與縮合（la farine、à la santé），不出 une farine、les farines
+      if (it.count !== undefined) {
+        if (it.count !== 'mass') bad(`${p}.count`, '不可數的名詞寫 "count": "mass"（la farine、l\'argent、la santé）；可數的名詞不寫 count');
+        else if (it.proper === true) bad(`${p}.count`, '專有名詞（proper）不出冠詞練習，不用寫 count');
+        else if (pluralOnly) bad(`${p}.count`, '只有複數的字（number: "pl"）不寫 count');
+        else if (it.fem !== undefined) bad(`${p}.count`, '人（有 fem 的卡）是可數的，不寫 count');
+      }
     } else {
-      for (const k of ['gender', 'number', 'plural', 'fem']) if (it[k] !== undefined) bad(`${p}.${k}`, '只有名詞才有這個欄位');
+      for (const k of ['gender', 'number', 'plural', 'fem', 'proper', 'count']) if (it[k] !== undefined) bad(`${p}.${k}`, '只有名詞才有這個欄位');
     }
     // h aspiré：h 開頭、前面不省略也不連音的字（le héros、la honte）；src/data/french-elision.json 列過的字一定要標
     if (it.h_aspire !== undefined) {

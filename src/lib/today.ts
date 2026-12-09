@@ -1,6 +1,6 @@
 /**
  * 首頁「今天的任務」：依進度算出今天該做的幾件事和完成了沒有。
- * 上課、單字卡（F-01），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾）；動詞的任務由之後的卡加上
+ * 上課、單字複習（F-01；標題照規劃寫「單字複習」），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾）；動詞的任務由之後的卡加上
  * （加的時候 TaskId 跟著加）。沒有法文語音（或瀏覽器不能發音）時，發音、聽寫改成說明「先下載法文語音」，不擋「今天的任務都完成了」。
  */
 import { DECKS, LESSON_META } from '../data/content';
@@ -26,8 +26,9 @@ export function greeting(now: number): 'Bonjour !' | 'Bonsoir !' {
 export type TaskId = 'lesson' | 'vocab' | 'sounds' | 'dictation' | 'articles';
 
 /**
- * 發音、聽寫、冠詞每天練幾題算完成：對比練習 5 題、聽寫一輪 5 句（src/lib/dictation.ts 的 ROUND_SIZE）、
- * 冠詞練習一輪 12 題（src/lib/articleDrill.ts 的 ROUND_KINDS；tests/today.test.ts 檢查兩邊一樣）
+ * 發音、聽寫、冠詞每天練幾題算完成：對比練習 5 題（同一輪不重複出同一題，答 5 題就記 5 次：src/lib/sounds.ts 的 nextContrast）、
+ * 聽寫一輪 5 句（src/lib/dictation.ts 的 ROUND_SIZE）、冠詞練習一輪 12 題（src/lib/articleDrill.ts 的 ROUND_KINDS；
+ * tests/today.test.ts 檢查兩邊一樣）
  */
 export const SOUND_GOAL = 5;
 export const DICTATION_GOAL = 5;
@@ -97,7 +98,7 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
     });
   }
 
-  // 單字卡：有卡片才列
+  // 單字複習：有卡片才列
   let due = 0;
   let dueReview = 0;
   for (const d of DECKS) {
@@ -115,7 +116,7 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
     const parts = [due ? `${due} 張到期` : '', newLeft ? `${newLeft} 張新卡` : ''].filter(Boolean);
     tasks.push({
       id: 'vocab',
-      title: '單字卡',
+      title: '單字複習',
       detail: done
         ? plan.held
           ? `今天複習了 ${day.rev} 張到期的卡片，到了每天的上限；還有 ${plan.held} 張到期，之後幾天會陸續出現`

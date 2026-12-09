@@ -20,6 +20,7 @@ tools: Read, Grep, Glob, Bash
    - `plural` 只填推導不了、不規則的複數（œil → yeux、ciel → cieux、monsieur → messieurs）。照規則推導得出來的不寫（café → cafés、gâteau → gâteaux、journal → journaux、travail → travaux、bijou → bijoux；例外清單在 `src/lib/french.mjs` 的 regularPlural），清單以外的例外（narval → narvals）要確認卡上有寫。名詞片語、有連字號的複合名詞一定要寫（pomme de terre → pommes de terre、grand-mère → grands-mères）。
    - 只有複數的字（les gens、les toilettes、les vacances、les lunettes、les États-Unis）寫 number: "pl"（`"number": "pl"`），原形寫複數，冠詞是 les、des。
    - `h_aspire: true`：h aspiré 的字（le héros、la honte、le haricot vert、je hurle）。只算原形：陰性形自己判斷（le héros 但 l'héroïne）。
+   - `"proper": true`：專有名詞，國名、城市與當成語言名字用的語言名（France、Taïwan、les États-Unis、le français）；`"count": "mass"`：不可數的名詞（la farine、l'argent、la santé）。冠詞練習照這兩個欄位出題：大寫開頭的名詞與語言名漏寫 proper 內容檢查會擋，不可數漏寫 count 擋不到，要自己看（漏寫時練習會出 une farine、les farines、une santé）。
 4. 省略與連音：l'、j'、d'、qu'、n'、m'、s'、c' 該省略的有省略、撇號後面不空格、用直的撇號 '；h muet 與 h aspiré（l'homme、l'hygiène、le héros、je hume）；先省略再縮合（à l'hôtel，不是 au hôtel）；說明裡的連音規則正確。
 5. 念法標記（`marks`，只有會話與例句）：`‿` 標的地方是不是真的該連音（les‿amis、vous‿êtes、ils‿ont 要連；et 後面、h aspiré 前面、子音開頭的字前面不連，單數名詞後面通常不連）；`{…}` 包的字母是不是真的不發音（parl{ent}、monsieu{r}、harico{ts} 的 t 也不念）。說明（note）不提畫面看不到的 ‿、{ }，改寫成「monsieur 的 r 不念，mon 念 [mə]」「vous appelez 要連音，s 念成 z：[vuzaple]」。
 6. 念法（`say`）：語音引擎照 say 念，念法對不對、和畫面上的句子意思一樣（M. Martin → Monsieur Martin、14 h 30 → quatorze heures trente、2 € → deux euros）；不需要時不寫。想聽實際送給語音的字串：`npm run fra -- say '句子'`。

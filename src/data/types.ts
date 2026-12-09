@@ -180,6 +180,13 @@ export interface VocabItem {
   fem?: string;
   /** h aspiré：前面不省略、不連音（le héros、la honte）。src/data/french-elision.json 列過的字一定要寫 true */
   h_aspire?: boolean;
+  /**
+   * 專有名詞：國名、城市（France、Taïwan、Paris、États-Unis）與當成名字用的語言名（français、anglais）。
+   * 冠詞練習不出、單字卡背面不加推導的冠詞（國名的冠詞與 en、au、aux 之後的課另外教）。大寫開頭的名詞、語言名一定要寫
+   */
+  proper?: true;
+  /** 不可數的名詞（farine、argent、musique、santé）：冠詞練習只出定冠詞與 à／de 的縮合，不出 un、une、des、複數與看字尾猜陰陽性 */
+  count?: 'mass';
   /** 動詞（變化表等欄位由 F-03 加） */
   verb?: VerbInfo;
   /** 繁體中文意思（台灣用語） */

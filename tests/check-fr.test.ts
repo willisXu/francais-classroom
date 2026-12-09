@@ -632,8 +632,9 @@ describe('F-02 第一輪審查：複數的寫法（plural 只填推導不了的�
   });
 
   it('只有複數的字寫 number: "pl"（gens、toilettes、vacances、lunettes、États-Unis）；其他值、再寫 plural、不是名詞都報錯', () => {
-    for (const [lemma, gender] of [['gens', 'm'], ['toilettes', 'f'], ['vacances', 'f'], ['lunettes', 'f'], ['États-Unis', 'm']])
-      expect(withCard({ id: 'sample-0901', lemma, pos: 'noun', gender, number: 'pl' }), lemma).toEqual([]);
+    // États-Unis 是國名：F-05 第一輪審查起專有名詞要寫 proper: true（冠詞練習不出 des États-Unis）
+    const cases: [string, string, Record<string, unknown>?][] = [['gens', 'm'], ['toilettes', 'f'], ['vacances', 'f'], ['lunettes', 'f'], ['États-Unis', 'm', { proper: true }]];
+    for (const [lemma, gender, extra] of cases) expect(withCard({ id: 'sample-0901', lemma, pos: 'noun', gender, number: 'pl', ...extra }), lemma).toEqual([]);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'sg' }))).toEqual(['schema']);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'toilettes', pos: 'noun', gender: 'f', number: 'pl', plural: 'toilettes' }))).toEqual(['schema']);
     expect(rulesOf(withCard({ id: 'sample-0901', lemma: 'grand', pos: 'adjective', number: 'pl' }))).toEqual(['schema']);

@@ -97,13 +97,18 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 { "id": "a1-0104", "lemma": "héros", "pos": "noun", "gender": "m", "fem": "héroïne", "h_aspire": true, "zh": "英雄；主角", "level": "A1", "lesson": 9 }
 { "id": "a1-0105", "lemma": "œil", "pos": "noun", "gender": "m", "plural": "yeux", "zh": "眼睛", "level": "A1", "lesson": 9 }
 { "id": "a1-0106", "lemma": "toilettes", "pos": "noun", "gender": "f", "number": "pl", "zh": "廁所", "level": "A1", "lesson": 9 }
+{ "id": "a1-0107", "lemma": "France", "pos": "noun", "gender": "f", "proper": true, "zh": "法國", "level": "A1", "lesson": 9 }
+{ "id": "a1-0108", "lemma": "farine", "pos": "noun", "gender": "f", "count": "mass", "zh": "麵粉", "level": "A1", "lesson": 9 }
 ```
 
 - 動詞的變化表等欄位由 F-03 加（現在只有下面的 `verb`）。
 - `id`：接著最後一個號碼往下編（`a1-0101`、`a1-0102`…）。**舊卡的 id 和原形不能改、不能刪**：學習紀錄用 id 記，登記在 `tools/content-ids.json`。要換字就加一張新卡。
 - `lemma`：原形。`pos`：`noun`、`verb`、`adjective`、`adverb`、`pronoun`、`preposition`、`conjunction`、`interjection`、`expression`、`number`。
-- 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros、l'hypermarché、le haricot vert），稱呼（monsieur、madame）不加冠詞。
-- 名詞卡也會出現在冠詞練習（`#/articles`）：定冠詞、不定冠詞、à／de 的縮合、看字尾猜陰陽性的題目照卡上的 `gender`、`plural`、`number`、`h_aspire` 推導，所以陰陽性寫錯，練習的答案也跟著錯。卡片的名詞一律當成可數的（出 un、une）；部分冠詞（du pain、de l'eau）、否定後的 de 的題目和不可數的字（eau、argent 不出 un、une）照程式卡維護的 `src/data/article-nouns.json`，內容卡不用寫。
+- 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros、l'hypermarché、le haricot vert），稱呼（monsieur、madame）與專有名詞（`proper`，見下面）不加冠詞。
+- 名詞卡也會出現在冠詞練習（`#/articles`）：定冠詞、不定冠詞、à／de 的縮合、看字尾猜陰陽性的題目照卡上的 `gender`、`plural`、`number`、`h_aspire`、`proper`、`count` 推導，所以陰陽性寫錯，練習的答案也跟著錯。沒寫 `proper`、`count` 的名詞當成可數的普通名詞（出 un、une、des 與複數），下面兩種**一定要寫**，不然練習會出錯的題目：
+  - `"proper": true`：專有名詞，國名、城市（France、Italie、Taïwan、Paris、les États-Unis）與當成語言名字用的語言名（le français、l'anglais：Je parle français 常不加冠詞，un français 是錯的，「一個法國人」是大寫的 un Français）。冠詞練習不出這些字（不會出 des États-Unis、à la France、à l'Italie、le Taïwan、un français；國名前面的冠詞與 en、au、aux 之後的課另外教），單字卡背面與單字牌組也不加推導的冠詞（Taïwan 沒有冠詞）。大寫開頭的名詞與語言名（français、anglais、chinois、japonais…：`src/lib/french.mjs` 的 LANGUAGE_NAMES）沒寫會報錯；只寫 `true`，不是專有名詞就不寫。
+  - `"count": "mass"`：不可數的名詞（la farine、l'argent、la musique、la santé、l'eau）。冠詞練習只出定冠詞（la farine、la santé）與 à／de 的縮合（à la santé），不出 un、une、des、複數與看字尾猜陰陽性（不會出 une farine、les farines、une musique、une santé）。可數的名詞不寫；只寫 `"mass"`，只有複數的字（`number: "pl"`）、人（有 `fem` 的卡）、專有名詞也不寫。
+  部分冠詞（de la farine）與否定後的 de（pas de farine）的題目要看意思（能不能說「一些」、用哪個句子：Il y a de la santé 不自然），只出程式卡維護的 `src/data/article-nouns.json` 標了 partitive、neg 的字；單字卡和名詞表是同一個字、同一個陰陽性時照名詞表出題（farine：la farine、de la farine、pas de farine）。不定冠詞題的中文量詞（一本書、一杯咖啡）也在名詞表；單字卡的名詞沒有量詞，提示寫「單數、複數」。
 - `plural`：**推導不了的才寫**。程式照法文規則推導（`src/lib/french.mjs` 的 regularPlural）：
   - 結尾是 s、x、z 的不變（prix、choix、nez）；
   - -eau、-au、-eu、-œu 加 x（gâteaux、tuyaux、jeux、vœux），pneu、bleu、landau 加 s；
@@ -127,7 +132,8 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 單字卡的 `lemma`、`zh`、`note`、`topic`、`plural`、`fem`、例句（`ex`），和課文的中文、說明（`note`、`why`、`q`、`text`…）都會照字面出現在畫面上：寫意思、用法、念法、常見的錯，**不寫給作者的格式說明**（「不用寫 plural」「number: "pl"」「lemmas 寫卡片 id」「加 say」「gender、fem」），也不提畫面看不到的 `‿`、`{ }`。單字卡沒有迷你標記：`{{ }}`、`[[ ]]`、`**` 都會原樣出現；課文只有說明類的欄位（`text`、`note`、`why`、`q`、提醒框、表格、作業）可以用迷你標記。`tests/content.test.ts` 會擋 `‿`、`{ }` 與這些欄位名稱。
 
 範例單字（`content/samples/000-vocab.json`）在示範下面這些寫法；給作者看的說明寫在這裡，不寫在卡片上：
-- `eau`：複數 eaux 由程式推導（-eau 加 x），卡上不寫 `plural`。
+- `eau`：複數 eaux 由程式推導（-eau 加 x），卡上不寫 `plural`；不可數，寫 `"count": "mass"`（冠詞練習不出 une eau）。
+- `France`：國名，寫 `"proper": true`（冠詞練習不出，背面不加推導的冠詞）。
 - `œil`：複數 yeux 推導不出來（IRREGULAR_PLURALS），卡上一定要寫 `"plural": "yeux"`。
 - `toilettes`：只有複數，寫 `"number": "pl"`，`lemma` 寫複數。
 - `livre`：同形不同性，書（sample-0028）和磅（sample-0029）是兩張卡；句子的 `lemmas` 寫卡片 id。

@@ -4,14 +4,17 @@
  * 題型：定冠詞（le、la、l'、les）、不定冠詞（un、une、des）、部分冠詞（du、de la、de l'）、否定後的 de（de、d'）、
  * à、de 和定冠詞的縮合（au、aux、du、des；à la、à l'、de la、de l' 不縮合），加上看字尾猜陰陽性
  * （-tion、-té 多半陰性，例外 l'été、le côté；-ment、-age 多半陽性，例外 la plage、la page、l'image）。
- * 名詞：src/data/article-nouns.json 的 A1 常用名詞（程式卡的資料，不進複習），加上課程單字卡的名詞（稱呼 madame、monsieur 不出）。
+ * 名詞：src/data/article-nouns.json 的 A1 常用名詞（程式卡的資料，不進複習），加上課程單字卡的名詞。課程單字卡的稱呼（madame、
+ * monsieur）、專有名詞（proper: true 的國名、城市、語言名：des États-Unis、à la France、le Taïwan、un français 都不對）不出；
+ * 不可數的（count: "mass"：la farine、la santé）不出 un、une、des、複數與看字尾猜陰陽性（F-05 第一輪審查）。
  * 每一題有固定的 id（kind:單複數:陰陽性:原形）：學習紀錄每一題只記一次、錯題本的鍵是 article:<id>（src/state 的 recordArticleMiss）。
  */
 import nounData from '../data/article-nouns.json';
 import { DECKS } from '../data/content';
 import type { Gender, VocabItem } from '../data/types';
 import {
-  contract, definiteArticle, elisionBefore, indefiniteArticle, isEpicene, joinArticle, liaisonBefore, negativeDe, partitiveArticle, pluralOf, TITLES, wordKey,
+  contract, definiteArticle, elisionBefore, indefiniteArticle, isEpicene, isProperNoun, joinArticle, liaisonBefore, negativeDe, partitiveArticle, pluralOf, TITLES,
+  wordKey,
 } from './french.mjs';
 
 export type Num = 'sg' | 'pl';
@@ -19,7 +22,7 @@ export type Prep = 'à' | 'de';
 /** 否定後的 de 題用哪個句子：Il n'y a pas de pain.／Il n'y a pas de gare ici.／Je n'ai pas de stylo. */
 export type NegFrame = 'il-y-a' | 'ici' | 'avoir';
 
-/** 練習用的名詞（欄位照單字卡：lemma、gender、zh、plural、number、fem、h_aspire；另外有練習用的 count、partitive、neg） */
+/** 練習用的名詞（欄位照單字卡：lemma、gender、zh、plural、number、fem、h_aspire、count；另外有練習用的 partitive、neg、unit） */
 export interface ArticleNoun {
   lemma: string;
   gender: Gender;
@@ -31,13 +34,16 @@ export interface ArticleNoun {
   /** 只有複數的字（toilettes） */
   number?: 'pl';
   h_aspire?: boolean;
-  /** false：不可數（l'eau、de l'argent），不出 un、une、des 與複數 */
-  count?: boolean;
+  /** 'mass'：不可數（l'eau、de l'argent、la farine；和單字卡同一個欄位），只出單數，不出 un、une、des 與看字尾猜陰陽性 */
+  count?: 'mass';
   /** 可以說「一些」（du pain、de l'eau）：出部分冠詞題 */
   partitive?: boolean;
   /** 出否定後的 de 題時用的句子；沒寫就不出 */
   neg?: NegFrame;
-  /** 不定冠詞題的中文提示用的量詞（un café 是一杯咖啡）；沒寫是「個」 */
+  /**
+   * 不定冠詞題的中文提示用的量詞（un livre 是一本書、un café 是一杯咖啡、un fromage 是一種起司、une glace 是一份冰淇淋）：
+   * 名詞表裡出得了不定冠詞題的字都要寫（tests/article-drill.test.ts 檢查）；課程單字卡的名詞沒有量詞，提示寫「單數、複數」
+   */
   unit?: string;
 }
 
@@ -132,12 +138,13 @@ function pluralNote(article: string, word: string, n: ArticleNoun): string {
   return '';
 }
 
-/** 這一題出不出得了（名詞夠不夠用：不可數的不出 un、une；沒有句子的不出否定題…） */
+/** 這一題出不出得了（名詞夠不夠用：不可數的不出 un、une、des 與猜陰陽性；沒有句子的不出否定題…） */
 export function canAsk(kind: ArticleKind, n: ArticleNoun): boolean {
-  if (kind === 'indefinite') return n.count !== false;
+  const mass = n.count === 'mass';
+  if (kind === 'indefinite') return !mass;
   if (kind === 'partitive') return n.partitive === true && n.number !== 'pl';
   if (kind === 'negation') return !!n.neg;
-  if (kind === 'gender') return n.count !== false && n.number !== 'pl' && !isEpicene(n) && !!endingRule(n.lemma);
+  if (kind === 'gender') return !mass && n.number !== 'pl' && !isEpicene(n) && !!endingRule(n.lemma);
   return true;
 }
 
@@ -148,7 +155,7 @@ export function canAsk(kind: ArticleKind, n: ArticleNoun): boolean {
 function numFor(kind: ArticleKind, n: ArticleNoun, want: Num): Num {
   if (n.number === 'pl') return 'pl';
   if (isEpicene(n) && (kind === 'definite' || kind === 'indefinite' || kind === 'contraction')) return 'pl';
-  if (n.count === false || kind === 'partitive' || kind === 'negation' || kind === 'gender') return 'sg';
+  if (n.count === 'mass' || kind === 'partitive' || kind === 'negation' || kind === 'gender') return 'sg';
   return want;
 }
 
@@ -222,9 +229,13 @@ export function articleQuestion(kind: ArticleKind, n: ArticleNoun, opt: { num?: 
         ? `（${n.lemma} 是 h aspiré：${answer} 和 ${word} 不連音）`
         : '';
     const why = plural ? `${word} ${pluralOnly ? '只有複數' : '是複數'} → ${full}（複數不分陰陽性${pluralNote('des', word, n)}）` : `${n.lemma} 是${G(n.gender)} → ${full}${note}`;
-    // 只有複數的字（des lunettes 是一副眼鏡）不說「好幾個」；量詞照名詞表（un café 是一杯咖啡），沒寫是「個」
-    const unit = n.unit ?? '個';
-    const zh = pluralOnly ? '（不特定的；這個字只有複數形）' : plural ? `（好幾${unit}，不特定的）` : `（一${unit}，不特定的）`;
+    // 只有複數的字（des lunettes 是一副眼鏡）不說「好幾」；量詞照名詞表（un livre 是一本書、un café 是一杯咖啡）；
+    // 沒有量詞的（課程單字卡的名詞）不硬套「個」（一個書、一個票都不對），說單數、複數
+    const zh = pluralOnly
+      ? '（不特定的；這個字只有複數形）'
+      : n.unit
+        ? `（${plural ? '好幾' : '一'}${n.unit}，不特定的）`
+        : `（${plural ? '複數' : '單數'}，不特定的）`;
     return { ...base, prompt: `___ ${word}`, zh: `${n.zh}${zh}`, options: shuffle(OPTIONS.indefinite, rand), answer, full, why };
   }
 
@@ -307,12 +318,16 @@ export function articleRound(nouns: readonly ArticleNoun[], rand: () => number =
   return out;
 }
 
-/** 題目用的名詞：內建的 A1 名詞，加上課程單字卡裡的名詞（陰陽性寫了、不是稱呼的；同一個字同一個陰陽性只留一個，內建的優先） */
+/**
+ * 題目用的名詞：內建的 A1 名詞，加上課程單字卡裡的名詞（陰陽性寫了、不是稱呼、不是專有名詞的；同一個字同一個陰陽性只留一個，
+ * 內建的優先）。單字卡的不可數（count: "mass"）照樣帶過來；部分冠詞與否定題只出內建名詞表標了 partitive、neg 的字
+ * （能不能說「一些」、用哪個句子，要看意思：Il y a de la santé 不自然）。
+ */
 export function articleNouns(builtin: readonly ArticleNoun[], vocab: readonly VocabItem[] = []): ArticleNoun[] {
   const out = new Map<string, ArticleNoun>();
   for (const n of builtin) out.set(nounKey(n), n);
   for (const v of vocab) {
-    if (v.pos !== 'noun' || (v.gender !== 'm' && v.gender !== 'f') || TITLES.has(wordKey(v.lemma))) continue;
+    if (v.pos !== 'noun' || (v.gender !== 'm' && v.gender !== 'f') || TITLES.has(wordKey(v.lemma)) || isProperNoun(v)) continue;
     const n: ArticleNoun = {
       lemma: v.lemma,
       gender: v.gender,
@@ -321,6 +336,7 @@ export function articleNouns(builtin: readonly ArticleNoun[], vocab: readonly Vo
       ...(v.number === 'pl' ? { number: 'pl' as const } : {}),
       ...(v.fem ? { fem: v.fem } : {}),
       ...(v.h_aspire ? { h_aspire: true } : {}),
+      ...(v.count === 'mass' ? { count: 'mass' as const } : {}),
     };
     if (!out.has(nounKey(n))) out.set(nounKey(n), n);
   }

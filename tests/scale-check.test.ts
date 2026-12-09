@@ -174,7 +174,8 @@ describe.skipIf(NESTED)('F-05 第一輪審查：scale-check 被中斷（Ctrl+C�
   ] as const)
     it(`${sig}（${group ? 'Ctrl+C：整個程序群組都收到' : 'kill：只送給 scale-check'}）：測試跑到一半停掉 → 結束碼 ${code}、暫存資料夾刪掉、跑測試的程序也停了`, async () => {
       const parent = tmp('fra-scale-sig-');
-      const leftovers = () => readdirSync(parent).filter((n) => n.startsWith('fra-scale-'));
+      // scale-check 的 TMPDIR：裡面只該有 scale-check 自己的暫存資料夾（跑測試的暫存檔也放在它裡面），中斷以後要是空的
+      const leftovers = () => readdirSync(parent);
       const child = spawn(process.execPath, ['tools/scale-check.mjs', '--lessons', '2'], {
         cwd: ROOT,
         detached: true,
