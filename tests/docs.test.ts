@@ -20,7 +20,7 @@ describe('README', () => {
     expect(features.join('\n')).toContain('`#/sounds`');
     expect(features.join('\n')).toContain('`#/dictation`');
     expect(features.join('\n')).toContain('`#/articles`');
-    expect(features.join('\n')).toContain('上課與單字卡，加上發音、聽寫、冠詞');
+    expect(features.join('\n')).toContain('上課與單字複習，加上發音、聽寫、冠詞');
     // Z-02（T-0007）加的那句話留著：總舖師的驗收用它
     expect(README).toContain('學習紀錄只存在這台裝置的瀏覽器');
   });
@@ -72,5 +72,50 @@ describe('格式說明（docs/content-format.md）跟著程式的清單（F-02 �
   it('列出每一個推導不了的複數（src/lib/french.mjs 的 IRREGULAR_PLURALS），內容卡才知道哪些字一定要寫 plural', () => {
     for (const [word, [plural]] of Object.entries(IRREGULAR_PLURALS)) expect(FORMAT, word).toContain(`${word} → ${plural}`);
     expect(FORMAT).toContain('IRREGULAR_PLURALS');
+  });
+});
+
+/* ---------------- F-05 第一輪審查：先寫會失敗的重現，修正在下一個 commit ---------------- */
+
+describe('F-05 第一輪審查：README', () => {
+  it('骨架的說明不再說冠詞練習由之後的任務卡加上（F-05 已經加了）', () => {
+    const note = README.split('\n').find((l) => l.startsWith('> 目前是骨架')) ?? '';
+    expect(note, 'README 少了「> 目前是骨架」那一段').not.toBe('');
+    expect(note).not.toMatch(/冠詞練習由之後/);
+    expect(note).toMatch(/F-05 加了[^。]*冠詞練習/);
+  });
+  it('已知事項：升級當天以前做的聽寫記在發音（sound），那一天會算進首頁的發音任務（不掉資料）', () => {
+    const known = README.split('\n').find((l) => l.includes('已知事項')) ?? '';
+    expect(known, 'README 少了「已知事項」那一句').not.toBe('');
+    expect(known).toMatch(/升級[^\n]*聽寫[^\n]*發音/);
+    expect(known).toContain('不掉資料');
+  });
+});
+
+describe('F-05 第一輪審查：實機清單', () => {
+  const S3 = CHECKLIST.split('## 3. 語音')[1]?.split('\n## ')[0] ?? '';
+  const S31 = CHECKLIST.split('## 3-1. ')[1]?.split('\n## ')[0] ?? '';
+  it('沒有法文語音的裝置：上完第 1 課、單字卡也做完以後才會全部完成（不是冠詞練完一輪就完成）', () => {
+    const line = S3.split('\n').find((l) => l.includes('沒有下載法文語音的另一台裝置')) ?? '';
+    expect(line).toContain('上完第 1 課、單字卡也做完以後');
+    expect(line).not.toMatch(/冠詞練完一輪以後首頁顯示/);
+  });
+  it('3-1 用 VoiceOver 走一次冠詞練習', () => {
+    expect(S31).toContain('用 VoiceOver 走一次冠詞練習：題目、選項、答對答錯、下一題都念得出來');
+  });
+  it('今天的任務的標題是「單字複習」（不是「單字卡」）', () => {
+    expect(CHECKLIST).not.toMatch(/上課[^\n、]{0,6}、單字卡、發音/);
+    expect(CHECKLIST.match(/單字複習、發音、聽寫、冠詞/g)?.length).toBe(2);
+  });
+});
+
+describe('F-05 第一輪審查：格式說明寫清楚單字卡什麼時候要寫 proper、count', () => {
+  const FORMAT = readFileSync('docs/content-format.md', 'utf8');
+  it('冠詞練習那一條：專有名詞（國名、城市、語言名）寫 "proper": true、不可數寫 "count": "mass"，不再說內容卡「不用寫」', () => {
+    expect(FORMAT).not.toContain('內容卡不用寫');
+    const lines = FORMAT.split('\n').filter((l) => l.includes('`#/articles`'));
+    expect(lines.length).toBeGreaterThan(0);
+    const text = FORMAT.split('\n').filter((l) => l.includes('"proper": true') || l.includes('"count": "mass"')).join('\n');
+    for (const must of ['"proper": true', '"count": "mass"', 'États-Unis', 'français', 'farine', 'santé']) expect(text, must).toContain(must);
   });
 });

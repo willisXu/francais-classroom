@@ -8,10 +8,11 @@ import { prerender } from 'react-dom/static';
 import { MemoryRouter } from 'react-router-dom';
 import nounData from '../src/data/article-nouns.json';
 import {
-  BUILTIN_NOUNS, ENDING_RULES, KIND_LABEL, ROUND_KINDS, articleNouns, articleQuestion, articleRound, canAsk, endingRule, nounKey, parseQuestionId, questionFromId,
-  questionId, type ArticleKind,
+  BUILTIN_NOUNS, ENDING_RULES, KIND_LABEL, PREPS, ROUND_KINDS, articleNouns, articleQuestion, articleRound, canAsk, endingRule, nounKey, parseQuestionId, questionFromId,
+  questionId, type ArticleKind, type ArticleNoun, type ArticleQuestion,
 } from '../src/lib/articleDrill';
-import { isHAspire, wordKey } from '../src/lib/french.mjs';
+import { cardWithArticle, isHAspire, pluralOf, wordKey } from '../src/lib/french.mjs';
+import { articleFacts } from '../src/components/CardBack';
 import { articleMistakes, mistakeCount, soundMistakes, vocabMistakes } from '../src/lib/mistakes';
 import { dayActivity } from '../src/lib/stats';
 import {
@@ -35,8 +36,9 @@ const seq = (...xs: number[]) => {
 const KINDS: ArticleKind[] = ['definite', 'indefinite', 'partitive', 'negation', 'contraction', 'gender'];
 
 describe('內建名詞表（src/data/article-nouns.json）', () => {
-  it('照單字卡的格式：陰陽性、推導不了的複數（œil → yeux、名詞片語）、只有複數的 number、h aspiré 的 h_aspire（tools/content-schema.mjs 一樣的檢查）', () => {
-    const items = NOUNS.map(({ count: _c, partitive: _p, neg: _n, unit: _u, ...n }, i) => ({ id: `sample-${String(i + 1).padStart(4, '0')}`, pos: 'noun', ...n }));
+  it('照單字卡的格式：陰陽性、推導不了的複數（œil → yeux、名詞片語）、只有複數的 number、h aspiré 的 h_aspire、不可數的 count: "mass"（tools/content-schema.mjs 一樣的檢查）', () => {
+    // count 和單字卡是同一個欄位（F-05 第一輪審查）：照單字卡的格式一起檢查；partitive、neg、unit 是練習用的欄位
+    const items = NOUNS.map(({ partitive: _p, neg: _n, unit: _u, ...n }, i) => ({ id: `sample-${String(i + 1).padStart(4, '0')}`, pos: 'noun', ...n }));
     expect(validateVocab({ items })).toEqual([]);
     for (const n of NOUNS) expect(Object.keys(n).every((k) => ['lemma', 'gender', 'zh', 'plural', 'number', 'fem', 'h_aspire', 'count', 'partitive', 'neg', 'unit'].includes(k)), n.lemma).toBe(true);
     // h aspiré 和資料檔（src/data/french-elision.json）一致：清單裡的字要標，標了的要在清單裡
@@ -57,7 +59,7 @@ describe('內建名詞表（src/data/article-nouns.json）', () => {
           rule.pattern.lastIndex = 0;
           expect(rule.pattern.test(w), `${w} 被 ${rule.id} 抓到`).toBe(false);
         }
-      if (n.count !== undefined) expect(n.count, n.lemma).toBe(false);
+      if (n.count !== undefined) expect(n.count, n.lemma).toBe('mass');
       if (n.partitive !== undefined) expect(n.partitive, n.lemma).toBe(true);
       if (n.neg !== undefined) expect(['il-y-a', 'ici', 'avoir'], n.lemma).toContain(n.neg);
       if (n.unit !== undefined) expect(n.unit, n.lemma).toMatch(/^\p{Script=Han}$/u);
@@ -334,7 +336,7 @@ describe('F-05 法文審稿：注意到的事', () => {
   it('中文提示：vêtement 不寫「（一件）」；吃的、喝的不定冠詞提示寫「一份、一杯」', () => {
     expect(by('vêtement').zh).not.toContain('（');
     expect(articleQuestion('indefinite', by('café'), { num: 'sg' })!.zh).toContain('一杯');
-    expect(articleQuestion('indefinite', by('livre'), { num: 'sg' })!.zh).toContain('一個');
+    expect(articleQuestion('indefinite', by('livre'), { num: 'sg' })!.zh).toContain('一本');
   });
   it('否定題、肯定句不出不自然的（Il y a un train ici、Il y a un village ici、Je n\'ai pas d\'ami、Il n\'y a pas de station ici）', () => {
     for (const w of ['train', 'village', 'ami', 'médicament', 'station']) expect(canAsk('negation', by(w)), w).toBe(false);
@@ -343,5 +345,140 @@ describe('F-05 法文審稿：注意到的事', () => {
     const fem = NOUNS.filter((n) => n.h_aspire && n.gender === 'f');
     expect(fem.length).toBeGreaterThan(0);
     expect(articleQuestion('definite', fem[0], { num: 'sg' })!.full).toMatch(/^la h/);
+  });
+});
+
+/* ---------------- F-05 第一輪審查（獨立驗收、正確性審查、法文審稿）：先寫會失敗的重現，修正在下一個 commit ---------------- */
+
+/** 這個名詞出得了的每一題（每一種題型、單數與複數、à 和 de）的完整寫法 */
+const fullsOf = (n: ArticleNoun) =>
+  KINDS.flatMap((kind) => (['sg', 'pl'] as const).flatMap((num) => PREPS.map((prep) => articleQuestion(kind, n, { num, prep, rand: () => 0 }))))
+    .filter((q): q is ArticleQuestion => !!q)
+    .map((q) => q.full);
+const vocabCard = (patch: Record<string, unknown>): VocabItem => ({ id: 'a1-0997', lemma: 'x', pos: 'noun', zh: '測試', ...patch }) as VocabItem;
+
+describe('F-05 第一輪審查：專有名詞、語言名不出冠詞題', () => {
+  // 單字卡寫了 proper: true 的專有名詞（國名、城市）與當成名字用的語言名：國名的冠詞與 en、au、aux 之後的課另外教，冠詞練習不出
+  const PROPER = [
+    vocabCard({ lemma: 'États-Unis', gender: 'm', number: 'pl', proper: true, zh: '美國' }),
+    vocabCard({ lemma: 'France', gender: 'f', proper: true, zh: '法國' }),
+    vocabCard({ lemma: 'Italie', gender: 'f', proper: true, zh: '國名' }),
+    vocabCard({ lemma: 'Taïwan', gender: 'm', proper: true, zh: '台灣' }),
+    vocabCard({ lemma: 'français', gender: 'm', proper: true, zh: '法文（語言）' }),
+  ];
+
+  it('審查的例子一個都不出：des États-Unis、à la France、à l\'Italie、le Taïwan、un français', () => {
+    expect(articleNouns([], PROPER)).toEqual([]);
+    const all = articleNouns(NOUNS, PROPER);
+    for (const c of PROPER) expect(all.some((n) => n.lemma === c.lemma), c.lemma).toBe(false);
+    const fulls = all.flatMap(fullsOf);
+    for (const bad of ['des États-Unis', 'à la France', "à l'Italie", 'le Taïwan', 'un français']) expect(fulls, bad).not.toContain(bad);
+  });
+
+  it('漏寫 proper 時，大寫開頭的名詞（國名、城市）與語言名照樣不出（內容檢查另外要求寫 proper）', () => {
+    const noFlag = [
+      vocabCard({ lemma: 'Japon', gender: 'm', zh: '日本' }),
+      vocabCard({ lemma: 'Paris', gender: 'm', zh: '巴黎' }),
+      vocabCard({ lemma: 'anglais', gender: 'm', zh: '英文（語言）' }),
+    ];
+    expect(articleNouns([], noFlag)).toEqual([]);
+  });
+
+  it('單字卡背面、單字牌組也不加推導的冠詞（不會顯示 le Taïwan）', () => {
+    const taiwan = vocabCard({ id: 'a1-0996', lemma: 'Taïwan', gender: 'm', proper: true, zh: '台灣' });
+    expect(cardWithArticle(taiwan)).toBeNull();
+    expect(articleFacts(taiwan).join('、')).not.toContain('le Taïwan');
+    expect(cardWithArticle(vocabCard({ lemma: 'États-Unis', gender: 'm', number: 'pl', proper: true, zh: '美國' }))).toBeNull();
+  });
+});
+
+describe('F-05 第一輪審查：不可數名詞（count: "mass"）只出定冠詞與部分冠詞', () => {
+  const MASS = [
+    vocabCard({ lemma: 'farine', gender: 'f', count: 'mass', zh: '麵粉' }),
+    vocabCard({ lemma: 'musique', gender: 'f', count: 'mass', zh: '音樂' }),
+    vocabCard({ lemma: 'santé', gender: 'f', count: 'mass', zh: '健康' }),
+  ];
+
+  it('不出 un、une、des 與複數，也不進看字尾猜陰陽性：沒有 une farine、les farines、une musique、une santé', () => {
+    const nouns = articleNouns([], MASS);
+    expect(nouns.map((n) => n.lemma)).toEqual(['farine', 'musique', 'santé']);
+    for (const n of nouns) {
+      expect(n.count, n.lemma).toBe('mass');
+      expect(articleQuestion('indefinite', n, { num: 'sg' }), n.lemma).toBeNull();
+      expect(articleQuestion('indefinite', n, { num: 'pl' }), n.lemma).toBeNull();
+      expect(articleQuestion('gender', n), n.lemma).toBeNull();
+      const pl = pluralOf(n);
+      const bad = [`un ${n.lemma}`, `une ${n.lemma}`, `des ${pl}`, `les ${pl}`, `aux ${pl}`];
+      expect(fullsOf(n).filter((f) => bad.includes(f)), n.lemma).toEqual([]);
+      for (const kind of KINDS) {
+        const q = articleQuestion(kind, n, { num: 'pl' });
+        if (q) expect(q.id, q.id).toMatch(/^[a-zà-]+:sg:/);
+      }
+    }
+    // 定冠詞照樣出（一律單數）
+    expect(nouns.map((n) => articleQuestion('definite', n, { num: 'pl' })!.full)).toEqual(['la farine', 'la musique', 'la santé']);
+    // 一輪 12 題裡也不會出現
+    const round = articleRound([...NOUNS, ...nouns], () => 0.42).map((q) => q.full);
+    for (const bad of ['une farine', 'les farines', 'une musique', 'une santé']) expect(round, bad).not.toContain(bad);
+  });
+
+  it('la farine、de la farine、pas de farine：名詞表有這個字（能說「一些」）時出部分冠詞與否定題', () => {
+    const farine = articleNouns(NOUNS, [MASS[0]]).find((n) => n.lemma === 'farine')!;
+    expect(farine.count).toBe('mass');
+    expect(articleQuestion('definite', farine, { num: 'pl' })!.full).toBe('la farine');
+    expect(articleQuestion('partitive', farine)!.full).toBe('Il y a de la farine.');
+    expect(articleQuestion('negation', farine)!.full).toBe("Il n'y a pas de farine.");
+    expect(articleQuestion('indefinite', farine)).toBeNull();
+  });
+
+  it('名詞表沒有的不可數名詞（單字卡）只出定冠詞與 à／de 的縮合（不知道能不能說「一些」：不出 Il y a de la santé.）', () => {
+    const sante = articleNouns(NOUNS, [MASS[2]]).find((n) => n.lemma === 'santé')!;
+    expect(KINDS.filter((k) => canAsk(k, sante))).toEqual(['definite', 'contraction']);
+    expect(articleQuestion('contraction', sante, { num: 'pl', prep: 'à' })!.full).toBe('à la santé');
+  });
+});
+
+describe('F-05 第一輪審查：單字卡的 proper、count 欄位（tools/content-schema.mjs）', () => {
+  const v = (it: Record<string, unknown>) => validateVocab({ items: [{ id: 'a1-0995', pos: 'noun', zh: '測試', ...it }] });
+  const paths = (it: Record<string, unknown>) => v(it).map((p) => p.path);
+
+  it('寫對的不報（國名、城市、語言名 proper: true；不可數 count: "mass"）；寫錯的要報：count 只能寫 "mass"、只有名詞有 proper 與 count、proper 只寫 true 且不和 count 一起寫、只有複數的字與人（fem）不寫 count', () => {
+    expect(v({ lemma: 'France', gender: 'f', proper: true })).toEqual([]);
+    expect(v({ lemma: 'États-Unis', gender: 'm', number: 'pl', proper: true })).toEqual([]);
+    expect(v({ lemma: 'français', gender: 'm', proper: true })).toEqual([]);
+    expect(v({ lemma: 'farine', gender: 'f', count: 'mass' })).toEqual([]);
+    expect(paths({ lemma: 'farine', gender: 'f', count: false })).toContain('items[0].count');
+    expect(paths({ lemma: 'farine', gender: 'f', count: 'countable' })).toContain('items[0].count');
+    expect(paths({ lemma: 'manger', pos: 'verb', verb: { class: 'er', aux: 'avoir' }, count: 'mass' })).toContain('items[0].count');
+    expect(paths({ lemma: 'petit', pos: 'adjective', proper: true })).toContain('items[0].proper');
+    expect(paths({ lemma: 'France', gender: 'f', proper: false })).toContain('items[0].proper');
+    expect(paths({ lemma: 'France', gender: 'f', proper: true, count: 'mass' })).toContain('items[0].count');
+    expect(paths({ lemma: 'toilettes', gender: 'f', number: 'pl', count: 'mass' })).toContain('items[0].count');
+    expect(paths({ lemma: 'ami', gender: 'm', fem: 'amie', count: 'mass' })).toContain('items[0].count');
+  });
+
+  it('大寫開頭的名詞（國名、城市）與語言名沒寫 proper 要報，訊息說要加 "proper": true', () => {
+    for (const [lemma, gender] of [['France', 'f'], ['Taïwan', 'm'], ['Paris', 'm'], ['français', 'm'], ['anglais', 'm']]) {
+      const problems = v({ lemma, gender });
+      expect(problems.map((p) => p.path), lemma).toContain('items[0].proper');
+      expect(problems.find((p) => p.path === 'items[0].proper')?.message, lemma).toContain('"proper": true');
+    }
+  });
+});
+
+describe('F-05 第一輪審查（法文）：不定冠詞題的中文量詞', () => {
+  it('名詞表裡出得了不定冠詞題的字都寫了量詞（unit）；書一本、票一張、頁一頁、天一天、起司一種、冰淇淋一份（一球是 une boule）', () => {
+    expect(NOUNS.filter((n) => canAsk('indefinite', n) && n.number !== 'pl' && !n.unit).map((n) => n.lemma)).toEqual([]);
+    expect(['livre', 'billet', 'page', 'jour', 'fromage', 'glace'].map((l) => by(l).unit)).toEqual(['本', '張', '頁', '天', '種', '份']);
+    expect(articleQuestion('indefinite', by('livre'), { num: 'sg' })!.zh).toBe('書（一本，不特定的）');
+    expect(articleQuestion('indefinite', by('billet'), { num: 'pl' })!.zh).toBe('票（好幾張，不特定的）');
+    expect(articleQuestion('indefinite', by('fromage'), { num: 'sg' })!.zh).not.toContain('塊');
+    expect(articleQuestion('indefinite', by('glace'), { num: 'sg' })!.zh).not.toContain('球');
+  });
+
+  it('沒寫量詞的字（課程單字卡的名詞）不用「一個」，改成中性的說法', () => {
+    const n = articleNouns([], [vocabCard({ lemma: 'billetterie', gender: 'f', zh: '售票處' })])[0];
+    expect(articleQuestion('indefinite', n, { num: 'sg' })!.zh).toBe('售票處（單數，不特定的）');
+    expect(articleQuestion('indefinite', n, { num: 'pl' })!.zh).toBe('售票處（複數，不特定的）');
   });
 });

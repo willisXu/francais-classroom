@@ -9,7 +9,11 @@ import { MemoryRouter } from 'react-router-dom';
 import data from '../src/data/sounds.json';
 import routes from '../docs/features/routes.json';
 import { SEEDS } from '../tools/fra-seeds.mjs';
-import { ipaText, nextContrast } from '../src/lib/sounds';
+import { ipaText, nextContrast, type ContrastQuestion } from '../src/lib/sounds';
+import { onceEach } from '../src/lib/once';
+import { SOUND_GOAL, todayTasks } from '../src/lib/today';
+import { studyDayKey } from '../src/lib/date';
+import { readFileSync } from 'node:fs';
 import { mistakeCount, soundMistakes } from '../src/lib/mistakes';
 import { clearSoundMiss, lastExportStore, missStore, recordSoundMiss, resetAllProgress, settingsStore, updateSettings } from '../src/state';
 import { MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, frenchProblems } from '../tools/check-fr-rules.mjs';
@@ -130,13 +134,42 @@ describe('對比練習', () => {
     let i = 0;
     return () => xs[i++ % xs.length];
   };
-  it('下一題不和上一題一樣；三個字的組（vent／vin／vont）三個字都會出', () => {
-    const sizes = data.contrasts.map((c) => c.words.length);
-    expect(nextContrast(sizes, { group: 3, which: 0 }, seq(0.4, 0.2, 0.4, 0.9))).toEqual({ group: 3, which: 1 });
+  const sizes = data.contrasts.map((c) => c.words.length);
+  const TOTAL = sizes.reduce((a, b) => a + b, 0);
+  const key = (q: ContrastQuestion) => `${data.contrasts[q.group].id}-${q.which}`;
+  /** 照發音表頁的做法出 n 題：第一題 nextContrast(sizes, [])，之後每一題都把出過的題目傳進去 */
+  const session = (n: number, rand: () => number) => {
+    const asked: ContrastQuestion[] = [];
+    while (asked.length < n) asked.push(nextContrast(sizes, asked, rand));
+    return asked;
+  };
+  const RANDS = () => [() => 0, () => 0.999, seq(0.4, 0.2, 0.9, 0.1, 0.6), seq(0.73, 0.05, 0.31)];
+
+  it(`同一輪不重複出同一題（F-05 第一輪審查）：每一組的每個字各出一次（${TOTAL} 題）才重新開始；下一題不和上一題一樣`, () => {
+    for (const rand of RANDS()) {
+      const asked = session(TOTAL * 2 + 3, rand);
+      expect(new Set(asked.slice(0, TOTAL).map(key)).size).toBe(TOTAL);
+      expect(new Set(asked.slice(TOTAL, TOTAL * 2).map(key)).size).toBe(TOTAL);
+      for (let i = 1; i < asked.length; i++) expect(key(asked[i]), `第 ${i + 1} 題`).not.toBe(key(asked[i - 1]));
+    }
+    // 三個字的組（vent／vin／vont）三個字都會出
     const three = data.contrasts.findIndex((c) => c.id === 'vent-vin-vont');
-    const seen = new Set<number>();
-    for (let k = 0; k < 30; k++) seen.add(nextContrast(sizes, null, seq((three + 0.5) / sizes.length, k / 30)).which);
-    expect([...seen].sort()).toEqual([0, 1, 2]);
+    expect(session(TOTAL, seq(0.37, 0.61)).filter((q) => q.group === three).map((q) => q.which).sort()).toEqual([0, 1, 2]);
+  });
+
+  it(`發音任務的對比練習 ${SOUND_GOAL} 題：答 ${SOUND_GOAL} 題就記滿 ${SOUND_GOAL} 次、首頁的發音打勾（同一個字只記一次，所以題目不能重複）`, () => {
+    const now = new Date(2026, 11, 9, 20, 0).getTime();
+    for (const rand of RANDS()) {
+      const shouldLog = onceEach();
+      const logged = session(SOUND_GOAL, rand).filter((q) => shouldLog(key(q))).length;
+      expect(logged).toBe(SOUND_GOAL);
+      const tasks = todayTasks({ activity: { [studyDayKey(now)]: { sound: logged } }, lessons: { done: {}, hw: {} }, srs: { cards: {}, days: {} }, newPerDay: 10, now });
+      expect(tasks.find((t) => t.id === 'sounds')?.done).toBe(true);
+    }
+    // 發音表頁照這個做法出題、照同一個 key 記學習紀錄
+    const page = readFileSync('src/pages/Sounds.tsx', 'utf8');
+    expect(page).toContain('nextContrast(sizes, asked');
+    expect(page).toContain('if (shouldLog(`${group.id}-${q.which}`)) logActivity(\'sound\');');
   });
   it('IPA：[o]、[ɔ]；— 是不念', () => {
     expect(ipaText('o、ɔ')).toBe('[o]、[ɔ]');

@@ -1,4 +1,4 @@
-// 首頁「今天的任務」：上課、單字卡（F-01），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾；
+// 首頁「今天的任務」：上課、單字複習（F-01；F-05 第一輪審查照規劃把標題「單字卡」改成「單字複習」），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾；
 // 沒有法文語音時發音、聽寫改成「先下載法文語音」的說明，不擋今天的任務完成）。課數、卡數照 content 算（tools/scale-check.mjs）。
 import { describe, expect, it } from 'vitest';
 import { ARTICLE_GOAL, DICTATION_GOAL, NO_VOICE_DETAIL, SOUND_GOAL, greeting, todayStatus, todayTasks, type Task } from '../src/lib/today';
@@ -30,7 +30,7 @@ describe('今天的任務', () => {
     const tasks = todayTasks(empty);
     expect(ids(tasks)).toEqual(['lesson', 'vocab', 'sounds', 'dictation', 'articles']);
     expect(tasks[0]).toMatchObject({ title: `上第 1 課：${LESSON_META[0].title}`, to: '/lessons/1', done: false });
-    expect(tasks[1]).toMatchObject({ done: false, action: '學新卡', to: '/review/all' });
+    expect(tasks[1]).toMatchObject({ title: '單字複習', done: false, action: '學新卡', to: '/review/all' });
     expect(tasks[1].detail).toBe(`還有 ${Math.min(10, CARDS.length)} 張新卡`);
     expect(find(tasks, 'sounds')).toMatchObject({ title: '發音', to: '/sounds', done: false, action: '去練發音' });
     expect(find(tasks, 'dictation')).toMatchObject({ title: '聽寫', to: '/dictation', done: false, action: '去聽寫' });
@@ -65,7 +65,7 @@ describe('今天的任務', () => {
     const tasks = todayTasks({ ...empty, lessons: seed['fra.lessons'], srs: seed['fra.srs'], activity: seed['fra.activity'] });
     expect(ids(tasks)).toEqual(['lesson', 'vocab', 'sounds', 'dictation', 'articles']);
     expect(find(tasks, 'lesson')).toMatchObject({ title: '上課', done: true, detail: '今天完成了 1 課' });
-    expect(find(tasks, 'vocab')).toMatchObject({ done: false, action: '開始複習' });
+    expect(find(tasks, 'vocab')).toMatchObject({ title: '單字複習', done: false, action: '開始複習' });
     expect(todayStatus(tasks, LESSON_META.length)).toBe('todo');
   });
 
@@ -142,7 +142,7 @@ describe('首頁「今天的任務」那一區的樣子', () => {
 
   it('只有一課都沒有時才是「課程還沒有內容」；任務都打勾（或跳過）是完成；還有沒做完的是 todo', () => {
     expect(todayStatus([], 0)).toBe('no-course');
-    const task = { id: 'vocab' as const, title: '單字卡', detail: '', to: '/review/all', action: '開始複習' };
+    const task = { id: 'vocab' as const, title: '單字複習', detail: '', to: '/review/all', action: '開始複習' };
     expect(todayStatus([{ ...task, done: false }], 0)).toBe('no-course');
     expect(todayStatus([{ ...task, done: true }], 3)).toBe('done');
     expect(todayStatus([{ ...task, done: true }, { ...task, id: 'lesson', done: false }], 3)).toBe('todo');
