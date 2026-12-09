@@ -1,0 +1,498 @@
+{
+  "meta": {
+    "id": 2,
+    "unit": "入門",
+    "title": "Je m'appelle Willis",
+    "headline": "自我介紹",
+    "summary": "在巴黎的語言交換活動認識新朋友：說自己的名字、國籍、住哪裡、做什麼。學會最重要的動詞 être（是），以及否定句 ne… pas。",
+    "minutes": 25,
+    "goals": [
+      "用 [[Je m'appelle…]] 說自己的名字",
+      "用 [[Je suis…]] 說國籍和職業",
+      "用 [[ne… pas]] 說「不是」"
+    ],
+    "grammar": [
+      "être 現在式",
+      "國籍的陰陽性",
+      "否定 ne… pas"
+    ],
+    "words": [
+      "a1-0018",
+      "a1-0019",
+      "a1-0020",
+      "a1-0021",
+      "a1-0022",
+      "a1-0023",
+      "a1-0024",
+      "a1-0025",
+      "a1-0026",
+      "a1-0027",
+      "a1-0028",
+      "a1-0029",
+      "a1-0030"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "巴黎的語言交換活動，Willis 第一次遇到 Paul。",
+          "lines": [
+            {
+              "who": "Paul",
+              "fr": "Salut ! Je m'appelle Paul. Et toi ?",
+              "zh": "嗨！我叫 Paul。你呢？",
+              "lemmas": [
+                "salut",
+                "je",
+                "s'appeler",
+                "et",
+                "toi"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Moi, c'est Willis. Enchanté !",
+              "zh": "我是 Willis。很高興認識你！",
+              "lemmas": [
+                "moi",
+                "ce",
+                "être",
+                "enchanté"
+              ]
+            },
+            {
+              "who": "Paul",
+              "fr": "Enchanté ! Tu es japonais ?",
+              "zh": "很高興認識你！你是日本人嗎？",
+              "lemmas": [
+                "enchanté",
+                "tu",
+                "être",
+                "japonais"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Non, je ne suis pas japonais. Je suis taïwanais.",
+              "zh": "不，我不是日本人。我是台灣人。",
+              "lemmas": [
+                "non",
+                "je",
+                "ne",
+                "être",
+                "pas",
+                "japonais",
+                "taïwanais"
+              ]
+            },
+            {
+              "who": "Paul",
+              "fr": "Tu habites où ?",
+              "zh": "你住在哪裡？",
+              "lemmas": [
+                "tu",
+                "habiter",
+                "où"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "J'habite à Paris. Je suis étudiant.",
+              "zh": "我住在巴黎。我是學生。",
+              "lemmas": [
+                "je",
+                "habiter",
+                "à",
+                "paris",
+                "être",
+                "étudiant"
+              ]
+            },
+            {
+              "who": "Paul",
+              "fr": "Moi, je suis ingénieur.",
+              "zh": "我是工程師。",
+              "lemmas": [
+                "moi",
+                "je",
+                "être",
+                "ingénieur"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：être 和否定",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[[être]]（是）是最常用的動詞，每個人稱都長得不一樣，要整組背起來。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "人稱",
+            "être",
+            "中文"
+          ],
+          "rows": [
+            [
+              "[[je]]",
+              "[[je suis]]",
+              "我是"
+            ],
+            [
+              "[[tu]]",
+              "[[tu es]]",
+              "你是"
+            ],
+            [
+              "[[il]]／[[elle]]",
+              "[[il est]]、[[elle est]]",
+              "他是／她是"
+            ],
+            [
+              "[[nous]]",
+              "[[nous sommes]]",
+              "我們是"
+            ],
+            [
+              "[[vous]]",
+              "[[vous êtes]]",
+              "您是；你們是"
+            ],
+            [
+              "[[ils]]／[[elles]]",
+              "[[ils sont]]、[[elles sont]]",
+              "他們是／她們是"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "國籍跟著變",
+          "items": [
+            "說女生的國籍要用陰性：[[Il est français.]]／[[Elle est française.]]",
+            "陰性多了 e，原本不念的 s 就要念出來：taïwanai(s) → taïwanai**se**",
+            "說國籍和職業時不加冠詞：[[Je suis étudiant.]]、[[Elle est professeur.]]"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "否定",
+          "items": [
+            "動詞前後夾 [[ne… pas]]：[[Je ne suis pas japonais.]]",
+            "動詞是母音開頭時 ne 省略成 n'：[[Je n'habite pas à Paris.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "例句",
+          "items": [
+            {
+              "fr": "Léa est française.",
+              "zh": "Léa 是法國人。",
+              "lemmas": [
+                "être",
+                "français"
+              ]
+            },
+            {
+              "fr": "Vous êtes professeur ?",
+              "zh": "您是老師嗎？",
+              "lemmas": [
+                "vous",
+                "être",
+                "professeur"
+              ]
+            },
+            {
+              "fr": "Je n'habite pas à Taïwan.",
+              "zh": "我不住在台灣。",
+              "lemmas": [
+                "je",
+                "ne",
+                "habiter",
+                "pas",
+                "à",
+                "taïwan"
+              ]
+            },
+            {
+              "fr": "Paul n'est pas étudiant. Il est ingénieur.",
+              "zh": "Paul 不是學生。他是工程師。",
+              "lemmas": [
+                "ne",
+                "être",
+                "pas",
+                "étudiant",
+                "il",
+                "ingénieur"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "items": [
+            {
+              "id": "a1-0018",
+              "fr": "s'appeler",
+              "zh": "叫做（名字）",
+              "note": "je m'appelle 我叫"
+            },
+            {
+              "id": "a1-0019",
+              "fr": "être",
+              "zh": "是"
+            },
+            {
+              "id": "a1-0020",
+              "fr": "habiter",
+              "zh": "住",
+              "note": "h 不發音：j'habite"
+            },
+            {
+              "id": "a1-0021",
+              "fr": "enchanté",
+              "zh": "很高興認識你（女生說 enchantée，念法一樣）"
+            },
+            {
+              "id": "a1-0022",
+              "fr": "français",
+              "zh": "法國的；法國人",
+              "note": "陰性 française"
+            },
+            {
+              "id": "a1-0023",
+              "fr": "taïwanais",
+              "zh": "台灣的；台灣人",
+              "note": "陰性 taïwanaise"
+            },
+            {
+              "id": "a1-0024",
+              "fr": "japonais",
+              "zh": "日本的；日本人",
+              "note": "陰性 japonaise"
+            },
+            {
+              "id": "a1-0025",
+              "fr": "Paris",
+              "zh": "巴黎"
+            },
+            {
+              "id": "a1-0026",
+              "fr": "Taïwan",
+              "zh": "台灣"
+            },
+            {
+              "id": "a1-0027",
+              "fr": "étudiant",
+              "zh": "學生（女生是 étudiante）",
+              "note": "陰性 étudiante"
+            },
+            {
+              "id": "a1-0028",
+              "fr": "ingénieur",
+              "zh": "工程師"
+            },
+            {
+              "id": "a1-0029",
+              "fr": "professeur",
+              "zh": "老師"
+            },
+            {
+              "id": "a1-0030",
+              "fr": "où",
+              "zh": "哪裡"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "**é** 嘴角往兩邊拉（étudiant、enchanté）；**ais** 是開口的 è（français、japonais）。",
+            "**vous êtes**、**ils sont** 前後連起來念：vous‿êtes 念成「vu-zet」。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je ___ taïwanais.",
+              "zh": "我是台灣人。",
+              "options": [
+                "suis",
+                "es",
+                "est"
+              ],
+              "answer": 0,
+              "why": "主詞是 [[je]]，être 用 [[suis]]：[[je suis]]、[[tu es]]、[[il est]]。",
+              "lemmas": [
+                "je",
+                "être",
+                "taïwanais"
+              ]
+            },
+            {
+              "kind": "choice",
+              "fr": "Léa est ___.",
+              "zh": "Léa 是法國人。",
+              "options": [
+                "française",
+                "français"
+              ],
+              "answer": 0,
+              "why": "Léa 是女生，國籍用陰性 [[française]]。",
+              "lemmas": [
+                "être",
+                "français"
+              ]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous ___ professeur ?",
+              "zh": "您是老師嗎？",
+              "options": [
+                "êtes",
+                "est",
+                "sommes"
+              ],
+              "answer": 0,
+              "why": "[[vous]] 搭配 [[êtes]]：[[vous êtes]]。",
+              "lemmas": [
+                "vous",
+                "être",
+                "professeur"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "我不是日本人。",
+              "tiles": [
+                "Je",
+                "ne",
+                "suis",
+                "pas",
+                "japonais."
+              ],
+              "lemmas": [
+                "je",
+                "ne",
+                "être",
+                "pas",
+                "japonais"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "我住在巴黎。",
+              "tiles": [
+                "J'",
+                "habite",
+                "à",
+                "Paris."
+              ],
+              "lemmas": [
+                "je",
+                "habiter",
+                "à",
+                "paris"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Tu habites où ?",
+              "options": [
+                "你住在哪裡？",
+                "你叫什麼名字？",
+                "你是哪裡人？"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "tu",
+                "habiter",
+                "où"
+              ]
+            },
+            {
+              "kind": "talk",
+              "q": "Paul 是做什麼的？",
+              "lines": [
+                {
+                  "who": "Willis",
+                  "fr": "Tu es étudiant ?",
+                  "lemmas": [
+                    "tu",
+                    "être",
+                    "étudiant"
+                  ]
+                },
+                {
+                  "who": "Paul",
+                  "fr": "Non, je suis ingénieur.",
+                  "lemmas": [
+                    "non",
+                    "je",
+                    "être",
+                    "ingénieur"
+                  ]
+                }
+              ],
+              "options": [
+                "工程師",
+                "學生",
+                "老師"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，然後把 Willis 的部分換成你自己的資料再念一遍。",
+    {
+      "text": "用法文寫：「我叫（你的名字）。我是台灣人。」",
+      "answers": [
+        "Je m'appelle Willis. Je suis taïwanais.",
+        "Je m'appelle Willis. Je suis taïwanaise."
+      ],
+      "check": [
+        "m'appelle 的省略號後面不空格",
+        "女生寫 taïwanaise"
+      ]
+    },
+    {
+      "text": "用法文寫：「我不住在巴黎。」",
+      "answers": [
+        "Je n'habite pas à Paris."
+      ],
+      "check": [
+        "habite 是母音開頭（h 不發音），ne 要寫成 n'"
+      ]
+    }
+  ]
+}

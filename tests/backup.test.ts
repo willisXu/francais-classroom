@@ -85,12 +85,12 @@ describe('備份', () => {
     activityStore.set({ '2026-10-12': { drill: 3 }, '2026-10-13': { review: 2 } });
     const old = exportBackup();
     srsStore.set({ cards: { 'a1-0001': card, 'a1-0002': { ...card, reps: 0 } }, days: {} });
-    lessonStore.set({ done: { 1: 1, 2: 2 }, hw: {} });
+    lessonStore.set({ done: { 1: 1, 2: 2, 99: 3 }, hw: {} });
     const p = peekBackup(old);
     expect(p.exportedAt).toBeGreaterThan(Date.now() - 60_000);
     expect(p.backup).toEqual({ lessons: 0, words: 0, days: 2 });
-    // 第 2 課還不在課程裡（骨架只有第 1 課），不算
-    expect(p.current).toEqual({ lessons: 1, words: 1, days: 2 });
+    // 第 99 課不在課程裡，不算
+    expect(p.current).toEqual({ lessons: 2, words: 1, days: 2 });
     // 很舊的備份沒有匯出時間
     expect(peekBackup(JSON.stringify({ app: 'francais-classroom', version: 1, data: { 'fra.misses': {} } })).exportedAt).toBeNull();
   });

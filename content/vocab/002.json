@@ -1,0 +1,17 @@
+{
+  "items": [
+    {"id": "a1-0018", "lemma": "s'appeler", "pos": "verb", "verb": {"class": "er", "aux": "être", "reflexive": true}, "zh": "叫做（名字）", "ex": {"fr": "Je m'appelle Willis.", "zh": "我叫 Willis。"}, "note": "je m'appelle、tu t'appelles、il s'appelle、vous vous appelez", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0019", "lemma": "être", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "été"}, "zh": "是", "ex": {"fr": "Je suis étudiant.", "zh": "我是學生。"}, "note": "je suis、tu es、il／elle est、nous sommes、vous êtes、ils／elles sont", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0020", "lemma": "habiter", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "住", "ex": {"fr": "J'habite à Paris.", "zh": "我住在巴黎。"}, "note": "h 不發音：j'habite", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0021", "lemma": "enchanté", "pos": "adjective", "zh": "很高興認識你（女生說 enchantée，念法一樣）", "ex": {"fr": "Enchanté, Paul !", "zh": "很高興認識你，Paul！"}, "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0022", "lemma": "français", "pos": "adjective", "zh": "法國的；法國人", "ex": {"fr": "Léa est française.", "zh": "Léa 是法國人。"}, "note": "陰性 française（s 念出來）", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0023", "lemma": "taïwanais", "pos": "adjective", "zh": "台灣的；台灣人", "ex": {"fr": "Je suis taïwanais.", "zh": "我是台灣人。"}, "note": "陰性 taïwanaise（s 念出來）", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0024", "lemma": "japonais", "pos": "adjective", "zh": "日本的；日本人", "ex": {"fr": "Elle est japonaise.", "zh": "她是日本人。"}, "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0025", "lemma": "Paris", "pos": "expression", "zh": "巴黎", "ex": {"fr": "J'habite à Paris.", "zh": "我住在巴黎。"}, "note": "字尾的 s 不念", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0026", "lemma": "Taïwan", "pos": "expression", "zh": "台灣", "ex": {"fr": "J'habite à Taïwan.", "zh": "我住在台灣。"}, "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0027", "lemma": "étudiant", "pos": "noun", "gender": "m", "plural": "étudiants", "zh": "學生（女生是 étudiante）", "ex": {"fr": "Je suis étudiant.", "zh": "我是學生。"}, "note": "說職業時不加冠詞：je suis étudiant", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0028", "lemma": "ingénieur", "pos": "noun", "gender": "m", "plural": "ingénieurs", "zh": "工程師", "ex": {"fr": "Paul est ingénieur.", "zh": "Paul 是工程師。"}, "note": "女生也可以說 ingénieure", "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0029", "lemma": "professeur", "pos": "noun", "gender": "m", "plural": "professeurs", "zh": "老師", "ex": {"fr": "Elle est professeur.", "zh": "她是老師。"}, "level": "A1", "lesson": 2, "topic": "自我介紹"},
+    {"id": "a1-0030", "lemma": "où", "pos": "adverb", "zh": "哪裡", "ex": {"fr": "Tu habites où ?", "zh": "你住在哪裡？"}, "note": "où 的重音記號不能少：ou 是「或」", "level": "A1", "lesson": 2, "topic": "自我介紹"}
+  ]
+}

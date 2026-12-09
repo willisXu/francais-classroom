@@ -3,15 +3,17 @@
     "id": 1,
     "unit": "入門",
     "title": "Bonjour !",
-    "headline": "第一次打招呼",
-    "summary": "範例課：先用最常用的幾句招呼語，試試上課、發音、練習題、單字卡和作業的流程。正式的第 1 課會由內容卡取代。",
-    "minutes": 15,
+    "headline": "打招呼、道謝、道別",
+    "summary": "法文的招呼語分熟人用和正式場合用：對朋友說 Salut、Ça va ?，對店員、飯店櫃檯、長輩說 Bonjour、Comment allez-vous ?。這一課學會打招呼、道謝、道別，也認識 tu 和 vous 的分別。",
+    "minutes": 20,
     "goals": [
-      "用 [[Bonjour]]、[[Salut]] 打招呼",
-      "說 [[Merci]] 和 [[De rien]]"
+      "用 [[Bonjour]]、[[Salut]] 打招呼，用 [[Au revoir]] 道別",
+      "說 [[Merci]]，回答 [[De rien]]",
+      "分清楚對朋友說的 [[Ça va ?]] 和正式的 [[Comment allez-vous ?]]"
     ],
     "grammar": [
-      "打招呼"
+      "tu 和 vous",
+      "問候：Ça va ? 和 Comment allez-vous ?"
     ],
     "words": [
       "a1-0001",
@@ -23,9 +25,15 @@
       "a1-0007",
       "a1-0008",
       "a1-0009",
-      "a1-0010"
-    ],
-    "sample": true
+      "a1-0010",
+      "a1-0011",
+      "a1-0012",
+      "a1-0013",
+      "a1-0014",
+      "a1-0015",
+      "a1-0016",
+      "a1-0017"
+    ]
   },
   "sections": [
     {
@@ -34,12 +42,12 @@
       "blocks": [
         {
           "type": "dialog",
-          "scene": "在咖啡館遇到認識的人。",
+          "scene": "Willis 在巴黎的咖啡館遇到朋友 Léa。",
           "lines": [
             {
               "who": "Léa",
-              "fr": "Salut ! Ça va ?",
-              "zh": "嗨！你好嗎？",
+              "fr": "Salut, Willis ! Ça va ?",
+              "zh": "嗨，Willis！你好嗎？",
               "lemmas": [
                 "salut",
                 "ça",
@@ -72,11 +80,162 @@
             },
             {
               "who": "Léa",
-              "fr": "Un café ?",
-              "zh": "來杯咖啡？",
+              "fr": "Un thé ?",
+              "zh": "來杯茶？",
               "lemmas": [
                 "un",
-                "café"
+                "thé"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "scene": "Willis 回到飯店，櫃檯的女士跟他打招呼。",
+          "lines": [
+            {
+              "who": "Madame",
+              "fr": "Bonsoir, monsieur !",
+              "zh": "先生，晚上好！",
+              "lemmas": [
+                "bonsoir",
+                "monsieur"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Bonsoir, madame. Comment allez-vous ?",
+              "zh": "晚上好，女士。您好嗎？",
+              "lemmas": [
+                "bonsoir",
+                "madame",
+                "comment",
+                "aller",
+                "vous"
+              ]
+            },
+            {
+              "who": "Madame",
+              "fr": "Très bien, merci. Et vous ?",
+              "zh": "很好，謝謝。您呢？",
+              "lemmas": [
+                "très",
+                "bien",
+                "merci",
+                "et",
+                "vous"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Bien, merci. Au revoir, madame !",
+              "zh": "很好，謝謝。再見，女士！",
+              "lemmas": [
+                "bien",
+                "merci",
+                "au revoir",
+                "madame"
+              ]
+            },
+            {
+              "who": "Madame",
+              "fr": "Au revoir, monsieur. À bientôt !",
+              "zh": "再見，先生。改天見！",
+              "lemmas": [
+                "au revoir",
+                "monsieur",
+                "à bientôt"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：tu 和 vous",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文的「你」有兩種：對朋友、家人、小孩用 [[tu]]；對不熟的人、店員、長輩，或同時對很多人說話時用 [[vous]]。不確定的時候用 [[vous]] 比較安全。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "情況",
+            "熟人（tu）",
+            "正式（vous）"
+          ],
+          "rows": [
+            [
+              "打招呼",
+              "[[Salut !]]",
+              "[[Bonjour !]]、[[Bonsoir !]]"
+            ],
+            [
+              "你好嗎？",
+              "[[Ça va ?]]",
+              "[[Comment allez-vous ?]]"
+            ],
+            [
+              "你呢？",
+              "[[Et toi ?]]",
+              "[[Et vous ?]]"
+            ],
+            [
+              "再見",
+              "[[Salut !]]、[[À bientôt !]]",
+              "[[Au revoir !]]"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "禮貌",
+          "items": [
+            "法國人進店、上公車都會先說 [[Bonjour]]，離開時說 [[Au revoir]]；不打招呼直接問問題，會被當成沒禮貌。",
+            "後面加上 [[madame]]、[[monsieur]] 更客氣：[[Merci, madame.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "例句",
+          "items": [
+            {
+              "fr": "Bonjour, monsieur !",
+              "zh": "先生，您好！",
+              "lemmas": [
+                "bonjour",
+                "monsieur"
+              ]
+            },
+            {
+              "fr": "Ça va ? — Oui, très bien.",
+              "zh": "你好嗎？——嗯，很好。",
+              "lemmas": [
+                "ça",
+                "aller",
+                "oui",
+                "très",
+                "bien"
+              ]
+            },
+            {
+              "fr": "Merci, monsieur ! — De rien.",
+              "zh": "謝謝您，先生！——不客氣。",
+              "lemmas": [
+                "merci",
+                "monsieur",
+                "de rien"
+              ]
+            },
+            {
+              "fr": "Au revoir, madame. À bientôt !",
+              "zh": "再見，女士。改天見！",
+              "lemmas": [
+                "au revoir",
+                "madame",
+                "à bientôt"
               ]
             }
           ]
@@ -103,7 +262,8 @@
             {
               "id": "a1-0003",
               "fr": "salut",
-              "zh": "嗨；再見（熟人之間）"
+              "zh": "嗨；再見（熟人之間）",
+              "note": "字尾的 t 不念"
             },
             {
               "id": "a1-0004",
@@ -119,6 +279,26 @@
               "id": "a1-0006",
               "fr": "au revoir",
               "zh": "再見（比較正式）"
+            },
+            {
+              "id": "a1-0017",
+              "fr": "à bientôt",
+              "zh": "待會見；改天見"
+            },
+            {
+              "id": "a1-0011",
+              "fr": "s'il vous plaît",
+              "zh": "請（對 vous 說；對熟人說 s'il te plaît）"
+            },
+            {
+              "id": "a1-0012",
+              "fr": "madame",
+              "zh": "女士；太太（稱呼，複數 mesdames）"
+            },
+            {
+              "id": "a1-0013",
+              "fr": "monsieur",
+              "zh": "先生（稱呼，複數 messieurs）"
             },
             {
               "id": "a1-0007",
@@ -137,10 +317,25 @@
               "zh": "好；很好"
             },
             {
+              "id": "a1-0016",
+              "fr": "très",
+              "zh": "很；非常"
+            },
+            {
               "id": "a1-0010",
               "fr": "aussi",
               "zh": "也",
               "note": "moi aussi 我也是"
+            },
+            {
+              "id": "a1-0014",
+              "fr": "oui",
+              "zh": "是；對"
+            },
+            {
+              "id": "a1-0015",
+              "fr": "non",
+              "zh": "不；不是"
             }
           ]
         },
@@ -148,7 +343,8 @@
           "type": "callout",
           "label": "發音",
           "items": [
-            "法文很多字母不念（字尾的子音、h）；**ou**、**u**、鼻音 **on**、**an** 的念法會在發音入門的課教。"
+            "字尾的子音大多不念：sal**u**(t)、mons**ieu**(r)。",
+            "**on**、**an** 是鼻音：b**on**jour、bi**en**；**r** 從喉嚨後面輕輕摩擦。發音表有更多說明。"
           ]
         }
       ]
@@ -162,16 +358,17 @@
           "items": [
             {
               "kind": "choice",
-              "q": "早上在咖啡館遇到老師，要怎麼打招呼？",
+              "q": "早上走進麵包店，要怎麼打招呼？",
               "options": [
-                "Bonjour !",
+                "Bonjour, madame !",
                 "Salut !",
                 "Au revoir !"
               ],
               "answer": 0,
-              "why": "對長輩、不熟的人用 [[Bonjour]]；[[Salut]] 是熟人之間；[[Au revoir]] 是道別。",
+              "why": "對店員、不熟的人用 [[Bonjour]]，加上 [[madame]] 更客氣；[[Salut]] 是熟人之間；[[Au revoir]] 是道別。",
               "lemmas": [
                 "bonjour",
+                "madame",
                 "salut",
                 "au revoir"
               ]
@@ -192,6 +389,25 @@
                 "de rien",
                 "salut",
                 "bien"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "在飯店櫃檯問服務人員「您好嗎？」，哪一句比較適合？",
+              "options": [
+                "Comment allez-vous ?",
+                "Ça va, toi ?",
+                "Salut, ça va ?"
+              ],
+              "answer": 0,
+              "why": "對不熟的人用 [[vous]]：[[Comment allez-vous ?]]；[[toi]]、[[Salut]] 是對朋友說的。",
+              "lemmas": [
+                "comment",
+                "aller",
+                "vous",
+                "ça",
+                "toi",
+                "salut"
               ]
             },
             {
@@ -216,18 +432,50 @@
             },
             {
               "kind": "listen",
-              "fr": "Au revoir et merci !",
+              "fr": "Au revoir, madame. À bientôt !",
               "options": [
-                "再見，謝謝！",
-                "早安，謝謝！",
-                "不客氣，再見！"
+                "再見，女士。改天見！",
+                "晚上好，女士！",
+                "謝謝，女士。不客氣！"
               ],
               "answer": 0,
               "lemmas": [
                 "au revoir",
-                "et",
-                "merci"
+                "madame",
+                "à bientôt"
               ]
+            },
+            {
+              "kind": "talk",
+              "q": "這兩個人是朋友，還是不熟的人？",
+              "lines": [
+                {
+                  "who": "Léa",
+                  "fr": "Salut ! Ça va ?",
+                  "lemmas": [
+                    "salut",
+                    "ça",
+                    "aller"
+                  ]
+                },
+                {
+                  "who": "Willis",
+                  "fr": "Oui, très bien. Et toi ?",
+                  "lemmas": [
+                    "oui",
+                    "très",
+                    "bien",
+                    "et",
+                    "toi"
+                  ]
+                }
+              ],
+              "options": [
+                "朋友",
+                "不熟的人"
+              ],
+              "answer": 0,
+              "why": "他們說 [[Salut]]、[[Et toi ?]]，是熟人之間的說法。"
             }
           ]
         }
@@ -235,15 +483,26 @@
     }
   ],
   "homework": [
-    "把會話念三遍，每次先聽再跟著說。",
+    "把兩段會話各念三遍，每次先聽再跟著說。",
     {
-      "text": "用法文寫：「很好，謝謝。」",
+      "text": "用法文寫：「很好，謝謝。你呢？」（對朋友說）",
       "answers": [
-        "Ça va bien, merci.",
-        "Bien, merci."
+        "Ça va bien, merci. Et toi ?",
+        "Bien, merci. Et toi ?"
       ],
       "check": [
-        "開頭大寫（Ç 也有大寫），句尾有句號"
+        "對朋友用 toi",
+        "? 前面空一格"
+      ]
+    },
+    {
+      "text": "用法文寫：「再見，先生。改天見！」",
+      "answers": [
+        "Au revoir, monsieur. À bientôt !"
+      ],
+      "check": [
+        "À 是大寫的 à，要有重音",
+        "! 前面空一格"
       ]
     }
   ]

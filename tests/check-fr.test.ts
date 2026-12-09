@@ -201,7 +201,7 @@ describe('現在的內容', () => {
     const run = (...args: string[]) => spawnSync(process.execPath, ['tools/check-fr.mjs', ...args], { encoding: 'utf8' });
     const ok = run();
     expect(ok.status).toBe(0);
-    expect(ok.stdout).toMatch(/沒有問題（4 個檔：課文 1、單字 1、範例 2）/);
+    expect(ok.stdout).toMatch(/沒有問題（8 個檔：課文 3、單字 3、範例 2）/);
     const bad = run('--files', 'tests/fixtures/content/article.json', '--as', SAMPLE);
     expect(bad.status).toBe(1);
     expect(bad.stdout).toContain('[article] 冠詞推導');

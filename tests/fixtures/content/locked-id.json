@@ -19,8 +19,8 @@
       "pos": "interjection",
       "zh": "晚上好（傍晚以後見面時；睡前道晚安是 bonne nuit）",
       "ex": {
-        "fr": "Bonsoir à tous !",
-        "zh": "大家晚上好！"
+        "fr": "Bonsoir, monsieur !",
+        "zh": "先生，晚上好！"
       },
       "level": "A1",
       "lesson": 1,
@@ -35,6 +35,7 @@
         "fr": "Salut, Léa !",
         "zh": "嗨，Léa！"
       },
+      "note": "字尾的 t 不念",
       "level": "A1",
       "lesson": 1,
       "topic": "打招呼"
@@ -131,6 +132,98 @@
       "ex": {
         "fr": "Moi aussi !",
         "zh": "我也是！"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0011",
+      "lemma": "s'il vous plaît",
+      "pos": "expression",
+      "zh": "請（對 vous 說；對熟人說 s'il te plaît）",
+      "ex": {
+        "fr": "Un café, s'il vous plaît.",
+        "zh": "請給我一杯咖啡。"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0012",
+      "lemma": "madame",
+      "pos": "expression",
+      "zh": "女士；太太（稱呼，複數 mesdames）",
+      "ex": {
+        "fr": "Bonjour, madame !",
+        "zh": "您好，女士！"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0013",
+      "lemma": "monsieur",
+      "pos": "expression",
+      "zh": "先生（稱呼，複數 messieurs）",
+      "ex": {
+        "fr": "Merci, monsieur.",
+        "zh": "謝謝您，先生。"
+      },
+      "note": "念起來像「麼希約」，mon 不念鼻音",
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0014",
+      "lemma": "oui",
+      "pos": "adverb",
+      "zh": "是；對",
+      "ex": {
+        "fr": "Oui, ça va.",
+        "zh": "嗯，還好。"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0015",
+      "lemma": "non",
+      "pos": "adverb",
+      "zh": "不；不是",
+      "ex": {
+        "fr": "Non, merci.",
+        "zh": "不用了，謝謝。"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0016",
+      "lemma": "très",
+      "pos": "adverb",
+      "zh": "很；非常",
+      "ex": {
+        "fr": "Très bien !",
+        "zh": "很好！"
+      },
+      "level": "A1",
+      "lesson": 1,
+      "topic": "打招呼"
+    },
+    {
+      "id": "a1-0017",
+      "lemma": "à bientôt",
+      "pos": "expression",
+      "zh": "待會見；改天見",
+      "ex": {
+        "fr": "Au revoir, à bientôt !",
+        "zh": "再見，改天見！"
       },
       "level": "A1",
       "lesson": 1,

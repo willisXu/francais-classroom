@@ -25,9 +25,9 @@ describe('要聽寫的課', () => {
 });
 
 describe('句子', () => {
-  it('第 1 課的會話都拿來出題，附中文', () => {
+  it('第 1 課的會話與例句都拿來出題，附中文', () => {
     const items = dictationSentences([L1]);
-    expect(items.map((x) => x.fr)).toEqual(['Salut ! Ça va ?', 'Ça va bien, merci. Et toi ?', 'Moi aussi, ça va !']);
+    expect(items.map((x) => x.fr)).toEqual(["Salut, Willis ! Ça va ?", "Ça va bien, merci. Et toi ?", "Moi aussi, ça va !", "Bonsoir, monsieur !", "Bonsoir, madame. Comment allez-vous ?", "Très bien, merci. Et vous ?", "Bien, merci. Au revoir, madame !", "Au revoir, monsieur. À bientôt !", "Bonjour, monsieur !", "Ça va ? — Oui, très bien.", "Merci, monsieur ! — De rien.", "Au revoir, madame. À bientôt !"]);
     expect(items.every((x) => x.zh && x.lesson === 1)).toBe(true);
   });
   it('會話與例句都收；有數字、太長、重複（只差標點大小寫）的不出；say 不同才留', () => {

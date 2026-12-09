@@ -48,7 +48,7 @@ describe('今天的任務', () => {
 
   it('今天的新卡學完、沒有到期的卡：單字卡打勾', () => {
     const key = studyDayKey(NOW);
-    const cards = Object.fromEntries(LESSON_META[0].words.map((id) => [id, { due: NOW + 86_400_000, ivl: 1, ease: 2.5, reps: 1, lapses: 0, step: -1, last: NOW }]));
+    const cards = Object.fromEntries(LESSON_META.flatMap((l) => l.words).map((id) => [id, { due: NOW + 86_400_000, ivl: 1, ease: 2.5, reps: 1, lapses: 0, step: -1, last: NOW }]));
     const t = todayTasks({ ...empty, srs: { cards, days: { [key]: { reviews: 6, fresh: 6, rev: 0, forgot: 0 } } }, activity: { [key]: { review: 6 } } });
     expect(t.find((x) => x.id === 'vocab')).toMatchObject({ done: true, detail: '今天複習了 6 次，都完成了' });
   });

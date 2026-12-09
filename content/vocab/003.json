@@ -1,0 +1,23 @@
+{
+  "items": [
+    {"id": "a1-0031", "lemma": "café", "pos": "noun", "gender": "m", "plural": "cafés", "zh": "咖啡；咖啡館", "ex": {"fr": "Un café, s'il vous plaît.", "zh": "請給我一杯咖啡。"}, "note": "在法國點 un café 會拿到一小杯濃縮咖啡", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0032", "lemma": "thé", "pos": "noun", "gender": "m", "plural": "thés", "zh": "茶", "ex": {"fr": "Je voudrais un thé.", "zh": "我想要一杯茶。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0033", "lemma": "eau", "pos": "noun", "gender": "f", "plural": "eaux", "zh": "水", "ex": {"fr": "De l'eau, s'il vous plaît.", "zh": "請給我水。"}, "note": "複數 eaux；餐廳免費的自來水叫 une carafe d'eau", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0034", "lemma": "lait", "pos": "noun", "gender": "m", "plural": "laits", "zh": "牛奶", "ex": {"fr": "Avec du lait ?", "zh": "要加牛奶嗎？"}, "note": "字尾的 t 不念", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0035", "lemma": "croissant", "pos": "noun", "gender": "m", "plural": "croissants", "zh": "可頌", "ex": {"fr": "Je voudrais un croissant.", "zh": "我想要一個可頌。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0036", "lemma": "addition", "pos": "noun", "gender": "f", "plural": "additions", "zh": "帳單（餐廳、咖啡館）", "ex": {"fr": "L'addition, s'il vous plaît.", "zh": "請給我帳單。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0037", "lemma": "euro", "pos": "noun", "gender": "m", "plural": "euros", "zh": "歐元", "ex": {"fr": "Ça fait cinq euros.", "zh": "一共五歐元。"}, "note": "un euro 念成「安‿呢侯」，前後要連音", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0038", "lemma": "vouloir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "voulu"}, "zh": "想要", "ex": {"fr": "Je voudrais un café.", "zh": "我想要一杯咖啡。"}, "note": "點東西說 je voudrais（我想要），比 je veux 客氣得多", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0039", "lemma": "désirer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "想要（店員問 Vous désirez ? 您要什麼？）", "ex": {"fr": "Vous désirez ?", "zh": "您要點什麼？"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0040", "lemma": "faire", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "fait"}, "zh": "做；（金額）一共是", "ex": {"fr": "Ça fait dix euros.", "zh": "一共十歐元。"}, "note": "je fais、tu fais、il fait、nous faisons、vous faites、ils font", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0041", "lemma": "combien", "pos": "adverb", "zh": "多少", "ex": {"fr": "C'est combien ?", "zh": "多少錢？"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0042", "lemma": "voici", "pos": "adverb", "zh": "這就是；…來了", "ex": {"fr": "Voici votre café.", "zh": "您的咖啡來了。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0043", "lemma": "votre", "pos": "adjective", "zh": "您的；你們的（複數 vos）", "ex": {"fr": "Voici votre thé.", "zh": "您的茶來了。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0044", "lemma": "beaucoup", "pos": "adverb", "zh": "很多；非常", "ex": {"fr": "Merci beaucoup !", "zh": "非常感謝！"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0045", "lemma": "deux", "pos": "number", "zh": "二", "ex": {"fr": "Deux cafés, s'il vous plaît.", "zh": "請給我兩杯咖啡。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0046", "lemma": "trois", "pos": "number", "zh": "三", "ex": {"fr": "Trois euros.", "zh": "三歐元。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0047", "lemma": "quatre", "pos": "number", "zh": "四", "ex": {"fr": "Quatre croissants.", "zh": "四個可頌。"}, "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0048", "lemma": "cinq", "pos": "number", "zh": "五", "ex": {"fr": "Ça fait cinq euros.", "zh": "一共五歐元。"}, "note": "cinq 的 q 要念", "level": "A1", "lesson": 3, "topic": "咖啡館"},
+    {"id": "a1-0049", "lemma": "dix", "pos": "number", "zh": "十", "ex": {"fr": "Ça fait dix euros.", "zh": "一共十歐元。"}, "note": "單獨說念 dis；dix euros 連音念成 di-zeuro", "level": "A1", "lesson": 3, "topic": "咖啡館"}
+  ]
+}

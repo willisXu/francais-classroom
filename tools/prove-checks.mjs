@@ -77,7 +77,7 @@ const CONTENT_PROOFS = [
   { id: 'simplified', fixture: 'simplified.json', as: SAMPLE, mistake: '中文欄位有簡體字（们）' },
   { id: 'duplicate-options', fixture: 'duplicate-options.json', as: SAMPLE, mistake: '選擇題有兩個一樣的選項' },
   { id: 'locked-id', fixture: 'locked-id.json', as: 'content/vocab/001.json', mistake: '改了舊的單字卡（a1-0003 的原形）' },
-  { id: 'new-word', fixture: 'new-word.json', as: 'content/lessons/001.json', mistake: '第 1 課的會話用了還沒有單字卡的字（café）' },
+  { id: 'new-word', fixture: 'new-word.json', as: 'content/lessons/001.json', mistake: '第 1 課的會話用了第 3 課才教的字（thé）' },
   { id: 'schema', fixture: 'schema.json', as: SAMPLE, mistake: '例句沒附 lemmas（原形清單）' },
   { id: 'missing-accent', fixture: 'missing-accent.json', as: SAMPLE, mistake: 'cafe（漏打重音，要寫 café）' },
   { id: 'accent-direction', fixture: 'accent-direction.json', as: SAMPLE, mistake: 'mére（重音方向錯，要寫 mère）' },

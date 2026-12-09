@@ -1,0 +1,602 @@
+{
+  "meta": {
+    "id": 3,
+    "unit": "入門",
+    "title": "Au café",
+    "headline": "點飲料、問價錢、結帳",
+    "summary": "在咖啡館用 Je voudrais… 客氣地點東西，聽懂店員問 Vous désirez ?、Avec du lait ?，問價錢、結帳。學會不定冠詞 un、une、des，以及「一些水、一點牛奶」的部分冠詞。",
+    "minutes": 25,
+    "goals": [
+      "用 [[Je voudrais…, s'il vous plaît.]] 點東西",
+      "問 [[C'est combien ?]]，聽懂 [[Ça fait… euros.]]",
+      "分清楚 [[un café]]（一杯）和 [[du lait]]（一些牛奶）"
+    ],
+    "grammar": [
+      "不定冠詞 un、une、des",
+      "部分冠詞 du、de la、de l'",
+      "數字 0–10"
+    ],
+    "words": [
+      "a1-0031",
+      "a1-0032",
+      "a1-0033",
+      "a1-0034",
+      "a1-0035",
+      "a1-0036",
+      "a1-0037",
+      "a1-0038",
+      "a1-0039",
+      "a1-0040",
+      "a1-0041",
+      "a1-0042",
+      "a1-0043",
+      "a1-0044",
+      "a1-0045",
+      "a1-0046",
+      "a1-0047",
+      "a1-0048",
+      "a1-0049"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "早上，Willis 在巴黎街角的咖啡館點早餐。",
+          "lines": [
+            {
+              "who": "Serveur",
+              "fr": "Bonjour, monsieur. Vous désirez ?",
+              "zh": "先生，早安。您要點什麼？",
+              "lemmas": [
+                "bonjour",
+                "monsieur",
+                "vous",
+                "désirer"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Bonjour ! Je voudrais un café, s'il vous plaît.",
+              "zh": "早安！請給我一杯咖啡。",
+              "lemmas": [
+                "bonjour",
+                "je",
+                "vouloir",
+                "un",
+                "café",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Avec du lait ?",
+              "zh": "要加牛奶嗎？",
+              "lemmas": [
+                "avec",
+                "de",
+                "le",
+                "lait"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Non, merci. Et un croissant, s'il vous plaît.",
+              "zh": "不用，謝謝。再一個可頌，麻煩了。",
+              "lemmas": [
+                "non",
+                "merci",
+                "et",
+                "un",
+                "croissant",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Voici votre café et votre croissant.",
+              "zh": "您的咖啡和可頌來了。",
+              "lemmas": [
+                "voici",
+                "votre",
+                "café",
+                "et",
+                "croissant"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Merci beaucoup ! C'est combien ?",
+              "zh": "非常感謝！多少錢？",
+              "lemmas": [
+                "merci",
+                "beaucoup",
+                "ce",
+                "être",
+                "combien"
+              ]
+            },
+            {
+              "who": "Serveur",
+              "fr": "Ça fait cinq euros.",
+              "zh": "一共五歐元。",
+              "lemmas": [
+                "ça",
+                "faire",
+                "cinq",
+                "euro"
+              ]
+            },
+            {
+              "who": "Willis",
+              "fr": "Voici. Merci, au revoir !",
+              "zh": "給您。謝謝，再見！",
+              "lemmas": [
+                "voici",
+                "merci",
+                "au revoir"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammaire",
+      "title": "文法：un、une、des 和 du、de la",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "數得出來的東西用不定冠詞：陽性 [[un]]、陰性 [[une]]、複數 [[des]]。一杯咖啡是 [[un café]]，兩杯是 [[deux cafés]]（複數加 s，但 s 不念）。"
+        },
+        {
+          "type": "p",
+          "text": "說「一些、一點」不確定量的東西（水、牛奶、糖），用部分冠詞：陽性 [[du]]、陰性 [[de la]]，母音開頭用 [[de l']]。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "種類",
+            "陽性",
+            "陰性",
+            "母音開頭"
+          ],
+          "rows": [
+            [
+              "一個（不定冠詞）",
+              "[[un café]]",
+              "[[une addition]]",
+              "[[un euro]]"
+            ],
+            [
+              "一些（部分冠詞）",
+              "[[du lait]]",
+              "[[de la bière]]",
+              "[[de l'eau]]"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "數字",
+            "法文",
+            "念法提醒"
+          ],
+          "rows": [
+            [
+              "0",
+              "[[zéro]]",
+              "照字母念"
+            ],
+            [
+              "1",
+              "[[un]]",
+              "陰性是 [[une]]"
+            ],
+            [
+              "2",
+              "[[deux]]",
+              "x 不念"
+            ],
+            [
+              "3",
+              "[[trois]]",
+              "oi 念「哇」"
+            ],
+            [
+              "4",
+              "[[quatre]]",
+              "字尾 re 輕輕帶過"
+            ],
+            [
+              "5",
+              "[[cinq]]",
+              "q 要念"
+            ],
+            [
+              "6",
+              "[[six]]",
+              "單獨說念 sis"
+            ],
+            [
+              "7",
+              "[[sept]]",
+              "p 不念"
+            ],
+            [
+              "8",
+              "[[huit]]",
+              "h 嘘音：le huit"
+            ],
+            [
+              "9",
+              "[[neuf]]",
+              "f 要念"
+            ],
+            [
+              "10",
+              "[[dix]]",
+              "單獨說念 dis"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "客氣地點東西",
+          "items": [
+            "[[Je voudrais…]]（我想要…）比 [[Je veux…]] 客氣，點餐一律用 [[Je voudrais]]。",
+            "句尾加 [[s'il vous plaît]]，或只說品項加 [[s'il vous plaît]] 也可以：[[Un thé, s'il vous plaît.]]",
+            "結帳：[[L'addition, s'il vous plaît.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "例句",
+          "items": [
+            {
+              "fr": "Je voudrais de l'eau, s'il vous plaît.",
+              "zh": "請給我一些水。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "de",
+                "le",
+                "eau",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "fr": "Deux cafés et un thé, s'il vous plaît.",
+              "zh": "請給我兩杯咖啡和一杯茶。",
+              "lemmas": [
+                "deux",
+                "café",
+                "et",
+                "un",
+                "thé",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "fr": "Un croissant, c'est combien ?",
+              "zh": "一個可頌多少錢？",
+              "lemmas": [
+                "un",
+                "croissant",
+                "ce",
+                "être",
+                "combien"
+              ]
+            },
+            {
+              "fr": "L'addition, s'il vous plaît.",
+              "zh": "請給我帳單。",
+              "lemmas": [
+                "le",
+                "addition",
+                "s'il vous plaît"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "items": [
+            {
+              "id": "a1-0031",
+              "fr": "le café",
+              "zh": "咖啡；咖啡館"
+            },
+            {
+              "id": "a1-0032",
+              "fr": "le thé",
+              "zh": "茶"
+            },
+            {
+              "id": "a1-0033",
+              "fr": "l'eau",
+              "zh": "水"
+            },
+            {
+              "id": "a1-0034",
+              "fr": "le lait",
+              "zh": "牛奶"
+            },
+            {
+              "id": "a1-0035",
+              "fr": "le croissant",
+              "zh": "可頌"
+            },
+            {
+              "id": "a1-0036",
+              "fr": "l'addition",
+              "zh": "帳單（餐廳、咖啡館）"
+            },
+            {
+              "id": "a1-0037",
+              "fr": "l'euro",
+              "zh": "歐元"
+            },
+            {
+              "id": "a1-0038",
+              "fr": "vouloir",
+              "zh": "想要",
+              "note": "je voudrais 我想要"
+            },
+            {
+              "id": "a1-0039",
+              "fr": "désirer",
+              "zh": "想要（店員問 Vous désirez ? 您要什麼？）"
+            },
+            {
+              "id": "a1-0040",
+              "fr": "faire",
+              "zh": "做；（金額）一共是",
+              "note": "ça fait… 一共是…"
+            },
+            {
+              "id": "a1-0041",
+              "fr": "combien",
+              "zh": "多少"
+            },
+            {
+              "id": "a1-0042",
+              "fr": "voici",
+              "zh": "這就是；…來了"
+            },
+            {
+              "id": "a1-0043",
+              "fr": "votre",
+              "zh": "您的；你們的（複數 vos）"
+            },
+            {
+              "id": "a1-0044",
+              "fr": "beaucoup",
+              "zh": "很多；非常"
+            },
+            {
+              "id": "a1-0045",
+              "fr": "deux",
+              "zh": "二"
+            },
+            {
+              "id": "a1-0046",
+              "fr": "trois",
+              "zh": "三"
+            },
+            {
+              "id": "a1-0047",
+              "fr": "quatre",
+              "zh": "四"
+            },
+            {
+              "id": "a1-0048",
+              "fr": "cinq",
+              "zh": "五"
+            },
+            {
+              "id": "a1-0049",
+              "fr": "dix",
+              "zh": "十"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "**an**、**on**、**in** 三種鼻音：croiss**an**t、comb**ien**、b**on**jour。",
+            "數字和名詞連起來念：deu**x‿e**uros、di**x‿e**uros。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je voudrais ___ eau, s'il vous plaît.",
+              "zh": "請給我一些水。",
+              "options": [
+                "de l'",
+                "du",
+                "de la"
+              ],
+              "answer": 0,
+              "why": "[[eau]] 是母音開頭，部分冠詞用 [[de l']]：[[de l'eau]]。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "de",
+                "le",
+                "eau",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "kind": "choice",
+              "fr": "Avec ___ lait ?",
+              "zh": "要加牛奶嗎？",
+              "options": [
+                "du",
+                "de la",
+                "une"
+              ],
+              "answer": 0,
+              "why": "[[lait]] 是陽性、說的是「一些」牛奶，用 [[du]]。",
+              "lemmas": [
+                "avec",
+                "de",
+                "le",
+                "lait"
+              ]
+            },
+            {
+              "kind": "choice",
+              "q": "想客氣地點一杯茶，哪一句最好？",
+              "options": [
+                "Je voudrais un thé, s'il vous plaît.",
+                "Je veux un thé.",
+                "Un thé !"
+              ],
+              "answer": 0,
+              "why": "[[Je voudrais]] 加上 [[s'il vous plaît]] 最客氣；[[Je veux]] 聽起來像命令。",
+              "lemmas": [
+                "je",
+                "vouloir",
+                "un",
+                "thé",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "kind": "order",
+              "zh": "請給我兩杯咖啡。",
+              "tiles": [
+                "Deux",
+                "cafés,",
+                "s'il",
+                "vous",
+                "plaît."
+              ],
+              "lemmas": [
+                "deux",
+                "café",
+                "s'il vous plaît"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ça fait cinq euros.",
+              "options": [
+                "一共五歐元。",
+                "一共十歐元。",
+                "一共兩歐元。"
+              ],
+              "answer": 0,
+              "lemmas": [
+                "ça",
+                "faire",
+                "cinq",
+                "euro"
+              ]
+            },
+            {
+              "kind": "listen",
+              "fr": "Vous désirez ?",
+              "options": [
+                "Un café, s'il vous plaît.",
+                "De rien.",
+                "Au revoir !"
+              ],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "店員問 [[Vous désirez ?]]（您要點什麼？），回答要點的東西。",
+              "lemmas": [
+                "vous",
+                "désirer",
+                "un",
+                "café",
+                "s'il vous plaît",
+                "de rien",
+                "au revoir"
+              ]
+            },
+            {
+              "kind": "talk",
+              "q": "客人點了什麼？",
+              "lines": [
+                {
+                  "who": "Serveur",
+                  "fr": "Bonjour, madame. Vous désirez ?",
+                  "lemmas": [
+                    "bonjour",
+                    "madame",
+                    "vous",
+                    "désirer"
+                  ]
+                },
+                {
+                  "who": "Madame",
+                  "fr": "Un thé et deux croissants, s'il vous plaît.",
+                  "lemmas": [
+                    "un",
+                    "thé",
+                    "et",
+                    "deux",
+                    "croissant",
+                    "s'il vous plaît"
+                  ]
+                }
+              ],
+              "options": [
+                "一杯茶和兩個可頌",
+                "兩杯茶和一個可頌",
+                "一杯咖啡和兩個可頌"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，然後換成你自己想點的東西再念一遍。",
+    {
+      "text": "用法文寫：「請給我一杯咖啡和一個可頌。」",
+      "answers": [
+        "Je voudrais un café et un croissant, s'il vous plaît.",
+        "Un café et un croissant, s'il vous plaît."
+      ],
+      "check": [
+        "café、croissant 都是陽性，用 un",
+        "s'il 的省略號後面不空格"
+      ]
+    },
+    {
+      "text": "用法文寫：「請給我帳單。」",
+      "answers": [
+        "L'addition, s'il vous plaît."
+      ],
+      "check": [
+        "addition 是母音開頭：L'addition"
+      ]
+    }
+  ]
+}
