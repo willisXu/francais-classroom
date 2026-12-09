@@ -277,3 +277,70 @@ describe('名詞的 key', () => {
     expect(wordKey('L’Eau')).toBe("l'eau");
   });
 });
+
+/* ---------------- F-05 獨立法文審稿（第一輪）：先寫會失敗的重現，修正在下一個 commit ---------------- */
+
+describe('F-05 法文審稿：答案只能有一個對、說明不能教錯', () => {
+  const card = (patch: Partial<VocabItem>): VocabItem => ({ id: 'a1-0998', lemma: 'x', pos: 'noun', zh: '測試', ...patch }) as VocabItem;
+  it('陰陽同形的人（enfant、touriste：un／une 都對）不出看陰陽性的單數題：不定冠詞、子音開頭的定冠詞與縮合改出複數，猜陰陽性不出', () => {
+    expect((by('enfant') as { fem?: string }).fem).toBe('enfant');
+    const touriste = articleNouns([], [card({ lemma: 'touriste', gender: 'm', fem: 'touriste', zh: '觀光客' })])[0];
+    expect((touriste as { fem?: string }).fem).toBe('touriste');
+    for (const n of [by('enfant'), touriste]) {
+      expect(articleQuestion('indefinite', n, { num: 'sg' })!.id, n.lemma).toMatch(/^indefinite:pl:/);
+      expect(articleQuestion('gender', n), n.lemma).toBeNull();
+    }
+    expect(articleQuestion('definite', touriste, { num: 'sg' })!.full).toBe('les touristes');
+    expect(articleQuestion('contraction', touriste, { num: 'sg', prep: 'à' })!.full).toBe('aux touristes');
+    // 陰性形不一樣的人（étudiant → étudiante）：un étudiant 只有一個對，照樣出單數
+    const etudiant = articleNouns([], [card({ lemma: 'étudiant', gender: 'm', fem: 'étudiante', zh: '大學生' })])[0];
+    expect(articleQuestion('indefinite', etudiant, { num: 'sg' })!.full).toBe('un étudiant');
+  });
+
+  it('否定後的 de 的說明寫出 être 的例外（Ce n\'est pas un problème.）', () => {
+    const why = articleQuestion('negation', by('eau'))!.why;
+    expect(why).toContain('être 後面不換');
+    expect(why).toContain("Ce n'est pas un problème.");
+  });
+
+  it('只有複數的字（toilettes、vacances、lunettes）的不定冠詞提示不寫「好幾個」（des lunettes 是一副眼鏡）', () => {
+    for (const w of ['toilettes', 'vacances', 'lunettes']) {
+      const zh = articleQuestion('indefinite', by(w))!.zh;
+      expect(zh, w).not.toContain('好幾個');
+      expect(zh, w).toContain('只有複數');
+    }
+  });
+
+  it('à 加上去通常不用冠詞或換介系詞的字（à côté de、à vélo、en été、en train、en vacances）不出 à 的縮合題；de 照樣出（du côté）', () => {
+    for (const w of ['côté', 'vélo', 'été', 'hiver', 'train', 'bus', 'avion', 'métro', 'voiture', 'vacances'])
+      expect(articleQuestion('contraction', by(w), { prep: 'à' }), w).toBeNull();
+    expect(articleQuestion('contraction', by('côté'), { prep: 'de' })!.full).toBe('du côté');
+    expect(by('côté').zh).not.toContain('旁邊');
+  });
+});
+
+describe('F-05 法文審稿：注意到的事', () => {
+  it('yaourt 的說明：y 接母音念 [j]，當子音開頭（不是另外的例外）', () => {
+    const why = articleQuestion('definite', by('yaourt'))!.why;
+    expect(why).toContain('[j]');
+    expect(why).toContain('當子音');
+    expect(why).not.toContain('（例外）');
+  });
+  it('字尾規則的例外寫「常見的例外」（le pâté、la cage 也是例外，清單不是全部）', () => {
+    expect(articleQuestion('gender', by('fromage'))!.why).toContain('常見的例外：la plage、la page、l\'image');
+    expect(articleQuestion('gender', by('été'))!.why).toContain('其他常見的例外：le côté');
+  });
+  it('中文提示：vêtement 不寫「（一件）」；吃的、喝的不定冠詞提示寫「一份、一杯」', () => {
+    expect(by('vêtement').zh).not.toContain('（');
+    expect(articleQuestion('indefinite', by('café'), { num: 'sg' })!.zh).toContain('一杯');
+    expect(articleQuestion('indefinite', by('livre'), { num: 'sg' })!.zh).toContain('一個');
+  });
+  it('否定題、肯定句不出不自然的（Il y a un train ici、Il y a un village ici、Je n\'ai pas d\'ami、Il n\'y a pas de station ici）', () => {
+    for (const w of ['train', 'village', 'ami', 'médicament', 'station']) expect(canAsk('negation', by(w)), w).toBe(false);
+  });
+  it('陰性的 h aspiré 也練得到（la harpe）', () => {
+    const fem = NOUNS.filter((n) => n.h_aspire && n.gender === 'f');
+    expect(fem.length).toBeGreaterThan(0);
+    expect(articleQuestion('definite', fem[0], { num: 'sg' })!.full).toMatch(/^la h/);
+  });
+});

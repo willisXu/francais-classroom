@@ -339,3 +339,10 @@ describe('F-05：F-04 複驗的發音表小修', () => {
     expect(ex.find((w) => w.fr === 'emmener')?.ipa).toMatch(/^ɑ̃m/);
   });
 });
+
+describe('F-05 法文審稿：e 列的例外', () => {
+  it('兩個一樣的子音的例外：femme 念 [fam]', () => {
+    expect(rule('vowels', 'e')!.approx).toContain('femme');
+    expect(rule('vowels', 'e')!.approx).toContain('[fam]');
+  });
+});
