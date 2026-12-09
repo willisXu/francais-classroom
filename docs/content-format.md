@@ -103,6 +103,7 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 - `id`：接著最後一個號碼往下編（`a1-0101`、`a1-0102`…）。**舊卡的 id 和原形不能改、不能刪**：學習紀錄用 id 記，登記在 `tools/content-ids.json`。要換字就加一張新卡。
 - `lemma`：原形。`pos`：`noun`、`verb`、`adjective`、`adverb`、`pronoun`、`preposition`、`conjunction`、`interjection`、`expression`、`number`。
 - 名詞一定要寫 `gender`（`m` 或 `f`）。**冠詞不用寫**：單字卡背面與單字牌組由 `src/lib/french.mjs` 推導（le café、l'eau、la plage、le héros、l'hypermarché、le haricot vert），稱呼（monsieur、madame）不加冠詞。
+- 名詞卡也會出現在冠詞練習（`#/articles`）：定冠詞、不定冠詞、à／de 的縮合、看字尾猜陰陽性的題目照卡上的 `gender`、`plural`、`number`、`h_aspire` 推導，所以陰陽性寫錯，練習的答案也跟著錯。卡片的名詞一律當成可數的（出 un、une）；部分冠詞（du pain、de l'eau）、否定後的 de 的題目和不可數的字（eau、argent 不出 un、une）照程式卡維護的 `src/data/article-nouns.json`，內容卡不用寫。
 - `plural`：**推導不了的才寫**。程式照法文規則推導（`src/lib/french.mjs` 的 regularPlural）：
   - 結尾是 s、x、z 的不變（prix、choix、nez）；
   - -eau、-au、-eu、-œu 加 x（gâteaux、tuyaux、jeux、vœux），pneu、bleu、landau 加 s；

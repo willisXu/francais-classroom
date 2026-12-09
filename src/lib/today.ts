@@ -1,8 +1,9 @@
 /**
  * 首頁「今天的任務」：依進度算出今天該做的幾件事和完成了沒有。
- * F-01 只有上課、單字卡；發音、冠詞、聽寫、動詞的任務由之後的卡加上（加的時候 TaskId 跟著加）。
+ * 上課、單字卡（F-01），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾）；動詞的任務由之後的卡加上
+ * （加的時候 TaskId 跟著加）。沒有法文語音（或瀏覽器不能發音）時，發音、聽寫改成說明「先下載法文語音」，不擋「今天的任務都完成了」。
  */
-import { DECKS } from '../data/content';
+import { DECKS, LESSON_META } from '../data/content';
 import type { LessonMeta } from '../data/types';
 import type { Activity, LessonProgress, SrsData } from '../state';
 import { nextLesson } from './progress';
@@ -22,7 +23,27 @@ export function greeting(now: number): 'Bonjour !' | 'Bonsoir !' {
   return h >= DAY_START_HOUR && h < EVENING_HOUR ? 'Bonjour !' : 'Bonsoir !';
 }
 
-export type TaskId = 'lesson' | 'vocab';
+export type TaskId = 'lesson' | 'vocab' | 'sounds' | 'dictation' | 'articles';
+
+/**
+ * 發音、聽寫、冠詞每天練幾題算完成：對比練習 5 題、聽寫一輪 5 句（src/lib/dictation.ts 的 ROUND_SIZE）、
+ * 冠詞練習一輪 12 題（src/lib/articleDrill.ts 的 ROUND_KINDS；tests/today.test.ts 檢查兩邊一樣）
+ */
+export const SOUND_GOAL = 5;
+export const DICTATION_GOAL = 5;
+export const ARTICLE_GOAL = 12;
+
+/**
+ * 這台裝置聽不聽得到法文：ok；no-french 沒有法文語音；unsupported 瀏覽器不能發音。
+ * 語音清單還在等（還不知道）時當成 ok，不先閃一下說明（和 src/lib/speech.ts 的 noFrenchVoice 一樣）。
+ */
+export type VoiceState = 'ok' | 'no-french' | 'unsupported';
+
+/** 發音、聽寫在沒有語音時的說明（「先下載法文語音」：下載的步驟在發音表、聽寫頁上方的說明卡） */
+export const NO_VOICE_DETAIL: Record<Exclude<VoiceState, 'ok'>, string> = {
+  'no-french': '先下載法文語音：這台裝置還沒有法文語音，要聽得到才練得了。下載以前，這一項不算在今天的任務裡。',
+  unsupported: '這個瀏覽器不能發音：換最新版的 Chrome、Edge 或 Safari 才練得了。這一項不算在今天的任務裡。',
+};
 
 export interface Task {
   id: TaskId;
@@ -30,9 +51,17 @@ export interface Task {
   /** 進度說明 */
   detail: string;
   done: boolean;
+  /** 這台裝置現在做不了（沒有法文語音）：detail 寫怎麼補上，不擋「今天的任務都完成了」 */
+  skip?: boolean;
   to: string;
   /** 還沒完成時按鈕上的字 */
   action: string;
+}
+
+/** 練習類任務的進度說明：今天練了幾題、還差幾題 */
+function practiceDetail(n: number, goal: number, idle: string, unit = '題', verb = '練了'): string {
+  if (n >= goal) return `今天${verb} ${n} ${unit}，完成了`;
+  return n ? `今天${verb} ${n} ${unit}，再 ${goal - n} ${unit}` : idle;
 }
 
 export interface TodayInput {
@@ -45,9 +74,11 @@ export interface TodayInput {
   now: number;
   /** 課程（測試可以換成自己的清單） */
   list?: LessonMeta[];
+  /** 這台裝置聽不聽得到法文（沒給是 ok） */
+  voice?: VoiceState;
 }
 
-export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0, now, list }: TodayInput): Task[] {
+export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0, now, list, voice = 'ok' }: TodayInput): Task[] {
   const key = studyDayKey(now);
   const today = activity[key] ?? {};
   const tasks: Task[] = [];
@@ -99,18 +130,56 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
       action: plan.todo ? '開始複習' : '學新卡',
     });
   }
+
+  // 發音、聽寫、冠詞：有課就列（一課都沒有時首頁說「課程還沒有內容」）；每一題第一次作答記一次（sound、dictation、article）
+  if ((list ?? LESSON_META).length) {
+    const listen = (id: 'sounds' | 'dictation', n: number, goal: number, task: Omit<Task, 'id' | 'done' | 'skip'>): Task => {
+      const done = n >= goal;
+      // 沒有法文語音：說明怎麼補上語音，不擋完成（今天已經練完的照樣打勾）
+      if (voice !== 'ok' && !done) return { ...task, id, done, skip: true, detail: NO_VOICE_DETAIL[voice], action: voice === 'no-french' ? '下載的步驟' : '看說明' };
+      return { ...task, id, done };
+    };
+    const sound = today.sound ?? 0;
+    tasks.push(
+      listen('sounds', sound, SOUND_GOAL, {
+        title: '發音',
+        detail: practiceDetail(sound, SOUND_GOAL, `對比練習 ${SOUND_GOAL} 題：聽一個字，選出是哪一個`),
+        to: '/sounds',
+        action: '去練發音',
+      }),
+    );
+    const dictation = today.dictation ?? 0;
+    tasks.push(
+      listen('dictation', dictation, DICTATION_GOAL, {
+        title: '聽寫',
+        detail: practiceDetail(dictation, DICTATION_GOAL, `聽 ${DICTATION_GOAL} 句學過的句子，把它打出來`, '句', '聽寫了'),
+        to: '/dictation',
+        action: '去聽寫',
+      }),
+    );
+    const article = today.article ?? 0;
+    tasks.push({
+      id: 'articles',
+      title: '冠詞',
+      detail: practiceDetail(article, ARTICLE_GOAL, `一輪 ${ARTICLE_GOAL} 題：定冠詞、不定冠詞、部分冠詞、否定的 de、縮合、看字尾猜陰陽性`),
+      done: article >= ARTICLE_GOAL,
+      to: '/articles',
+      action: '去練冠詞',
+    });
+  }
   return tasks;
 }
 
 /**
  * 首頁「今天的任務」那一區的樣子：
  * - no-course：content 裡還沒有任何一課 →「課程還沒有內容。」（只有這種時候才這樣說）
- * - done：任務都完成了。任務是空的也算（課都上完、卡片沒有到期也沒有新卡）→ 和全部完成一樣顯示 Bravo
+ * - done：任務都完成了。任務是空的也算（F-01：課都上完、卡片沒有到期也沒有新卡）→ 和全部完成一樣顯示 Bravo；
+ *   沒有法文語音時跳過的發音、聽寫（skip）不擋完成，今天的任務不會永遠做不完
  * - todo：還有沒完成的任務
  */
 export type TodayStatus = 'no-course' | 'done' | 'todo';
 
 export function todayStatus(tasks: readonly Task[], lessonCount: number): TodayStatus {
   if (lessonCount === 0) return 'no-course';
-  return tasks.every((t) => t.done) ? 'done' : 'todo';
+  return tasks.every((t) => t.done || t.skip) ? 'done' : 'todo';
 }

@@ -29,7 +29,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 規則 | 由什麼強制 |
 |---|---|
 | 新增、改名、拿掉路由時更新功能地圖 | `tests/feature-map.test.ts`（npm test） |
-| 觸控螢幕上每個按鈕、連結、下拉選單可按範圍至少 44×44 | `fra audit` touch（npm run verify；錯題本「聽錯的音」用 `tools/fra-seeds.mjs` 的 sound-misses 狀態量）；`tests/layout-rules.test.ts`（清單裡的連結、聽寫的重音按鈕、發音表與錯題本的例字鍵） |
+| 觸控螢幕上每個按鈕、連結、下拉選單可按範圍至少 44×44 | `fra audit` touch（npm run verify；錯題本「聽錯的音」用 `tools/fra-seeds.mjs` 的 sound-misses 狀態量）；`tests/layout-rules.test.ts`（清單裡的連結、聽寫的重音按鈕、發音表與錯題本的例字鍵、練習題與冠詞練習的選項） |
 | 320 寬時整頁不能左右撐開 | `fra audit` overflow |
 | axe 無障礙 0 項 | `fra audit` axe |
 | 不准用計時器放焦點 | `tools/lint-rules.mjs` focus-timer（改用 `src/lib/focus.ts`） |
@@ -49,6 +49,8 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 語音：有 say 念 say；縮寫與符號念之前換成念法、只在標點切段（網站與 `npm run fra -- say` 同一個函式）；自動挑法國的法文，只剩 fr-CA 時發音表、聽寫頁提示口音不同；沒有法文語音時發音表的發音鍵換成說明卡、聽寫不出題、課文的聽力題看字作答，其他功能照常 | `src/lib/say.mjs`、`src/lib/speech.ts`、`src/components/NoVoiceHint.tsx`；`tests/speech.test.ts`（假的語音合成 `tests/fakeSpeech.ts`：fr-CA、沒有法文語音、線上語音失敗退回內建、念的地方先挑 say）、`tests/sounds.test.ts`、`tests/dictation.test.ts` |
 | 聽寫判分三級：完全對＝對（撇號寫 ’ 也對、破折號不算；accept 的寫法也對；1990 新拼法只往一個方向：題目的 î、û 寫成 i、u（長音符只在陽性單數的 dû、mûr、sûr 保留：sûre 寫成 sure 對、sûr 寫成 sur 錯），-é-er 動詞未來式與條件式的 è）；只差重音、ç 的尾巴、撇號寫成 ` ´、標點前的空格、大小寫、標點、œ 寫成 oe、連字號、大寫字母漏了重音（A demain）＝差一點；詞對（a／à、ou／où、sale／salé…，複數形也算）、單字卡 -er 動詞字尾 e／é、省略少了撇號、peut-être 少了連字號、自己加長音符變成另一個字（dû）＝錯；答完寫出哪裡不同，錯的時候不說「也算對」 | `src/lib/dictation.ts`、`src/data/accent-pairs.json`（詞對、respell、hyphen）；`tests/dictation-grade.test.ts` |
 | 冠詞推導：省略看緊接的下一個字（h＋y 是母音），名詞片語看第一個字，h aspiré（含 -er 動詞的變化形）與不省略清單放資料檔，h_aspire 只算原形，同形不同性看卡片 id；複數照法文規則推導 | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
+| 冠詞練習（`#/articles`）的答案一律由 `src/lib/french.mjs` 推導（定冠詞、不定冠詞、部分冠詞、否定後的 de、à／de 的縮合、看字尾猜陰陽性），選項只有一個對，答完說明為什麼；名詞表照單字卡的格式（陰陽性、h_aspire、plural、number），另外標不可數、部分冠詞、否定題的句子；答錯進錯題本（`article:題目的 id`，備份格式不變） | `src/lib/articleDrill.ts`、`src/data/article-nouns.json`；`tests/articles.test.ts`（每一題和推導一致、完整的寫法過 check-fr 的法文規則、容易錯的字寫出正確的法文）、`tests/article-drill.test.ts`（名詞表、一輪 12 題、說明、每題只記一次、錯題本） |
+| 今天的任務：有課就有發音、聽寫、冠詞（練到每天的題數自動打勾）；沒有法文語音時發音、聽寫改成「先下載法文語音」的說明、不擋完成；空任務時的完成狀態照舊（課程有內容就是完成，一課都沒有才說課程還沒有內容）；種子 a1-done 的首頁有上課、單字複習、發音、聽寫、冠詞 | `src/lib/today.ts`、`tools/fra-seeds.mjs`；`tests/today.test.ts`、`tests/render-smoke.test.ts`「首頁『今天的任務』」 |
 | 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts` |
 | 畫面上的說明寫給學習者：單字卡與課文會顯示的欄位不提 ‿、{ }（單字卡沒有迷你標記），不寫格式說明（plural、number、lemmas、卡片 id、say…）；作者說明寫在 `docs/content-format.md` | `tests/content.test.ts` |
 | 法文標點在畫面上用不換行空格（只改顯示：比對、判分、語音、check-fr 讀原文）；畫面上的法文一律經過 `Fr`，不直接寫 `<span lang="fr">` | `src/components/Fr.tsx`、`src/lib/french.mjs` 的 displayFr；`tests/fr-typography.test.ts` |

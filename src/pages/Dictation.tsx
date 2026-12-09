@@ -2,7 +2,7 @@
  * 聽寫（#/dictation）：念一句學過的課文句子（會話與例句），聽完打出來；三級判分（對、差一點、錯）見 src/lib/dictation.ts。
  * 有 say 的句子念 say；題目附 accept（念法一樣的另一種寫法：Il parle／Ils parlent）時，寫哪一種都照樣判分；
  * 答完怎麼提 accept 照 acceptNotes（錯的時候不說「也算對」）。
- * 作答不存；每一句第一次對答案記一次學習紀錄（sound，算在「練習題」；這次打開頁面每一句只記一次）。
+ * 作答不存；每一句第一次對答案記一次學習紀錄（dictation，算在「練習題」、首頁的聽寫任務；這次打開頁面每一句只記一次）。
  * 沒有法文語音時不出題：說明要先下載法文語音（NoVoiceHint）；有語音時提示聽不到先看靜音開關與音量（MuteHint）。
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -107,7 +107,7 @@ function Session({ pool, shouldLog }: { pool: DictationItem[]; shouldLog: (key: 
     setShown(g);
     // 這一輪的結果算第一次對答案；學習紀錄整個頁面每一句只記一次
     if (results[at] === null) setResults((r) => r.map((x, i) => (i === at ? g.verdict : x)));
-    if (shouldLog(item.fr)) logActivity('sound');
+    if (shouldLog(item.fr)) logActivity('dictation');
     // 焦點放到結果（讀螢幕軟體才念得到），下一句在它後面
     focus(resultRef);
   };

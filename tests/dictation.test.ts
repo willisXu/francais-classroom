@@ -163,10 +163,10 @@ describe('重音按鈕', () => {
 });
 
 describe('學習紀錄每一題只記一次（再來一輪、同一題又出現都不再記）', () => {
-  it('聽寫：每一句第一次對答案記一次 sound（onceEach）；發音表的對比練習也是', () => {
+  it('聽寫：每一句第一次對答案記一次（onceEach；F-05 起記成 dictation，首頁的聽寫任務看它）；發音表的對比練習記 sound', () => {
     const dict = readFileSync('src/pages/Dictation.tsx', 'utf8');
     expect(dict).toContain('const [shouldLog] = useState(() => onceEach());');
-    expect(dict).toContain("if (shouldLog(item.fr)) logActivity('sound');");
+    expect(dict).toContain("if (shouldLog(item.fr)) logActivity('dictation');");
     const sounds = readFileSync('src/pages/Sounds.tsx', 'utf8');
     expect(sounds).toContain("if (shouldLog(`${group.id}-${q.which}`)) logActivity('sound');");
   });

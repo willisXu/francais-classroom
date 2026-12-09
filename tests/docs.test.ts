@@ -14,13 +14,13 @@ describe('README', () => {
     for (const must of ['加入主畫面', '匯出備份', '匯入備份', '法文語音', 'npm run fra -- offline', 'docs/device-checklist.md']) expect(section).toContain(must);
   });
   it('首頁今天的任務、功能列表跟著現在的功能（F-01 拿掉、還沒加回來的功能不寫成已經有）', () => {
-    // F-01 拿掉的功能：發音表、聽寫在 F-04 加回來（功能列表要寫）；冠詞練習還沒有，等之後的卡做好再寫
+    // F-01 拿掉的功能：發音表、聽寫在 F-04 加回來，冠詞練習在 F-05 加回來（功能列表要寫）；今天的任務也有發音、聽寫、冠詞
     const features = README.split('\n---')[0].split('\n').filter((l) => l.startsWith('- **'));
     expect(features.length).toBeGreaterThan(3);
-    expect(features.join('\n')).not.toMatch(/冠詞練習/);
     expect(features.join('\n')).toContain('`#/sounds`');
     expect(features.join('\n')).toContain('`#/dictation`');
-    expect(features.join('\n')).toContain('上課與單字卡');
+    expect(features.join('\n')).toContain('`#/articles`');
+    expect(features.join('\n')).toContain('上課與單字卡，加上發音、聽寫、冠詞');
     // Z-02（T-0007）加的那句話留著：總舖師的驗收用它
     expect(README).toContain('學習紀錄只存在這台裝置的瀏覽器');
   });

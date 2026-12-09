@@ -425,6 +425,9 @@ select { min-width: 0; text-overflow: ellipsis; }
 .task { display: flex; align-items: center; gap: 12px; }
 .task-check { width: 26px; height: 26px; border: 2px solid var(--grid); border-radius: 50%; display: inline-grid; place-items: center; flex: none; color: var(--accent); }
 .task.is-done .task-check { border-color: var(--accent); }
+/* 沒有法文語音時跳過的發音、聽寫：圈圈換成虛線，標題淡一點（不擋「今天的任務都完成了」） */
+.task.is-skip .task-check { border-style: dashed; }
+.task.is-skip .task-title { color: var(--ink-2); }
 .task-body { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .task-title { font-weight: 700; overflow-wrap: anywhere; }
 .task-detail { color: var(--ink-2); font-size: 14px; overflow-wrap: anywhere; }
@@ -533,6 +536,11 @@ select { min-width: 0; text-overflow: ellipsis; }
 .dict-answer { font-family: var(--font-fr); font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .dict-fixes { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .dict-done { font-size: 16px; }
+/* 冠詞練習（#/articles） */
+.article-card { display: grid; gap: 12px; max-width: 760px; }
+.article-q { display: grid; gap: 4px; }
+.article-prompt { font-family: var(--font-fr); font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.article-full { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .accent-keys { display: flex; flex-wrap: wrap; gap: 6px; }
 .accent-key {
   appearance: none; border: 1px solid var(--field-line); background: var(--sheet); color: var(--ink); border-radius: 8px; cursor: pointer;

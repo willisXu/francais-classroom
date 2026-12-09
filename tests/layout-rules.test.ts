@@ -48,6 +48,13 @@ describe('版面規則', () => {
     expect(base[0].body).toMatch(/min-height:\s*40px/);
   });
 
+  it("觸控螢幕：練習題與冠詞練習的選項（l'、d'、un 這種一兩個字母的）高、寬都至少 44（F-05）", () => {
+    const hit = find(/(^|,\s*)\.dq-opt(\s*,|$)/, /min-width:\s*44px/).filter((r) => /pointer:\s*coarse/.test(r.media));
+    expect(hit.length).toBeGreaterThan(0);
+    expect(hit[0].body).toMatch(/min-height:\s*44px/);
+    expect(readFileSync('src/pages/Articles.tsx', 'utf8')).toContain('className={`dq-opt');
+  });
+
   it('觸控螢幕：發音表、錯題本「聽錯的音」的例字鍵（.snd-ex 裡的 .say-inline）本體高、寬都至少 44；::after 不往外加大，不蓋到上下一列（F-04 第一輪審查：tu 約 31×47）', () => {
     const hit = find(/(^|,\s*)\.snd-ex \.say-inline(\s*,|$)/, /min-width:\s*44px/).filter((r) => /pointer:\s*coarse/.test(r.media));
     expect(hit.length).toBeGreaterThan(0);

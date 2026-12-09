@@ -249,13 +249,29 @@ export function clearSoundMiss(groupId: string) {
   clearVocabMiss(`${SOUND_MISS_TAG}${groupId}`);
 }
 
+/**
+ * 冠詞練習答錯的題目也進錯題本（F-05）：和聽錯的音一樣存在 fra.misses，鍵是「article:題目的 id」（題目的 id 見 src/lib/articleDrill.ts 的
+ * questionId：kind:單複數:陰陽性:原形），格式一樣，備份格式不變；不認得這種鍵的版本照樣留著、不顯示。
+ */
+export const ARTICLE_MISS_TAG = 'article:';
+
+export function recordArticleMiss(questionId: string) {
+  recordVocabMiss(`${ARTICLE_MISS_TAG}${questionId}`);
+}
+
+export function clearArticleMiss(questionId: string) {
+  clearVocabMiss(`${ARTICLE_MISS_TAG}${questionId}`);
+}
+
 /* ---------------- 每日活動（連續天數） ---------------- */
 /**
- * review 單字卡的作答、lesson 完成一課；drill 課文的練習題、單元小測驗；sound 發音表的對比練習、聽寫（練習都是每一題第一次作答記一次）。
- * 學習紀錄頁把 drill、sound 都算「練習題」（lib/stats.ts 的 dayActivity）。冠詞、動詞這類練習由之後的卡加種類（加的時候合計一起改）。
+ * review 單字卡的作答、lesson 完成一課；drill 課文的練習題、單元小測驗；sound 發音表的對比練習；dictation 聽寫；article 冠詞練習
+ * （練習都是每一題第一次作答記一次）。首頁「今天的任務」看 sound、dictation、article 判斷完成了沒有（F-05；F-04 的聽寫記在 sound，
+ * 那些舊紀錄照樣算在練習題）。學習紀錄頁把 drill、sound、dictation、article 都算「練習題」（lib/stats.ts 的 dayActivity）。
+ * 動詞這類練習由之後的卡加種類（加的時候合計一起改）。
  */
-export type ActivityKind = 'review' | 'lesson' | 'drill' | 'sound';
-export const ACTIVITY_KINDS: readonly ActivityKind[] = ['review', 'lesson', 'drill', 'sound'];
+export type ActivityKind = 'review' | 'lesson' | 'drill' | 'sound' | 'dictation' | 'article';
+export const ACTIVITY_KINDS: readonly ActivityKind[] = ['review', 'lesson', 'drill', 'sound', 'dictation', 'article'];
 export type Activity = Record<string, Partial<Record<ActivityKind, number>>>;
 
 export const activityStore = createStore<Activity>('fra.activity', () => ({}), (raw) => {

@@ -7,10 +7,11 @@
     { "id": "vocab", "pattern": "vocab", "paths": ["/vocab"], "title": "單字牌組", "h1": "單字牌組", "reach": "底部選單「單字」", "seeds": ["fresh", "due-cards"] },
     { "id": "deck", "pattern": "vocab/:deck", "paths": ["/vocab/course"], "title": "單一牌組", "h1": "課程單字", "reach": "單字牌組 → 點牌組名稱", "seeds": ["fresh", "due-cards"] },
     { "id": "review", "pattern": "review/:deck", "paths": ["/review/all", "/review/lesson-1"], "title": "單字複習", "h1": "單字複習", "reach": "「開始複習」；課文「用單字卡練這一課的單字」", "seeds": ["fresh", "due-cards"] },
-    { "id": "mistakes", "pattern": "mistakes", "paths": ["/mistakes"], "title": "錯題本", "h1": "常忘的單字", "reach": "底部選單「錯題本」", "seeds": ["fresh", "sound-misses"] },
+    { "id": "mistakes", "pattern": "mistakes", "paths": ["/mistakes"], "title": "錯題本", "h1": "常忘的單字", "reach": "底部選單「錯題本」", "seeds": ["fresh", "sound-misses", "article-misses"] },
     { "id": "stats", "pattern": "stats", "paths": ["/stats"], "title": "學習紀錄", "h1": "看看自己的進步", "reach": "頁首「學習紀錄」", "seeds": ["fresh", "a1-done"] },
-    { "id": "sounds", "pattern": "sounds", "paths": ["/sounds"], "title": "發音表", "h1": "法文怎麼念", "reach": "課程列表「發音表」；首頁「接下來」；聽寫頁「發音表」", "seeds": ["fresh", "sound-misses"] },
-    { "id": "dictation", "pattern": "dictation", "paths": ["/dictation"], "title": "聽寫", "h1": "聽寫", "reach": "課程列表「聽寫」；首頁「接下來」；發音表「接著練」", "seeds": ["fresh", "a1-done"] },
+    { "id": "sounds", "pattern": "sounds", "paths": ["/sounds"], "title": "發音表", "h1": "法文怎麼念", "reach": "課程列表「發音表」；首頁「今天的任務」與「接下來」；聽寫頁「發音表」", "seeds": ["fresh", "sound-misses"] },
+    { "id": "dictation", "pattern": "dictation", "paths": ["/dictation"], "title": "聽寫", "h1": "聽寫", "reach": "課程列表「聽寫」；首頁「今天的任務」與「接下來」；發音表「接著練」", "seeds": ["fresh", "a1-done"] },
+    { "id": "articles", "pattern": "articles", "paths": ["/articles"], "title": "冠詞練習", "h1": "冠詞練習", "reach": "首頁「今天的任務」與「接下來」；課程列表「冠詞練習」", "seeds": ["fresh"] },
     { "id": "settings", "pattern": "settings", "paths": ["/settings"], "title": "設定與資料", "h1": "設定與資料", "reach": "頁首「設定」" },
     { "id": "notfound", "pattern": "*", "paths": ["/no-such-page"], "title": "找不到頁面", "h1": "找不到這一頁", "reach": "打錯網址" }
   ]

@@ -119,6 +119,15 @@ describe('F-04 第一輪審查：高風險路徑補上聽寫的詞對與發音�
   });
 });
 
+describe('F-05：高風險路徑補上冠詞練習的資料與出題、課多了的檢查', () => {
+  it('src/data/article-nouns.json、src/lib/articleDrill.ts、tools/scale-check.mjs', () => {
+    const risky = section(TEXT.trimEnd().split('\n'), '高風險路徑').filter((l) => l.startsWith('- '));
+    const globs = risky.flatMap((l) => /^- `([^`]+)` — \S/.exec(l)?.[1] ?? []);
+    for (const g of ['src/data/article-nouns.json', 'src/lib/articleDrill.ts', 'tools/scale-check.mjs']) expect(globs, g).toContain(g);
+    expect(TEXT.trimEnd().split('\n').length).toBeLessThanOrEqual(60);
+  });
+});
+
 describe('這個檢查本身', () => {
   const swap = (text: string, from: string, to: string) => {
     expect(text, `REVIEW.md 裡找不到「${from}」：這個測試要跟著改`).toContain(from);

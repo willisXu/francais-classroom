@@ -1,12 +1,13 @@
 /**
- * 錯題本：常忘的單字、發音表的對比練習聽錯的那一組（tu／tout…）。
- * 單字練熟了就自動拿掉（在錯題本按「記住了」或變成熟卡）；聽錯的音按「記住了」拿掉，之後再聽錯才會回來。
- * 之後的卡會加上動詞變化、冠詞、聽寫答錯的題目。
+ * 錯題本：常忘的單字、發音表的對比練習聽錯的那一組（tu／tout…）、冠詞練習答錯的題目（F-05）。
+ * 單字練熟了就自動拿掉（在錯題本按「記住了」或變成熟卡）；聽錯的音、答錯的冠詞題按「記住了」拿掉，之後再錯才會回來。
+ * 之後的卡會加上動詞變化、聽寫答錯的題目。
  */
 import type { CardState } from './srs';
-import { SOUND_MISS_TAG, type VocabMisses } from '../state';
+import { ARTICLE_MISS_TAG, SOUND_MISS_TAG, type VocabMisses } from '../state';
 import { isCardId } from '../data/content';
 import sounds from '../data/sounds.json';
+import { questionFromId, type ArticleNoun, type ArticleQuestion } from './articleDrill';
 
 /** 熟卡：間隔 21 天以上（和單字牌組的統計一致） */
 const MATURE_IVL = 21;
@@ -61,7 +62,33 @@ export function soundMistakes(misses: VocabMisses): SoundMistake[] {
   return out.sort((a, b) => b.n - a.n || b.t - a.t);
 }
 
-/** 錯題本裡的題數（首頁提示用）：常忘的單字加上聽錯的音 */
+export interface ArticleMistake {
+  /** 冠詞題的 id（src/lib/articleDrill.ts 的 questionId） */
+  id: string;
+  /** 答錯幾次 */
+  n: number;
+  /** 最後一次答錯的時間 */
+  t: number;
+  /** 那一題（答案、完整寫法、為什麼都從 id 重新推導） */
+  q: ArticleQuestion;
+}
+
+/**
+ * 答錯的冠詞題：冠詞練習答錯、之後還沒在錯題本按「記住了」的題目（紀錄的鍵是 article:題目的 id，見 state 的 recordArticleMiss）。
+ * 名詞表已經沒有那個字、id 對不上的不算。nouns 給測試用（預設是網站用的名詞）。
+ */
+export function articleMistakes(misses: VocabMisses, nouns?: readonly ArticleNoun[]): ArticleMistake[] {
+  const out: ArticleMistake[] = [];
+  for (const [key, m] of Object.entries(misses)) {
+    if (!key.startsWith(ARTICLE_MISS_TAG) || !(m.n > 0 && m.t > m.ok)) continue;
+    const id = key.slice(ARTICLE_MISS_TAG.length);
+    const q = questionFromId(id, nouns);
+    if (q) out.push({ id, n: m.n, t: m.t, q });
+  }
+  return out.sort((a, b) => b.n - a.n || b.t - a.t);
+}
+
+/** 錯題本裡的題數（首頁提示用）：常忘的單字、聽錯的音、答錯的冠詞題 */
 export function mistakeCount(misses: VocabMisses, cards: Record<string, CardState | undefined>): number {
-  return vocabMistakes(misses, cards).length + soundMistakes(misses).length;
+  return vocabMistakes(misses, cards).length + soundMistakes(misses).length + articleMistakes(misses).length;
 }

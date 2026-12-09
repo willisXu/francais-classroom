@@ -1,0 +1,279 @@
+// 冠詞練習（F-05，#/articles）：內建名詞表的資料（照單字卡的格式、台灣繁體）、課程單字卡的名詞也出題、一輪 12 題（六種各兩題）、
+// 答完的說明、學習紀錄每一題只記一次（onceEach）、答錯進錯題本（fra.misses 的 article:題目的 id，和單字、聽錯的音同一個格式，
+// 備份格式版本不變）、錯題本畫得出這類錯題。答案和 french.mjs 的推導一致在 tests/articles.test.ts。
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { prerender } from 'react-dom/static';
+import { MemoryRouter } from 'react-router-dom';
+import nounData from '../src/data/article-nouns.json';
+import {
+  BUILTIN_NOUNS, ENDING_RULES, KIND_LABEL, ROUND_KINDS, articleNouns, articleQuestion, articleRound, canAsk, endingRule, nounKey, parseQuestionId, questionFromId,
+  questionId, type ArticleKind,
+} from '../src/lib/articleDrill';
+import { isHAspire, wordKey } from '../src/lib/french.mjs';
+import { articleMistakes, mistakeCount, soundMistakes, vocabMistakes } from '../src/lib/mistakes';
+import { dayActivity } from '../src/lib/stats';
+import {
+  clearArticleMiss, exportBackup, importBackup, missStore, recordArticleMiss, resetAllProgress, settingsStore, lastExportStore,
+} from '../src/state';
+import { validateVocab } from '../tools/content-schema.mjs';
+import { MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES } from '../tools/check-fr-rules.mjs';
+import { lintSource } from '../tools/lint-rules.mjs';
+import { SEEDS } from '../tools/fra-seeds.mjs';
+import routes from '../docs/features/routes.json';
+import { AppRoutes } from '../src/App';
+import { fakeStorage } from './fakeStorage';
+import type { VocabItem } from '../src/data/types';
+
+const NOUNS = BUILTIN_NOUNS;
+const by = (lemma: string) => NOUNS.find((n) => n.lemma === lemma)!;
+const seq = (...xs: number[]) => {
+  let i = 0;
+  return () => xs[i++ % xs.length];
+};
+const KINDS: ArticleKind[] = ['definite', 'indefinite', 'partitive', 'negation', 'contraction', 'gender'];
+
+describe('內建名詞表（src/data/article-nouns.json）', () => {
+  it('照單字卡的格式：陰陽性、推導不了的複數（œil → yeux、名詞片語）、只有複數的 number、h aspiré 的 h_aspire（tools/content-schema.mjs 一樣的檢查）', () => {
+    const items = NOUNS.map(({ count: _c, partitive: _p, neg: _n, ...n }, i) => ({ id: `sample-${String(i + 1).padStart(4, '0')}`, pos: 'noun', ...n }));
+    expect(validateVocab({ items })).toEqual([]);
+    for (const n of NOUNS) expect(Object.keys(n).every((k) => ['lemma', 'gender', 'zh', 'plural', 'number', 'h_aspire', 'count', 'partitive', 'neg'].includes(k)), n.lemma).toBe(true);
+    // h aspiré 和資料檔（src/data/french-elision.json）一致：清單裡的字要標，標了的要在清單裡
+    for (const n of NOUNS.filter((x) => /^h/.test(x.lemma))) expect(n.h_aspire === true, n.lemma).toBe(isHAspire(n.lemma));
+  });
+
+  it('不重複；每個名詞有台灣繁體的中文；拼寫通過內容檢查的規則；練習用的欄位只寫認得的值', () => {
+    expect(NOUNS.length).toBeGreaterThanOrEqual(80);
+    expect(new Set(NOUNS.map(nounKey)).size).toBe(NOUNS.length);
+    const zh = JSON.stringify(nounData);
+    expect([...zh].filter((c) => SIMPLIFIED_ONLY.includes(c))).toEqual([]);
+    expect(Object.keys(MAINLAND_TERMS).filter((t) => zh.includes(t))).toEqual([]);
+    for (const n of NOUNS) {
+      expect(n.zh, n.lemma).toMatch(/\p{Script=Han}/u);
+      expect(n.zh, n.lemma).not.toMatch(/[A-Za-z]/);
+      for (const w of [n.lemma, n.plural ?? ''].filter(Boolean))
+        for (const rule of SPELLING_RULES) {
+          rule.pattern.lastIndex = 0;
+          expect(rule.pattern.test(w), `${w} 被 ${rule.id} 抓到`).toBe(false);
+        }
+      if (n.count !== undefined) expect(n.count, n.lemma).toBe(false);
+      if (n.partitive !== undefined) expect(n.partitive, n.lemma).toBe(true);
+      if (n.neg !== undefined) expect(['il-y-a', 'ici', 'avoir'], n.lemma).toContain(n.neg);
+      // 只有複數的字不出部分冠詞（des pâtes 那種另外教）
+      if (n.number === 'pl') expect(n.partitive, n.lemma).toBeUndefined();
+    }
+  });
+
+  it('每一種開頭都有：子音、母音、h muet、h aspiré、不省略的例外（yaourt）；也有只有複數的、複數不規則的、名詞片語、有連字號的', () => {
+    const has = (f: (n: (typeof NOUNS)[number]) => boolean) => NOUNS.some(f);
+    expect(has((n) => /^[bcdfgjklmnpqrstvwxz]/.test(n.lemma))).toBe(true);
+    expect(has((n) => /^[aeiouéœ]/.test(n.lemma))).toBe(true);
+    expect(has((n) => /^h/.test(n.lemma) && !n.h_aspire)).toBe(true);
+    expect(has((n) => n.h_aspire === true)).toBe(true);
+    expect(has((n) => n.lemma === 'yaourt')).toBe(true);
+    expect(has((n) => n.number === 'pl')).toBe(true);
+    expect(by('œil').plural).toBe('yeux');
+    expect(has((n) => n.lemma.includes(' '))).toBe(true);
+    expect(has((n) => n.lemma.includes('-'))).toBe(true);
+  });
+
+  it('看字尾猜陰陽性的例外都在名詞表裡、陰陽性對得上；名詞表裡和字尾規則不合的字都列在例外裡（畫面上的例外清單沒漏）', () => {
+    for (const r of ENDING_RULES) for (const e of r.exceptions) expect(by(e.lemma)?.gender, e.lemma).toBe(e.gender);
+    for (const n of NOUNS) {
+      const r = endingRule(n.lemma);
+      if (r && n.gender !== r.gender) expect(r.exceptions.map((e) => e.lemma), n.lemma).toContain(n.lemma);
+    }
+    // 每條規則都有合規則的字可以出題
+    for (const r of ENDING_RULES) expect(NOUNS.filter((n) => endingRule(n.lemma) === r && n.gender === r.gender && canAsk('gender', n)).length, r.ending).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('課程單字卡的名詞也拿來出題', () => {
+  const card = (patch: Partial<VocabItem>): VocabItem => ({ id: 'a1-0999', lemma: 'x', pos: 'noun', zh: '測試', ...patch }) as VocabItem;
+  it('有陰陽性的名詞才出；稱呼（madame、monsieur）不出（la madame 不自然）；和內建同一個字同一個陰陽性時用內建的（不可數、部分冠詞的欄位）', () => {
+    const vocab = [
+      card({ lemma: 'billetterie', gender: 'f', zh: '售票處' }),
+      card({ lemma: 'madame', gender: 'f', plural: 'mesdames', zh: '女士' }),
+      card({ lemma: 'monsieur', gender: 'm', plural: 'messieurs', zh: '先生' }),
+      card({ lemma: 'bonjour', pos: 'interjection', zh: '你好' }),
+      card({ lemma: 'eau', gender: 'f', zh: '水（單字卡）' }),
+      card({ lemma: 'livre', gender: 'f', zh: '磅（重量單位）' }),
+    ];
+    const all = articleNouns(NOUNS, vocab);
+    const lemmas = all.map((n) => n.lemma);
+    expect(lemmas).toContain('billetterie');
+    expect(lemmas).not.toContain('madame');
+    expect(lemmas).not.toContain('monsieur');
+    expect(lemmas).not.toContain('bonjour');
+    expect(all.filter((n) => n.lemma === 'eau')).toEqual([by('eau')]);
+    // 同形不同性（le livre 書、la livre 磅）兩個都留著，各自用自己的陰陽性
+    expect(all.filter((n) => n.lemma === 'livre').map((n) => n.gender).sort()).toEqual(['f', 'm']);
+    const q = articleQuestion('definite', all.find((n) => n.lemma === 'livre' && n.gender === 'f')!)!;
+    expect([q.full, q.id]).toEqual(['la livre', 'definite:sg:f:livre']);
+  });
+  it('單字卡的名詞預設可數、不出部分冠詞與否定題（不知道是不是吃的、能不能說「一些」）', () => {
+    const n = articleNouns([], [card({ lemma: 'billetterie', gender: 'f', zh: '售票處' })])[0];
+    expect(KINDS.filter((k) => canAsk(k, n))).toEqual(['definite', 'indefinite', 'contraction']);
+  });
+});
+
+describe('一輪', () => {
+  it(`${ROUND_KINDS.length} 題、六種題型各兩題、題目不重複、名詞不重複`, () => {
+    expect(ROUND_KINDS).toHaveLength(12);
+    for (const s of [0.11, 0.37, 0.73, 0.05, 0.99]) {
+      const r = articleRound(NOUNS, seq(s, 0.5, 0.91, 0.2, 0.64, (s * 7) % 1));
+      expect(r).toHaveLength(ROUND_KINDS.length);
+      expect(KINDS.map((k) => r.filter((q) => q.kind === k).length)).toEqual([2, 2, 2, 2, 2, 2]);
+      expect(new Set(r.map((q) => q.id)).size).toBe(r.length);
+      const nouns = r.map((q) => q.id.split(':').slice(2).join(':'));
+      expect(new Set(nouns).size, nouns.join('、')).toBe(r.length);
+    }
+  });
+  it('名詞不夠時也不出重複的題目（只有幾個名詞的清單）', () => {
+    const few = ['pain', 'eau', 'station', 'été', 'hôtel'].map(by);
+    const r = articleRound(few, seq(0.3, 0.6, 0.9));
+    expect(new Set(r.map((q) => q.id)).size).toBe(r.length);
+    expect(r.length).toBeGreaterThan(6);
+  });
+});
+
+describe('答完的說明', () => {
+  const why = (kind: ArticleKind, lemma: string, num: 'sg' | 'pl' = 'sg', prep: 'à' | 'de' = 'à') => articleQuestion(kind, by(lemma), { num, prep })!.why;
+  it('看陰陽性和開頭：「eau 是陰性、母音開頭 → l\'eau」；h muet、h aspiré、yaourt 的例外分開講', () => {
+    expect(why('definite', 'eau')).toMatch(/^eau 是陰性、母音開頭 → l'eau/);
+    expect(why('definite', 'hôtel')).toContain('h 不發音（h muet），當母音開頭 → l\'hôtel');
+    expect(why('definite', 'héros')).toContain('h aspiré（h 不發音，但當子音開頭：不省略、不連音） → le héros');
+    expect(why('definite', 'yaourt')).toContain('前面不省略（例外） → le yaourt');
+    expect(why('definite', 'pain')).toBe('pain 是陽性、子音開頭 → le pain');
+    expect(why('definite', 'œil', 'pl')).toBe('yeux 是複數 → les yeux（複數不分陰陽性；les 和 yeux 要連音，s 念 z）');
+    expect(why('definite', 'héros', 'pl')).toContain('les 和 héros 不連音');
+  });
+  it('部分冠詞說「一些」；否定題寫出肯定句；縮合題說縮不縮合；猜陰陽性說規則和例外', () => {
+    expect(why('partitive', 'pain')).toContain('du pain（du 是 de＋le）');
+    expect(why('partitive', 'eau')).toContain("de l'eau（母音前的 du、de la 都寫成 de l'）");
+    expect(why('negation', 'eau')).toBe("否定句（ne…pas）裡，un、une、des、du、de la、de l' 都換成 de；eau 是母音開頭 → d'eau（肯定句：Il y a de l'eau.）");
+    expect(why('negation', 'stylo')).toContain('（肯定句：J\'ai un stylo.）');
+    expect(why('contraction', 'cinéma')).toBe('cinéma 是陽性、子音開頭 → le cinéma；à＋le 縮合成 au → au cinéma');
+    expect(why('contraction', 'plage')).toContain('à＋la 不縮合 → à la plage');
+    expect(why('gender', 'station')).toBe('-tion 結尾的名詞多半是陰性 → une station');
+    expect(why('gender', 'été')).toBe("-té 結尾的名詞多半是陰性，但 été 是例外，是陽性 → un été（定冠詞寫成 l'été，看不出陰陽性；其他例外：le côté）");
+    expect(why('gender', 'fromage')).toBe("-age 結尾的名詞多半是陽性（例外：la plage、la page、l'image） → un fromage");
+  });
+  it('題目的中文提示不夾法文；題型名稱照規劃', () => {
+    for (const n of NOUNS)
+      for (const k of KINDS) {
+        const q = articleQuestion(k, n);
+        if (q) expect(q.zh, q.id).not.toMatch(/[A-Za-z]/);
+      }
+    expect(Object.values(KIND_LABEL)).toEqual(['定冠詞', '不定冠詞', '部分冠詞', '否定後的 de', 'à、de 的縮合', '看字尾猜陰陽性']);
+  });
+});
+
+describe('學習紀錄每一題只記一次', () => {
+  it('冠詞練習頁：每一題第一次作答記一次 article（onceEach：再來一輪、同一題又出現都不再記）', () => {
+    const src = readFileSync('src/pages/Articles.tsx', 'utf8');
+    expect(src).toContain('const [shouldLog] = useState(() => onceEach());');
+    expect(src).toContain("if (shouldLog(q.id)) logActivity('article');");
+    expect(lintSource(src, 'src/pages/Articles.tsx')).toEqual([]);
+    // 拿掉 shouldLog 的寫法會被 tools/lint-rules.mjs 的 log-once 擋
+    const bad = src.replace("if (shouldLog(q.id)) logActivity('article');", "logActivity('article');");
+    expect(lintSource(bad, 'src/pages/Articles.tsx').map((p) => p.rule)).toContain('log-once');
+  });
+  it('同一題在不同輪的 id 一樣（再來一輪出到同一題，shouldLog 認得出來）；id 拆得回來', () => {
+    const a = articleQuestion('contraction', by('hôtel'), { prep: 'de', rand: seq(0.1) })!;
+    const b = articleQuestion('contraction', by('hôtel'), { prep: 'de', rand: seq(0.9) })!;
+    expect(a.id).toBe(b.id);
+    expect(a.id).toBe('contraction-de:sg:m:hôtel');
+    expect(parseQuestionId(a.id)).toEqual({ kind: 'contraction', prep: 'de', num: 'sg', gender: 'm', lemma: 'hôtel' });
+    expect(parseQuestionId('definite:pl:f:pommes de terre')).toEqual({ kind: 'definite', num: 'pl', gender: 'f', lemma: 'pommes de terre' });
+    expect(parseQuestionId('nope')).toBeNull();
+    expect(questionId('gender', by('été'), 'sg')).toBe('gender:sg:m:été');
+  });
+  it('冠詞練習（article）、聽寫（dictation）算進學習紀錄頁「練習題」的合計', () => {
+    expect(dayActivity({ '2026-12-09': { drill: 1, sound: 2, dictation: 3, article: 4, review: 5 } }, '2026-12-09')).toMatchObject({ drill: 10, review: 5, total: 15 });
+  });
+});
+
+describe('答錯進錯題本', () => {
+  beforeEach(() => {
+    vi.stubGlobal('localStorage', fakeStorage());
+    resetAllProgress();
+    settingsStore.reset();
+  });
+  afterEach(() => {
+    resetAllProgress();
+    settingsStore.reset();
+    lastExportStore.reset();
+  });
+
+  it('紀錄存在 fra.misses，鍵是 article:題目的 id，格式和單字、聽錯的音一樣；按「記住了」拿掉，再錯才回來；首頁的題數算進去', () => {
+    const q = articleQuestion('negation', by('eau'))!;
+    recordArticleMiss(q.id);
+    recordArticleMiss(q.id);
+    expect(missStore.get()[`article:${q.id}`]).toEqual({ n: 2, t: expect.any(Number), ok: 0 });
+    const list = articleMistakes(missStore.get());
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ id: q.id, n: 2, q: { full: "Il n'y a pas d'eau.", why: q.why, answer: "d'" } });
+    // 單字、聽錯的音不會把它當成自己的
+    expect(vocabMistakes(missStore.get(), {})).toEqual([]);
+    expect(soundMistakes(missStore.get())).toEqual([]);
+    expect(mistakeCount(missStore.get(), {})).toBe(1);
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.now() + 1000);
+    clearArticleMiss(q.id);
+    expect(articleMistakes(missStore.get())).toEqual([]);
+    vi.setSystemTime(Date.now() + 1000);
+    recordArticleMiss(q.id);
+    expect(articleMistakes(missStore.get())).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it('名詞表已經沒有的字、格式不對的鍵不顯示（紀錄照樣留著）', () => {
+    missStore.load({ 'article:definite:sg:f:zzz': { n: 1, t: 1, ok: 0 }, 'article:bogus': { n: 1, t: 1, ok: 0 }, 'article:indefinite:sg:f:eau': { n: 1, t: 1, ok: 0 } });
+    expect(articleMistakes(missStore.get())).toEqual([]);
+    expect(Object.keys(missStore.get())).toHaveLength(3);
+    expect(questionFromId('definite:sg:m:pain')?.full).toBe('le pain');
+  });
+
+  it('備份格式版本不變（version 1）；冠詞的錯題跟著備份匯出再匯入', () => {
+    recordArticleMiss('gender:sg:m:été');
+    const text = exportBackup();
+    expect(JSON.parse(text).version).toBe(1);
+    resetAllProgress();
+    importBackup(text);
+    expect(articleMistakes(missStore.get()).map((m) => m.q.full)).toEqual(['un été']);
+  });
+
+  it('種子 article-misses：六種題型各一題，每一個都做得回題目；錯題本用它稽核', () => {
+    const misses = (SEEDS['article-misses'](Date.now()) as { 'fra.misses': Record<string, { n: number; t: number; ok: number }> })['fra.misses'];
+    missStore.load(misses);
+    const list = articleMistakes(missStore.get());
+    expect(list).toHaveLength(Object.keys(misses).length);
+    expect(new Set(list.map((m) => m.q.kind))).toEqual(new Set(KINDS));
+    expect(routes.routes.find((r) => r.id === 'mistakes')?.seeds).toContain('article-misses');
+  });
+
+  it('錯題本頁列出答錯的冠詞題：完整的寫法、題型、為什麼、答錯幾次、「記住了」', async () => {
+    recordArticleMiss('negation:sg:m:hôtel');
+    const errors: string[] = [];
+    const { prelude } = await prerender(createElement(MemoryRouter, { initialEntries: ['/mistakes'] }, createElement(AppRoutes)), {
+      progressiveChunkSize: Infinity,
+      onError: (e: unknown) => void errors.push(String(e)),
+    });
+    const html = (await new Response(prelude).text()).replace(/<!--[\s\S]*?-->/g, '');
+    expect(errors).toEqual([]);
+    expect(html).toContain('答錯的冠詞題');
+    expect(html).toContain("Il n&#x27;y a pas d&#x27;hôtel ici.");
+    expect(html).toContain('否定後的 de｜這裡沒有旅館');
+    expect(html).toContain('答錯 1 次');
+    expect(html).toContain('記住了');
+  });
+});
+
+describe('名詞的 key', () => {
+  it('同一個字同一個陰陽性只算一次；wordKey 比對大小寫與撇號', () => {
+    expect(nounKey(by('eau'))).toBe('f:eau');
+    expect(wordKey('L’Eau')).toBe("l'eau");
+  });
+});
