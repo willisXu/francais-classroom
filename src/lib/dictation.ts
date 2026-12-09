@@ -9,7 +9,8 @@
  *                  大寫字母漏了重音（A demain、Ecoute：大寫也要寫重音）也是差一點
  *   錯（wrong）    拼錯字、漏寫或多寫字、省略的字少了撇號（jaime、j aime）；拿掉重音就變成另一個字的詞對
  *                  （accent-pairs.json 的 pairs：a／à、ou／où、sale／salé…，複數形 pâtes／pâtés 也算）；-er 動詞字尾的 e／é 寫錯
- *                  （parle／parlé、aime／aimé：é 要念 [e]、e 不念，換了是另一個時態）；加上或拿掉長音符就是另一個字的（dû、sûr、mûr、crû）；
+ *                  （parle／parlé、aime／aimé：é 要念 [e]、e 不念，換了是另一個時態）；加上或拿掉長音符就是另一個字的（dû、sûr、mûr、crû：
+ *                  1990 新拼法只在陽性單數保留，sûre、mûrs 寫成 sure、murs 是新拼法，算對）；
  *                  拿掉連字號意思就變了的詞（accent-pairs.json 的 hyphen：peut-être）。動詞以外的字尾 é 漏了重音（cafe）只差重音記號
  * -er 動詞是單字卡裡的（沒給的時候用全部單字卡的 -er 動詞：cardErVerbs）。
  * 題目可以附 accept（念法一樣的另一種寫法：Il parle／Ils parlent），寫成那一種也照同樣三級判分（取最好的一個）；
@@ -152,8 +153,11 @@ const noMarks = (w: string) => w.normalize('NFD').replace(/\p{M}/gu, '').normali
 const lig = (w: string) => w.replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE');
 /** i、u 上面的長音符拿掉（plaît → plait、goût → gout）：比對兩個字是不是只差長音符 */
 const rect = (w: string) => w.replace(/î/g, 'i').replace(/û/g, 'u').replace(/Î/g, 'I').replace(/Û/g, 'U');
-/** 1990 新拼法也保留長音符的字（拿掉會變成另一個字）：dû、mûr、sûr、jeûne、croître 的 croît、crû，和簡單過去式、虛擬式未完成過去式 */
-const KEEP_CIRCUMFLEX = /^(?:dû|mûre?s?|sûre?s?|jeûn\p{L}*|croît|crûe?s?|[fedps]ût|plût|vînt|tînt)$|(?:îmes|îtes|ûmes|ûtes)$/u;
+/**
+ * 1990 新拼法也保留長音符的字（拿掉會變成另一個字）：陽性單數的 dû、mûr、sûr（只有陽性單數：due、mure、sures 沒有長音符，
+ * 傳統拼法的 sûre、mûrs 寫成 sure、murs 是新拼法，算對）、jeûne、croître 的 croît、crû，和簡單過去式、虛擬式未完成過去式
+ */
+const KEEP_CIRCUMFLEX = /^(?:dû|mûr|sûr|jeûn\p{L}*|croît|crûe?s?|[fedps]ût|plût|vînt|tînt)$|(?:îmes|îtes|ûmes|ûtes)$/u;
 /** -é-er 動詞的未來式、條件式（préférerais、céderai）：1990 新拼法寫 è（préfèrerais、cèderai） */
 const FUTURE_E = /é(?=[bcçdfghjklmnpqrstvwxz]+er(?:ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient)$)/u;
 
@@ -241,7 +245,10 @@ export function gradeWord(t: string, u: string, pairs: AccentPair[] = [], verbs:
   const b = B.toLowerCase();
   // 大寫字母只差重音（A demain、Ecoute）：法國的寫法大寫也要寫重音，算差一點，不當成寫了另一個字
   const capital = capitalAccentOnly(A, B);
-  if (a !== b && samePair(pairs, a, b)) return capital ? { status: 'near', reasons: [...reasons, 'capital-accent'] } : { status: 'wrong', why: 'pair' };
+  // 題目的 î、û 寫成 i、u 的 1990 新拼法（mûrs → murs、sûres → sures）：不是寫成詞對的另一個字（mur／mûr 的複數形）；
+  // 陽性單數的 mûr、sûr、dû 在 KEEP_CIRCUMFLEX 裡，照樣是詞對
+  const respelled = a !== b && rect(a) === b && !KEEP_CIRCUMFLEX.test(a);
+  if (a !== b && !respelled && samePair(pairs, a, b)) return capital ? { status: 'near', reasons: [...reasons, 'capital-accent'] } : { status: 'wrong', why: 'pair' };
   if (noMarks(lig(a)) !== noMarks(lig(b))) return { status: 'wrong', why: 'word' };
   // 只差 i、u 上的長音符、加上或拿掉就是另一個字的（dû、sûr、mûr、crû）：錯
   if (a !== b && rect(a) === rect(b) && (KEEP_CIRCUMFLEX.test(a) || KEEP_CIRCUMFLEX.test(b))) return { status: 'wrong', why: 'pair' };

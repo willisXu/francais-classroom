@@ -180,7 +180,11 @@ describe('匯入前的比較：和課程列表、學習紀錄頁的算法一致'
     const p = peekBackup(bigBackup(300));
     expect(p.backup.lessons).toBe(LESSON_META.filter((l) => l.id <= 40).length);
     expect(p.backup.words).toBe(Array.from({ length: 300 }, (_, i) => `a1-${String(i + 1).padStart(4, '0')}`).filter(isCardId).length);
-    expect(p.backup.words).toBeLessThan(300);
+    // 這個版本不認得的卡片（比較新版加的）不算：不靠「a1-0300 以後還沒有卡」（課多了 300 張都認得，F-05）
+    const newer = JSON.parse(bigBackup(2));
+    newer.data['fra.srs'].cards['b1-9999'] = newer.data['fra.srs'].cards['a1-0001'];
+    expect(isCardId('b1-9999')).toBe(false);
+    expect(peekBackup(JSON.stringify(newer)).backup.words).toBe(['a1-0001', 'a1-0002'].filter(isCardId).length);
     expect(p.backup.days).toBe(28);
     expect(p.current).toEqual({ lessons: LESSON_META.filter((l) => l.id <= 3).length, words: 0, days: 1 });
     // 只是看看：什麼都沒改

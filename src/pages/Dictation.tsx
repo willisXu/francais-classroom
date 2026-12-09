@@ -50,7 +50,7 @@ export default function Dictation() {
         <h1>聽寫</h1>
         <p className="lede">
           念一句學過的課文句子，聽完把它打出來。完全一樣才算對（手機鍵盤打出的撇號 ’ 也對，聽不出來的破折號不用打）；只差重音、大小寫、標點或標點前的空格算「差一點」；
-          a 和 à、ou 和 où 這種意思不一樣的，和 parle、parlé 這種時態不一樣的算錯。
+          a 和 à、ou 和 où 這種意思不一樣的算錯；有這個動詞的單字卡時，parle 和 parlé 這種時態不一樣的也算錯。
         </p>
       </header>
       <NoVoiceHint

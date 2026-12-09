@@ -7,6 +7,8 @@ import { DECKS, LESSON_META } from '../src/data/content';
 import type { SrsData } from '../src/state';
 
 const NOW = new Date(2026, 11, 3, 20, 0).getTime();
+/** 全部單字卡（課數、卡數照 content 算，不寫死：tools/scale-check.mjs 用 44 課假資料跑） */
+const CARDS = DECKS.flatMap((d) => d.items.map((it) => it.id));
 const empty = { activity: {}, lessons: { done: {}, hw: {} }, srs: { cards: {}, days: {} }, newPerDay: 10, reviewPerDay: 100, now: NOW };
 
 describe('今天的任務', () => {
@@ -15,7 +17,7 @@ describe('今天的任務', () => {
     expect(tasks.map((t) => t.id)).toEqual(['lesson', 'vocab']);
     expect(tasks[0]).toMatchObject({ title: `上第 1 課：${LESSON_META[0].title}`, to: '/lessons/1', done: false });
     expect(tasks[1]).toMatchObject({ done: false, action: '學新卡', to: '/review/all' });
-    expect(tasks[1].detail).toBe(`還有 ${Math.min(10, LESSON_META[0].words.length)} 張新卡`);
+    expect(tasks[1].detail).toBe(`還有 ${Math.min(10, CARDS.length)} 張新卡`);
   });
 
   it('課文練習題、比較新版才有的練習種類，不會多出任務也不會讓任務打勾', () => {
@@ -44,10 +46,11 @@ describe('今天的任務', () => {
     expect(t2.find((t) => t.id === 'lesson')).toBeUndefined();
   });
 
-  it('今天的新卡學完、沒有到期的卡：單字卡打勾', () => {
+  it('今天的新卡學完（學到每天的上限，或卡片都學過了）、沒有到期的卡：單字卡打勾', () => {
     const key = studyDayKey(NOW);
-    const n = LESSON_META[0].words.length;
-    const cards = Object.fromEntries(LESSON_META[0].words.map((id) => [id, { due: NOW + 86_400_000, ivl: 1, ease: 2.5, reps: 1, lapses: 0, step: -1, last: NOW }]));
+    const seen = CARDS.slice(0, 10);
+    const n = seen.length;
+    const cards = Object.fromEntries(seen.map((id) => [id, { due: NOW + 86_400_000, ivl: 1, ease: 2.5, reps: 1, lapses: 0, step: -1, last: NOW }]));
     const t = todayTasks({ ...empty, srs: { cards, days: { [key]: { reviews: n, fresh: n, rev: 0, forgot: 0 } } }, activity: { [key]: { review: n } } });
     expect(t.find((x) => x.id === 'vocab')).toMatchObject({ done: true, detail: `今天複習了 ${n} 次，都完成了` });
   });

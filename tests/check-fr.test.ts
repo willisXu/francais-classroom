@@ -119,8 +119,11 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
     removed.items = removed.items.filter((it: { id: string }) => it.id !== 'a1-0005');
     // 第 1 課還列著 a1-0005：課文也會報「對不到單字卡」（只看單字檔的問題）
     expect(rulesOf(checkAs('content/vocab/001.json', removed))).toEqual(['locked-id']);
+    // 新卡用還沒有人用的 id（照現在的內容和登記表算：課多了 a1-0099 可能已經有卡，F-05）
+    const used = [...Object.keys(LOCK), ...[...BASE].filter(([f]) => kindOf(f)?.kind === 'vocab').flatMap(([, t]) => JSON.parse(t).items.map((it: { id: string }) => it.id))];
+    const fresh = `a1-${String(Math.max(0, ...used.filter((id) => /^a1-\d{4}$/.test(id)).map((id) => Number(id.slice(3)))) + 1).padStart(4, '0')}`;
     const added = structuredClone(vocab);
-    added.items.push({ id: 'a1-0099', lemma: 'bonsoir', pos: 'interjection', zh: '晚上好', level: 'A1', lesson: 1 });
+    added.items.push({ id: fresh, lemma: 'bonsoir', pos: 'interjection', zh: '晚上好', level: 'A1', lesson: 1 });
     expect(checkAs('content/vocab/001.json', added)).toEqual([]);
   });
 

@@ -259,7 +259,9 @@ describe('F-04 第一輪法文審稿：發音表的說明', () => {
     const ex = Object.fromEntries((r.examples as Word[]).map((e) => [e.fr, e.ipa]));
     expect(ex).toMatchObject({ les: 'le', et: 'e', chez: 'ʃe', merci: 'mɛʁsi', elle: 'ɛl', avec: 'avɛk' });
     expect(r.approx).toContain('les、et、chez');
-    expect(r.approx).toContain('merci、elle、avec');
+    // F-05（F-04 複驗）：說明改成看同一個音節（mer-ci、a-vec、el-le），例字照樣是 merci、elle、avec
+    expect(r.approx).toContain('mer-ci、a-vec');
+    expect(r.approx).toContain('el-le');
   });
 
   it('enn-、emm- 開頭的字（ennuyeux、emmener）en、em 照樣念鼻母音 [ɑ̃]：寫成兩個 n、m 不是鼻母音的例外', () => {

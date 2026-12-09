@@ -5,6 +5,12 @@ import {
   resetAllProgress, settingsStore, srsStore, undoImport, updateSettings,
 } from '../src/state';
 import { dayActivity } from '../src/lib/stats';
+import { isCardId, LESSON_META } from '../src/data/content';
+
+/** 課程裡有的課有幾課（課數照 content 算，不寫死：tools/scale-check.mjs 用 44 課假資料跑） */
+const inCourse = (ids: number[]) => LESSON_META.filter((l) => ids.includes(l.id)).length;
+/** 課程裡還沒有的課次 */
+const NOT_YET = Math.max(0, ...LESSON_META.map((l) => l.id)) + 1;
 
 const card = { due: 1_800_000_000_000, ivl: 3, ease: 2.5, reps: 2, lapses: 0, step: -1, last: 1_790_000_000_000 };
 
@@ -85,11 +91,11 @@ describe('備份', () => {
     activityStore.set({ '2026-10-12': { drill: 3 }, '2026-10-13': { review: 2 } });
     const old = exportBackup();
     srsStore.set({ cards: { 'a1-0001': card, 'a1-0002': { ...card, reps: 0 } }, days: {} });
-    lessonStore.set({ done: { 1: 1, 2: 2 }, hw: {} });
+    lessonStore.set({ done: { 1: 1, [NOT_YET]: 2 }, hw: {} });
     const p = peekBackup(old);
     expect(p.exportedAt).toBeGreaterThan(Date.now() - 60_000);
     expect(p.backup).toEqual({ lessons: 0, words: 0, days: 2 });
-    // 第 2 課還不在課程裡（骨架只有第 1 課），不算
+    // 課程裡還沒有的課次（之後的版本才有的課）不算
     expect(p.current).toEqual({ lessons: 1, words: 1, days: 2 });
     // 很舊的備份沒有匯出時間
     expect(peekBackup(JSON.stringify({ app: 'francais-classroom', version: 1, data: { 'fra.misses': {} } })).exportedAt).toBeNull();
@@ -114,7 +120,7 @@ describe('備份', () => {
     resetAllProgress();
     importBackup(text);
     expect(lessonStore.get()).toEqual(before);
-    expect(peekBackup(text).backup.lessons).toBe(1);
+    expect(peekBackup(text).backup.lessons).toBe(inCourse([1, 9, 33, 44]));
   });
 
   it('壞掉或手改過的備份：課次不是正整數的不收；比較的數字只算課程裡有的課、認得的單字卡', () => {
@@ -127,8 +133,8 @@ describe('備份', () => {
       },
     });
     const p = peekBackup(junk);
-    expect(p.backup.lessons).toBe(1);
-    expect(p.backup.words).toBe(1);
+    expect(p.backup.lessons).toBe(inCourse([1, 57]));
+    expect(p.backup.words).toBe(['zzz-0001', 'a1-9999', 'a1-0004'].filter(isCardId).length);
     importBackup(junk);
     // 比現在的課多的課次留著（之後的版本用得到），亂寫的課次不收
     expect(Object.keys(lessonStore.get().done).sort()).toEqual(['1', '57']);

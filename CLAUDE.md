@@ -37,6 +37,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | localStorage 只經過 `src/state/store.ts` | `tools/lint-rules.mjs` local-storage |
 | 儲存的鍵、快取名稱以 fra 開頭（和日文教室、義大利文教室同源） | `tools/lint-rules.mjs` storage-prefix、`tests/storage-prefix.test.ts` |
 | 練習的學習紀錄每一題只記一次（全部重做、再來一輪不再記） | `tools/lint-rules.mjs` log-once（用 `drillSession()` 或 `src/lib/once.ts` 的 `onceEach()`） |
+| 測試不寫死課數、卡數、檔數（照 content 算；內容卡加課時不會一加就紅） | `node tools/scale-check.mjs`（commit 以後跑：匯出 HEAD、用第 1 課補到 44 課、跑全部測試；結束碼 0／1）、`tests/scale-check.test.ts`（補出來的假課過內容檢查） |
 | 測試檔之間不外漏（換檔案順序也要過） | `tests/setup.ts`、`tests/test-isolation.test.ts`、`npm run verify` 的「單元測試（打亂檔案順序）」 |
 | 腳本變數一律 `${VAR}`（macOS bash 3.2） | `npm run verify` 的腳本 lint、`tests/script-vars.test.ts`（沒加大括號的變數也擋） |
 | 推送、合併、刪檔、改 baseline／.claude／CI 要 Willis 核准 | `.claude/hooks/guard.mjs`（`tests/guard.test.ts`）、`.claude/settings.json` |
@@ -46,7 +47,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑 |
 | 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say、聽寫題念法一樣的寫法（il parle／ils parlent）要有 accept；同一個位置只報一條規則 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（13 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報（審稿點名的誤報都加進去），`tests/check-fr.test.ts` 擋同一處兩條規則 |
 | 語音：有 say 念 say；縮寫與符號念之前換成念法、只在標點切段（網站與 `npm run fra -- say` 同一個函式）；自動挑法國的法文，只剩 fr-CA 時發音表、聽寫頁提示口音不同；沒有法文語音時發音表的發音鍵換成說明卡、聽寫不出題、課文的聽力題看字作答，其他功能照常 | `src/lib/say.mjs`、`src/lib/speech.ts`、`src/components/NoVoiceHint.tsx`；`tests/speech.test.ts`（假的語音合成 `tests/fakeSpeech.ts`：fr-CA、沒有法文語音、線上語音失敗退回內建、念的地方先挑 say）、`tests/sounds.test.ts`、`tests/dictation.test.ts` |
-| 聽寫判分三級：完全對＝對（撇號寫 ’ 也對、破折號不算；accept 的寫法也對；1990 新拼法只往一個方向：題目的 î、û 寫成 i、u，-é-er 動詞未來式與條件式的 è）；只差重音、ç 的尾巴、撇號寫成 ` ´、標點前的空格、大小寫、標點、œ 寫成 oe、連字號、大寫字母漏了重音（A demain）＝差一點；詞對（a／à、ou／où、sale／salé…，複數形也算）、單字卡 -er 動詞字尾 e／é、省略少了撇號、peut-être 少了連字號、自己加長音符變成另一個字（dû）＝錯；答完寫出哪裡不同，錯的時候不說「也算對」 | `src/lib/dictation.ts`、`src/data/accent-pairs.json`（詞對、respell、hyphen）；`tests/dictation-grade.test.ts` |
+| 聽寫判分三級：完全對＝對（撇號寫 ’ 也對、破折號不算；accept 的寫法也對；1990 新拼法只往一個方向：題目的 î、û 寫成 i、u（長音符只在陽性單數的 dû、mûr、sûr 保留：sûre 寫成 sure 對、sûr 寫成 sur 錯），-é-er 動詞未來式與條件式的 è）；只差重音、ç 的尾巴、撇號寫成 ` ´、標點前的空格、大小寫、標點、œ 寫成 oe、連字號、大寫字母漏了重音（A demain）＝差一點；詞對（a／à、ou／où、sale／salé…，複數形也算）、單字卡 -er 動詞字尾 e／é、省略少了撇號、peut-être 少了連字號、自己加長音符變成另一個字（dû）＝錯；答完寫出哪裡不同，錯的時候不說「也算對」 | `src/lib/dictation.ts`、`src/data/accent-pairs.json`（詞對、respell、hyphen）；`tests/dictation-grade.test.ts` |
 | 冠詞推導：省略看緊接的下一個字（h＋y 是母音），名詞片語看第一個字，h aspiré（含 -er 動詞的變化形）與不省略清單放資料檔，h_aspire 只算原形，同形不同性看卡片 id；複數照法文規則推導 | `src/lib/french.mjs`（網站與 check-fr 共用）、`src/data/french-elision.json`；`tests/french.test.ts` |
 | 單字卡：plural 只寫推導不了的（不規則、名詞片語、有連字號的複合名詞）；不規則清單（`src/lib/french.mjs` 的 IRREGULAR_PLURALS：œil、ciel、monsieur…）的字一定要寫，推導也照清單、不自己加 s；只有複數的字寫 `number: "pl"`，人的陰性形寫在陽性卡的 fem（一個字一張卡） | `tools/content-schema.mjs`（`tools/prove-checks.mjs` 的 irregular-plural fixture）；`tests/check-fr.test.ts`、`tests/french.test.ts`、`tests/content.test.ts` |
 | 畫面上的說明寫給學習者：單字卡與課文會顯示的欄位不提 ‿、{ }（單字卡沒有迷你標記），不寫格式說明（plural、number、lemmas、卡片 id、say…）；作者說明寫在 `docs/content-format.md` | `tests/content.test.ts` |
