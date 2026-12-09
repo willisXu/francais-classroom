@@ -347,3 +347,19 @@ describe('F-04 第一輪審查：聽寫判分', () => {
     expect(src).not.toContain('shown.alternative ?');
   });
 });
+
+describe('F-05：1990 新拼法的長音符只在陽性單數的 dû、mûr、sûr 保留（F-04 複驗）', () => {
+  it('陰性、複數拿掉長音符是新拼法，算對（sure、sures、surs、mure、mures、murs），答完說明課文用傳統拼法', () => {
+    for (const [t, u] of [['sûre', 'sure'], ['sûres', 'sures'], ['sûrs', 'surs'], ['mûre', 'mure'], ['mûres', 'mures'], ['mûrs', 'murs']])
+      expect(gradeWord(t, u, PAIRS, VERBS), `${t} 寫成 ${u}`).toEqual({ status: 'ok', rectified: true });
+    expect(verdict('Elle est sûre.', 'Elle est sure.')).toBe('ok');
+    expect(verdict('Les fruits sont mûrs.', 'Les fruits sont murs.')).toBe('ok');
+    expect(dictationFixes(grade('Elle est sûre.', 'Elle est sure.'), PAIRS)).toEqual(['sure：1990 年的新拼法，也對（課文用傳統拼法 sûre）']);
+  });
+
+  it('陽性單數照樣錯（sûr／sur、mûr／mur、dû／du）；自己加上長音符變成另一個字的也錯（牆 murs 寫成 mûrs、sur 寫成 sûr）', () => {
+    for (const [t, u] of [['sûr', 'sur'], ['mûr', 'mur'], ['dû', 'du'], ['murs', 'mûrs'], ['sur', 'sûr'], ['du', 'dû']])
+      expect(gradeWord(t, u, PAIRS, VERBS), `${t} 寫成 ${u}`).toEqual({ status: 'wrong', why: 'pair' });
+    expect(verdict("C'est sûr.", "C'est sur.")).toBe('wrong');
+  });
+});

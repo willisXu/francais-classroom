@@ -195,6 +195,12 @@ describe('聽寫頁', () => {
     expect(html).toContain('其他功能照常可以用');
     expect(html).not.toContain('id="dict-input"');
   });
+  it('F-05：說明寫「有這個動詞的單字卡時」parle、parlé 才算錯（判分只認單字卡的 -er 動詞，F-04 複驗）', async () => {
+    const { html } = await render('/dictation');
+    const lede = /<p class="lede">([\s\S]*?)<\/p>/.exec(html)?.[1] ?? '';
+    expect(lede).toMatch(/有這個動詞的單字卡時[^。]*parle[^。]*parlé/);
+    expect(lede).not.toMatch(/和 parle、parlé 這種時態不一樣的算錯/);
+  });
   it('有法文語音：不顯示說明卡，準備出題', async () => {
     await loadSpeech([fakeVoice('Thomas', 'fr-FR')]);
     const { default: Dictation } = await import('../src/pages/Dictation');

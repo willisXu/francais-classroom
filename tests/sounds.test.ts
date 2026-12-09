@@ -312,3 +312,28 @@ describe('F-04 第一輪審查：UI 稽核量得到錯題本「聽錯的音」�
     expect(html).toContain('聽不到？請檢查靜音開關與音量');
   });
 });
+
+describe('F-05：F-04 複驗的發音表小修', () => {
+  it('e 念 è 的條件是「同一個音節裡 e 後面還有念出來的子音」（mer-ci、a-vec）；petit 的 pe 在音節結尾，照樣念 [ə]', () => {
+    const e = rule('vowels', 'e')!;
+    expect(e.approx).toContain('同一個音節裡 e 後面還有念出來的子音');
+    expect(e.approx).toContain('mer-ci');
+    expect(e.approx).toContain('a-vec');
+    // 舊的說法只看「後面接念出來的子音」：petit 的 e 後面也接了念出來的 t，會被當成 è
+    expect(e.approx).not.toContain('e 後面接念出來的子音');
+    const ipa = Object.fromEntries((e.examples as Word[]).map((w) => [w.fr, w.ipa]));
+    expect(ipa).toMatchObject({ merci: 'mɛʁsi', avec: 'avɛk', petit: 'pəti', elle: 'ɛl' });
+  });
+
+  it('enn- 開頭的例外：ennemi 念 [ɛnmi]（en 不念鼻母音）；ennuyeux、emmener 照樣念鼻母音', () => {
+    const nasals = data.groups.find((g) => g.id === 'nasals')!;
+    const an = rule('nasals', 'an、am、en、em')!;
+    expect(nasals.intro).toContain('ennemi');
+    expect(an.approx).toContain('ennemi');
+    const ex = an.examples as Word[];
+    expect(ex.find((w) => w.fr === 'ennemi')).toMatchObject({ ipa: 'ɛnmi' });
+    expect(ex.find((w) => w.fr === 'ennemi')?.zh).toMatch(HAN);
+    expect(ex.find((w) => w.fr === 'ennuyeux')?.ipa).toMatch(/^ɑ̃n/);
+    expect(ex.find((w) => w.fr === 'emmener')?.ipa).toMatch(/^ɑ̃m/);
+  });
+});
