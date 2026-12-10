@@ -210,6 +210,14 @@ async function main(argv) {
   };
   process.on('SIGINT', onSignal);
   process.on('SIGTERM', onSignal);
+  /**
+   * Ctrl+C 會同時送給 scale-check 和它開的程序；那個程序可能先結束，這裡才處理到自己的訊號（Mac 驗收 A-0078）。
+   * 所以程序不正常結束時，最多等 500 毫秒看自己有沒有也收到，再決定是被中斷還是失敗
+   */
+  const lateSignal = async () => {
+    for (let t = Date.now(); !stopped && Date.now() - t < 500; ) await new Promise((r) => setTimeout(r, 10));
+    return stopped;
+  };
   const interrupted = () => {
     console.log(`scale-check：被 ${stopped} 中斷（${stopped === 'SIGINT' ? 'Ctrl+C' : 'kill'}），沒有跑完${keep ? '' : '；刪掉暫存資料夾'}`);
     return SIGNAL_EXIT[stopped] ?? 1;
@@ -229,6 +237,7 @@ async function main(argv) {
     await tick();
     if (stopped) return interrupted();
     if (check.status !== 0) {
+      if (await lateSignal()) return interrupted();
       console.log(`${check.stdout}${check.stderr}`.trim().split('\n').slice(-20).join('\n'));
       console.log('scale-check：補出來的假資料沒過內容檢查（tools/check-fr.mjs）：是這個工具或第 1 課的問題，測試還沒跑');
       return 1;
@@ -245,6 +254,7 @@ async function main(argv) {
     for (const [args, input] of steps) {
       const r = git(args, input);
       if (r.status !== 0) {
+        if (await lateSignal()) return interrupted();
         console.log(`INCONCLUSIVE scale-check：暫存複本的 git ${args.find((a) => !a.startsWith('-'))} 失敗（${(r.stderr || r.error?.message || '').trim()}）`);
         return INCONCLUSIVE;
       }
@@ -266,6 +276,7 @@ async function main(argv) {
     });
     child = null;
     const secs = ((Date.now() - t0) / 1000).toFixed(1);
+    if (done.code !== 0) await lateSignal();
     if (stopped) return interrupted();
     if (done.code === 0) {
       console.log(`scale-check：通過（${lessons} 課、${fake.total} 張卡，全部測試 ${secs} 秒；整個檢查 ${((Date.now() - started) / 1000).toFixed(1)} 秒）`);
