@@ -216,4 +216,42 @@ describe.skipIf(NESTED)('F-05 第一輪審查：scale-check 被中斷（Ctrl+C�
         }
       }
     }, 120_000);
+
+  // Mac 驗收（A-0078）：Ctrl+C 時跑測試的程序先結束，scale-check 還沒處理到自己收到的訊號，結束碼就不是 130。
+  // 這裡固定成這個順序：先中斷跑測試的程序，等它結束，再送給 scale-check
+  it('SIGINT：跑測試的程序先結束、scale-check 晚一點才收到 → 結束碼還是 130、暫存資料夾刪掉', async () => {
+    const parent = tmp('fra-scale-late-');
+    const child = spawn(process.execPath, ['tools/scale-check.mjs', '--lessons', '2'], {
+      cwd: ROOT,
+      detached: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...cleanEnv(), TMPDIR: parent, FRA_SCALE_CHECK: '1' },
+    });
+    let out = '';
+    child.stdout!.on('data', (d) => (out += d));
+    child.stderr!.on('data', (d) => (out += d));
+    const exited = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) => child.on('exit', (c, s) => resolve({ code: c, signal: s })));
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const runner = () => Number(spawnSync('pgrep', ['-f', '-P', String(child.pid), 'vitest.mjs'], { encoding: 'utf8' }).stdout.trim().split('\n')[0]);
+    try {
+      const until = Date.now() + 60_000;
+      let pid = 0;
+      while (!(out.includes('跑全部測試') && (pid = runner()))) {
+        if (Date.now() > until || child.exitCode !== null) throw new Error(`等不到跑測試的程序：\n${out}`);
+        await sleep(10);
+      }
+      process.kill(pid, 'SIGINT');
+      while (runner() && Date.now() < until) await sleep(5);
+      await sleep(30);
+      if (child.exitCode === null && child.signalCode === null) process.kill(child.pid!, 'SIGINT');
+      expect(await exited, out).toEqual({ code: 130, signal: null });
+      expect(readdirSync(parent)).toEqual([]);
+    } finally {
+      try {
+        process.kill(-child.pid!, 'SIGKILL');
+      } catch {
+        /* 整個群組都結束了 */
+      }
+    }
+  }, 120_000);
 });
