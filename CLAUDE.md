@@ -18,6 +18,7 @@ npm run fra -- --help                       # 操作 CLI：routes、shot、do、
 npm run fra -- say '<句子>'                 # 印出實際送給語音引擎的字串（縮寫、時間換成念法；課文裡有 say 就念 say）
 node tools/prove-checks.mjs                 # 證明每條規則在真實的舊錯上會報錯
 node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry-run，送出要 Willis 同意）
+bash ios/tools/mac-check.sh                 # 只在 Mac：iOS App 外殼的 Xcode 編譯＋iPhone、iPad 模擬器自我測試（ios/README.md）
 ```
 
 結束碼對齊總舖師：0 通過、1 失敗、78 驗不了（並印出 INCONCLUSIVE 開頭的行）。
@@ -43,6 +44,7 @@ node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry
 | 推送、合併、刪檔、改 baseline／.claude／CI 要 Willis 核准 | `.claude/hooks/guard.mjs`（`tests/guard.test.ts`）、`.claude/settings.json` |
 | 已知問題只有 Willis 能加或延長 | `docs/features/audit-baseline.json` 有到期日；改它要核准 |
 | 新檢查要先在真實的舊錯上報錯一次 | `tools/prove-checks.mjs`：新增規則或新寫法時加一筆 PROOFS 與 fixture，要報錯的行尾標「// ← 要報錯」 |
+| iOS App 外殼：bundle id、注入的 `window.francaisNative` 和網頁對得上、隱私清單、不透明圖示、腳本寫法、沒有範本教室的殘留；自我測試比大標題時，法文標點前的不換行空格當成一般空格 | `tests/ios-shell.test.ts`；Mac 上 `bash ios/tools/mac-check.sh`（合併核准裡跑） |
 | 每一頁畫得出來、畫的時候不出錯 | `tests/render-smoke.test.ts`（真的路由；每頁的大標題寫在 `docs/features/routes.json` 的 h1） |
 | 內容（課文、單字卡）照格式寫，中文用台灣繁體與台灣用語，法文用直的撇號與半形標點 | `tools/check-fr.mjs`（規則表 `tools/check-fr-rules.mjs`、詞塊接合 `src/lib/text.mjs`）；`npm run verify` 與 CI 都跑 |
 | 法文的省略、縮合、母音前的變形、冠詞與陰陽性、否定後的 de、重音與傳統拼法、倒裝的 -t-、數字、大小寫、標點的空格、念法標記、縮寫要有 say、聽寫題念法一樣的寫法（il parle／ils parlent）要有 accept；同一個位置只報一條規則 | `tools/check-fr-rules.mjs` 的 FRENCH_RULES（13 條）；每條在 `tests/fixtures/content/fr-*.txt` 證明會報錯（`tools/prove-checks.mjs`），`tests/check-fr-corpus.test.ts` 的正確句 0 誤報（審稿點名的誤報都加進去），`tests/check-fr.test.ts` 擋同一處兩條規則 |

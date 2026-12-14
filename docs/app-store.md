@@ -1,73 +1,138 @@
-# App Store 上架資料（草稿）
+# 法文教室：App Store Connect 上架資料（1.0）
 
-給之後的 App 卡（打包、截圖、TestFlight）用。**送不送審由 Willis 決定**；這份只是草稿，標「待決」的要 Willis 選。審查聯絡電話、電子郵件只填在 App Store Connect，不寫進這個檔案。
+照這份填 App Store Connect。**送不送審由 Willis 決定**；自動化不簽章上傳、不送審。
+審查聯絡人的電話、電子郵件不寫在這裡（只填在 App Store Connect 的「App 審查資訊」）。
 
-照日文教室（nihongo-classroom-ios 的 `ios/AppStore.md`）和義大利文教室的格式。
+格式和設定照義大利文教室的上架資料（義大利文教室的 A-02 最後版本）：年齡分級、供應地區、價格、版權、內容版權、發布方式，
+是 2026-12-08 英日文 App 上架的對話查過的日文教室在 App Store Connect 的實際設定（nihongo-classroom-ios 的 `ios/AppStore.md`）；
+2026-12-08 Willis 對義大利文教室說「跟日文教室一样」（酒類用字不拿掉、照實填分級）。法文教室沿用同一套，要改的地方由 Willis 決定。
 
-## 基本資料
+## 新增 App（我的 App →「＋」→ 新增 App）
 
-| 欄位 | 內容 |
+| 欄位 | 填什麼 |
 |---|---|
-| App 名稱 | 法文自學教室 |
-| 主畫面上的名稱 | 法文教室 |
-| 副標題（30 字內） | 零基礎旅遊法文：從打招呼到 A2 |
-| bundle id | `io.github.willisxu.francais` |
-| SKU | `francais-ios` |
-| 類別 | 主要：教育；次要：參考（待決） |
-| 價格 | 免費 |
-| 支援網址 | https://willisxu.github.io/francais-classroom/support.html（網站上線後才有） |
-| 隱私權政策網址 | https://willisxu.github.io/francais-classroom/privacy.html（網站上線後才有） |
-| 版權 | © 2026 Willis Xu（待決：要不要寫全名） |
+| 平台 | iOS |
+| 名稱 | 法文自學教室（被用走時依序試：法文自學教室－從打招呼到A2、法文自學教室：旅遊與日常） |
+| 主要語言 | 中文（繁體） |
+| 套裝識別碼（Bundle ID） | io.github.willisxu.francais |
+| SKU | francais-ios |
+| 使用者存取權限 | 完整存取權 |
 
-## 關鍵字（上限 100，逗號分隔）
+主畫面上的名字是「法文教室」（CFBundleDisplayName），和商店名稱相近（日文教室也是「日文自學教室」／「日文教室」）。
 
-法語,自學,單字卡,背單字,文法,會話,旅遊,A1,Français,French
+## App 資訊
 
-（名稱和副標已經有的「法文」「零基礎」「A2」不重複放；送審前用位元組再算一次：中文一個字算 3 個位元組，要在 100 以內）
+- 副標題（30 字內）：零基礎旅遊法文：從打招呼到 A2
+- 類別：主要「教育」；次要可不填（照日文教室）
+- 內容版權：**含第三方內容，且有權使用**（照日文教室的規則：用到任何第三方資料或字型就照實選「含」，完全沒有才選「不含」）
+  - 用到的第三方東西：打包進 App 的開源程式庫（React、React Router 等，MIT 等授權），授權全文在 App 裡
+    （頁尾與設定頁「關於」的連結，`THIRD-PARTY-LICENSES.md`）；App 與網站圖示的「Fr」兩個字母用開源字型
+    Liberation Serif 排成圖片，App 沒有附字型檔（`THIRD_PARTY_NOTICES.md` 有寫）
+  - 沒有第三方的課文、例句、圖片、音檔：課程內容都是自己寫的；字型用系統內建，發音用 iOS 內建語音
+  - 日文教室選「含」是因為打包了第三方的筆順資料（CC BY-SA 3.0），App 裡有標出處和授權全文
+- 年齡分級：**13+**（日文教室的實際設定也是 13+：問卷「酒精、菸草或藥物的使用或提及」照實選「不頻繁」，因為有啤酒、清酒、香菸）。
+  法文教室同一題選「不頻繁」，其餘全部「無／否」
+  - 理由：冠詞練習的名詞有 bière（啤酒）、vin（葡萄酒），發音表的例字有 vin、champagne（香檳），聽寫的詞對有 rosé（粉紅酒）；
+    照實回答是「不頻繁」。日文教室同樣的回答，App Store Connect 算出來是 13+（越南、韓國 12+，巴西 A14）；填完以 App Store Connect 算出來的為準
+  - 家長控制、年齡驗證：否；不受限制的網頁存取：否（外部連結交給 Safari）；使用者產生的內容、訊息與聊天、廣告：否；
+    醫療或健康主題：否；其餘暴力、性、賭博、競賽等：無
+  - 專為兒童設計（Kids 類別）：否
+  - 之後課文再加酒類、菸草的字（例如點餐的 un verre de vin、un apéritif）回答不變；出現別的主題（例如藥物）時要回來看這一段
+- 隱私權政策網址：https://willisxu.github.io/francais-classroom/privacy.html（網站上線（F-R1）後才打得開）
+- 版權：2026 Willis Xu（照日文教室的寫法：年份＋名字，不加 ©）
 
-## 描述
+## 價格與供應狀況
 
-給母語是繁體中文、零基礎的人用的法文自學教室，以旅遊和日常生活為主，從打招呼開始一路學到 A2。
+- App 記錄：還沒建（Willis 在 App Store Connect 建，bundle id 同上）
+- 價格：免費
+- Apple 晶片 Mac、Apple Vision Pro：維持預設「提供」（照日文教室）
+- 供應國家或地區：全部，**排除中國大陸與歐盟 27 個成員國**（名單和日文教室、義大利文教室排除的一樣；講法語的法國、比利時、盧森堡都在裡面）
+  - 原因（日文教室沒有留下決定的紀錄，當時和八字紫微排盤、股市看板一起排除）：開發者帳號的 DSA（歐盟數位服務法）
+    交易者身分還沒設定；宣告為交易者，就要在 App Store 公開經 Apple 驗證的地址、電話、Email。義大利文教室照日文教室排除，法文教室沿用
+  - **法國也在排除名單裡**。App Store 看的是 Apple 帳號的國家或地區，不是人在哪裡：台灣帳號的人到法國旅遊，照樣能下載、更新。
+    要讓法國、比利時等地區的帳號也下載得到，就要先設定 DSA 交易者身分；要不要改，由 Willis 決定
 
-• 課程：會話、例句、單字、練習題和作業，法文例句都附中文，點了就念
-• 練習題：選擇題、排列句子、聽力，每題答完說明為什麼
-• 單字卡：間隔複習，顯示名詞的陰陽性；忘記的單字自動進錯題本
-• 學習紀錄：學習日曆、每週練習量、學過的單字
+## App 隱私權（App 隱私標示）
 
-不需要帳號、不收集任何資料，學習紀錄只存在你的裝置上；不需要網路也能用。發音使用 iOS 內建的法文語音（可以在「設定 → 輔助使用 → 朗讀內容」下載更自然的版本）。
+- 「你或你的第三方合作夥伴是否從此 App 收集資料？」→ **否，我們不從此 App 收集資料**（資料未收集）
+- 依據：沒有帳號、伺服器、分析、廣告、當機回報；學習紀錄只在裝置上；App 本身不連網路（課程、頁面都打包在 App 裡，
+  發音用 iOS 內建語音，字型用系統內建）；外部連結（GitHub 問題回報、Google 日曆提醒）交給 Safari。
+- `ios/Francais/PrivacyInfo.xcprivacy`：不追蹤、不收集資料、沒用到要說明理由的 API。
 
-（發音、聽寫、冠詞練習做好以後再加進描述；描述只寫 App 裡真的有的功能。）
+## 1.0 版
 
-## 年齡分級（待決）
+- 宣傳文字（170 字內）：從打招呼開始，以旅遊和日常生活為主，一路學到 A2：發音表與對比練習、聽寫、冠詞練習、單字卡間隔複習。不用帳號，離線也能學。
+- 關鍵字（100 字內，逗號分隔不空格）：法語,自學,發音,聽寫,冠詞,單字卡,背單字,文法,會話,A1,Français,French
+  （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」「A2」不重複放）
+- 支援網址：https://willisxu.github.io/francais-classroom/support.html
+- 行銷網址：（不填）
+- 描述（送審前照當時的課數、功能再看一次；只寫 App 裡真的有的功能）：
 
-- 點餐的課可能出現「vin（葡萄酒）」「bière（啤酒）」這類字。照實填「偶爾／輕微的酒精、菸草或藥物使用或提及」會變成 **13+**（日文教室就是因為例句有酒和菸填 13+）。
-- 想要 4+：內容卡不要出現酒類用字（點咖啡、果汁、熱巧克力），或等內容寫完再看一次。
+```
+法文自學教室是給零基礎、母語是繁體中文的人的法文課程，以旅遊和日常生活為主，從打招呼開始一路學到 A2。
 
-## App 隱私（隱私標示）
+今天的任務
+打開就知道今天要做什麼：上課、單字卡複習、發音、聽寫、冠詞練習，做完自動打勾。
 
-- 「不收集資料」（Data Not Collected）：App 不連網路、沒有分析、沒有廣告、沒有帳號。
+課程
+每課有會話、例句、單字、練習題和作業，法文例句都附中文，點一下就念給你聽。
 
-## 供應地區
+發音表與聽寫
+母音、鼻母音、R、不發音的字尾、連音，中文說明加國際音標，點例字就念；對比練習分辨 tu／tout、vent／vin／vont。聽寫：聽句子打出來，只差重音記號、標點的空格算「差一點」，a／à、ou／où 這種意思會變的算錯；輸入框旁有 é à ç œ 按鈕。
 
-- 排除中國大陸與歐盟 27 國（**包含法國**），和日文教室一樣（日文教室的檔案沒寫原因；推測是中國大陸的 App 備案，與歐盟要求公開開發者聯絡資料）。
-- 法國在歐盟裡，所以法國的 App Store 也上不了；要不要改，由 Willis 決定。
+冠詞練習
+le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說明為什麼，也練看字尾猜陰陽性。
 
-## 審查備註（英文）
+單字卡與錯題本
+間隔複習：記得的越久才出現，忘記的很快再練，單字卡標出名詞的陰陽性；常忘的單字、聽錯的音、答錯的冠詞集中在錯題本。學習日曆、每週練習量，看得到自己的累積。
 
-> This app is a self-contained French course for Traditional-Chinese speakers. No account or login is required and the app does not connect to the internet: all lessons are bundled, and pronunciation uses the built-in iOS speech synthesis (a French voice can be downloaded in Settings → Accessibility → Spoken Content → Voices). Study records are stored only on the device; backups are exported through the iOS share sheet by the user. To review quickly: open the app, tap Lesson 1 ("Bonjour !"), play the dialogue and try the practice questions, then review the flashcards.
+不用帳號，資料在你手上
+打開就能用，不用註冊或登入，沒有廣告、沒有追蹤。學習紀錄只存在這台裝置上，可以匯出備份，換手機時再匯入。沒有網路也能學。
 
-## 截圖（App 卡，模擬器）
+發音使用 iOS 內建的法文語音（可以在「設定 → 輔助使用 → 朗讀內容」下載更自然的版本）。iPhone、iPad 都能用。
+```
 
-照 Apple「Screenshot specifications」頁（送審前再看一次最新規定）：
+- 版本：1.0（建置 1）；發布方式：**自動**（審核通過後自動發布，和日文教室的實際設定一樣）
+- 出口合規：Info.plist 已設 ITSAppUsesNonExemptEncryption = NO（上傳後不用再回答）
 
-- 必填：iPhone「Dynamic Island（中尺寸）」，也就是 6.3 吋那一級（1206×2622 或 1179×2556）；App 支援 iPad 時，iPad 13 吋（2064×2752 或 2048×2732）
-- 選填：iPhone 6.9 吋那一級（1320×2868、1290×2796、1260×2736）；沒給的尺寸由 App Store Connect 從大的縮
-- 建議 4 張：今天的學習 → 第 1 課會話 → 練習題（排列句子）→ 單字卡複習
-- 狀態列時間固定 9:41：`xcrun simctl status_bar booted override --time 9:41`
-- 用 a1-done 的狀態拍（有到期卡片、課都上完），中文介面、淺色模式各一套；深色模式可以多拍一張
+## 截圖（F-A3；每種最多 10 張，PNG／JPEG，不能有透明）
 
-## 還缺
+照 Apple「Screenshot specifications」頁（https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ，2026-12-07 看的；送審前再看一次）：
 
-- 1024×1024 的 App 圖示（不透明）：App 卡從 `public/favicon.svg` 畫（奶油色底、藍色外框、斜體「Fr」）
-- 建置、截圖與 TestFlight（要 Willis 在 Xcode 和 App Store Connect 操作）
-- 正式課文（內容卡）寫好之前，不建議送審
+| 尺寸 | 模擬器 | 像素（直向） |
+|---|---|---|
+| iPhone 6.3 吋（必填，Dynamic Island 中尺寸那一級） | iPhone 17 Pro | 1206 × 2622（也收 1179 × 2556） |
+| iPhone 6.9 吋（選填；沒給由 App Store Connect 從大的縮） | iPhone 17 Pro Max | 1320 × 2868 |
+| iPad 13 吋（必填，App 支援 iPad） | iPad Pro 13 吋（M5） | 2064 × 2752（也收 2048 × 2732） |
+
+- 2027 年 4 月起，用 iOS 27.1 SDK 以後建置的 App 要另交 iPhone Duo 的截圖；送審前在 App Store Connect 的上傳畫面再確認一次
+- 建議 5 張：今天的學習 → 第 1 課會話 → 發音表與對比練習 → 聽寫（打了重音字母、判分「差一點」）→ 冠詞練習
+- 狀態列時間固定 9:41：`xcrun simctl status_bar booted override --time 9:41`（`bash ios/tools/mac-check.sh` 也會設）
+- 用 a1-done 的狀態拍（有到期卡片、課都上完），淺色模式；截圖必須是這一版 App 的實際畫面
+
+## App 審查資訊
+
+- 需要登入：否
+- 聯絡人：Willis Xu；電話、電子郵件只填在 App Store Connect（和日文教室同一組）
+- 備註（英文）：
+
+```
+Français Classroom (法文教室) is a self-study French course for Traditional Chinese speakers, focused on travel and daily life (beginner to A2). No account or login is needed. All lessons and pages are bundled in the app, so it works offline and makes no network requests of its own (external links open in Safari).
+
+How to try it:
+1. 今日 (Today): today's tasks (lesson, flashcard review, pronunciation, dictation, articles) and the next lesson.
+2. 課程 (Lessons): dialogues and example sentences with Chinese translations, vocabulary, exercises and homework. Sentences are read aloud with the built-in iOS French voice.
+3. Pronunciation (發音表, from Today or the top of Lessons): sound table and minimal pairs such as tu/tout and vent/vin/vont; dictation (聽寫) with accented-letter buttons (é à ç œ) next to the text field.
+4. Articles (冠詞練習, from Today or Lessons): choose le, la, l', les, un, une, des, du, de la, au or aux; every answer is explained.
+5. 單字 (Vocabulary) and 錯題本 (Mistakes): flashcards with spaced repetition, showing the gender of each noun.
+6. 設定 (Settings): choice of French voice, a daily reminder (opens Google Calendar in Safari), backup export/import through the iOS share sheet, privacy policy and support.
+
+If no French voice is installed, everything else still works; a voice can be downloaded in Settings > Accessibility > Spoken Content > Voices > French.
+Privacy: the app collects no data; study records stay on the device.
+```
+
+## 送審前要好的事
+
+- 課程內容寫到副標題、描述說的程度（內容卡 L-01…L-12 起），描述照當時的課數改
+- 網站上線（F-R1），隱私權政策、支援網址打得開
+- iOS 外殼合併（F-A2）；截圖、建置上傳、TestFlight（F-A3，Willis 在 Xcode 和 App Store Connect 操作）

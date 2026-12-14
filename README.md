@@ -36,6 +36,14 @@
 - **更新**：有網路時打開會自動拿新版；新版要整包下載好才換上，不會只換一半。
 - **檢查**：`npm run fra -- offline` 用真的瀏覽器開一次、切成離線，再打開每一頁；手機實機要照 `docs/device-checklist.md` 走一次（上線後）。
 
+## iOS App
+
+`ios/` 是 iPhone、iPad 通用的 App 外殼（SwiftUI＋WKWebView）：把 `npm run build` 的 `dist/` 整包放進 App，沒有網路也能用；學習紀錄存在 App 裡，和 Safari、主畫面捷徑是分開的（用匯出、匯入備份互搬）。
+
+- Mac 上一次檢查：`bash ios/tools/mac-check.sh`（建置網頁 → Xcode 編譯 → iPhone、iPad 模擬器開 App 跑自我測試、截圖）
+- 用 Xcode 跑、裝到自己的裝置、TestFlight：見 `ios/README.md`；上架資料見 `docs/app-store.md`
+- 送不送審由 Willis 決定；這個 repo 的自動化不簽章上傳、不送審
+
 ## 快速開始
 
 需要 [Node.js](https://nodejs.org/) **22.12 以上**。
@@ -86,6 +94,7 @@ src/
   pages/             各頁面
 scripts/             啟動程式、離線快取（fra-pwa）、課文摘要（fra-content）、授權（fra-licenses）
 tools/               fra CLI、verify、lint-rules、check-fr（內容檢查）、prove-checks、second-opinion
+ios/                 iOS App 外殼：Xcode 專案、Swift、圖示、Mac 上的檢查腳本（ios/README.md）
 docs/                功能地圖、信任等級、糾正紀錄、已知問題、上架草稿、實機清單
 tests/               Vitest
 ```
@@ -97,6 +106,6 @@ tests/               Vitest
 ## 授權
 
 - 程式碼與教材：MIT（見 [`LICENSE`](LICENSE)）。課文、例句、練習與中文解說都是這個課程自己寫的。
-- 網站圖示是這個專案自己畫的（奶油色底、藍色外框、斜體的「Fr」字樣，沒有國旗或商標）。
+- 網站與 App 的圖示是這個專案自己畫的（奶油色底、藍色外框、斜體的「Fr」字樣，沒有國旗或商標；App 圖示用沒有外框的那一版）。
 - 打包進網站的 npm 套件（React、React Router）的授權全文，建置時自動產生成 `dist/THIRD-PARTY-LICENSES.md`。
 - 之後若收錄外部資料（例如 CC BY-SA 的發音錄音），放在獨立檔案、照原授權標示，並列在 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

@@ -11,3 +11,8 @@ coverage/
 .fra-evidence/
 .env
 .env.*
+
+# Xcode 個人設定與建置產物（iOS App：ios/）
+xcuserdata/
+*.xcuserstate
+DerivedData/

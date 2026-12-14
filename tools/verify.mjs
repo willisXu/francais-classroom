@@ -15,10 +15,12 @@ const bin = (p) => join(ROOT, 'node_modules', p);
 const INCONCLUSIVE = 78;
 const MIN_NODE = [22, 12];
 
-/** 交付的 shell 腳本（.command、.sh）：Mac 的 bash 3.2 遇到 $VAR 緊接全形字會中途停掉 */
+/** 交付的 shell 腳本（.command、.sh）：Mac 的 bash 3.2 遇到 $VAR 緊接全形字會中途停掉。根目錄的啟動檔，加上 iOS App 在 Mac 上用的腳本 */
 function scriptFiles() {
-  const top = readdirSync(ROOT).filter((n) => /\.(command|sh)$/.test(n));
-  return top.map((n) => join(ROOT, n));
+  const top = readdirSync(ROOT).filter((n) => /\.(command|sh)$/.test(n)).map((n) => join(ROOT, n));
+  const iosTools = join(ROOT, 'ios', 'tools');
+  const ios = existsSync(iosTools) ? readdirSync(iosTools).filter((n) => n.endsWith('.sh')).map((n) => join(iosTools, n)) : [];
+  return [...top, ...ios];
 }
 
 /** 找總舖師的腳本 lint：先看 ZONGPU_HOME，再看 ~/projects/zongpu */
