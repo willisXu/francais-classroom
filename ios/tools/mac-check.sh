@@ -54,7 +54,8 @@ echo "PASS 編譯：${APP}"
 { printf 'const ROUTES = '; cat docs/features/routes.json; printf ';\n'; cat ios/tools/selftest.js; } >"${OUT}/selftest-run.js"
 
 # 挑到的模擬器可能是你（或別的工作）正在用的：不改它的外觀和狀態列。
-# 原本關著、這裡才開的，測完就關掉；裝不了 App、中途按 Ctrl+C 或被 kill 也一樣
+# 這裡開的（開機前還關著的），測完就關掉；裝不了 App、中途按 Ctrl+C、關掉終端機視窗也一樣（整個程序群組都收到，眼前這一步跟著停）。
+# 不攔 kill（SIGTERM）：它通常只送給這支腳本，攔了要等眼前這一步做完才停，卡住時就停不下來；被 kill 時這裡開的模擬器不會關
 OPENED=""
 close_opened() {
   if [ -n "${OPENED}" ]; then
@@ -63,7 +64,7 @@ close_opened() {
   fi
 }
 trap 'close_opened; exit 130' INT
-trap 'close_opened; exit 143' TERM
+trap 'close_opened; exit 129' HUP
 
 # 開好的模擬器上：重新安裝 App、跑自我測試、判斷結果
 run_device() {
@@ -95,6 +96,8 @@ check_device() {
     return
   fi
   echo "== ${NAME}"
+  # 挑模擬器到現在隔了建置和編譯的幾分鐘，別人可能已經開了它：開機前再看一次，開著的就不算這裡開的（測完不關）
+  if xcrun simctl list devices 2>/dev/null | grep -F "(${UDID})" | grep -q "(Booted)"; then STATE="Booted"; fi
   if [ "${STATE}" != "Booted" ]; then
     OPENED="${UDID}"
     xcrun simctl boot "${UDID}" >/dev/null 2>&1

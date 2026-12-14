@@ -25,8 +25,9 @@ bash ios/tools/mac-check.sh        # 證據放 .fra-evidence/ios-日期時間/�
 建置網頁 → Xcode 編譯模擬器版（Debug、不簽章）→ 挑 iPhone（Dynamic Island 中尺寸那一級的 Pro）和 iPad 13 吋的模擬器 →
 重新安裝 App、跑自我測試 → 截圖。自我測試看：功能地圖（`docs/features/routes.json`）的每一頁大標題都對、網頁知道自己在 App 裡、
 沒有註冊 service worker、紀錄寫得進去、隱私權政策／支援頁／授權全文打得開、設定頁說「這是 App 版」、頁面沒有錯誤。
-結束碼：0 通過、1 失敗、78 驗不了（沒有 Xcode 或模擬器）、130／143 中途被停掉。
-挑到的模擬器可能是你正在用的：不改它的外觀和狀態列；原本關著的測完就關掉（裝不了 App、中途按 Ctrl+C 也一樣），原本開著的不動。
+結束碼：0 通過、1 失敗、78 驗不了（沒有 Xcode 或模擬器）；中途按 Ctrl+C 是 130、關掉終端機視窗是 129。
+挑到的模擬器可能是你正在用的：不改它的外觀和狀態列；開機前還關著的，測完就關掉（裝不了 App、按 Ctrl+C、關掉終端機視窗也一樣），開著的不動。
+被 kill（SIGTERM）會馬上停、不收尾：這次開的模擬器要自己關（`xcrun simctl shutdown <udid>`，udid 在證據資料夾的 simulators.txt）。
 重新安裝會清掉那台模擬器上法文教室 App 自己的紀錄。
 
 ## 用 Xcode 自己跑

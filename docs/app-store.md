@@ -107,7 +107,7 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 
 - 2027 年 4 月起，用 iOS 27.1 SDK 以後建置的 App 要另交 iPhone Duo 的截圖；送審前在 App Store Connect 的上傳畫面再確認一次
 - 建議 5 張：今天的學習 → 第 1 課會話 → 發音表與對比練習 → 聽寫（打了重音字母、判分「差一點」）→ 冠詞練習
-- 狀態列時間固定 9:41：`xcrun simctl status_bar booted override --time 9:41`（`bash ios/tools/mac-check.sh` 也會設）
+- 狀態列時間固定 9:41：`xcrun simctl status_bar booted override --time 9:41`（拍完 `xcrun simctl status_bar booted clear`；`bash ios/tools/mac-check.sh` 不動狀態列）
 - 用 a1-done 的狀態拍（有到期卡片、課都上完），淺色模式；截圖必須是這一版 App 的實際畫面
 
 ## App 審查資訊

@@ -333,7 +333,8 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
       'shift',
       'echo "$*" >>"$FAKE_DIR/simctl.log"', // 每一次呼叫都記下來：測試看有沒有改到模擬器、有沒有關掉
       'case "$1" in',
-      '  list) cat "$FAKE_DIR/devices.json" ;;',
+      // 一開始的 `list devices available -j` 給挑模擬器的清單；開機前再看一次的 `list devices` 是文字（FAKE_BOOTED_LATER：那台在編譯時被別人開了）
+      '  list) if [ -n "$3" ]; then cat "$FAKE_DIR/devices.json"; elif [ -n "$FAKE_BOOTED_LATER" ]; then echo "    iPhone 17 Pro ($FAKE_BOOTED_LATER) (Booted)"; fi ;;',
       '  install) [ -n "$FAKE_INSTALL_FAIL" ] && { echo "fake install failure"; exit 1; }',
       '    [ -n "$FAKE_INSTALL_HANG" ] && { : >"$FAKE_DIR/hanging"; sleep 20; } ;;',
       '  get_app_container) echo "$FAKE_DIR/container" ;;',
@@ -374,6 +375,7 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
       const r = spawnSync('bash', ['ios/tools/mac-check.sh', join(dir, 'out')], {
         encoding: 'utf8',
         timeout: 60_000, // 腳本壞掉卡住時一分鐘就失敗，不會等到 run-selftest.sh 的兩分鐘逾時
+        killSignal: 'SIGKILL', // 逾時一定停得下來（不管腳本攔了哪些訊號、眼前那一步卡多久）
         env,
       });
       return { code: r.status, out: `${r.stdout}${r.stderr}`, shots: ['iphone.png', 'ipad.png'].filter((f) => existsSync(join(dir, 'out', f))), simctl: simctlLog(dir) };
@@ -434,20 +436,28 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
     expect(r.simctl.filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
   });
 
-  // 會留下 20 秒的假 xcrun：scale-check 自己跑的全部測試（暫存複本裡）不跑這個，免得它在中斷測試之後還寫暫存資料夾
-  it.skipIf(process.env.FRA_SCALE_CHECK === '1')('中途按 Ctrl+C（整個程序群組收到 SIGINT）：結束碼 130，這裡開的模擬器關掉', async () => {
+  // T-0083 第二輪審查：挑模擬器是在編譯前，編譯的幾分鐘裡別人可能已經開了同一台，不能當成這裡開的、最後把它關掉
+  it('開機前再看一次：編譯時被別人開了的那台不再開機，測完也不關', async () => {
+    const r = await macCheck({ env: { FAKE_BOOTED_LATER: 'P' } });
+    expect(r.code).toBe(0);
+    expect(r.simctl.filter((l) => /^(boot|shutdown) /.test(l))).toEqual([]);
+  });
+
+  /** 跑 mac-check.sh 到「裝 App」那一步卡住時，送出訊號；回傳結束碼、訊號、送出後多久結束、假 xcrun 的呼叫 */
+  async function interrupt(sig: NodeJS.Signals, group: boolean) {
     const { dir, env } = await fakeXcode({ env: { FAKE_INSTALL_HANG: '1' } });
     const child = spawn('bash', ['ios/tools/mac-check.sh', join(dir, 'out')], { detached: true, stdio: 'ignore', env });
     try {
-      const exited = new Promise<number | null>((resolve) => child.on('exit', (code) => resolve(code)));
+      const exited = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) => child.on('exit', (code, signal) => resolve({ code, signal })));
       const until = Date.now() + 30_000;
       while (!existsSync(join(dir, 'hanging'))) {
         if (Date.now() > until || child.exitCode !== null) throw new Error(`等不到裝 App 那一步：${simctlLog(dir).join('、')}`);
         await new Promise((r) => setTimeout(r, 20));
       }
-      process.kill(-child.pid!, 'SIGINT');
-      expect(await exited).toBe(130);
-      expect(simctlLog(dir).filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
+      const t0 = Date.now();
+      process.kill(group ? -child.pid! : child.pid!, sig);
+      const r = await exited;
+      return { ...r, ms: Date.now() - t0, simctl: simctlLog(dir) };
     } finally {
       try {
         process.kill(-child.pid!, 'SIGKILL');
@@ -456,7 +466,28 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
       }
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 60_000);
+  }
+
+  // 會留下 20 秒的假 xcrun：scale-check 自己跑的全部測試（暫存複本裡）不跑這些，免得它在中斷測試之後還寫暫存資料夾
+  describe.skipIf(process.env.FRA_SCALE_CHECK === '1')('中途停掉', () => {
+    for (const [sig, code, how] of [
+      ['SIGINT', 130, '按 Ctrl+C'],
+      ['SIGHUP', 129, '關掉終端機視窗'],
+    ] as const)
+      it(`${how}（整個程序群組收到 ${sig}）：馬上結束、結束碼 ${code}，這裡開的模擬器關掉`, async () => {
+        const r = await interrupt(sig, true);
+        expect({ code: r.code, signal: r.signal }).toEqual({ code, signal: null });
+        expect(r.ms).toBeLessThan(10_000); // 卡住的那一步（20 秒）跟著停，不用等它做完
+        expect(r.simctl.filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
+      }, 60_000);
+
+    // 第二輪審查：攔了 SIGTERM 的話，只送給腳本的 kill（spawnSync 的逾時、kill <pid>）要等眼前這一步做完才停
+    it('kill（SIGTERM 只送給腳本）：馬上停，不等眼前這一步做完', async () => {
+      const r = await interrupt('SIGTERM', false);
+      expect(r.signal).toBe('SIGTERM');
+      expect(r.ms).toBeLessThan(10_000);
+    }, 60_000);
+  });
 });
 
 describe('沒有範本 App 的殘留', () => {
