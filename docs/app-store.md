@@ -125,7 +125,7 @@ How to try it:
 3. Pronunciation (發音表, from Today or the top of Lessons): sound table and minimal pairs such as tu/tout and vent/vin/vont; dictation (聽寫) with accented-letter buttons (é à ç œ) next to the text field.
 4. Articles (冠詞練習, from Today or Lessons): choose le, la, l', les, un, une, des, du, de la, au or aux; every answer is explained.
 5. 單字 (Vocabulary) and 錯題本 (Mistakes): flashcards with spaced repetition, showing the gender of each noun.
-6. 設定 (Settings): choice of French voice, a daily reminder (opens Google Calendar in Safari), backup export/import through the iOS share sheet, privacy policy and support.
+6. 設定 (Settings): choice of French voice, a daily reminder (opens Google Calendar in Safari), backup export (through the iOS share sheet) and import (from the Files picker), privacy policy and support.
 
 If no French voice is installed, everything else still works; a voice can be downloaded in Settings > Accessibility > Spoken Content > Voices > French.
 Privacy: the app collects no data; study records stay on the device.
@@ -136,3 +136,4 @@ Privacy: the app collects no data; study records stay on the device.
 - 課程內容寫到副標題、描述說的程度（內容卡 L-01…L-12 起），描述照當時的課數改
 - 網站上線（F-R1），隱私權政策、支援網址打得開
 - iOS 外殼合併（F-A2）；截圖、建置上傳、TestFlight（F-A3，Willis 在 Xcode 和 App Store Connect 操作）
+- 支援頁（`public/support.html`，也是上面的支援網址）還寫「練習都是用點的、不用打字」，F-04 的聽寫要打字：改成和描述、審查備註一樣（網站的卡）

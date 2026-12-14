@@ -4,10 +4,10 @@
 
 ## 這個專案的失敗長什麼樣
 - 學錯的法文：重音、陰陽性、省略、? ! : ; 前面的空格錯了，冠詞推導或內容檢查放過錯的寫法、擋掉對的寫法，或中文說明誤導（學習者會照著背）。
-- 學習紀錄被蓋掉或丟掉：兩個分頁互蓋、匯入備份只換一半、儲存鍵沒用 fra 開頭和同源的其他教室撞名。
+- 學習紀錄被蓋掉或丟掉：兩個分頁互蓋、匯入備份只換一半、儲存鍵沒用 fra 開頭和同源的其他教室撞名、App 的來源（francais://app）改了，App 裡的紀錄全部對不到。
 - 離線打不開：service worker 的預先下載清單漏了檔案、快取名稱被其他教室刪掉，飛航模式只剩白畫面。
 - iPhone 上按不到：觸控範圍小於 44×44、320 寬整頁撐開、語音只在 Mac 上測過。
-- Mac 上才壞的腳本：.command 用了 bash 4 的寫法或 $VAR 緊接全形字，Mac 的 bash 3.2 中途停掉。
+- Mac 上才壞的腳本：.command 和 ios/tools/*.sh 用了 bash 4 的寫法或 $VAR 緊接全形字，Mac 的 bash 3.2 中途停掉。
 - 繞過審批線：改 .claude、CI、已知問題清單，或推送、合併、刪檔沒有經過 Willis。
 
 ## 高風險路徑
@@ -20,8 +20,7 @@
 - `tools/fra.mjs` — UI 稽核本身（44×44 觸控、320 寬、axe、離線）；改壞了版面問題全部「通過」
 - `tools/prove-checks.mjs` — 證明每條規則在真的舊錯上會報錯；拿掉一筆，那條規則就沒人驗
 - `tools/lint-rules.mjs` — 護欄本身（計時器焦點、直接取時間、繞過 store、儲存前綴、重複記紀錄）
-- `tools/check-fr.mjs` — 內容檢查；放太鬆會讓錯的法文過關
-- `tools/check-fr-rules.mjs` — 內容檢查的規則表（法文規則 FRENCH_RULES：省略、冠詞、重音、標點…）；放太鬆學錯、太嚴誤報
+- `tools/check-fr*.mjs` — 內容檢查和它的規則表（check-fr-rules.mjs 的 FRENCH_RULES：省略、冠詞、重音、標點…）；放太鬆錯的法文過關，太嚴誤報
 - `tools/content-schema.mjs` — 課文與單字卡的格式（gender、plural 什麼時候要寫、number: "pl"、fem、h_aspire）；放太鬆，錯的複數、冠詞直接上畫面
 - `src/lib/french.mjs` — 冠詞推導、省略、連音、顯示用的不換行空格（網站與內容檢查共用）
 - `src/data/french-elision.json` — h aspiré 與不省略清單（le héros、le onze）；少一個字就推導出 l'héros
@@ -41,6 +40,7 @@
 - `.github/**` — CI 與 GitHub Pages 部署
 - `docs/features/audit-baseline.json` — 已知問題清單，只有 Willis 能加或延長
 - `content/**` — 學習者實際讀到的法文與中文
+- `ios/**` — iOS App 外殼：App 的學習紀錄綁在 `francais://app` 這個來源（scheme、host、資料存放改了就全部對不到）；只有 Mac 上的 `bash ios/tools/mac-check.sh` 驗得到
 
 ## 略過
 - `package-lock.json`

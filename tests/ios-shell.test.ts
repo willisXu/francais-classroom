@@ -1,6 +1,6 @@
 // iOS App 外殼（F-A2）：Xcode 專案設定、注入的名稱和網頁對得上、隱私清單、圖示、Mac 腳本的寫法、自我測試與判斷、沒有範本的殘留。
 // 沙盒和 CI 沒有 Xcode：真的編譯、在模擬器開 App 由 Mac 上的 bash ios/tools/mac-check.sh 做（合併核准裡跑）。
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -180,6 +180,11 @@ describe('隱私清單與圖示', () => {
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1024, 1024]);
     expect({ bitDepth: png[24], colorType: png[25] }).toEqual({ bitDepth: 8, colorType: 2 }); // 2 = RGB，沒有 alpha
+    // RGB 也能用 tRNS 這一段指定透明色（壓縮工具有時把 RGBA 存成這樣），App Store 一樣會退：逐段看，不能有 tRNS
+    const chunks: string[] = [];
+    for (let at = 8; at + 8 <= png.length; at += 12 + png.readUInt32BE(at)) chunks.push(png.subarray(at + 4, at + 8).toString('latin1'));
+    expect(chunks).not.toContain('tRNS');
+    expect(chunks.at(-1)).toBe('IEND');
   });
 });
 
@@ -326,8 +331,11 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
       '#!/bin/sh',
       '[ "$1" = simctl ] || exit 1',
       'shift',
+      'echo "$*" >>"$FAKE_DIR/simctl.log"', // 每一次呼叫都記下來：測試看有沒有改到模擬器、有沒有關掉
       'case "$1" in',
       '  list) cat "$FAKE_DIR/devices.json" ;;',
+      '  install) [ -n "$FAKE_INSTALL_FAIL" ] && { echo "fake install failure"; exit 1; }',
+      '    [ -n "$FAKE_INSTALL_HANG" ] && { : >"$FAKE_DIR/hanging"; sleep 20; } ;;',
       '  get_app_container) echo "$FAKE_DIR/container" ;;',
       '  launch) mkdir -p "$FAKE_DIR/container/tmp"; cp "$FAKE_SELFTEST" "$FAKE_DIR/container/tmp/selftest.json" ;;',
       '  io) : >"$4" ;;',
@@ -341,24 +349,34 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
   const ipad = { name: 'iPad Pro 13-inch (M5)', udid: 'D', state: 'Booted' };
   const sims = (...devices: object[]) => ({ devices: { 'com.apple.CoreSimulator.SimRuntime.iOS-27-1': devices } });
 
-  async function macCheck(opts: { devices?: object; selftest?: string; env?: Record<string, string> } = {}) {
+  type Opts = { devices?: object; selftest?: string; env?: Record<string, string> };
+  /** 假的 Xcode 放進暫存資料夾，回傳資料夾和跑 mac-check.sh 的環境變數 */
+  async function fakeXcode(opts: Opts) {
     const selftest = opts.selftest ?? (await runSelftest());
     const dir = mkdtempSync(join(tmpdir(), 'fra-maccheck-'));
+    const bin = join(dir, 'bin');
+    mkdirSync(bin);
+    for (const [name, body] of Object.entries(FAKES)) {
+      writeFileSync(join(bin, name), `${body}\n`);
+      chmodSync(join(bin, name), 0o755);
+    }
+    writeFileSync(join(dir, 'devices.json'), JSON.stringify(opts.devices ?? sims(iphone, ipad)));
+    writeFileSync(join(dir, 'selftest.json'), selftest);
+    const env = { PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`, HOME: dir, PLISTBUDDY: join(bin, 'PlistBuddy'), FAKE_DIR: dir, FAKE_SELFTEST: join(dir, 'selftest.json'), ...opts.env };
+    return { dir, env };
+  }
+  /** 假的 xcrun simctl 被叫了哪些（每次一行，例如「boot P」） */
+  const simctlLog = (dir: string) => (existsSync(join(dir, 'simctl.log')) ? read(join(dir, 'simctl.log')).trim().split('\n') : []);
+
+  async function macCheck(opts: Opts = {}) {
+    const { dir, env } = await fakeXcode(opts);
     try {
-      const bin = join(dir, 'bin');
-      mkdirSync(bin);
-      for (const [name, body] of Object.entries(FAKES)) {
-        writeFileSync(join(bin, name), `${body}\n`);
-        chmodSync(join(bin, name), 0o755);
-      }
-      writeFileSync(join(dir, 'devices.json'), JSON.stringify(opts.devices ?? sims(iphone, ipad)));
-      writeFileSync(join(dir, 'selftest.json'), selftest);
       const r = spawnSync('bash', ['ios/tools/mac-check.sh', join(dir, 'out')], {
         encoding: 'utf8',
         timeout: 60_000, // 腳本壞掉卡住時一分鐘就失敗，不會等到 run-selftest.sh 的兩分鐘逾時
-        env: { PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`, HOME: dir, PLISTBUDDY: join(bin, 'PlistBuddy'), FAKE_DIR: dir, FAKE_SELFTEST: join(dir, 'selftest.json'), ...opts.env },
+        env,
       });
-      return { code: r.status, out: `${r.stdout}${r.stderr}`, shots: ['iphone.png', 'ipad.png'].filter((f) => existsSync(join(dir, 'out', f))) };
+      return { code: r.status, out: `${r.stdout}${r.stderr}`, shots: ['iphone.png', 'ipad.png'].filter((f) => existsSync(join(dir, 'out', f))), simctl: simctlLog(dir) };
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -399,6 +417,46 @@ describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假�
     expect(phoneOnly.out).toContain('INCONCLUSIVE 找不到 ipad 的模擬器');
     expect(phoneOnly.code).toBe(78);
   });
+
+  // T-0083 第一輪審查：挑到的模擬器可能正被別的工作用著（例如截圖要的狀態列）；原本是切成淺色、清掉狀態列，裝不了 App 時還留著開機
+  it('不改模擬器的外觀和狀態列；原本關著的 iPhone 測完關掉，原本開著的 iPad 不動', async () => {
+    const r = await macCheck();
+    expect(r.code).toBe(0);
+    expect(r.simctl.filter((l) => /^(ui|status_bar) /.test(l))).toEqual([]);
+    expect(r.simctl.filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
+  });
+
+  it('裝不了 App：結束碼 1，這裡開的模擬器一樣關掉', async () => {
+    const r = await macCheck({ env: { FAKE_INSTALL_FAIL: '1' } });
+    expect(r.out).toContain('FAIL iPhone 17 Pro（iOS 27.1） 裝不了 App');
+    expect(r.out).toContain('FAIL iPad Pro 13-inch (M5)（iOS 27.1） 裝不了 App');
+    expect(r.code).toBe(1);
+    expect(r.simctl.filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
+  });
+
+  // 會留下 20 秒的假 xcrun：scale-check 自己跑的全部測試（暫存複本裡）不跑這個，免得它在中斷測試之後還寫暫存資料夾
+  it.skipIf(process.env.FRA_SCALE_CHECK === '1')('中途按 Ctrl+C（整個程序群組收到 SIGINT）：結束碼 130，這裡開的模擬器關掉', async () => {
+    const { dir, env } = await fakeXcode({ env: { FAKE_INSTALL_HANG: '1' } });
+    const child = spawn('bash', ['ios/tools/mac-check.sh', join(dir, 'out')], { detached: true, stdio: 'ignore', env });
+    try {
+      const exited = new Promise<number | null>((resolve) => child.on('exit', (code) => resolve(code)));
+      const until = Date.now() + 30_000;
+      while (!existsSync(join(dir, 'hanging'))) {
+        if (Date.now() > until || child.exitCode !== null) throw new Error(`等不到裝 App 那一步：${simctlLog(dir).join('、')}`);
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      process.kill(-child.pid!, 'SIGINT');
+      expect(await exited).toBe(130);
+      expect(simctlLog(dir).filter((l) => /^(boot|shutdown) /.test(l))).toEqual(['boot P', 'shutdown P']);
+    } finally {
+      try {
+        process.kill(-child.pid!, 'SIGKILL');
+      } catch {
+        /* 整個群組都結束了 */
+      }
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
 });
 
 describe('沒有範本 App 的殘留', () => {
@@ -421,5 +479,16 @@ describe('沒有範本 App 的殘留', () => {
   it('Xcode 的個人設定與建置產物不進 git', () => {
     const ignore = read('.gitignore');
     for (const must of ['xcuserdata/', '*.xcuserstate', 'DerivedData/']) expect(ignore).toContain(must);
+  });
+});
+
+// T-0083 第一輪審查：改 ios/ 也要算高風險（App 的學習紀錄綁在 francais://app 這個來源，只有 Mac 驗得到）
+describe('REVIEW.md 跟著加上 iOS 外殼', () => {
+  const lines = read('REVIEW.md').trimEnd().split('\n');
+  it('高風險路徑有 ios/**；失敗樣子寫到 App 的來源和 ios/tools 的腳本；還是 60 行以內', () => {
+    expect(lines.some((l) => l.startsWith('- `ios/**` — '))).toBe(true);
+    expect(lines.find((l) => l.startsWith('- 學習紀錄被蓋掉或丟掉')) ?? '').toContain('francais://app');
+    expect(lines.find((l) => l.startsWith('- Mac 上才壞的腳本')) ?? '').toContain('ios/tools/*.sh');
+    expect(lines.length).toBeLessThanOrEqual(60);
   });
 });

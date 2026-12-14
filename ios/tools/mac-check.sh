@@ -53,25 +53,20 @@ echo "PASS 編譯：${APP}"
 # 自我測試要打開功能地圖的每一頁：把 docs/features/routes.json 放在 selftest.js 前面
 { printf 'const ROUTES = '; cat docs/features/routes.json; printf ';\n'; cat ios/tools/selftest.js; } >"${OUT}/selftest-run.js"
 
-check_device() {
-  LINE="$(grep "^${1}${TAB}" "${OUT}/simulators.txt")"
-  UDID="$(printf '%s' "${LINE}" | cut -f 2)"
-  STATE="$(printf '%s' "${LINE}" | cut -f 3)"
-  NAME="$(printf '%s' "${LINE}" | cut -f 4)"
-  if [ -z "${UDID}" ]; then
-    echo "INCONCLUSIVE 找不到 ${1} 的模擬器：Xcode → Settings → Components 下載 iOS 模擬器"
-    UNSURE=1
-    return
+# 挑到的模擬器可能是你（或別的工作）正在用的：不改它的外觀和狀態列。
+# 原本關著、這裡才開的，測完就關掉；裝不了 App、中途按 Ctrl+C 或被 kill 也一樣
+OPENED=""
+close_opened() {
+  if [ -n "${OPENED}" ]; then
+    xcrun simctl shutdown "${OPENED}" >/dev/null 2>&1
+    OPENED=""
   fi
-  echo "== ${NAME}"
-  [ "${STATE}" = "Booted" ] || xcrun simctl boot "${UDID}" >/dev/null 2>&1
-  if ! xcrun simctl bootstatus "${UDID}" -b >/dev/null 2>&1; then
-    echo "FAIL ${NAME} 開不起來"
-    FAILED=1
-    return
-  fi
-  xcrun simctl ui "${UDID}" appearance light >/dev/null 2>&1
-  xcrun simctl status_bar "${UDID}" override --time 9:41 >/dev/null 2>&1
+}
+trap 'close_opened; exit 130' INT
+trap 'close_opened; exit 143' TERM
+
+# 開好的模擬器上：重新安裝 App、跑自我測試、判斷結果
+run_device() {
   # 從乾淨的狀態開始：上一次留下的學習紀錄不影響結果
   xcrun simctl uninstall "${UDID}" "${BID}" >/dev/null 2>&1
   if ! xcrun simctl install "${UDID}" "${APP}" >"${OUT}/${1}-install.log" 2>&1; then
@@ -87,8 +82,30 @@ check_device() {
     echo "FAIL ${NAME}：結果在 ${OUT}/${1}-selftest.json"
     FAILED=1
   fi
-  xcrun simctl status_bar "${UDID}" clear >/dev/null 2>&1
-  [ "${STATE}" = "Booted" ] || xcrun simctl shutdown "${UDID}" >/dev/null 2>&1
+}
+
+check_device() {
+  LINE="$(grep "^${1}${TAB}" "${OUT}/simulators.txt")"
+  UDID="$(printf '%s' "${LINE}" | cut -f 2)"
+  STATE="$(printf '%s' "${LINE}" | cut -f 3)"
+  NAME="$(printf '%s' "${LINE}" | cut -f 4)"
+  if [ -z "${UDID}" ]; then
+    echo "INCONCLUSIVE 找不到 ${1} 的模擬器：Xcode → Settings → Components 下載 iOS 模擬器"
+    UNSURE=1
+    return
+  fi
+  echo "== ${NAME}"
+  if [ "${STATE}" != "Booted" ]; then
+    OPENED="${UDID}"
+    xcrun simctl boot "${UDID}" >/dev/null 2>&1
+  fi
+  if xcrun simctl bootstatus "${UDID}" -b >/dev/null 2>&1; then
+    run_device "${1}"
+  else
+    echo "FAIL ${NAME} 開不起來"
+    FAILED=1
+  fi
+  close_opened
 }
 
 check_device iphone
