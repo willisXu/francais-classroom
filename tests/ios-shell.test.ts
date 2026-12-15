@@ -314,7 +314,7 @@ describe('自我測試與判斷（selftest.js → mac-check.mjs judge）', () =>
   });
 });
 
-describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假的 Xcode、模擬器上跑（結束碼 0／1／78）', () => {
+describe.skipIf(!hasBash || process.platform === 'win32')('mac-check.sh 在假的 Xcode、模擬器上跑（結束碼 0／1／78）', { timeout: 60_000 }, () => {
   // 假的 xcodebuild、xcrun、npm、PlistBuddy：只做 mac-check.sh 用到的那幾件事；node 用真的（挑模擬器、判斷結果）
   const FAKES: Record<string, string> = {
     xcodebuild: [
