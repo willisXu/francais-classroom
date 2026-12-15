@@ -1,0 +1,30 @@
+{
+  "lang": "fr",
+  "note": "自己照 Wiktionnaire 的變化表出的公開題（2026-12-15 查）：現在式照表，複合過去式照表上的助動詞與過去分詞組合，être 的分詞照性別、單複數變。總舖師驗收另外用沒公開的題目。",
+  "items": [
+    {"id": "pub-01", "verb": "être", "tense": "present", "person": "1p", "expect": "sommes", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/être"},
+    {"id": "pub-02", "verb": "avoir", "tense": "present", "person": "3p", "expect": "ont", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/avoir"},
+    {"id": "pub-03", "verb": "aller", "tense": "present", "person": "3p", "expect": "vont", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/aller"},
+    {"id": "pub-04", "verb": "faire", "tense": "present", "person": "2p", "expect": "faites", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/faire"},
+    {"id": "pub-05", "verb": "venir", "tense": "present", "person": "3p", "expect": "viennent", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/venir"},
+    {"id": "pub-06", "verb": "manger", "tense": "present", "person": "1p", "expect": "mangeons", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/manger"},
+    {"id": "pub-07", "verb": "commencer", "tense": "present", "person": "1p", "expect": "commençons", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/commencer"},
+    {"id": "pub-08", "verb": "acheter", "tense": "present", "person": "3s", "expect": "achète", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/acheter"},
+    {"id": "pub-09", "verb": "appeler", "tense": "present", "person": "3p", "expect": "appellent", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/appeler"},
+    {"id": "pub-10", "verb": "préférer", "tense": "present", "person": "1s", "expect": "préfère", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/préférer"},
+    {"id": "pub-11", "verb": "préférer", "tense": "present", "person": "2p", "expect": "préférez", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/préférer"},
+    {"id": "pub-12", "verb": "finir", "tense": "present", "person": "1p", "expect": "finissons", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/finir"},
+    {"id": "pub-13", "verb": "attendre", "tense": "present", "person": "3s", "expect": "attend", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/attendre"},
+    {"id": "pub-14", "verb": "prendre", "tense": "present", "person": "3p", "expect": "prennent", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/prendre"},
+    {"id": "pub-15", "verb": "manger", "tense": "passe-compose", "person": "1s", "expect": "ai mangé", "aux": "avoir", "participle": "mangé", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/manger"},
+    {"id": "pub-16", "verb": "prendre", "tense": "passe-compose", "person": "3p", "expect": "ont pris", "aux": "avoir", "participle": "pris", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/prendre"},
+    {"id": "pub-17", "verb": "faire", "tense": "passe-compose", "person": "2s", "expect": "as fait", "aux": "avoir", "participle": "fait", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/faire"},
+    {"id": "pub-18", "verb": "avoir", "tense": "passe-compose", "person": "1p", "expect": "avons eu", "aux": "avoir", "participle": "eu", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/avoir"},
+    {"id": "pub-19", "verb": "être", "tense": "passe-compose", "person": "2p", "expect": "avez été", "aux": "avoir", "participle": "été", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/être"},
+    {"id": "pub-20", "verb": "venir", "tense": "passe-compose", "person": "3s", "gender": "f", "expect": "est venue", "aux": "être", "participle": "venu", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/venir"},
+    {"id": "pub-21", "verb": "tomber", "tense": "passe-compose", "person": "3p", "gender": "f", "expect": "sont tombées", "aux": "être", "participle": "tombé", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/tomber"},
+    {"id": "pub-22", "verb": "aller", "tense": "passe-compose", "person": "1p", "gender": "m", "expect": "sommes allés", "aux": "être", "participle": "allé", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/aller"},
+    {"id": "pub-23", "verb": "partir", "tense": "passe-compose", "person": "3p", "gender": "m", "expect": "sont partis", "aux": "être", "participle": "parti", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/partir"},
+    {"id": "pub-24", "verb": "naître", "tense": "passe-compose", "person": "1s", "gender": "f", "expect": "suis née", "aux": "être", "participle": "né", "source": "https://fr.wiktionary.org/wiki/Conjugaison:français/naître"}
+  ]
+}

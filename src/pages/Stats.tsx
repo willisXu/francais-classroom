@@ -127,7 +127,7 @@ export default function Stats() {
           {hasDrill ? (
             <div>
               <p className="viz-title">練習題（題）</p>
-              <Columns data={weekCols('drill')} max={weekMax('drill')} unit="題" color={C.s1} label="每週練習題題數（課文、單元小測驗、對比練習、聽寫、冠詞練習）" />
+              <Columns data={weekCols('drill')} max={weekMax('drill')} unit="題" color={C.s1} label="每週練習題題數（課文、單元小測驗、對比練習、聽寫、冠詞練習、動詞練習）" />
             </div>
           ) : null}
         </div>

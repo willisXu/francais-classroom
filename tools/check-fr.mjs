@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { FRENCH_RULES, FUNCTION_WORDS, MAINLAND_TERMS, SIMPLIFIED_ONLY, SPELLING_RULES, frenchProblems, hAspireWords, lemmaContext } from './check-fr-rules.mjs';
 import { CARD_ID, validateLesson, validateVocab } from './content-schema.mjs';
 import { joinTiles, normalizeText } from '../src/lib/text.mjs';
+import { lemmaInSentence, lemmatize } from '../src/lib/verbs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LOCK_FILE = 'tools/content-ids.json';
@@ -139,7 +140,8 @@ function* lessonTexts(doc) {
           const q = `${p}.items[${i}]`;
           for (const k of ['q', 'zh', 'why']) if (typeof d[k] === 'string') yield zh(`${q}.${k}`, d[k]);
           // 選擇題答完念整句（fr 填上答案；有 say 念 say）、聽力題念 fr（或 say）
-          if (typeof d.fr === 'string') yield fr(`${q}.fr`, d.fr.replace(/_{3,}/g, '…'), d.lemmas, { spoken: true, saySlot: true, say: d.say });
+          // whole：填上答案的整句（lemmas 寫變化形時，看它在句子裡是不是動詞）
+          if (typeof d.fr === 'string') yield fr(`${q}.fr`, d.fr.replace(/_{3,}/g, '…'), d.lemmas, { spoken: true, saySlot: true, say: d.say, whole: d.fr.replace(/_{3,}/g, () => String(d.options?.[d.answer] ?? '…')) });
           if (typeof d.say === 'string') yield fr(`${q}.say`, d.say, undefined, { spoken: true, isSay: true });
           const optionsFr = d.kind === 'choice' ? !d.optionsZh : !!d.optionsFr;
           // 考拼寫的題目（spellingOptions）：選項裡故意有錯的寫法，選項不做拼寫檢查（簡體字照樣檢查）
@@ -324,14 +326,28 @@ export function checkContent(files, { only = null, lock = {} } = {}) {
         if (typeof c.lemma === 'string') known.add(fold(c.lemma));
         if (typeof c.id === 'string') known.add(c.id);
       }
+      // lemmas 寫變化形也可以（F-03）：suis → être、ai mangé → avoir＋manger；還原的原形要有卡，而且在這一句裡真的是動詞
+      const verbs = visibleCards.filter((c) => c.pos === 'verb' && typeof c.lemma === 'string').map((c) => fold(c.lemma));
+      const nouns = new Set(visibleCards.filter((c) => c.pos === 'noun' && typeof c.lemma === 'string').map((c) => fold(c.lemma)));
+      const cardOf = d.sample ? '加進範例課的單字檔' : `在 content/vocab/${String(n).padStart(3, '0')}.json 加卡片並列進 meta.words，或改用學過的字`;
+      const upTo = d.sample ? '' : `（到第 ${n} 課為止）`;
       for (const t of lessonTexts(d.doc))
-        for (const lemma of t.sharedLemmas ? [] : t.lemmas ?? [])
-          if (typeof lemma === 'string' && !known.has(CARD_ID.test(lemma) ? lemma : fold(lemma)))
-            add(file, `${t.path.replace(/\.(fr|tiles|options\[\d+\])$/, '')}.lemmas`, {
-              rule: 'new-word',
-              found: lemma,
-              message: d.sample ? `「${lemma}」沒有單字卡：加進範例課的單字檔` : `「${lemma}」沒有單字卡（到第 ${n} 課為止）：在 content/vocab/${String(n).padStart(3, '0')}.json 加卡片並列進 meta.words，或改用學過的字`,
-            });
+        for (const lemma of t.sharedLemmas ? [] : t.lemmas ?? []) {
+          if (typeof lemma !== 'string' || known.has(CARD_ID.test(lemma) ? lemma : fold(lemma))) continue;
+          if (!CARD_ID.test(lemma) && lemmaInSentence(lemma, t.whole ?? t.text, known, { verbs, nouns })) continue;
+          const forms = CARD_ID.test(lemma) ? [] : lemmatize(lemma, verbs);
+          const carded = forms.find((f) => f.lemmas.every((l) => known.has(l)));
+          const missing = forms[0]?.lemmas.filter((l) => !known.has(l)) ?? [];
+          add(file, `${t.path.replace(/\.(fr|tiles|options\[\d+\])$/, '')}.lemmas`, {
+            rule: 'new-word',
+            found: lemma,
+            message: carded
+              ? `「${lemma}」沒有單字卡${upTo}，在這一句裡也看不出是動詞 ${carded.lemmas.join('＋')}：是動詞就寫原形，是別的字就${cardOf}`
+              : missing.length
+                ? `「${lemma}」還原成 ${forms[0].lemmas.join('＋')}，「${missing.join('」「')}」沒有單字卡${upTo}：${cardOf}`
+                : `「${lemma}」沒有單字卡${upTo}：${cardOf}`,
+          });
+        }
     }
   }
   return only ? findings.filter((f) => only.has(f.file)) : findings;

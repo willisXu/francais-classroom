@@ -12,7 +12,7 @@ import { studyDayKey } from '../src/lib/date';
 import routes from '../docs/features/routes.json';
 import { fakeStorage } from './fakeStorage';
 import { fakeVoice, loadSpeech } from './fakeSpeech';
-import { ARTICLE_GOAL } from '../src/lib/today';
+import { ARTICLE_GOAL, VERB_GOAL } from '../src/lib/today';
 
 type Entry = { id: string; paths: string[]; h1?: string };
 const DAY = 86_400_000;
@@ -114,17 +114,16 @@ describe('學習紀錄頁', () => {
     expect(some.html).toContain('練習題（題）');
   });
 
-  it('練習題那張圖給讀螢幕軟體的說明，只寫現在真的有的練習（課文、單元小測驗、F-04 的對比練習與聽寫、F-05 的冠詞練習），不寫還沒有的動詞', async () => {
+  it('練習題那張圖給讀螢幕軟體的說明，只寫現在真的有的練習（課文、單元小測驗、F-04 的對比練習與聽寫、F-05 的冠詞練習、F-03 的動詞練習）', async () => {
     activityStore.load({ [studyDayKey(Date.now())]: { review: 3, drill: 2 } });
     const { html, errors } = await render('/stats');
     expect(errors).toEqual([]);
     const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
-    expect(labels).toContain('每週練習題題數（課文、單元小測驗、對比練習、聽寫、冠詞練習）');
-    expect(labels.filter((l) => /動詞/.test(l))).toEqual([]);
+    expect(labels).toContain('每週練習題題數（課文、單元小測驗、對比練習、聽寫、冠詞練習、動詞練習）');
   });
 
-  it('只做過聽寫（dictation）或冠詞練習（article）也算練習題（F-05）', async () => {
-    for (const day of [{ review: 1, dictation: 2 }, { review: 1, article: 3 }]) {
+  it('只做過聽寫（dictation）、冠詞練習（article）或動詞練習（verb）也算練習題', async () => {
+    for (const day of [{ review: 1, dictation: 2 }, { review: 1, article: 3 }, { review: 1, verb: 3 }]) {
       activityStore.load({ [studyDayKey(Date.now())]: day });
       const { html, errors } = await render('/stats');
       expect(errors).toEqual([]);
@@ -143,7 +142,7 @@ describe('學習紀錄頁', () => {
 describe('首頁「今天的任務」', () => {
   // F-01 第一次驗收（dc8c86d）：課都上完、卡片沒有到期也沒有新卡時，今天的任務是空的，
   // 首頁卻寫「課程還沒有內容。」（範本有發音、冠詞的任務，任務清單不會空，所以碰不到）。
-  // F-05 加回發音、聽寫、冠詞：測試環境不能發音，發音、聽寫改成說明、不擋完成；冠詞練完一輪就是今天都完成了
+  // F-05 加回發音、聽寫、冠詞：測試環境不能發音，發音、聽寫改成說明、不擋完成；冠詞、動詞（F-03）各練完一輪就是今天都完成了
   const allDone = () => {
     const now = Date.now();
     expect(LESSON_META.length).toBeGreaterThan(0);
@@ -155,9 +154,9 @@ describe('首頁「今天的任務」', () => {
     return now;
   };
 
-  it('課都上完、卡片 5 天後才到期、沒有新卡、今天的冠詞練完了：顯示「今天的任務都完成了」，不能說「課程還沒有內容」', async () => {
+  it('課都上完、卡片 5 天後才到期、沒有新卡、今天的冠詞、動詞練完了：顯示「今天的任務都完成了」，不能說「課程還沒有內容」', async () => {
     const now = allDone();
-    activityStore.load({ [studyDayKey(now)]: { article: ARTICLE_GOAL } });
+    activityStore.load({ [studyDayKey(now)]: { article: ARTICLE_GOAL, verb: VERB_GOAL } });
     const { html, errors } = await render('/');
     expect(errors).toEqual([]);
     const page = text(html);
@@ -176,6 +175,8 @@ describe('首頁「今天的任務」', () => {
     expect(page).toContain('（這台裝置先跳過）');
     expect(html).toContain('href="/articles"');
     expect(page).toContain('去練冠詞');
+    expect(html).toContain('href="/verbs"');
+    expect(page).toContain('去練動詞');
   });
 
   it('有法文語音：發音、聽寫照常列（沒有跳過的說明）', async () => {

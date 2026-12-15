@@ -82,9 +82,10 @@ node tools/check-fr.mjs content/lessons/009.json content/vocab/009.json
 
 ## lemmas（原形清單）
 
-每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`）、名詞寫單數（人的陰性形寫陽性的原形：`étudiante` → `étudiant`、`amie` → `ami`；只有複數的字照卡片寫 `toilettes`）、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）、指示形容詞與所有格寫 `ce`、`mon`。
+每一句法文（會話、例句、練習題）附上這句用到的字的原形，小寫（可以有撇號、空格、連字號：`s'appeler`、`au revoir`、`s'il vous plaît`、`week-end`）：動詞寫不定詞（`appelle` → `s'appeler`、`voudrais` → `vouloir`；現在式、複合過去式、近未來、剛剛過去也可以照句子寫變化形，見下面）、名詞寫單數（人的陰性形寫陽性的原形：`étudiante` → `étudiant`、`amie` → `ami`；只有複數的字照卡片寫 `toilettes`）、形容詞寫陽性單數（`enchantée` → `enchanté`）、冠詞寫 `le`／`un`（`l'` 也寫 `le`）、省略的代名詞寫原形（`j'` → `je`）、指示形容詞與所有格寫 `ce`、`mon`。
 內容檢查會確認每個原形都在「到這一課為止的單字卡」或功能詞清單裡（冠詞、介系詞、人稱代名詞、`ce`、`mon` 這類限定詞、`et`、`ou`、`mais`、`que`、`ne`、`pas` 等，在 `tools/check-fr-rules.mjs`）。
 內容檢查也用 lemmas 找到這一句的名詞是哪一張卡，檢查冠詞的陰陽性（`une café` 報錯）。**同形不同性的字**（`le livre` 書／`la livre` 磅）是兩張卡，lemmas 寫卡片 id 指明是哪一張：`"lemmas": ["je", "vouloir", "un", "a1-0123"]`；只寫 `livre` 會報「要寫卡片 id」。
+動詞寫變化形時，內容檢查用 `src/lib/verbs.mjs` 還原：`suis` → `être`、`ai mangé` → `avoir`＋`manger`、`vais manger` → `aller`＋`manger`，還原出來的每一個原形都要有卡。和名詞、形容詞同形的（`porte`、`lit`、`ouvert`），這一句裡看不出是動詞就照樣報，改寫原形就好；其他時態（`voudrais`、`était`）一律寫原形。
 沒有卡的字會報「新詞沒有單字卡」：在這一課的單字檔加卡片並列進 `meta.words`，或改用學過的字。人名不用列。
 
 ## 單字卡

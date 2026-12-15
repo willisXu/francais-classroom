@@ -41,7 +41,7 @@ export default function Home() {
           <Fr text={greeting(now)} /> 今天的學習
         </h1>
         <p className="lede">
-          {days ? `已經連續學習 ${days} 天。` : '每天一點點：上一課、複習單字卡，練發音、聽寫和冠詞。'}
+          {days ? `已經連續學習 ${days} 天。` : '每天一點點：上一課、複習單字卡，練發音、聽寫、冠詞和動詞。'}
           完成 {lessonsDone(lessons)}／{LESSON_META.length} 課。
         </p>
       </header>
@@ -102,6 +102,9 @@ export default function Home() {
           </li>
           <li>
             <Link to="/articles">冠詞練習</Link>
+          </li>
+          <li>
+            <Link to="/verbs">動詞練習</Link>
           </li>
           {mistakes ? (
             <li>

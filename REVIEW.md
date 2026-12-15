@@ -1,5 +1,4 @@
 # REVIEW.md：法文自學教室（francais-classroom）
-
 給審查者看（review-change skill、驗收 agent）。Willis 維護，越短越好；審查者反覆抓到同一類問題，就把它寫進來。
 
 ## 這個專案的失敗長什麼樣
@@ -33,6 +32,7 @@
 - `src/data/sounds.json` — 發音表的說明、例字與對比練習（錯題本的鍵是組的 id）；說明寫錯，學習者照著念錯
 - `src/data/article-nouns.json` — 冠詞練習的名詞（陰陽性、h aspiré、不規則複數、可不可數、否定題的句子）；陰陽性寫錯，答案和說明跟著錯
 - `src/lib/articleDrill.ts` — 冠詞練習出題、選項與「為什麼」、錯題本的鍵（答案由 french.mjs 推導）；說明寫錯學習者照著背
+- `src/lib/verb*` — 動詞引擎（變化、助動詞、分詞一致、還原成原形；網站、內容檢查、holdout 共用）與動詞練習的選項；錯一格，答案跟著錯，或把對的當成錯的
 - `tools/scale-check.mjs` — npm run verify 的一步：工作區的檔案補到 44 課再跑全部測試；改壞了，寫死課數、卡數的測試就沒人抓
 - `tools/content-ids.json` — 單字卡 id 登記；改掉舊 id，學習紀錄就對不到卡片
 - `src/lib/pwa.ts` — 註冊與更新 service worker；壞掉時卡在舊版或離線打不開

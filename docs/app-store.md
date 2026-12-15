@@ -61,7 +61,7 @@
 
 ## 1.0 版
 
-- 宣傳文字（170 字內）：從打招呼開始，以旅遊和日常生活為主，一路學到 A2：發音表與對比練習、聽寫、冠詞練習、單字卡間隔複習。不用帳號，離線也能學。
+- 宣傳文字（170 字內）：從打招呼開始，以旅遊和日常生活為主，一路學到 A2：發音表與對比練習、聽寫、冠詞練習、動詞練習、單字卡間隔複習。不用帳號，離線也能學。
 - 關鍵字（100 字內，逗號分隔不空格）：法語,自學,發音,聽寫,冠詞,單字卡,背單字,文法,會話,A1,Français,French
   （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」「A2」不重複放）
 - 支援網址：https://willisxu.github.io/francais-classroom/support.html
@@ -72,7 +72,7 @@
 法文自學教室是給零基礎、母語是繁體中文的人的法文課程，以旅遊和日常生活為主，從打招呼開始一路學到 A2。
 
 今天的任務
-打開就知道今天要做什麼：上課、單字卡複習、發音、聽寫、冠詞練習，做完自動打勾。
+打開就知道今天要做什麼：上課、單字卡複習、發音、聽寫、冠詞、動詞練習，做完自動打勾。
 
 課程
 每課有會話、例句、單字、練習題和作業，法文例句都附中文，點一下就念給你聽。
@@ -82,6 +82,9 @@
 
 冠詞練習
 le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說明為什麼，也練看字尾猜陰陽性。
+
+動詞練習
+現在式、複合過去式、近未來、剛剛過去，看主詞寫對，也用聽的分辨。
 
 單字卡與錯題本
 間隔複習：記得的越久才出現，忘記的很快再練，單字卡標出名詞的陰陽性；常忘的單字、聽錯的音、答錯的冠詞集中在錯題本。學習日曆、每週練習量，看得到自己的累積。
@@ -120,10 +123,10 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 Français Classroom (法文教室) is a self-study French course for Traditional Chinese speakers, focused on travel and daily life (beginner to A2). No account or login is needed. All lessons and pages are bundled in the app, so it works offline and makes no network requests of its own (external links open in Safari).
 
 How to try it:
-1. 今日 (Today): today's tasks (lesson, flashcard review, pronunciation, dictation, articles) and the next lesson.
+1. 今日 (Today): today's tasks (lesson, flashcard review, pronunciation, dictation, articles, verbs) and the next lesson.
 2. 課程 (Lessons): dialogues and example sentences with Chinese translations, vocabulary, exercises and homework. Sentences are read aloud with the built-in iOS French voice.
 3. Pronunciation (發音表, from Today or the top of Lessons): sound table and minimal pairs such as tu/tout and vent/vin/vont; dictation (聽寫) with accented-letter buttons (é à ç œ) next to the text field.
-4. Articles (冠詞練習, from Today or Lessons): choose le, la, l', les, un, une, des, du, de la, au or aux; every answer is explained.
+4. Articles (冠詞練習, from Today or Lessons): choose le, la, l', les, un, une, des, du, de la, au or aux; every answer is explained. Verbs (動詞練習): choose the right verb form, by reading or by listening.
 5. 單字 (Vocabulary) and 錯題本 (Mistakes): flashcards with spaced repetition, showing the gender of each noun.
 6. 設定 (Settings): choice of French voice, a daily reminder (opens Google Calendar in Safari), backup export (through the iOS share sheet) and import (from the Files picker), privacy policy and support.
 

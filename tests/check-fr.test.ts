@@ -110,6 +110,28 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
     expect([...FUNCTION_WORDS]).toEqual(expect.arrayContaining(['le', 'la', "l'", 'un', 'de', 'à', 'je', "j'", 'vous', 'et', 'ne', 'pas']));
   });
 
+  it('新詞：lemmas 可以寫變化形（F-03），還原的原形要有卡；沒有卡、看不出是動詞的照樣報，訊息寫出還原成什麼', () => {
+    const vocab = (...items: [string, string][]) => JSON.stringify({ items: items.map(([lemma, pos], i) => ({ id: `sample-${9000 + i}`, lemma, pos, zh: '測試', level: 'A1', lesson: 0, ...(pos === 'noun' ? { gender: 'm' } : {}) })) });
+    const check = (cards: [string, string][], doc: unknown) => {
+      const files = new Map(BASE);
+      files.set('content/samples/000-vocab.json', vocab(...cards));
+      files.set(SAMPLE, JSON.stringify(doc));
+      return checkContent(files, { only: new Set([SAMPLE]) });
+    };
+    const eat: [string, string][] = [['être', 'verb'], ['avoir', 'verb'], ['manger', 'verb'], ['porter', 'verb'], ['là', 'adverb']];
+    expect(check(eat, oneLiner('Je suis là.', ['je', 'suis', 'là']))).toEqual([]);
+    expect(check(eat, oneLiner("J'ai mangé.", ['je', 'ai mangé']))).toEqual([]);
+    // 選擇題：看填上答案的整句
+    expect(check(eat, drillDoc({ kind: 'choice', fr: 'Je ___ là.', zh: '我在。', options: ['suis', 'ai'], answer: 0, lemmas: ['je', 'suis', 'là'] }))).toEqual([]);
+    const noCard = check(eat.filter(([l]) => l !== 'manger'), oneLiner("J'ai mangé.", ['je', 'ai mangé']));
+    expect(rulesOf(noCard)).toEqual(['new-word']);
+    expect(noCard[0].message).toContain('還原成 avoir＋manger，「manger」沒有單字卡');
+    // la porte「門」不能因為有 porter 的卡就放過
+    const door = check(eat, oneLiner('La porte est là.', ['le', 'porte', 'être', 'là']));
+    expect(rulesOf(door)).toEqual(['new-word']);
+    expect(door[0].message).toContain('看不出是動詞 porter');
+  });
+
   it('舊 id 不能改：原形被改、卡片被刪都報錯；新加的卡不用先登記', () => {
     const vocab = JSON.parse(readFileSync('content/vocab/001.json', 'utf8'));
     const renamed = structuredClone(vocab);

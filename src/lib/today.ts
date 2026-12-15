@@ -1,7 +1,7 @@
 /**
  * 首頁「今天的任務」：依進度算出今天該做的幾件事和完成了沒有。
- * 上課、單字複習（F-01；標題照規劃寫「單字複習」），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾）；動詞的任務由之後的卡加上
- * （加的時候 TaskId 跟著加）。沒有法文語音（或瀏覽器不能發音）時，發音、聽寫改成說明「先下載法文語音」，不擋「今天的任務都完成了」。
+ * 上課、單字複習（F-01；標題照規劃寫「單字複習」），發音、聽寫、冠詞（F-05：有課就有這三種任務，練到每天的題數自動打勾），動詞（F-03）。
+ * 沒有法文語音（或瀏覽器不能發音）時，發音、聽寫改成說明「先下載法文語音」，不擋「今天的任務都完成了」。
  */
 import { DECKS, LESSON_META } from '../data/content';
 import type { LessonMeta } from '../data/types';
@@ -23,16 +23,18 @@ export function greeting(now: number): 'Bonjour !' | 'Bonsoir !' {
   return h >= DAY_START_HOUR && h < EVENING_HOUR ? 'Bonjour !' : 'Bonsoir !';
 }
 
-export type TaskId = 'lesson' | 'vocab' | 'sounds' | 'dictation' | 'articles';
+export type TaskId = 'lesson' | 'vocab' | 'sounds' | 'dictation' | 'articles' | 'verbs';
 
 /**
  * 發音、聽寫、冠詞每天練幾題算完成：對比練習 5 題（同一輪不重複出同一題，答 5 題就記 5 次：src/lib/sounds.ts 的 nextContrast）、
- * 聽寫一輪 5 句（src/lib/dictation.ts 的 ROUND_SIZE）、冠詞練習一輪 12 題（src/lib/articleDrill.ts 的 ROUND_KINDS；
+ * 聽寫一輪 5 句（src/lib/dictation.ts 的 ROUND_SIZE）、冠詞練習一輪 12 題（src/lib/articleDrill.ts 的 ROUND_KINDS）、
+ * 動詞練習一輪 10 題（src/lib/verbDrill.ts 的 ROUND_TENSES；
  * tests/today.test.ts 檢查兩邊一樣）
  */
 export const SOUND_GOAL = 5;
 export const DICTATION_GOAL = 5;
 export const ARTICLE_GOAL = 12;
+export const VERB_GOAL = 10;
 
 /**
  * 這台裝置聽不聽得到法文：ok；no-french 沒有法文語音；unsupported 瀏覽器不能發音。
@@ -132,7 +134,7 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
     });
   }
 
-  // 發音、聽寫、冠詞：有課就列（一課都沒有時首頁說「課程還沒有內容」）；每一題第一次作答記一次（sound、dictation、article）
+  // 發音、聽寫、冠詞、動詞：有課就列（一課都沒有時首頁說「課程還沒有內容」）；每一題第一次作答記一次（sound、dictation、article、verb）
   if ((list ?? LESSON_META).length) {
     const listen = (id: 'sounds' | 'dictation', n: number, goal: number, task: Omit<Task, 'id' | 'done' | 'skip'>): Task => {
       const done = n >= goal;
@@ -166,6 +168,15 @@ export function todayTasks({ activity, lessons, srs, newPerDay, reviewPerDay = 0
       done: article >= ARTICLE_GOAL,
       to: '/articles',
       action: '去練冠詞',
+    });
+    const verb = today.verb ?? 0;
+    tasks.push({
+      id: 'verbs',
+      title: '動詞',
+      detail: practiceDetail(verb, VERB_GOAL, `一輪 ${VERB_GOAL} 題：現在式、複合過去式、近未來、剛剛過去`),
+      done: verb >= VERB_GOAL,
+      to: '/verbs',
+      action: '去練動詞',
     });
   }
   return tasks;

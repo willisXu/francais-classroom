@@ -541,6 +541,11 @@ select { min-width: 0; text-overflow: ellipsis; }
 .article-q { display: grid; gap: 4px; }
 .article-prompt { font-family: var(--font-fr); font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
 .article-full { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* 動詞練習（#/verbs） */
+.verb-card { display: grid; gap: 12px; max-width: 760px; }
+.verb-q { display: grid; gap: 4px; }
+.verb-prompt { font-family: var(--font-fr); font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.verb-full { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .accent-keys { display: flex; flex-wrap: wrap; gap: 6px; }
 .accent-key {
   appearance: none; border: 1px solid var(--field-line); background: var(--sheet); color: var(--ink); border-radius: 8px; cursor: pointer;
