@@ -103,10 +103,12 @@ const derive = (inf, form) => {
 /** 助動詞用 être 的動詞（反身動詞另外算，一律 être） */
 export const ETRE_VERBS = new Set([
   'aller', 'venir', 'revenir', 'devenir', 'parvenir', 'arriver', 'partir', 'repartir', 'sortir', 'ressortir', 'entrer', 'rentrer', 'monter', 'remonter',
-  'descendre', 'redescendre', 'tomber', 'rester', 'retourner', 'naître', 'mourir', 'décéder', 'passer',
+  'descendre', 'redescendre', 'tomber', 'rester', 'retourner', 'naître', 'mourir', 'décéder', 'passer', 'retomber', 'repasser', 'intervenir', 'survenir', 'apparaître', 'réapparaître',
 ]);
 /** 有受詞時改用 avoir 的（J'ai sorti le chien.、J'ai passé deux jours ici.）：引擎給的是沒有受詞的 être */
-export const BOTH_AUX = new Set(['sortir', 'ressortir', 'rentrer', 'monter', 'remonter', 'descendre', 'redescendre', 'retourner', 'passer']);
+export const BOTH_AUX = new Set(['sortir', 'ressortir', 'rentrer', 'monter', 'remonter', 'descendre', 'redescendre', 'retourner', 'passer', 'repasser', 'retomber', 'apparaître', 'disparaître']);
+/** 反身時 se 是「對自己、互相」的間接受詞：分詞不跟著主詞變（elles se sont parlé、ils se sont plu） */
+export const SE_INDIRECT = new Set(['parler', 'reparler', 'téléphoner', 'écrire', 'dire', 'demander', 'répondre', 'plaire', 'déplaire', 'sourire', 'rire', 'ressembler', 'succéder', 'mentir', 'nuire', 'suffire', 'convenir', 'promettre', 'survivre']);
 
 /** -ir 裡照 finir 變的（-iss-）。其他 -ir 不在表上就是不認得 */
 const FINIR_LIKE = new Set([
@@ -116,20 +118,20 @@ const FINIR_LIKE = new Set([
 /** -re 裡照 attendre 變的：-endre、-andre、-ondre、-erdre、-ordre（prendre 一家在不規則表；-soudre、-indre 不是） */
 const ATTENDRE_LIKE = /(?:end|and|ond|erd|ord)re$/;
 /** -eler、-eter 裡雙寫子音的（appelle、jette）；其他改成 è（achète、gèle） */
-const DOUBLING = /(?:^|r)(?:appeler|jeter)$|^(?:épeler|renouveler|projeter|étiqueter|feuilleter|ficeler)$/;
+const DOUBLING = /(?:^|r)(?:appeler|jeter)$|^(?:rejeter|épeler|renouveler|projeter|étiqueter|empaqueter|feuilleter|ficeler)$/;
 /** 看起來是 -er 但不規則的（envoyer 的現在式規則，未來式才不規則） */
 const C = 'bcdfghjklmnpqrstvwxz';
 const V = 'aeiouyàâäéèêëîïôöùûüœæ';
 
 const REFLEXIVE = /^(?:se |s')/;
 
-/** 動詞的資料：{ inf, reflexive, group: 'irr'|'er'|'ir'|'re', aux, pp }；不認得丟 UnknownVerb */
+/** 動詞的資料：{ inf, reflexive, group: 'irr'|'er'|'ir'|'re', aux, pp, agrees（分詞要不要跟著主詞變） }；不認得丟 UnknownVerb */
 export function verbInfo(verb) {
   const key = wordKey(verb);
   const reflexive = REFLEXIVE.test(key);
   const inf = key.replace(REFLEXIVE, '');
   const aux = reflexive || ETRE_VERBS.has(inf) ? 'être' : 'avoir';
-  const base = { inf, reflexive, aux };
+  const base = { inf, reflexive, aux, agrees: aux === 'être' && !(reflexive && SE_INDIRECT.has(inf)) };
   if (Object.hasOwn(IRREGULAR, inf)) return { ...base, group: 'irr', pp: IRREGULAR[inf].pp };
   if (Object.hasOwn(DERIVED, inf)) return { ...base, group: 'irr', pp: derive(inf, IRREGULAR[DERIVED[inf]].pp) };
   const stem = inf.slice(0, -2);
@@ -158,7 +160,7 @@ export function erSpelling(inf) {
   let mute = stem;
   let kind = null;
   if (/[aou]y$/.test(stem)) [mute, kind] = [`${stem.slice(0, -1)}i`, 'y'];
-  else if (new RegExp(`(?<![${V}])e[${C}]$`).test(stem)) {
+  else if (new RegExp(`(?:(?<![${V}])|(?<=qu))e[${C}]$`).test(stem)) {
     if (DOUBLING.test(inf)) [mute, kind] = [stem + stem.slice(-1), 'double'];
     else [mute, kind] = [stem.replace(new RegExp(`e([${C}])$`), 'è$1'), 'grave'];
   } else if (new RegExp(`é[${C}]{1,2}$`).test(stem)) [mute, kind] = [stem.replace(new RegExp(`é([${C}]{1,2})$`), 'è$1'), 'acute'];
@@ -200,7 +202,7 @@ export function conjugate(verb, tense, person, opts = {}) {
   const own = (next) => (info.reflexive ? attach(CLITICS[i], next) : next);
   if (tense === 'present') return own(present(info, i));
   if (tense === 'passe-compose') {
-    const pp = info.aux === 'être' ? agree(info.pp, opts.gender, isPlural(person)) : info.pp;
+    const pp = info.agrees ? agree(info.pp, opts.gender, isPlural(person)) : info.pp;
     return `${own(IRREGULAR[info.aux].present[i])} ${pp}`;
   }
   const inf = own(info.inf);
@@ -283,37 +285,58 @@ export function lemmatize(text, verbs = []) {
 }
 
 /** 冠詞、所有格、指示形容詞、數量：後面的是名詞（la porte、deux entrées） */
-const DETERMINERS = new Set(['un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces', 'quel', 'quelle', 'quels', 'quelles', 'le', 'la', 'les', 'l']);
-/** 動詞前面的主詞、代名詞、ne：後面一定是動詞 */
-const BEFORE_VERB = new Set(['je', 'j', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'ne', 'n', 'me', 'm', 'te', 't', 'se', 's', 'y', 'qui', 'ça', 'cela', 'c']);
+const DETERMINERS = new Set(['un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces', 'quel', 'quelle', 'quels', 'quelles', 'le', 'la', 'les', 'l', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'plusieurs', 'quelques', 'chaque']);
+/** 句首的命令句後面接的受詞開頭（Ferme la porte.）；du、de 不算（Visite du musée「參觀」） */
+const OBJECT_START = new Set(['un', 'une', 'le', 'la', 'les', 'l', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces']);
+/** 動詞前面的主詞、代名詞、ne、疑問詞：後面一定是動詞 */
+const BEFORE_VERB = new Set(['où', 'comment', 'quand', 'combien', 'je', 'j', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'ne', 'n', 'me', 'm', 'te', 't', 'se', 's', 'y', 'qui', 'ça', 'cela', 'c']);
 /** 也是代名詞的（je la porte、je leur parle） */
 const ARTICLE_OR_PRONOUN = new Set(['le', 'la', 'les', 'l', 'leur']);
 /** 助動詞和過去分詞中間可以夾的字（je n'ai pas encore mangé、avez-vous bien dormi） */
 const BETWEEN = new Set(['pas', 'jamais', 'déjà', 'bien', 'mal', 'beaucoup', 'trop', 'peu', 'encore', 'toujours', 'souvent', 'plus', 'rien', 'tout', 'vraiment', 'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 't']);
 /** 和名詞、形容詞同形的變化形（le lit「床」／il lit「讀」）。-er 動詞的單數（porte、marche、ferme）另外一律當成會同形 */
-const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'part', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'est', 'as', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
+const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'offres', 'part', 'vois', 'tiens', 'dors', 'sers', 'sert', 'sors', 'savons', 'salons', 'rayons', 'jetons', 'coupons', 'talons', 'marrons', 'patient', 'résident', 'président', 'content', 'couvent', 'parent', 'excellent', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'as', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
+
+/** 主詞是名詞時也看得出是動詞的（Le train part.）。其他的不行：名詞後面常常是形容詞（une chambre double、un hôtel calme） */
+const AFTER_NOUN = new Set(['part', 'arrive', 'ouvre', 'ferme', 'commence', 'finit', 'coûte', 'reste']);
+/** 和過去分詞同形的名詞（Vous avez permis ?「駕照」） */
+const PP_NOUNS = new Set(['permis']);
+/** 受詞代名詞：放在 avoir 前面時分詞可以跟著變（je l'ai prise） */
+const OBJECT_BEFORE = new Set(['l', 'la', 'les', 'me', 'm', 'te', 't', 'nous', 'vous', 'que', 'qu']);
 
 /**
  * lemmas 裡寫的變化形（entry）在這一句（sentence）裡確定是動詞、而且還原後的原形都在 known 裡，就回傳那組原形；不然 null。
  * 變化形常和名詞同形（la grande porte「門」／il porte「穿」），不能因為有 porter 的卡就放過沒有卡的「門」：
- * - 句子裡要真的有這個寫法；前面是冠詞、所有格的不算。
- * - 會和名詞同形的（-er 動詞的單數、lit、part…），前面要是主詞、代名詞、句中的人名或名詞卡（nouns），或在句首而且後面接冠詞這類字。
- * - 過去分詞要接在助動詞後面，而且助動詞對（est mort 是 mourir；est ouvert 是形容詞，不算 ouvrir）。
+ * - 句子裡要真的有這個寫法；前面是冠詞、所有格、數字的不算。
+ * - 會和名詞同形的（-er 動詞的單數、lit、part…），前面要是主詞、代名詞、疑問詞、句中的人名，或在句首（逗號、句號後面也算）
+ *   而且後面接受詞的冠詞；前面是名詞卡（nouns）的只認 AFTER_NOUN 那幾個。
+ * - 過去分詞要接在助動詞後面，而且助動詞對（est mort 是 mourir；est ouvert 是形容詞，不算 ouvrir）；avoir 後面的分詞沒有受詞代名詞在前面時不會變。
  * 判斷不了就當作還原不了：檢查照樣報錯，作者改寫原形就好。
  */
 export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = new Set() } = {}) {
   const cut = (s) => String(s).normalize('NFC').split(/[^\p{L}]+/u).filter(Boolean);
-  const raw = cut(sentence);
+  const raw = [];
+  const starts = [];
+  const s = String(sentence).normalize('NFC');
+  for (const m of s.matchAll(/\p{L}+/gu)) {
+    const before = s.slice(0, m.index).replace(/[\s"«“]+$/u, '');
+    starts.push(before === '' || /[,.;:!?…—–]$/u.test(before));
+    raw.push(m[0]);
+  }
   const text = raw.map(wordKey);
   const want = cut(entry).map(wordKey);
   if (!want.length) return null;
   const at = text.flatMap((_, i) => (want.every((w, j) => text[i + j] === w) ? [i] : []));
   const isVerbAt = (i, strict) => {
     const prev = text[i - 1];
-    if (i > 0 && DETERMINERS.has(prev)) return ARTICLE_OR_PRONOUN.has(prev) && BEFORE_VERB.has(text[i - 2]);
-if (!strict || BEFORE_VERB.has(prev) || nouns.has(prev) || (i > 1 && /^\p{Lu}\p{Ll}/u.test(raw[i - 1]))) return true;
-    // 句首的命令句（Ferme la porte.）、第一個字是人名（Léa porte un manteau.）：後面要接冠詞這類字；Petite ferme 不算
-    return (i === 0 || (i === 1 && !known.has(prev))) && DETERMINERS.has(text[i + 1]);
+    // 句首的命令句（Ferme la porte.）：後面要接受詞的冠詞；Petite ferme、Porte 12 不算
+    const object = OBJECT_START.has(text[i + 1]) && !starts[i + 1];
+    if (starts[i]) return !strict || object;
+    if (/^quel/.test(prev) && (text[i] === 'est' || text[i] === 'sont')) return true;
+    if (DETERMINERS.has(prev)) return ARTICLE_OR_PRONOUN.has(prev) && !starts[i - 1] && BEFORE_VERB.has(text[i - 2]);
+    if (!strict || BEFORE_VERB.has(prev) || (nouns.has(prev) && AFTER_NOUN.has(text[i]))) return true;
+    // 人名（Avec Léa, Paul porte un manteau.）；第一個字大寫不一定是人名，後面要接受詞的冠詞
+    return /^\p{Lu}\p{Ll}/u.test(raw[i - 1]) && !known.has(prev) && (!starts[i - 1] || object);
   };
   /** i 這個過去分詞的助動詞（中間只能夾副詞、倒裝的主詞）：avoir、être 或 null */
   const auxBefore = (i) => {
@@ -328,7 +351,15 @@ if (!strict || BEFORE_VERB.has(prev) || nouns.has(prev) || (i > 1 && /^\p{Lu}\p{
     if (!lemmas.every((l) => known.has(l))) continue;
     const last = verbInfo(lemmas.at(-1));
     if (participle) {
-      if (at.some((i) => auxBefore(i) === last.aux || (auxBefore(i) === 'avoir' && BOTH_AUX.has(last.inf)))) return lemmas;
+      const fits = (i) => {
+        const aux = auxBefore(i);
+        if (!aux || (aux !== last.aux && !BOTH_AUX.has(last.inf))) return false;
+        if (aux === 'être') return true;
+        if (PP_NOUNS.has(text[i])) return BEFORE_VERB.has(text[i - 2]) && OBJECT_START.has(text[i + 1]);
+        const k = text.findLastIndex((w, x) => x < i && IRREGULAR.avoir.present.includes(w));
+        return text[i] === last.pp || OBJECT_BEFORE.has(text[k - 1]);
+      };
+      if (at.some(fits)) return lemmas;
       continue;
     }
     const strict = lemmas.length === 1 && want.length === 1 && (HOMOGRAPHS.has(want[0]) || (last.group === 'er' && !/(?:ons|ez|ent)$/.test(want[0])));

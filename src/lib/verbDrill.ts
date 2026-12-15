@@ -58,7 +58,7 @@ const CLITIC: Record<Person, string> = { '1s': 'me', '2s': 'te', '3s': 'se', '1p
 const GENDERS: readonly Gender[] = ['m', 'f'];
 
 /** 分詞要跟著主詞變的題目（être 當助動詞的複合過去式） */
-const agrees = (lemma: string, tense: Tense) => tense === 'passe-compose' && verbInfo(lemma).aux === 'être';
+const agrees = (lemma: string, tense: Tense) => tense === 'passe-compose' && verbInfo(lemma).agrees;
 
 /**
  * 大概的念法：只用來判斷「聽」的選項會不會和答案念起來一樣，寧可多當成一樣。
@@ -68,10 +68,10 @@ export function soundKey(form: string): string {
   return wordKey(form)
     .split(/[\s']+/)
     .map((w) => {
-      let s = w.replace(/ç/g, 's').replace(/ge(?=[aou])/g, 'j').replace(/g(?=[eiyéèê])/g, 'j').replace(/c(?=[eiyéèê])/g, 's');
+      let s = w.replace(/oy(?=s?$|t$|es?$|ent$)/, 'oi').replace(/ç/g, 's').replace(/ge(?=[aou])/g, 'j').replace(/g(?=[eiyéèê])/g, 'j').replace(/c(?=[eiyéèê])/g, 's');
       if (s === 'est' || s === 'es' || s === 'et') return 'E';
       if (s === 'eu') return 'u';
-      s = s.replace(/(?:ées?|és?|er|ez|ais?|ait)$/, 'E');
+      s = s.replace(/(?:ées?|és?|er|ez|ais?|a[iî]t|aies?|aient)$/, 'E');
       if (!s.endsWith('E')) {
         const mute = /[vt]ient$/.test(s) ? s : s.replace(/(?<=[aeiouyàâèêîôûéœ].*)(?:ent|es|e)$/, '');
         s = mute === s ? s.replace(/[sxtdp]+$/, '') : mute;
@@ -134,7 +134,15 @@ function presentMistakes(inf: string, i: number): string[] {
     ...(inf === 'faire' || inf === 'dire' ? [nous + END.er[i]] : []),
     stem + END.er[i],
     ...(plural ? [nous + END.er[i], je + END.er[i], stem + END.ir[i], i === 4 ? `${nous}é` : `${nous}ont`] : [nous + END.re[i], je + END.er[i], nous + END.er[i], ...(inf.endsWith('ir') ? [`${stem}i`] : [])]),
+    // 湊不滿時：漏了字尾的 s（nous faison）、寫成 -er、寫成原形
+    ...(i === 3 ? [`${nous}on`] : i === 4 ? [`${nous}er`] : []),
+    inf,
   ];
+}
+/** 虛擬式的正確寫法（que je parte、que tu dises）：「他們」的字幹加 -e、-es、-ent，不當錯的選項（-er 動詞的和現在式一樣） */
+function isSubjunctive(inf: string, w: string): boolean {
+  const stem = conjugate(inf, 'present', '3p').slice(0, -3);
+  return verbInfo(inf).group !== 'er' && (w === `${stem}e` || w === `${stem}es` || /ions$|iez$/.test(w));
 }
 /** 不像字的寫法（diissent、connaisss、ouvree、ve）不拿來當選項 */
 const plausible = (w: string) => !/ii|(\p{L})\1\1|ee|ssst?$/u.test(w) && w.length > 2;
@@ -161,17 +169,19 @@ export function wrongForms(lemma: string, tense: Tense, person: Person, gender: 
   const answer = conjugate(lemma, tense, person, { gender });
   const out: string[] = [];
   if (tense === 'present') {
-    out.push(...presentMistakes(info.inf, i).filter((w) => SPECIAL[info.inf] || plausible(w)).map(own));
+    out.push(...presentMistakes(info.inf, i).filter((w) => SPECIAL[info.inf] || (plausible(w) && !isSubjunctive(info.inf, w))).map(own));
     if (info.reflexive) out.push(conjugate(info.inf, 'present', person));
   } else if (tense === 'passe-compose') {
     const aux = IRREGULAR[info.aux].present[i];
     const swapped = IRREGULAR[info.aux === 'être' ? 'avoir' : 'être'].present[i];
-    const pp = info.aux === 'être' ? agree(info.pp, gender, plural) : info.pp;
+    const pp = info.agrees ? agree(info.pp, gender, plural) : info.pp;
     const bad = participleMistakes(info.inf);
     // sortir、descendre 這類有受詞時用 avoir（J'ai sorti le chien.）：助動詞用反的寫法不當錯的選項
     if (!BOTH_AUX.has(info.inf)) out.push(`${own(swapped)} ${info.aux === 'être' ? info.pp : pp}`);
     out.push(`${own(aux)} ${bad[0]}`);
-    if (info.aux === 'être') out.push(`${own(aux)} ${agree(info.pp, gender, !plural)}`, `${own(aux)} ${agree(info.pp, gender === 'f' ? 'm' : 'f', plural)}`);
+    if (info.agrees) out.push(`${own(aux)} ${agree(info.pp, gender, !plural)}`, `${own(aux)} ${agree(info.pp, gender === 'f' ? 'm' : 'f', plural)}`);
+    // elles se sont parlé：分詞不變，常見的錯是跟著主詞變
+    else if (info.reflexive) out.push(...['f', 'm'].flatMap((g) => [agree(info.pp, g as Gender, true), agree(info.pp, g as Gender)]).filter((w) => w !== info.pp).map((w) => `${own(aux)} ${w}`));
     out.push(...bad.slice(1).map((w) => `${own(aux)} ${w}`));
   } else if (tense === 'futur-proche') {
     const go = IRREGULAR.aller.present[i];
@@ -215,7 +225,7 @@ function whyOf(lemma: string, tense: Tense, person: Person, gender: Gender): str
   }
   const aux = info.reflexive ? `反身動詞的助動詞用 être` : info.aux === 'être' ? `${lemma} 的助動詞用 être` : `${lemma} 的助動詞用 avoir`;
   const plural = person.endsWith('p');
-  const tail = info.aux === 'être' ? `；分詞跟著主詞變，${gender === 'f' ? '陰性加 e' : plural ? '' : '陽性單數不加'}${plural ? `${gender === 'f' ? '、' : ''}複數加 s` : ''}：${agree(pp, gender, plural)}` : '';
+  const tail = info.aux === 'être' && !info.agrees ? '；se 是間接受詞（對自己、互相），分詞不跟著變' : info.aux === 'être' ? `；分詞跟著主詞變，${gender === 'f' ? '陰性加 e' : plural ? '' : '陽性單數不加'}${plural ? `${gender === 'f' ? '、' : ''}複數加 s` : ''}：${agree(pp, gender, plural)}` : '';
   return `${aux}；過去分詞是 ${pp}${info.group === 'irr' ? '（不規則，要背）' : ''}${tail}。`;
 }
 
@@ -293,10 +303,16 @@ export function verbRound(verbs: readonly DrillVerb[], { voice = true, rand = Ma
   return out;
 }
 
+/** 單字卡寫的助動詞、分詞和引擎一樣才出題（不一樣時不知道誰對，寧可不出） */
+function agreesWithCard(v: VocabItem): boolean {
+  const { aux, pp } = verbInfo(v.lemma);
+  return !v.verb || ((v.verb.aux === 'both' || v.verb.aux === aux) && (!v.verb.pp || v.verb.pp === pp));
+}
+
 /** 題目用的動詞：內建的，加上課程單字卡裡引擎認得的動詞（同一個字內建的優先） */
 export function drillVerbs(vocab: readonly VocabItem[] = []): DrillVerb[] {
   const out = new Map(BUILTIN_VERBS.map((v) => [wordKey(v.lemma), v]));
-  for (const v of vocab) if (v.pos === 'verb' && !out.has(wordKey(v.lemma)) && knowsVerb(v.lemma)) out.set(wordKey(v.lemma), { lemma: v.lemma, zh: v.zh });
+  for (const v of vocab) if (v.pos === 'verb' && !out.has(wordKey(v.lemma)) && knowsVerb(v.lemma) && agreesWithCard(v)) out.set(wordKey(v.lemma), { lemma: v.lemma, zh: v.zh });
   return [...out.values()];
 }
 

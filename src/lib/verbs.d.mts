@@ -10,6 +10,8 @@ export interface VerbInfo {
   aux: 'avoir' | 'être';
   /** 過去分詞（陽性單數） */
   pp: string;
+  /** 分詞要不要跟著主詞變（se parler 這類不變） */
+  agrees: boolean;
 }
 export declare const PERSONS: readonly Person[];
 export declare const TENSES: Record<Tense | LaterTense, { label: string; ready: boolean }>;
@@ -17,6 +19,7 @@ export declare class TenseNotReady extends Error {}
 export declare class UnknownVerb extends Error {}
 export declare const IRREGULAR: Record<string, { present: string[]; pp: string }>;
 export declare const ETRE_VERBS: Set<string>;
+export declare const SE_INDIRECT: Set<string>;
 export declare const BOTH_AUX: Set<string>;
 export declare function verbInfo(verb: string): VerbInfo;
 export declare function knowsVerb(verb: string): boolean;

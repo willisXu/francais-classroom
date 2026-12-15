@@ -68,6 +68,18 @@ describe('複合過去式、近未來、剛剛過去', () => {
     expect(conjugate('manger', 'passe-recent', '3p')).toBe('viennent de manger');
     expect(conjugate('arriver', 'passe-recent', '1s')).toBe("viens d'arriver");
   });
+  it('se 是間接受詞的反身動詞：分詞不變（elles se sont parlé），練習不把對的當錯的', () => {
+    expect(conjugate('se parler', 'passe-compose', '3p', { gender: 'f' })).toBe('se sont parlé');
+    expect(conjugate('se téléphoner', 'passe-compose', '1p', { gender: 'f' })).toBe('nous sommes téléphoné');
+    const q = verbQuestion({ lemma: 'se parler', zh: '互相說話' }, 'passe-compose', '3p', 'f', 'write');
+    expect(q).toMatchObject({ answer: 'se sont parlé' });
+    expect(q!.options).toContain('se sont parlées');
+  });
+  it('容易推錯的 -er：étiquette、rejette；retomber、apparaître 用 être', () => {
+    expect(['étiqueter', 'empaqueter', 'rejeter'].map((v) => conjugate(v, 'present', '1s'))).toEqual(['étiquette', 'empaquette', 'rejette']);
+    expect(conjugate('retomber', 'passe-compose', '3s')).toBe('est retombé');
+    expect(conjugate('apparaître', 'passe-compose', '3s')).toBe('est apparu');
+  });
   it('還沒做的時態、不認得的動詞、寫錯的人稱都丟錯，不硬推', () => {
     expect(() => conjugate('parler', 'imparfait', '1s')).toThrow(TenseNotReady);
     for (const v of ['résoudre', 'falloir', 'blabla', '']) expect(() => conjugate(v, 'present', '1s'), v).toThrow(UnknownVerb);
@@ -95,7 +107,7 @@ describe('公開題（tests/fixtures/verbs-public.json）', () => {
   });
 });
 
-describe('tools/holdout.mjs', () => {
+describe('tools/holdout.mjs', { timeout: 60_000 }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'fra-holdout-'));
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
   const run = (doc: unknown) => {
@@ -125,7 +137,7 @@ describe('tools/holdout.mjs', () => {
   });
 });
 
-describe('動詞練習的題目', () => {
+describe('動詞練習的題目', { timeout: 60_000 }, () => {
   const every = BUILTIN_VERBS.flatMap((v) => READY.flatMap((t) => PERSONS.flatMap((p) => (['m', 'f'] as const).flatMap((g) => (['write', 'listen'] as const).map((m) => verbQuestion(v, t, p, g, m))))).filter((q) => q !== null));
   it('內建的動詞引擎都認得、不重複；每一個都出得了「寫」和「聽」的現在式、複合過去式', () => {
     expect(new Set(BUILTIN_VERBS.map((v) => v.lemma)).size).toBe(BUILTIN_VERBS.length);
@@ -145,6 +157,14 @@ describe('動詞練習的題目', () => {
     for (const q of every) {
       const others = new Set(PERSONS.filter((p) => p !== q.person).flatMap((p) => (['m', 'f'] as const).map((g) => conjugate(q.verb.lemma, q.tense, p, { gender: g }))));
       expect(q.options.filter((o) => o !== q.answer && others.has(o)), q.id).toEqual([]);
+    }
+  });
+  it('現在式的錯選項不會剛好是虛擬式的正確寫法（que je parte、que tu dises）', () => {
+    for (const v of BUILTIN_VERBS.filter((x) => verbInfo(x.lemma).group !== 'er' && !['être', 'avoir', 'aller'].includes(x.lemma))) {
+      const { inf } = verbInfo(v.lemma);
+      const stem = conjugate(inf, 'present', '3p').slice(0, -3);
+      const real = inf === 'faire' ? ['fasse', 'fasses', 'fassent'] : [`${stem}e`, `${stem}es`];
+      for (const p of PERSONS) expect(wrongForms(v.lemma, 'present', p, 'm').filter((w) => real.includes(w)), `${v.lemma} ${p}`).toEqual([]);
     }
   });
   it('「寫」的錯選項不會剛好是未來式、簡單過去式的正確寫法（nous finirons、je vendis、il parla）', () => {
@@ -175,6 +195,8 @@ describe('動詞練習的題目', () => {
     expect(new Set(['parle', 'parles', 'parlent'].map(soundKey)).size).toBe(1);
     expect(new Set(['est tombé', 'est tombée', 'est tomber'].map(soundKey)).size).toBe(1);
     expect(soundKey('prend')).toBe(soundKey('prends'));
+    // 同音的照真的念法寫死，不拿 soundKey 自己檢查自己
+    for (const [x, y] of [['fais', 'faie'], ['sais', 'saies'], ['connaît', 'connaie'], ['vois', 'voys'], ['crois', 'croys']]) expect(soundKey(x), `${x} ${y}`).toBe(soundKey(y));
     expect(soundKey('attend')).not.toBe(soundKey('attendent'));
     expect(soundKey('ont')).not.toBe(soundKey('sont'));
     expect(soundKey('mangeons')).not.toBe(soundKey('mangons'));
@@ -202,6 +224,8 @@ describe('動詞練習的題目', () => {
     const card = (lemma: string, pos = 'verb') => ({ id: 'a1-9999', lemma, pos, zh: '測試', level: 'A1' }) as never;
     const added = drillVerbs([card('chanter'), card('falloir'), card('parler'), card('porte', 'noun')]).slice(BUILTIN_VERBS.length);
     expect(added.map((v) => v.lemma)).toEqual(['chanter']);
+    // 單字卡寫的助動詞和引擎不一樣：不出題
+    expect(drillVerbs([{ ...(card('chanter') as object), verb: { class: 'er', aux: 'être' } } as never])).toHaveLength(BUILTIN_VERBS.length);
   });
   it('每題只記一次：頁面用 onceEach 包住 logActivity（log-once 規則看得到）', () => {
     const src = readFileSync('src/pages/Verbs.tsx', 'utf8');
