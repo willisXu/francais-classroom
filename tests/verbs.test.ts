@@ -75,6 +75,11 @@ describe('複合過去式、近未來、剛剛過去', () => {
     expect(q).toMatchObject({ answer: 'se sont parlé' });
     expect(q!.options).toContain('se sont parlées');
   });
+  it('se 要看整句才知道是哪一種受詞的（se rappeler）：不出複合過去式', () => {
+    expect(conjugate('se rappeler', 'passe-compose', '3s', { gender: 'f' })).toBe("s'est rappelé");
+    expect(verbQuestion({ lemma: 'se rappeler', zh: '記得' }, 'passe-compose', '3s', 'f', 'write')).toBeNull();
+    expect(verbQuestion({ lemma: 'se rappeler', zh: '記得' }, 'present', '3s', 'f', 'write')?.answer).toBe('se rappelle');
+  });
   it('容易推錯的 -er：étiquette、rejette；retomber、apparaître 用 être', () => {
     expect(['étiqueter', 'empaqueter', 'rejeter'].map((v) => conjugate(v, 'present', '1s'))).toEqual(['étiquette', 'empaquette', 'rejette']);
     expect(conjugate('retomber', 'passe-compose', '3s')).toBe('est retombé');
@@ -226,6 +231,7 @@ describe('動詞練習的題目', { timeout: 60_000 }, () => {
     expect(added.map((v) => v.lemma)).toEqual(['chanter']);
     // 單字卡寫的助動詞和引擎不一樣：不出題
     expect(drillVerbs([{ ...(card('chanter') as object), verb: { class: 'er', aux: 'être' } } as never])).toHaveLength(BUILTIN_VERBS.length);
+    expect(drillVerbs([{ ...(card('chanter') as object), verb: { class: 'er', aux: 'both' } } as never])).toHaveLength(BUILTIN_VERBS.length);
   });
   it('每題只記一次：頁面用 onceEach 包住 logActivity（log-once 規則看得到）', () => {
     const src = readFileSync('src/pages/Verbs.tsx', 'utf8');

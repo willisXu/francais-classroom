@@ -108,7 +108,9 @@ export const ETRE_VERBS = new Set([
 /** 有受詞時改用 avoir 的（J'ai sorti le chien.、J'ai passé deux jours ici.）：引擎給的是沒有受詞的 être */
 export const BOTH_AUX = new Set(['sortir', 'ressortir', 'rentrer', 'monter', 'remonter', 'descendre', 'redescendre', 'retourner', 'passer', 'repasser', 'retomber', 'apparaître', 'disparaître']);
 /** 反身時 se 是「對自己、互相」的間接受詞：分詞不跟著主詞變（elles se sont parlé、ils se sont plu） */
-export const SE_INDIRECT = new Set(['parler', 'reparler', 'téléphoner', 'écrire', 'dire', 'demander', 'répondre', 'plaire', 'déplaire', 'sourire', 'rire', 'ressembler', 'succéder', 'mentir', 'nuire', 'suffire', 'convenir', 'promettre', 'survivre']);
+export const SE_INDIRECT = new Set(['parler', 'reparler', 'téléphoner', 'écrire', 'dire', 'demander', 'répondre', 'plaire', 'déplaire', 'sourire', 'rire', 'ressembler', 'succéder', 'mentir', 'nuire', 'suffire', 'convenir', 'promettre', 'survivre', 'rappeler', 'permettre', 'procurer', 'imaginer', 'acheter', 'offrir']);
+/** 其中 se 也可能是直接受詞的（要看整句：elle s'est rappelé son nom／ils se sont rappelés「互相回電」）：練習不出複合過去式 */
+export const SE_DEPENDS = new Set(['rappeler', 'permettre', 'imaginer', 'acheter', 'offrir']);
 
 /** -ir 裡照 finir 變的（-iss-）。其他 -ir 不在表上就是不認得 */
 const FINIR_LIKE = new Set([
@@ -285,7 +287,7 @@ export function lemmatize(text, verbs = []) {
 }
 
 /** 冠詞、所有格、指示形容詞、數量：後面的是名詞（la porte、deux entrées） */
-const DETERMINERS = new Set(['un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces', 'quel', 'quelle', 'quels', 'quelles', 'le', 'la', 'les', 'l', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'plusieurs', 'quelques', 'chaque']);
+const DETERMINERS = new Set(['un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces', 'quel', 'quelle', 'quels', 'quelles', 'le', 'la', 'les', 'l', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'plusieurs', 'quelques', 'chaque', 'à', 'sans', 'avec', 'pour', 'dans', 'sur', 'sous', 'par', 'chez']);
 /** 句首的命令句後面接的受詞開頭（Ferme la porte.）；du、de 不算（Visite du musée「參觀」） */
 const OBJECT_START = new Set(['un', 'une', 'le', 'la', 'les', 'l', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces']);
 /** 動詞前面的主詞、代名詞、ne、疑問詞：後面一定是動詞 */
@@ -295,10 +297,14 @@ const ARTICLE_OR_PRONOUN = new Set(['le', 'la', 'les', 'l', 'leur']);
 /** 助動詞和過去分詞中間可以夾的字（je n'ai pas encore mangé、avez-vous bien dormi） */
 const BETWEEN = new Set(['pas', 'jamais', 'déjà', 'bien', 'mal', 'beaucoup', 'trop', 'peu', 'encore', 'toujours', 'souvent', 'plus', 'rien', 'tout', 'vraiment', 'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 't']);
 /** 和名詞、形容詞同形的變化形（le lit「床」／il lit「讀」）。-er 動詞的單數（porte、marche、ferme）另外一律當成會同形 */
-const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'offres', 'part', 'vois', 'tiens', 'dors', 'sers', 'sert', 'sors', 'savons', 'salons', 'rayons', 'jetons', 'coupons', 'talons', 'marrons', 'patient', 'résident', 'président', 'content', 'couvent', 'parent', 'excellent', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'as', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
+const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'offres', 'part', 'vois', 'tiens', 'dors', 'sers', 'sert', 'sors', 'savons', 'salons', 'rayons', 'jetons', 'coupons', 'talons', 'marrons', 'patient', 'résident', 'président', 'content', 'couvent', 'parent', 'excellent', 'fond', 'fonds', 'souffre', 'souffres', 'parcours', 'soutiens', 'combats', 'subit', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'as', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
 
 /** 主詞是名詞時也看得出是動詞的（Le train part.）。其他的不行：名詞後面常常是形容詞（une chambre double、un hôtel calme） */
-const AFTER_NOUN = new Set(['part', 'arrive', 'ouvre', 'ferme', 'commence', 'finit', 'coûte', 'reste']);
+const AFTER_NOUN = new Set(['part', 'arrive', 'ouvre', 'commence', 'finit', 'coûte', 'reste']);
+/** 只會是動詞、不會是名詞或形容詞的 -er 單數（Paul habite à Paris.、Ma fille aime danser.）；沒列的照會同形處理 */
+const VERB_ONLY = new Set('habite habites parle parles aime aimes mange manges travaille travailles regarde regardes écoute écoutes cherche cherches arrive arrives achète achètes étudie étudies donne donnes préfère préfères trouve trouves tourne tournes'.split(' '));
+/** le 後面接時間就不是受詞（Visite le samedi.、Fête le 14 juillet.） */
+const TIME = new Set('lundi mardi mercredi jeudi vendredi samedi dimanche matin soir midi jour mois semaine nuit janvier février mars avril mai juin juillet août septembre octobre novembre décembre premier'.split(' '));
 /** 和過去分詞同形的名詞（Vous avez permis ?「駕照」） */
 const PP_NOUNS = new Set(['permis']);
 /** 受詞代名詞：放在 avoir 前面時分詞可以跟著變（je l'ai prise） */
@@ -317,11 +323,14 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
   const cut = (s) => String(s).normalize('NFC').split(/[^\p{L}]+/u).filter(Boolean);
   const raw = [];
   const starts = [];
+  const inverted = [];
   const s = String(sentence).normalize('NFC');
   for (const m of s.matchAll(/\p{L}+/gu)) {
     const before = s.slice(0, m.index).replace(/[\s"«“]+$/u, '');
     starts.push(before === '' || /[,.;:!?…—–]$/u.test(before));
     raw.push(m[0]);
+    // 倒裝（As-tu faim ?、Que fait-il ?）：一定是動詞
+    inverted.push(/^-(?:t-)?(?:je|tu|ils?|elles?|on|nous|vous|ce)(?!\p{L})/iu.test(s.slice(m.index + m[0].length)));
   }
   const text = raw.map(wordKey);
   const want = cut(entry).map(wordKey);
@@ -330,7 +339,8 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
   const isVerbAt = (i, strict) => {
     const prev = text[i - 1];
     // 句首的命令句（Ferme la porte.）：後面要接受詞的冠詞；Petite ferme、Porte 12 不算
-    const object = OBJECT_START.has(text[i + 1]) && !starts[i + 1];
+    const object = OBJECT_START.has(text[i + 1]) && !starts[i + 1] && !TIME.has(text[i + 2]);
+    if (inverted[i]) return true;
     if (starts[i]) return !strict || object;
     if (/^quel/.test(prev) && (text[i] === 'est' || text[i] === 'sont')) return true;
     if (DETERMINERS.has(prev)) return ARTICLE_OR_PRONOUN.has(prev) && !starts[i - 1] && BEFORE_VERB.has(text[i - 2]);
@@ -354,7 +364,8 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
       const fits = (i) => {
         const aux = auxBefore(i);
         if (!aux || (aux !== last.aux && !BOTH_AUX.has(last.inf))) return false;
-        if (aux === 'être') return true;
+        // c'est entrée libre「免費入場」：c'est 後面不是複合過去式
+        if (aux === 'être') return !text.some((w, x) => x < i && x > i - 4 && ['c', 'ce'].includes(w) && IRREGULAR.être.present.includes(text[x + 1]));
         if (PP_NOUNS.has(text[i])) return BEFORE_VERB.has(text[i - 2]) && OBJECT_START.has(text[i + 1]);
         const k = text.findLastIndex((w, x) => x < i && IRREGULAR.avoir.present.includes(w));
         return text[i] === last.pp || OBJECT_BEFORE.has(text[k - 1]);
@@ -362,7 +373,7 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
       if (at.some(fits)) return lemmas;
       continue;
     }
-    const strict = lemmas.length === 1 && want.length === 1 && (HOMOGRAPHS.has(want[0]) || (last.group === 'er' && !/(?:ons|ez|ent)$/.test(want[0])));
+    const strict = lemmas.length === 1 && want.length === 1 && !VERB_ONLY.has(want[0]) && (HOMOGRAPHS.has(want[0]) || (last.group === 'er' && !/(?:ons|ez|ent)$/.test(want[0])));
     if (at.some((i) => isVerbAt(i, strict))) return lemmas;
     // ai mangé 中間夾了 pas、déjà：兩個字分開找
     if (lemmas.length === 2 && want.length === 2 && ['avoir', 'être'].includes(lemmas[0]) && text.some((w, i) => w === want[1] && text.slice(0, i).includes(want[0]) && auxBefore(i) === lemmas[0])) return lemmas;

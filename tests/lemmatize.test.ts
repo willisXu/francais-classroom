@@ -33,16 +33,16 @@ describe('lemmatize', () => {
 });
 
 describe('lemmaInSentence：在這一句裡真的是動詞才算', () => {
-  const known = new Set(['être', 'avoir', 'aller', 'manger', 'porter', 'ouvrir', 'fermer', 'partir', 'lire', 'tomber', 'train', 'café', 'mourir', 'entrer', 'visiter', 'doubler', 'calmer', 'savoir', 'permettre', 'habiter', 'chambre', 'hôtel']);
-  const opts = { verbs: ['porter', 'fermer', 'manger', 'entrer', 'visiter', 'doubler', 'calmer', 'habiter'], nouns: new Set(['train', 'café', 'chambre', 'hôtel']) };
+  const known = new Set(['être', 'avoir', 'aller', 'manger', 'porter', 'ouvrir', 'fermer', 'partir', 'lire', 'tomber', 'train', 'café', 'mourir', 'entrer', 'visiter', 'doubler', 'calmer', 'savoir', 'permettre', 'habiter', 'chambre', 'hôtel', 'fêter', 'matelas', 'sortir', 'glacer', 'aimer', 'danser', 'faire', 'avoir']);
+  const opts = { verbs: ['porter', 'fermer', 'manger', 'entrer', 'visiter', 'doubler', 'calmer', 'habiter', 'fêter', 'sortir', 'glacer', 'aimer', 'danser'], nouns: new Set(['train', 'café', 'chambre', 'hôtel', 'matelas']) };
   const ok = (entry: string, sentence: string) => lemmaInSentence(entry, sentence, known, opts);
   it('是動詞', () => {
     for (const [entry, sentence, want] of [
       ['suis', 'Je suis ici.', 'être'], ['ai mangé', "J'ai mangé.", 'avoir＋manger'], ['ai mangé', "Je n'ai pas encore mangé.", 'avoir＋manger'],
       ['mangé', 'Avez-vous mangé ?', 'manger'], ['porte', 'Je la porte.', 'porter'], ['porte', 'Léa porte un manteau.', 'porter'], ['part', 'Le train part à huit heures.', 'partir'],
-      ['ferme', 'Le café ferme.', 'fermer'], ['ferme', 'Ferme la porte.', 'fermer'], ['est tombée', 'Elle est tombée.', 'être＋tomber'], ['vais manger', 'Je vais manger.', 'aller＋manger'], ['été', "J'ai été malade.", 'être'],
+      ['ouvre', 'Le café ouvre.', 'ouvrir'], ['ferme', 'Ferme la porte.', 'fermer'], ['est tombée', 'Elle est tombée.', 'être＋tomber'], ['vais manger', 'Je vais manger.', 'aller＋manger'], ['été', "J'ai été malade.", 'être'],
       ['mort', 'Il est mort.', 'mourir'],
-      ['est', 'Quel est votre nom ?', 'être'], ['est', 'Tout est là.', 'être'], ['habite', 'Où habite Marie ?', 'habiter'], ['ouverte', "Je l'ai ouverte.", 'ouvrir'],
+      ['est', 'Quel est votre nom ?', 'être'], ['est', 'Tout est là.', 'être'], ['habite', 'Où habite Marie ?', 'habiter'], ['habite', 'Paul habite à Paris.', 'habiter'], ['aime', 'Ma fille aime danser.', 'aimer'], ['fait', 'Que fait-il ?', 'faire'], ['as', 'As-tu faim ?', 'avoir'], ['ouverte', "Je l'ai ouverte.", 'ouvrir'],
     ])
       expect(ok(entry, sentence)?.join('＋'), `${entry}｜${sentence}`).toBe(want);
   });
@@ -50,7 +50,7 @@ describe('lemmaInSentence：在這一句裡真的是動詞才算', () => {
     for (const [entry, sentence] of [
       ['porte', 'Ouvre la porte.'], ['porte', 'La grande porte est là.'], ['été', "J'aime l'été."], ['lit', 'Le lit est grand.'], ['ferme', "C'est une petite ferme."], ['ferme', 'Petite ferme à vendre'],
       ['ouvert', 'Le café est ouvert.'], ['entrée', "J'ai une entrée."], ['porte', 'Porte fermée'],
-      ['porte', 'Bonjour Paul. Porte 12 ?'], ['visite', 'Visite du musée à dix heures.'], ['visite', 'À Paris, visite du musée.'], ['double', 'Une chambre double.'], ['calme', 'Un hôtel calme.'], ['savons', 'Elle achète trois savons.'], ['permis', 'Vous avez permis ?'],
+      ['porte', 'Bonjour Paul. Porte 12 ?'], ['visite', 'Visite du musée à dix heures.'], ['visite', 'À Paris, visite du musée.'], ['double', 'Une chambre double.'], ['calme', 'Un hôtel calme.'], ['savons', 'Elle achète trois savons.'], ['permis', 'Vous avez permis ?'], ['visite', 'Visite le samedi et le dimanche.'], ['fête', 'Fête le 14 juillet.'], ['ferme', 'Je voudrais un matelas ferme.'], ['entrée', "C'est entrée libre."], ['sortie', "C'est sortie deux."], ['glaçons', 'Un coca sans glaçons.'],
     ])
       expect(ok(entry, sentence), `${entry}｜${sentence}`).toBeNull();
   });

@@ -8,7 +8,7 @@
  */
 import { DECKS } from '../data/content';
 import type { VocabItem } from '../data/types';
-import { agree, attach, BOTH_AUX, conjugate, erSpelling, IRREGULAR, knowsVerb, PERSONS, TENSES, verbInfo, withSubject, type Person, type Tense } from './verbs.mjs';
+import { SE_DEPENDS, agree, attach, BOTH_AUX, conjugate, erSpelling, IRREGULAR, knowsVerb, PERSONS, TENSES, verbInfo, withSubject, type Person, type Tense } from './verbs.mjs';
 import { wordKey } from './french.mjs';
 
 export interface DrillVerb {
@@ -245,6 +245,8 @@ export function verbQuestion(verb: DrillVerb, tense: Tense, person: Person, gend
   // connaître、savoir 的近未來、剛剛過去很少用；être、avoir 的剛剛過去也不自然：不出
   if (tense === 'passe-recent' && ['être', 'avoir', 'pouvoir', 'vouloir', 'devoir', 'savoir', 'connaître', 'aimer', 'préférer', 'croire', 'habiter', "s'appeler"].includes(verb.lemma)) return null;
   if (tense === 'futur-proche' && ['pouvoir', 'vouloir', 'devoir', 'savoir', 'aimer', 'préférer', 'croire', "s'appeler"].includes(verb.lemma)) return null;
+  const { inf, reflexive } = verbInfo(verb.lemma);
+  if (tense === 'passe-compose' && reflexive && SE_DEPENDS.has(inf)) return null;
   const marked = agrees(verb.lemma, tense);
   // 我、你、我們、你們看不出性別：分詞不用變的題目一律算 m
   const g: Gender = marked || person[0] === '3' ? gender : 'm';
@@ -306,7 +308,7 @@ export function verbRound(verbs: readonly DrillVerb[], { voice = true, rand = Ma
 /** 單字卡寫的助動詞、分詞和引擎一樣才出題（不一樣時不知道誰對，寧可不出） */
 function agreesWithCard(v: VocabItem): boolean {
   const { aux, pp } = verbInfo(v.lemma);
-  return !v.verb || ((v.verb.aux === 'both' || v.verb.aux === aux) && (!v.verb.pp || v.verb.pp === pp));
+  return !v.verb || ((v.verb.aux === 'both' ? BOTH_AUX.has(verbInfo(v.lemma).inf) : v.verb.aux === aux) && (!v.verb.pp || v.verb.pp === pp));
 }
 
 /** 題目用的動詞：內建的，加上課程單字卡裡引擎認得的動詞（同一個字內建的優先） */

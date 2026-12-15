@@ -20,6 +20,7 @@ export declare class UnknownVerb extends Error {}
 export declare const IRREGULAR: Record<string, { present: string[]; pp: string }>;
 export declare const ETRE_VERBS: Set<string>;
 export declare const SE_INDIRECT: Set<string>;
+export declare const SE_DEPENDS: Set<string>;
 export declare const BOTH_AUX: Set<string>;
 export declare function verbInfo(verb: string): VerbInfo;
 export declare function knowsVerb(verb: string): boolean;
