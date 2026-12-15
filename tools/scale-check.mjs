@@ -159,6 +159,19 @@ export function addFakeLessons(dir, lessons) {
   return { added, cards, total: total + cards, files };
 }
 
+/** 刪掉暫存資料夾：跑測試的主程序結束後，它開的 worker 可能還在寫最後幾個檔（刪到一半又多出檔案，ENOTEMPTY），等一下再刪 */
+async function removeTmp(dir) {
+  for (let left = 50; ; left--) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+      return;
+    } catch (e) {
+      if (!left || !['ENOTEMPTY', 'EBUSY', 'EPERM'].includes(e.code)) throw e;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+}
+
 /** 讓事件迴圈轉一圈：收到的 Ctrl+C、kill 在這裡才處理得到（同步的步驟之間檢查一次） */
 const tick = () => new Promise((r) => setImmediate(r));
 
@@ -289,10 +302,11 @@ async function main(argv) {
     console.log(`scale-check：失敗：${lessons} 課、${fake.total} 張卡時有測試不過（${secs} 秒）。上面 × 開頭的就是寫死課數、卡數或檔數的測試：改成照 content 算`);
     return 1;
   } finally {
+    if (keep) console.log(`暫存資料夾留著：${dir}（看完自己刪）`);
+    else await removeTmp(tmp);
+    // 刪完才拿掉：等 worker 的時候再按一次 Ctrl+C 也會刪完
     process.off('SIGINT', onSignal);
     process.off('SIGTERM', onSignal);
-    if (keep) console.log(`暫存資料夾留著：${dir}（看完自己刪）`);
-    else rmSync(tmp, { recursive: true, force: true });
   }
 }
 
