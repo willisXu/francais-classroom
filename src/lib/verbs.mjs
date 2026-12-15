@@ -82,6 +82,7 @@ export const IRREGULAR = {
 const DERIVED = {
   comprendre: 'prendre', apprendre: 'prendre', surprendre: 'prendre', reprendre: 'prendre', entreprendre: 'prendre',
   revenir: 'venir', devenir: 'venir', prévenir: 'venir', parvenir: 'venir',
+  souvenir: 'venir', intervenir: 'venir', survenir: 'venir', convenir: 'venir',
   obtenir: 'tenir', contenir: 'tenir', appartenir: 'tenir', maintenir: 'tenir', retenir: 'tenir', soutenir: 'tenir',
   permettre: 'mettre', promettre: 'mettre', remettre: 'mettre', admettre: 'mettre', transmettre: 'mettre',
   combattre: 'battre', refaire: 'faire', satisfaire: 'faire', redire: 'dire', revoir: 'voir', relire: 'lire', élire: 'lire',
@@ -165,7 +166,8 @@ export function erSpelling(inf) {
   else if (new RegExp(`(?:(?<![${V}])|(?<=qu))e[${C}]$`).test(stem)) {
     if (DOUBLING.test(inf)) [mute, kind] = [stem + stem.slice(-1), 'double'];
     else [mute, kind] = [stem.replace(new RegExp(`e([${C}])$`), 'è$1'), 'grave'];
-  } else if (new RegExp(`é[${C}]{1,2}$`).test(stem)) [mute, kind] = [stem.replace(new RegExp(`é([${C}]{1,2})$`), 'è$1'), 'acute'];
+  } else if (/é[gq]u$|evr$/.test(stem)) [mute, kind] = [stem.replace(/[ée]([gq]u|vr)$/, 'è$1'), 'acute'];
+  else if (new RegExp(`é[${C}]{1,2}$`).test(stem)) [mute, kind] = [stem.replace(new RegExp(`é([${C}]{1,2})$`), 'è$1'), 'acute'];
   return { stem, nous, mute, kind };
 }
 
@@ -297,14 +299,18 @@ const ARTICLE_OR_PRONOUN = new Set(['le', 'la', 'les', 'l', 'leur']);
 /** 助動詞和過去分詞中間可以夾的字（je n'ai pas encore mangé、avez-vous bien dormi） */
 const BETWEEN = new Set(['pas', 'jamais', 'déjà', 'bien', 'mal', 'beaucoup', 'trop', 'peu', 'encore', 'toujours', 'souvent', 'plus', 'rien', 'tout', 'vraiment', 'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 't']);
 /** 和名詞、形容詞同形的變化形（le lit「床」／il lit「讀」）。-er 動詞的單數（porte、marche、ferme）另外一律當成會同形 */
-const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'offres', 'part', 'vois', 'tiens', 'dors', 'sers', 'sert', 'sors', 'savons', 'salons', 'rayons', 'jetons', 'coupons', 'talons', 'marrons', 'patient', 'résident', 'président', 'content', 'couvent', 'parent', 'excellent', 'fond', 'fonds', 'souffre', 'souffres', 'parcours', 'soutiens', 'combats', 'subit', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'as', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
+const HOMOGRAPHS = new Set(['bois', 'lit', 'lis', 'vis', 'sens', 'sort', 'cours', 'court', 'offre', 'offres', 'part', 'vois', 'tiens', 'dors', 'sers', 'sert', 'sors', 'savons', 'salons', 'rayons', 'jetons', 'coupons', 'talons', 'marrons', 'patient', 'résident', 'président', 'content', 'couvent', 'parent', 'excellent', 'fond', 'fonds', 'souffre', 'souffres', 'parcours', 'soutiens', 'combats', 'subit', 'mets', 'fait', 'dit', 'souris', 'produit', 'conduit', 'as', 'sommes', 'bats', 'finis', 'joint', 'peint', 'cuit', 'suit', 'ris', 'plais', 'craint', 'éteint', 'traduit', 'construit', 'écrit', 'décrit', 'inscrit']);
 
 /** 主詞是名詞時也看得出是動詞的（Le train part.）。其他的不行：名詞後面常常是形容詞（une chambre double、un hôtel calme） */
 const AFTER_NOUN = new Set(['part', 'arrive', 'ouvre', 'commence', 'finit', 'coûte', 'reste']);
 /** 只會是動詞、不會是名詞或形容詞的 -er 單數（Paul habite à Paris.、Ma fille aime danser.）；沒列的照會同形處理 */
 const VERB_ONLY = new Set('habite habites parle parles aime aimes mange manges travaille travailles regarde regardes écoute écoutes cherche cherches arrive arrives achète achètes étudie étudies donne donnes préfère préfères trouve trouves tourne tournes'.split(' '));
-/** le 後面接時間就不是受詞（Visite le samedi.、Fête le 14 juillet.） */
-const TIME = new Set('lundi mardi mercredi jeudi vendredi samedi dimanche matin soir midi jour mois semaine nuit janvier février mars avril mai juin juillet août septembre octobre novembre décembre premier'.split(' '));
+/** le 後面接時間、數字就不是受詞（Visite le samedi.、Fête le 14 juillet.） */
+const TIME = new Set('lundi mardi mercredi jeudi vendredi samedi dimanche lundis mardis mercredis jeudis vendredis samedis dimanches week weekend après été jours matin soir midi jour mois semaine nuit janvier février mars avril mai juin juillet août septembre octobre novembre décembre premier'.split(' '));
+/** 人稱代名詞前面有介系詞就不是主詞（Chez nous visite libre.） */
+const PREPOSITIONS = new Set('à de chez pour avec sans sur par entre'.split(' '));
+/** 句首的形容詞不是人名（Belle visite la semaine dernière.） */
+const ADJECTIVES = new Set('bon bonne beau belle grand grande petit petite nouveau nouvelle premier première dernier dernière autre'.split(' '));
 /** 和過去分詞同形的名詞（Vous avez permis ?「駕照」） */
 const PP_NOUNS = new Set(['permis']);
 /** 受詞代名詞：放在 avoir 前面時分詞可以跟著變（je l'ai prise） */
@@ -324,10 +330,12 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
   const raw = [];
   const starts = [];
   const inverted = [];
+  const digits = [];
   const s = String(sentence).normalize('NFC');
   for (const m of s.matchAll(/\p{L}+/gu)) {
     const before = s.slice(0, m.index).replace(/[\s"«“]+$/u, '');
     starts.push(before === '' || /[,.;:!?…—–]$/u.test(before));
+    digits.push(/\d\s*$/.test(s.slice(0, m.index)));
     raw.push(m[0]);
     // 倒裝（As-tu faim ?、Que fait-il ?）：一定是動詞
     inverted.push(/^-(?:t-)?(?:je|tu|ils?|elles?|on|nous|vous|ce)(?!\p{L})/iu.test(s.slice(m.index + m[0].length)));
@@ -338,15 +346,19 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
   const at = text.flatMap((_, i) => (want.every((w, j) => text[i + j] === w) ? [i] : []));
   const isVerbAt = (i, strict) => {
     const prev = text[i - 1];
+    // 介系詞＋代名詞（chez nous visite libre）、rendez-vous 的 vous 不是主詞
+    const before = (j) => BEFORE_VERB.has(text[j]) && !(text[j] === 'vous' && text[j - 1] === 'rendez') && !(strict && ['elle', 'elles', 'nous', 'vous'].includes(text[j]) && PREPOSITIONS.has(text[j - 1]));
     // 句首的命令句（Ferme la porte.）：後面要接受詞的冠詞；Petite ferme、Porte 12 不算
-    const object = OBJECT_START.has(text[i + 1]) && !starts[i + 1] && !TIME.has(text[i + 2]);
-    if (inverted[i]) return true;
+    const object = OBJECT_START.has(text[i + 1]) && !starts[i + 1] && !TIME.has(text[i + 2]) && !digits[i + 2];
+    if (inverted[i] && text[i] !== 'rendez') return true;
+    // Le musée ferme à six heures.、Le magasin ferme le lundi.（un matelas ferme 不算）
+    if (text[i] === 'ferme' && nouns.has(prev) && ((text[i + 1] === 'à' && text.slice(i + 2, i + 4).some((w) => ['h', 'heure', 'heures', 'midi', 'minuit'].includes(w))) || (text[i + 1] === 'le' && TIME.has(text[i + 2])))) return true;
     if (starts[i]) return !strict || object;
     if (/^quel/.test(prev) && (text[i] === 'est' || text[i] === 'sont')) return true;
-    if (DETERMINERS.has(prev)) return ARTICLE_OR_PRONOUN.has(prev) && !starts[i - 1] && BEFORE_VERB.has(text[i - 2]);
-    if (!strict || BEFORE_VERB.has(prev) || (nouns.has(prev) && AFTER_NOUN.has(text[i]))) return true;
-    // 人名（Avec Léa, Paul porte un manteau.）；第一個字大寫不一定是人名，後面要接受詞的冠詞
-    return /^\p{Lu}\p{Ll}/u.test(raw[i - 1]) && !known.has(prev) && (!starts[i - 1] || object);
+    if (DETERMINERS.has(prev)) return ARTICLE_OR_PRONOUN.has(prev) && !starts[i - 1] && before(i - 2);
+    if (!strict || before(i - 1) || (nouns.has(prev) && AFTER_NOUN.has(text[i]))) return true;
+    // 人名（Avec Léa, Paul porte un manteau.）；大寫不一定是人名（De Paris visite à Versailles.），後面要接受詞的冠詞
+    return /^\p{Lu}\p{Ll}/u.test(raw[i - 1]) && !known.has(prev) && !ADJECTIVES.has(prev) && object;
   };
   /** i 這個過去分詞的助動詞（中間只能夾副詞、倒裝的主詞）：avoir、être 或 null */
   const auxBefore = (i) => {
@@ -373,7 +385,7 @@ export function lemmaInSentence(entry, sentence, known, { verbs = [], nouns = ne
       if (at.some(fits)) return lemmas;
       continue;
     }
-    const strict = lemmas.length === 1 && want.length === 1 && !VERB_ONLY.has(want[0]) && (HOMOGRAPHS.has(want[0]) || (last.group === 'er' && !/(?:ons|ez|ent)$/.test(want[0])));
+    const strict = lemmas.length === 1 && want.length === 1 && !VERB_ONLY.has(want[0]) && (HOMOGRAPHS.has(want[0]) || (last.group === 'er' && !/(?:ez|ent)$/.test(want[0])) || (last.group !== 'irr' && /(?:[^s]ons|is)$/.test(want[0])));
     if (at.some((i) => isVerbAt(i, strict))) return lemmas;
     // ai mangé 中間夾了 pas、déjà：兩個字分開找
     if (lemmas.length === 2 && want.length === 2 && ['avoir', 'être'].includes(lemmas[0]) && text.some((w, i) => w === want[1] && text.slice(0, i).includes(want[0]) && auxBefore(i) === lemmas[0])) return lemmas;

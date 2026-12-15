@@ -82,6 +82,9 @@ describe('複合過去式、近未來、剛剛過去', () => {
   });
   it('容易推錯的 -er：étiquette、rejette；retomber、apparaître 用 être', () => {
     expect(['étiqueter', 'empaqueter', 'rejeter'].map((v) => conjugate(v, 'present', '1s'))).toEqual(['étiquette', 'empaquette', 'rejette']);
+    expect(['déléguer', 'disséquer', 'sevrer'].map((v) => conjugate(v, 'present', '1s'))).toEqual(['délègue', 'dissèque', 'sèvre']);
+    expect(conjugate('déléguer', 'present', '1p')).toBe('déléguons');
+    expect(conjugate('se souvenir', 'passe-compose', '3s', { gender: 'f' })).toBe("s'est souvenue");
     expect(conjugate('retomber', 'passe-compose', '3s')).toBe('est retombé');
     expect(conjugate('apparaître', 'passe-compose', '3s')).toBe('est apparu');
   });

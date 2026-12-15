@@ -33,8 +33,8 @@ describe('lemmatize', () => {
 });
 
 describe('lemmaInSentence：在這一句裡真的是動詞才算', () => {
-  const known = new Set(['être', 'avoir', 'aller', 'manger', 'porter', 'ouvrir', 'fermer', 'partir', 'lire', 'tomber', 'train', 'café', 'mourir', 'entrer', 'visiter', 'doubler', 'calmer', 'savoir', 'permettre', 'habiter', 'chambre', 'hôtel', 'fêter', 'matelas', 'sortir', 'glacer', 'aimer', 'danser', 'faire', 'avoir']);
-  const opts = { verbs: ['porter', 'fermer', 'manger', 'entrer', 'visiter', 'doubler', 'calmer', 'habiter', 'fêter', 'sortir', 'glacer', 'aimer', 'danser'], nouns: new Set(['train', 'café', 'chambre', 'hôtel', 'matelas']) };
+  const known = new Set(['être', 'avoir', 'aller', 'manger', 'porter', 'ouvrir', 'fermer', 'partir', 'lire', 'tomber', 'train', 'café', 'mourir', 'entrer', 'visiter', 'doubler', 'calmer', 'savoir', 'permettre', 'habiter', 'chambre', 'hôtel', 'fêter', 'matelas', 'sortir', 'glacer', 'aimer', 'danser', 'faire', 'avoir', 'choisir', 'remplir', 'plat']);
+  const opts = { verbs: ['porter', 'fermer', 'manger', 'entrer', 'visiter', 'doubler', 'calmer', 'habiter', 'fêter', 'sortir', 'glacer', 'aimer', 'danser', 'choisir', 'remplir'], nouns: new Set(['train', 'café', 'chambre', 'hôtel', 'matelas', 'plat']) };
   const ok = (entry: string, sentence: string) => lemmaInSentence(entry, sentence, known, opts);
   it('是動詞', () => {
     for (const [entry, sentence, want] of [
@@ -42,7 +42,7 @@ describe('lemmaInSentence：在這一句裡真的是動詞才算', () => {
       ['mangé', 'Avez-vous mangé ?', 'manger'], ['porte', 'Je la porte.', 'porter'], ['porte', 'Léa porte un manteau.', 'porter'], ['part', 'Le train part à huit heures.', 'partir'],
       ['ouvre', 'Le café ouvre.', 'ouvrir'], ['ferme', 'Ferme la porte.', 'fermer'], ['est tombée', 'Elle est tombée.', 'être＋tomber'], ['vais manger', 'Je vais manger.', 'aller＋manger'], ['été', "J'ai été malade.", 'être'],
       ['mort', 'Il est mort.', 'mourir'],
-      ['est', 'Quel est votre nom ?', 'être'], ['est', 'Tout est là.', 'être'], ['habite', 'Où habite Marie ?', 'habiter'], ['habite', 'Paul habite à Paris.', 'habiter'], ['aime', 'Ma fille aime danser.', 'aimer'], ['fait', 'Que fait-il ?', 'faire'], ['as', 'As-tu faim ?', 'avoir'], ['ouverte', "Je l'ai ouverte.", 'ouvrir'],
+      ['est', 'Quel est votre nom ?', 'être'], ['est', 'Tout est là.', 'être'], ['habite', 'Où habite Marie ?', 'habiter'], ['habite', 'Paul habite à Paris.', 'habiter'], ['aime', 'Ma fille aime danser.', 'aimer'], ['fait', 'Que fait-il ?', 'faire'], ['as', 'As-tu faim ?', 'avoir'], ['ferme', 'Le café ferme à six heures.', 'fermer'], ['ferme', 'Le café ferme le lundi.', 'fermer'], ['choisis', 'Choisis un plat.', 'choisir'], ['choisissons', 'Nous choisissons.', 'choisir'], ['ouverte', "Je l'ai ouverte.", 'ouvrir'],
     ])
       expect(ok(entry, sentence)?.join('＋'), `${entry}｜${sentence}`).toBe(want);
   });
@@ -50,7 +50,7 @@ describe('lemmaInSentence：在這一句裡真的是動詞才算', () => {
     for (const [entry, sentence] of [
       ['porte', 'Ouvre la porte.'], ['porte', 'La grande porte est là.'], ['été', "J'aime l'été."], ['lit', 'Le lit est grand.'], ['ferme', "C'est une petite ferme."], ['ferme', 'Petite ferme à vendre'],
       ['ouvert', 'Le café est ouvert.'], ['entrée', "J'ai une entrée."], ['porte', 'Porte fermée'],
-      ['porte', 'Bonjour Paul. Porte 12 ?'], ['visite', 'Visite du musée à dix heures.'], ['visite', 'À Paris, visite du musée.'], ['double', 'Une chambre double.'], ['calme', 'Un hôtel calme.'], ['savons', 'Elle achète trois savons.'], ['permis', 'Vous avez permis ?'], ['visite', 'Visite le samedi et le dimanche.'], ['fête', 'Fête le 14 juillet.'], ['ferme', 'Je voudrais un matelas ferme.'], ['entrée', "C'est entrée libre."], ['sortie', "C'est sortie deux."], ['glaçons', 'Un coca sans glaçons.'],
+      ['porte', 'Bonjour Paul. Porte 12 ?'], ['visite', 'Visite du musée à dix heures.'], ['visite', 'À Paris, visite du musée.'], ['double', 'Une chambre double.'], ['calme', 'Un hôtel calme.'], ['savons', 'Elle achète trois savons.'], ['permis', 'Vous avez permis ?'], ['visite', 'Visite le samedi et le dimanche.'], ['fête', 'Fête le 14 juillet.'], ['ferme', 'Je voudrais un matelas ferme.'], ['entrée', "C'est entrée libre."], ['sortie', "C'est sortie deux."], ['glaçons', 'Un coca sans glaçons.'], ['glaçons', 'Je voudrais des petits glaçons.'], ['choisis', 'Les plats choisis sont bons.'], ['remplis', 'Deux verres remplis.'], ['sommes', 'De grosses sommes.'], ['visite', 'Visite le week-end.'], ['visite', 'Chez nous visite libre.'], ['porte', 'Rendez-vous porte 3.'], ['visite', 'De Paris visite à Versailles.'],
     ])
       expect(ok(entry, sentence), `${entry}｜${sentence}`).toBeNull();
   });
