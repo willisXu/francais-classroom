@@ -102,7 +102,17 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
 
   it('新詞沒有單字卡：第 1 課用了沒有卡（或範例課才有卡）的字', () => {
     const lesson = JSON.parse(readFileSync('content/lessons/001.json', 'utf8'));
-    lesson.sections[0].blocks[0].lines[0].lemmas.push('café');
+    // 不綁第 1 課的句子：找第一個有 lemmas 的地方，加一個編出來、不會有卡的字
+    const firstLemmas = (x: unknown): string[] | undefined => {
+      if (!x || typeof x !== 'object') return undefined;
+      if (Array.isArray((x as { lemmas?: unknown }).lemmas)) return (x as { lemmas: string[] }).lemmas;
+      for (const v of Object.values(x)) {
+        const found = firstLemmas(v);
+        if (found) return found;
+      }
+      return undefined;
+    };
+    firstLemmas(lesson)!.push('zorblanc');
     const f = checkAs('content/lessons/001.json', lesson);
     expect(rulesOf(f)).toEqual(['new-word']);
     expect(f[0].message).toContain('content/vocab/001.json');
@@ -134,12 +144,16 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
 
   it('舊 id 不能改：原形被改、卡片被刪都報錯；新加的卡不用先登記', () => {
     const vocab = JSON.parse(readFileSync('content/vocab/001.json', 'utf8'));
+    // 不綁卡片的順序：拿第 1 課單字檔裡登記過的卡（a1-0003 au revoir、a1-0005 non 都登記過）
+    const locked = (id: string) => vocab.items.findIndex((it: { id: string }) => it.id === id && LOCK[id]);
+    expect(locked('a1-0003')).toBeGreaterThanOrEqual(0);
+    expect(locked('a1-0005')).toBeGreaterThanOrEqual(0);
     const renamed = structuredClone(vocab);
-    renamed.items[2].lemma = 'à bientôt';
+    renamed.items[locked('a1-0003')].lemma = 'à bientôt';
     expect(rulesOf(checkAs('content/vocab/001.json', renamed))).toEqual(['locked-id']);
     const removed = structuredClone(vocab);
     removed.items = removed.items.filter((it: { id: string }) => it.id !== 'a1-0005');
-    // 第 1 課還列著 a1-0005：課文也會報「對不到單字卡」（只看單字檔的問題）
+    // 第 1 課可能還列著 a1-0005：課文也會報「對不到單字卡」（只看單字檔的問題）
     expect(rulesOf(checkAs('content/vocab/001.json', removed))).toEqual(['locked-id']);
     // 新卡用還沒有人用的 id（照現在的內容和登記表算：課多了 a1-0099 可能已經有卡，F-05）
     const used = [...Object.keys(LOCK), ...[...BASE].filter(([f]) => kindOf(f)?.kind === 'vocab').flatMap(([, t]) => JSON.parse(t).items.map((it: { id: string }) => it.id))];
@@ -163,17 +177,24 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
 
   it('單字卡的格式：名詞要有陰陽性；動詞的類別、助動詞照法文；代動詞的助動詞是 être', () => {
     const vocab = JSON.parse(readFileSync('content/vocab/001.json', 'utf8'));
+    // 不綁卡片的順序：照詞性找第一張名詞卡、第一張 -er 動詞卡
+    // （代動詞卡 s'appeler 是登記過的 a1-0008，不會被拿掉）
+    type Card = { pos: string; gender?: string; verb?: { class: string; reflexive?: boolean } };
+    const noun = vocab.items.findIndex((it: Card) => it.pos === 'noun' && it.gender);
+    const verb = vocab.items.findIndex((it: Card) => it.pos === 'verb' && it.verb?.class === 'er' && it.verb.reflexive);
+    expect(noun).toBeGreaterThanOrEqual(0);
+    expect(verb).toBeGreaterThanOrEqual(0);
     const noGender = structuredClone(vocab);
-    delete noGender.items[5].gender;
+    delete noGender.items[noun].gender;
     expect(rulesOf(checkAs('content/vocab/001.json', noGender))).toEqual(['schema']);
     const oldVerb = structuredClone(vocab);
-    oldVerb.items[7].verb = { class: 'are', aux: 'essere' };
+    oldVerb.items[verb].verb = { class: 'are', aux: 'essere' };
     expect(rulesOf(checkAs('content/vocab/001.json', oldVerb))).toEqual(['schema']);
     const reflexive = structuredClone(vocab);
-    reflexive.items[7].verb = { class: 'er', aux: 'avoir', reflexive: true };
+    reflexive.items[verb].verb = { class: 'er', aux: 'avoir', reflexive: true };
     expect(rulesOf(checkAs('content/vocab/001.json', reflexive))).toEqual(['schema']);
     const article = structuredClone(vocab);
-    article.items[5].article = 'le';
+    article.items[noun].article = 'le';
     expect(rulesOf(checkAs('content/vocab/001.json', article))).toEqual(['schema']);
   });
 });
@@ -204,7 +225,8 @@ describe('第一次驗收發現的漏報與誤報（範本留下來的、語言�
 
   it('單字卡要寫課次；課文的 meta.id 要和檔名一樣', () => {
     const vocab = JSON.parse(readFileSync('content/vocab/001.json', 'utf8'));
-    delete vocab.items[6].lesson;
+    expect(vocab.items.length).toBeGreaterThan(0);
+    delete vocab.items[vocab.items.length - 1].lesson;
     expect(rulesOf(checkAs('content/vocab/001.json', vocab))).toEqual(['lesson-mismatch']);
     const lesson = JSON.parse(readFileSync('content/lessons/001.json', 'utf8'));
     lesson.meta.id = 2;

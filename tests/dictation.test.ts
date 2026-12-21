@@ -15,7 +15,8 @@ import { AppRoutes } from '../src/App';
 import type { Lesson } from '../src/data/types';
 import { fakeVoice, loadSpeech } from './fakeSpeech';
 
-const lesson1 = JSON.parse(readFileSync('content/lessons/001.json', 'utf8'));
+// 固定的測試資料（範例課的會話與例句）：正式的第 1 課換內容時，這裡要的句子不變
+const lesson1 = JSON.parse(readFileSync('tests/fixtures/content/lesson-001-sample.json', 'utf8'));
 const L1 = { id: 1, sections: lesson1.sections } as Pick<Lesson, 'id' | 'sections'>;
 const seq = (...xs: number[]) => {
   let i = 0;
@@ -32,7 +33,7 @@ describe('要聽寫的課', () => {
 });
 
 describe('句子：課文的會話與例句', () => {
-  it('第 1 課的會話、例句都拿來出題，附中文；Enchanté／Enchantée 念法一樣，兩種都收（accept）', () => {
+  it('課的會話、例句都拿來出題（固定的範例課資料），附中文；Enchanté／Enchantée 念法一樣，兩種都收（accept）', () => {
     const items = dictationSentences([L1]);
     expect(items.map((x) => x.fr)).toEqual([
       "Bonjour ! Je m'appelle Léa. Et vous ?", "Je m'appelle Willis. Enchanté.", 'Enchantée !', 'Bonjour, madame.', "Bonjour, monsieur. Je m'appelle Willis.",

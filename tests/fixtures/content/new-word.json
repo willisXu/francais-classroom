@@ -61,12 +61,12 @@
             },
             {
               "who": "Léa",
-              "fr": "Enchantée ! Un café ?",
-              "zh": "很高興認識您！要不要喝杯咖啡？",
+              "fr": "Enchantée ! Un zorblanc ?",
+              "zh": "很高興認識您！要不要來一個 zorblanc？",
               "lemmas": [
                 "enchanté",
                 "un",
-                "café"
+                "zorblanc"
               ]
             }
           ]

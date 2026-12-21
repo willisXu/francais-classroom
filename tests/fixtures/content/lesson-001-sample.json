@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "id": 1,
+    "unit": "入門",
+    "title": "Bonjour !",
+    "headline": "打招呼與自我介紹",
+    "summary": "測試用：範例課（第 1 課）的會話與例句，正式的第 1 課換內容時這份不變。",
+    "minutes": 15,
+    "goals": ["測試"],
+    "grammar": [],
+    "words": ["a1-0001", "a1-0002", "a1-0003", "a1-0004", "a1-0005", "a1-0006", "a1-0007", "a1-0008", "a1-0009"],
+    "sample": true
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "scene": "在巴黎的民宿吃早餐，同桌的 Léa 先跟 Willis 打招呼。",
+          "lines": [
+            { "who": "Léa", "fr": "Bonjour ! Je m'appelle Léa. Et vous ?", "zh": "您好！我叫 Léa。您呢？", "lemmas": ["bonjour", "je", "s'appeler", "et", "vous"] },
+            { "who": "Willis", "fr": "Je m'appelle Willis. Enchanté.", "zh": "我叫 Willis。很高興認識您。", "accept": ["Je m'appelle Willis. Enchantée."], "lemmas": ["je", "s'appeler", "enchanté"] },
+            { "who": "Léa", "fr": "Enchantée !", "zh": "很高興認識您！", "accept": ["Enchanté !"], "lemmas": ["enchanté"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exemples",
+      "title": "例句",
+      "blocks": [
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Bonjour, madame.", "zh": "女士，您好。", "lemmas": ["bonjour", "madame"] },
+            { "fr": "Bonjour, monsieur. Je m'appelle Willis.", "zh": "先生，您好。我叫 Willis。", "lemmas": ["bonjour", "monsieur", "je", "s'appeler"] },
+            { "fr": "Vous vous appelez Léa ? — Oui.", "zh": "您叫 Léa 嗎？——對。", "lemmas": ["vous", "s'appeler", "oui"] },
+            { "fr": "Non, je m'appelle Camille.", "zh": "不是，我叫 Camille。", "lemmas": ["non", "je", "s'appeler"] },
+            { "fr": "Oui, merci.", "zh": "好，謝謝。", "lemmas": ["oui", "merci"] },
+            { "fr": "Non, merci.", "zh": "不用了，謝謝。", "lemmas": ["non", "merci"] },
+            { "fr": "Merci, madame. Au revoir !", "zh": "謝謝您，女士。再見！", "lemmas": ["merci", "madame", "au revoir"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": []
+}
