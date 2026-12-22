@@ -1,0 +1,23 @@
+{
+  "items": [
+    {"id": "a1-0075", "lemma": "dix-sept", "pos": "number", "zh": "十七（17）", "ex": {"fr": "C'est la chambre dix-sept.", "zh": "這是十七號房。"}, "note": "十＋七，中間有連字號；x 念 [s]：[disɛt]", "level": "A1", "lesson": 4, "topic": "數字"},
+    {"id": "a1-0076", "lemma": "dix-huit", "pos": "number", "zh": "十八（18）", "ex": {"fr": "C'est dix-huit euros.", "zh": "一共十八歐元。"}, "note": "x 念 [z]：[dizɥit]；最後的 t 要念", "level": "A1", "lesson": 4, "topic": "數字"},
+    {"id": "a1-0077", "lemma": "dix-neuf", "pos": "number", "zh": "十九（19）", "note": "x 念 [z]：[diznœf]；最後的 f 要念", "level": "A1", "lesson": 4, "topic": "數字"},
+    {"id": "a1-0078", "lemma": "vingt", "pos": "number", "zh": "二十（20）", "ex": {"fr": "C'est vingt euros la nuit.", "zh": "一晚二十歐元。"}, "note": "單獨念 [vɛ̃]，g、t 都不念；後面接母音時 t 要念：vingt euros [vɛ̃tøʁo]", "level": "A1", "lesson": 4, "topic": "數字"},
+    {"id": "a1-0079", "lemma": "hôtel", "pos": "noun", "gender": "m", "zh": "飯店；旅館", "ex": {"fr": "L'hôtel est petit.", "zh": "這間飯店很小。"}, "note": "h 不發音，前面要省略、要連音：l'hôtel、les hôtels [lezotɛl]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0080", "lemma": "haricot", "pos": "noun", "gender": "m", "h_aspire": true, "zh": "豆子；四季豆", "ex": {"fr": "Les haricots sont bons.", "zh": "這些豆子很好吃。"}, "note": "h 也不念，可是前面不省略、不連音：le haricot、les haricots [le aʁiko]", "level": "A1", "lesson": 4, "topic": "陰陽性與冠詞"},
+    {"id": "a1-0081", "lemma": "réservation", "pos": "noun", "gender": "f", "zh": "預約；訂房", "ex": {"fr": "J'ai une réservation.", "zh": "我有訂房。"}, "note": "-tion 結尾的字幾乎都是陰性；ti 念 [sj]：[ʁezɛʁvasjɔ̃]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0082", "lemma": "chambre", "pos": "noun", "gender": "f", "zh": "房間；臥室", "ex": {"fr": "Une chambre pour deux nuits, s'il vous plaît.", "zh": "一間房住兩晚，麻煩您。"}, "note": "am 是鼻音：[ʃɑ̃bʁ]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0083", "lemma": "nuit", "pos": "noun", "gender": "f", "zh": "夜晚；（住宿的）一晚", "ex": {"fr": "Bonne nuit !", "zh": "晚安！"}, "note": "ui 念 [ɥi]，t 不念：[nɥi]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0084", "lemma": "clé", "pos": "noun", "gender": "f", "zh": "鑰匙；房卡", "ex": {"fr": "Voici la clé.", "zh": "這是您的鑰匙。"}, "note": "é 念閉口的 [e]：[kle]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0085", "lemma": "avoir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "eu"}, "zh": "有", "ex": {"fr": "J'ai une réservation.", "zh": "我有訂房。"}, "note": "j'ai、tu as、il a、nous avons、vous avez、ils ont；vous avez 要連音：[vuzave]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0086", "lemma": "nom", "pos": "noun", "gender": "m", "zh": "名字；姓", "ex": {"fr": "Votre nom, s'il vous plaît ?", "zh": "請問您的大名？"}, "note": "m 不念，om 是鼻音：[nɔ̃]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0087", "lemma": "passeport", "pos": "noun", "gender": "m", "zh": "護照", "ex": {"fr": "Voici mon passeport.", "zh": "這是我的護照。"}, "note": "字尾的 t 不念：[paspɔʁ]", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0088", "lemma": "homme", "pos": "noun", "gender": "m", "zh": "男人", "ex": {"fr": "L'homme de la chambre seize.", "zh": "十六號房的那位先生。"}, "note": "h 不發音：l'homme、un homme [œ̃nɔm]", "level": "A1", "lesson": 4, "topic": "陰陽性與冠詞"},
+    {"id": "a1-0089", "lemma": "femme", "pos": "noun", "gender": "f", "zh": "女人；太太", "ex": {"fr": "Un homme et une femme.", "zh": "一個男人和一個女人。"}, "note": "emm 念 [am]：[fam]", "level": "A1", "lesson": 4, "topic": "陰陽性與冠詞"},
+    {"id": "a1-0090", "lemma": "ascenseur", "pos": "noun", "gender": "m", "zh": "電梯", "ex": {"fr": "Où est l'ascenseur ?", "zh": "電梯在哪裡？"}, "note": "sc 念 [s]：[asɑ̃sœʁ]；開頭是母音，用 l'ascenseur", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0091", "lemma": "petit-déjeuner", "pos": "noun", "gender": "m", "plural": "petits-déjeuners", "zh": "早餐", "ex": {"fr": "Le petit-déjeuner, c'est combien ?", "zh": "早餐多少錢？"}, "note": "[pətidejœne]；複數兩個字都加 s", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0092", "lemma": "voici", "pos": "adverb", "zh": "這是；給您", "ex": {"fr": "Voici mon passeport.", "zh": "這是我的護照。"}, "note": "把東西遞給別人時說；voilà 也常這樣用", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0093", "lemma": "où", "pos": "adverb", "zh": "哪裡", "ex": {"fr": "Où est l'ascenseur ?", "zh": "電梯在哪裡？"}, "note": "ù 上面的符號不能省：ou 是「或者」，où 是「哪裡」，念法一樣 [u]", "level": "A1", "lesson": 4, "topic": "在飯店"}
+  ]
+}

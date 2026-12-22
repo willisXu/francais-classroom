@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "id": 4,
+    "unit": "入門",
+    "title": "J'ai une réservation.",
+    "headline": "發音入門四：陰陽性、冠詞、數字到 20",
+    "summary": "法文的名詞分陰性、陽性，冠詞跟著變：le、la、l'、les 與 un、une、des。分清楚 h 不發音的 l'hôtel 和 h aspiré 的 le haricot。數 17 到 20，在飯店櫃台用 J'ai une réservation. 辦入住。最後用單元小測驗複習第 1～4 課。",
+    "minutes": 30,
+    "goals": [
+      "知道名詞有陰陽性，用對 [[le]]、[[la]]、[[l']]、[[les]]",
+      "用對不定冠詞：[[un hôtel]]、[[une chambre]]、[[des haricots]]",
+      "分清楚 [[l'hôtel]]、[[les hôtels]] 和 [[le haricot]]、[[les haricots]]",
+      "數 17 到 20：[[dix-sept, dix-huit, dix-neuf, vingt]]",
+      "在飯店櫃台說 [[J'ai une réservation.]]、問 [[Où est l'ascenseur ?]]"
+    ],
+    "grammar": [
+      "名詞的陰陽性",
+      "定冠詞 le、la、l'、les",
+      "不定冠詞 un、une、des",
+      "h muet 與 h aspiré",
+      "數字 17–20",
+      "avoir 的現在式（先認得 j'ai、tu as、vous avez）"
+    ],
+    "words": [
+      "a1-0075", "a1-0076", "a1-0077", "a1-0078", "a1-0079", "a1-0080", "a1-0081", "a1-0082", "a1-0083", "a1-0084",
+      "a1-0085", "a1-0086", "a1-0087", "a1-0088", "a1-0089", "a1-0090", "a1-0091", "a1-0092", "a1-0093"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在飯店櫃台",
+          "scene": "晚上，Willis 拖著行李走進巴黎一間小飯店，櫃台的 Camille 招呼他。",
+          "lines": [
+            { "who": "Camille", "fr": "Bonsoir, monsieur !", "zh": "先生，晚安！", "lemmas": ["bonsoir", "monsieur"] },
+            { "who": "Willis", "fr": "Bonsoir ! J'ai une réservation.", "zh": "晚安！我有訂房。", "lemmas": ["bonsoir", "je", "avoir", "un", "réservation"] },
+            { "who": "Camille", "fr": "Votre nom, s'il vous plaît ?", "zh": "請問您的大名？", "lemmas": ["votre", "nom", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Je m'appelle Willis. Voici mon passeport.", "zh": "我叫 Willis。這是我的護照。", "lemmas": ["je", "s'appeler", "voici", "mon", "passeport"] },
+            { "who": "Camille", "fr": "Merci. Une chambre pour deux nuits ?", "zh": "謝謝。一間房，住兩晚嗎？", "lemmas": ["merci", "un", "chambre", "pour", "deux", "nuit"] },
+            { "who": "Willis", "fr": "Oui. Le petit-déjeuner, c'est combien ?", "zh": "對。早餐多少錢？", "lemmas": ["oui", "le", "petit-déjeuner", "c'est combien"] },
+            { "who": "Camille", "fr": "C'est dix-huit euros.", "zh": "十八歐元。", "lemmas": ["c'est", "dix-huit", "euro"] },
+            { "who": "Willis", "fr": "Très bien, merci.", "zh": "好，謝謝。", "lemmas": ["très", "bien", "merci"] },
+            { "who": "Camille", "fr": "Voici la clé. C'est la chambre dix-neuf.", "zh": "這是您的鑰匙，十九號房。", "lemmas": ["voici", "le", "clé", "c'est", "chambre", "dix-neuf"] },
+            { "who": "Willis", "fr": "Merci ! Où est l'ascenseur ?", "zh": "謝謝！電梯在哪裡？", "lemmas": ["merci", "où", "être", "le", "ascenseur"] },
+            { "who": "Camille", "fr": "Voilà l'ascenseur, monsieur. Bonne nuit !", "zh": "電梯在那裡，先生。晚安！", "lemmas": ["voilà", "le", "ascenseur", "monsieur", "bon", "nuit"] },
+            { "who": "Willis", "fr": "Merci, bonne nuit !", "zh": "謝謝，晚安！", "lemmas": ["merci", "bon", "nuit"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "在飯店",
+          "items": [
+            "到櫃台先說 [[Bonsoir !]] 或 [[Bonjour !]]，再說 [[J'ai une réservation.]]（我有訂房）。",
+            "[[j'ai]] 是 [[je]]＋[[ai]] 省略，念 [ʒe]；問別人說 [[Vous avez une réservation ?]]，[[vous avez]] 要連音：[vuzave]。",
+            "遞東西給別人說 [[Voici…]]：[[Voici mon passeport.]]；指著東西說「在那裡」用 [[Voilà…]]。",
+            "[[Bonsoir]] 是晚上見面打招呼；[[Bonne nuit]] 是睡前道別，兩個都翻成「晚安」，用的時候不一樣。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genre",
+      "title": "陰陽性與定冠詞",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文的名詞都有**陰陽性**：[[café]] 是陽性，[[baguette]] 是陰性。東西也分，大多沒有道理可說，要和冠詞一起記：記 [[le café]]、[[la baguette]]，不要只記 café。定冠詞（「這個、那個」，指說話的人都知道的東西）有四個寫法："
+        },
+        {
+          "type": "table",
+          "head": ["什麼時候", "冠詞", "例子"],
+          "rows": [
+            ["陽性單數", "[[le]] [lə]", "[[le café]]、[[le passeport]]"],
+            ["陰性單數", "[[la]] [la]", "[[la chambre]]、[[la clé]]"],
+            ["單數、母音或不發音的 h 開頭", "[[l']]", "[[l'ascenseur]]、[[l'orange]]、[[l'hôtel]]"],
+            ["複數（陰陽性都一樣）", "[[les]] [le]", "[[les cafés]]、[[les chambres]]、[[les hôtels]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[l']] 看不出陰陽性：[[l'orange]] 是陰性、[[l'ascenseur]] 是陽性，要看單字卡上的 m.、f.。",
+            "複數的 s 通常不念：[[le café]]、[[les cafés]] 只差在冠詞 [lə]、[le]，聽冠詞才知道是一個還是很多個。",
+            "[[le]] [lə] 和 [[les]] [le] 要念清楚：[lə] 嘴巴放鬆，[le] 嘴角往兩邊拉。",
+            "-tion 結尾的字幾乎都是陰性：[[la réservation]]；-eur 結尾的機器、東西常是陽性：[[l'ascenseur]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Le café et la baguette, s'il vous plaît.", "zh": "咖啡和長棍麵包，麻煩您。", "lemmas": ["le", "café", "et", "baguette", "s'il vous plaît"], "note": "[[café]] 是陽性，用 [[le]]；[[baguette]] 是陰性，用 [[la]]。" },
+            { "fr": "Voici la clé de la chambre.", "zh": "這是房間的鑰匙。", "lemmas": ["voici", "le", "clé", "de", "chambre"], "note": "[[clé]]、[[chambre]] 都是陰性。" },
+            { "fr": "J'aime l'orange.", "zh": "我喜歡柳橙。", "lemmas": ["je", "aimer", "le", "orange"], "note": "[[orange]] 是陰性，可是開頭是母音，[[la]] 要省略成 [[l']]。" },
+            { "fr": "J'aime les pommes et les croissants.", "zh": "我喜歡蘋果和可頌。", "lemmas": ["je", "aimer", "le", "pomme", "et", "croissant"], "note": "複數一律用 [[les]]，陰性的 [[pommes]]、陽性的 [[croissants]] 都一樣。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indefini",
+      "title": "不定冠詞 un、une、des",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第一次提到、或說「一個、一些」的時候用**不定冠詞**：陽性 [[un]]、陰性 [[une]]，複數不分陰陽性都是 [[des]]。"
+        },
+        {
+          "type": "table",
+          "head": ["單數、複數", "陽性", "陰性"],
+          "rows": [
+            ["單數", "[[un passeport]] [œ̃]", "[[une chambre]] [yn]"],
+            ["複數", "[[des passeports]] [de]", "[[des chambres]] [de]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[un]] 是鼻母音 [œ̃]；[[une]] 的 n 要念：[yn]。",
+            "[[un]]、[[des]] 後面接母音或不發音的 h 要連音：[[un hôtel]] [œ̃notɛl]、[[des hôtels]] [dezotɛl]。",
+            "[[une]] 後面接母音時，n 直接接到下一個字：[[une orange]] [ynɔʁɑ̃ʒ]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "J'ai une réservation.", "zh": "我有訂房。", "lemmas": ["je", "avoir", "un", "réservation"], "note": "[[réservation]] 是陰性，用 [[une]]。" },
+            { "fr": "C'est un hôtel.", "zh": "這是一間飯店。", "lemmas": ["c'est", "un", "hôtel"], "marks": "C'est un‿hôtel.", "note": "[[un hôtel]] 要連音：[œ̃notɛl]。" },
+            { "fr": "J'ai un frère et une sœur.", "zh": "我有一個哥哥和一個姊姊。", "lemmas": ["je", "avoir", "un", "frère", "et", "sœur"], "note": "[[frère]] 是陽性，用 [[un]]；[[sœur]] 是陰性，用 [[une]]。" },
+            { "fr": "Des tomates et des haricots, s'il vous plaît.", "zh": "一些番茄和豆子，麻煩您。", "lemmas": ["un", "tomate", "et", "haricot", "s'il vous plaît"], "note": "複數用 [[des]]；[[des haricots]] 不連音：[de aʁiko]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "title": "發音：h muet 與 h aspiré",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文的 h **永遠不發音**。可是 h 開頭的字分成兩種：大部分是 **h muet**（不發音的 h），當成母音開頭，前面要省略、要連音；少數是 **h aspiré**，h 一樣不念，可是當成子音開頭，前面不省略、不連音。"
+        },
+        {
+          "type": "table",
+          "head": ["冠詞", "h muet", "h aspiré"],
+          "rows": [
+            ["定冠詞單數", "[[l'hôtel]]、[[l'homme]]", "[[le haricot]]"],
+            ["定冠詞複數", "[[les hôtels]] [lezotɛl]", "[[les haricots]] [le aʁiko]"],
+            ["不定冠詞", "[[un hôtel]] [œ̃notɛl]", "[[un haricot]] [œ̃ aʁiko]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "怎麼記",
+          "items": [
+            "大部分的 h 是 h muet：[[l'hôtel]]、[[l'homme]]、[[l'heure]]。",
+            "h aspiré 的字不多，看到一個記一個，單字卡上會寫「h aspiré」：[[le haricot]]。",
+            "不知道的時候查字典：字典常在 h aspiré 的字前面打一個星號。",
+            "寫錯念錯都很明顯：不能寫 {{l'haricot}}，也不能寫 {{le hôtel}}。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "L'hôtel est petit.", "zh": "這間飯店很小。", "lemmas": ["le", "hôtel", "être", "petit"], "note": "h 不發音，[[le]] 省略成 [[l']]：[lotɛl]。" },
+            { "fr": "J'aime les hôtels de Paris.", "zh": "我喜歡巴黎的飯店。", "lemmas": ["je", "aimer", "le", "hôtel", "de", "a1-0025"], "marks": "J'aime les‿hôtels de Paris.", "note": "[[les hôtels]] 要連音，s 念 [z]：[lezotɛl]。" },
+            { "fr": "Les haricots sont bons.", "zh": "這些豆子很好吃。", "lemmas": ["le", "haricot", "être", "bon"], "note": "h aspiré：[[les haricots]] 不連音，念 [le aʁiko]。" },
+            { "fr": "Un homme et une femme.", "zh": "一個男人和一個女人。", "lemmas": ["un", "homme", "et", "femme"], "marks": "Un‿homme et une femme.", "note": "[[un homme]] 要連音：[œ̃nɔm]；[[femme]] 念 [fam]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 17–20",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["17", "[[dix-sept]]", "[disɛt]"],
+            ["18", "[[dix-huit]]", "[dizɥit]"],
+            ["19", "[[dix-neuf]]", "[diznœf]"],
+            ["20", "[[vingt]]", "[vɛ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "17 到 19 是「十＋七」「十＋八」「十＋九」，中間寫連字號。",
+            "[[dix-sept]] 的 x 念 [s]；[[dix-huit]]、[[dix-neuf]] 的 x 念 [z]。",
+            "[[vingt]] 單獨念 [vɛ̃]，g、t 都不念；後面接母音時 t 要念：[[vingt euros]] [vɛ̃tøʁo]。",
+            "第 2 課的 [[dix]] 單獨念 [dis]，和 [[dix-sept]] 的開頭一樣。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Dix-sept, dix-huit, dix-neuf, vingt !", "zh": "十七、十八、十九、二十！", "lemmas": ["dix-sept", "dix-huit", "dix-neuf", "vingt"] },
+            { "fr": "C'est la chambre dix-sept.", "zh": "這是十七號房。", "lemmas": ["c'est", "le", "chambre", "dix-sept"], "note": "房號放在 [[chambre]] 後面。" },
+            { "fr": "C'est vingt euros la nuit.", "zh": "一晚二十歐元。", "lemmas": ["c'est", "vingt", "euro", "le", "nuit"], "note": "[[vingt euros]] 的 t 要念：[vɛ̃tøʁo]。" },
+            { "fr": "Dix-neuf croissants, s'il vous plaît.", "zh": "十九個可頌，麻煩您。", "lemmas": ["dix-neuf", "croissant", "s'il vous plaît"], "note": "[[dix-neuf]] 念 [diznœf]，f 要念。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "在飯店",
+          "items": [
+            { "id": "a1-0079", "fr": "hôtel", "zh": "飯店；旅館", "note": "陽性，[[l'hôtel]]" },
+            { "id": "a1-0081", "fr": "réservation", "zh": "預約；訂房", "note": "陰性，[[une réservation]]" },
+            { "id": "a1-0082", "fr": "chambre", "zh": "房間", "note": "陰性，[[la chambre]]" },
+            { "id": "a1-0083", "fr": "nuit", "zh": "夜晚；（住宿的）一晚", "note": "陰性，[[Bonne nuit !]]" },
+            { "id": "a1-0084", "fr": "clé", "zh": "鑰匙；房卡", "note": "陰性，[[la clé]]" },
+            { "id": "a1-0086", "fr": "nom", "zh": "名字；姓", "note": "陽性，[[le nom]]" },
+            { "id": "a1-0087", "fr": "passeport", "zh": "護照", "note": "陽性，[[le passeport]]" },
+            { "id": "a1-0090", "fr": "ascenseur", "zh": "電梯", "note": "陽性，[[l'ascenseur]]" },
+            { "id": "a1-0091", "fr": "petit-déjeuner", "zh": "早餐", "note": "陽性，[[le petit-déjeuner]]" },
+            { "id": "a1-0085", "fr": "avoir", "zh": "有", "note": "[[j'ai]]、[[tu as]]、[[vous avez]]" },
+            { "id": "a1-0092", "fr": "voici", "zh": "這是；給您" },
+            { "id": "a1-0093", "fr": "où", "zh": "哪裡", "note": "[[Où est l'ascenseur ?]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "陰陽性與 h",
+          "items": [
+            { "id": "a1-0088", "fr": "homme", "zh": "男人", "note": "h muet：[[l'homme]]" },
+            { "id": "a1-0089", "fr": "femme", "zh": "女人；太太", "note": "念 [fam]" },
+            { "id": "a1-0080", "fr": "haricot", "zh": "豆子；四季豆", "note": "h aspiré：[[le haricot]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0075", "fr": "dix-sept", "zh": "十七（17）" },
+            { "id": "a1-0076", "fr": "dix-huit", "zh": "十八（18）" },
+            { "id": "a1-0077", "fr": "dix-neuf", "zh": "十九（19）" },
+            { "id": "a1-0078", "fr": "vingt", "zh": "二十（20）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "___ chambre est petite.",
+              "zh": "這個房間很小。",
+              "options": ["La", "Le", "L'"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[chambre]] 是陰性，子音開頭，用 [[la]]。",
+              "lemmas": ["le", "chambre", "être", "petit"]
+            },
+            {
+              "kind": "choice",
+              "fr": "___ ascenseur, s'il vous plaît ?",
+              "zh": "請問電梯呢？",
+              "options": ["L'", "Le", "La"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[ascenseur]] 開頭是母音，[[le]] 要省略成 [[l']]：[[l'ascenseur]]。",
+              "lemmas": ["le", "ascenseur", "s'il vous plaît"]
+            },
+            {
+              "kind": "choice",
+              "fr": "J'ai ___ réservation.",
+              "zh": "我有訂房。",
+              "options": ["une", "un", "des"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[réservation]] 是陰性單數，用 [[une]]；-tion 結尾的字幾乎都是陰性。",
+              "lemmas": ["je", "avoir", "un", "réservation"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Voici ___ passeport.",
+              "zh": "這是我的護照。",
+              "options": ["mon", "ma", "mes"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[passeport]] 是陽性單數，用 [[mon]]；陰性用 [[ma]]，複數用 [[mes]]。",
+              "lemmas": ["voici", "mon", "passeport"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一個寫法是對的？",
+              "options": ["le haricot", "l'haricot", "la haricot"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[haricot]] 是陽性、h aspiré，前面不省略：[[le haricot]]。",
+              "lemmas": ["le", "haricot"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一組要連音？",
+              "options": ["les hôtels", "les haricots", "les chambres"],
+              "answer": 0,
+              "why": "[[hôtel]] 的 h 是 h muet，[[les hôtels]] 要連音：[lezotɛl]。[[haricot]] 是 h aspiré，不連音；[[chambres]] 是子音開頭。",
+              "lemmas": ["le", "hôtel", "haricot", "chambre"]
+            },
+            {
+              "kind": "choice",
+              "q": "「18」法文怎麼說？",
+              "options": ["dix-huit", "dix-sept", "vingt"],
+              "answer": 0,
+              "why": "18 是 [[dix-huit]] [dizɥit]；[[dix-sept]] 是 17，[[vingt]] 是 20。",
+              "lemmas": ["dix-huit", "dix-sept", "vingt"]
+            },
+            {
+              "kind": "choice",
+              "q": "[[vingt]] 單獨念的時候怎麼念？",
+              "options": ["[vɛ̃]：g、t 都不念", "[vɛ̃t]：t 要念", "[vɛ̃g]：g 要念"],
+              "optionsZh": true,
+              "answer": 0,
+              "why": "[[vingt]] 單獨念 [vɛ̃]；後面接母音時 t 才念出來：[[vingt euros]] [vɛ̃tøʁo]。"
+            },
+            {
+              "kind": "order",
+              "zh": "我有訂房。",
+              "tiles": ["J'ai", "une", "réservation."],
+              "lemmas": ["je", "avoir", "un", "réservation"],
+              "why": "[[j'ai]] 是 [[je]]＋[[ai]] 省略；[[réservation]] 是陰性，用 [[une]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "電梯在哪裡？",
+              "tiles": ["Où", "est", "l'ascenseur ?"],
+              "lemmas": ["où", "être", "le", "ascenseur"],
+              "why": "[[Où]] 放在開頭，接 [[est]]；[[l'ascenseur]] 的冠詞省略，? 前面空一格。"
+            },
+            {
+              "kind": "order",
+              "zh": "這是十九號房的鑰匙。",
+              "tiles": ["Voici", "la", "clé", "de", "la", "chambre", "dix-neuf."],
+              "lemmas": ["voici", "le", "clé", "de", "chambre", "dix-neuf"],
+              "why": "[[Voici la clé]] 在前面，[[de la chambre dix-neuf]]（十九號房的）放後面；房號放在 [[chambre]] 後面。"
+            },
+            {
+              "kind": "listen",
+              "fr": "J'ai une réservation.",
+              "options": ["我有訂房。", "我有護照。", "我要一間房。"],
+              "answer": 0,
+              "why": "[[réservation]] [ʁezɛʁvasjɔ̃] 是訂房；[[passeport]] 是護照。",
+              "lemmas": ["je", "avoir", "un", "réservation"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est la chambre dix-sept.",
+              "options": ["這是十七號房。", "這是十六號房。", "這是十九號房。"],
+              "answer": 0,
+              "why": "[[dix-sept]] 念 [disɛt]；[[seize]] [sɛz] 是 16，[[dix-neuf]] [diznœf] 是 19。",
+              "lemmas": ["c'est", "le", "chambre", "dix-sept"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Les haricots sont bons.",
+              "options": ["這些豆子很好吃。", "這間飯店很好。", "這些番茄很好吃。"],
+              "answer": 0,
+              "why": "[[les haricots]] 不連音，念 [le aʁiko]；[[les hôtels]] 會連音 [lezotɛl]。",
+              "lemmas": ["le", "haricot", "être", "bon"]
+            },
+            {
+              "kind": "talk",
+              "q": "早餐多少錢？",
+              "lines": [
+                { "who": "Willis", "fr": "Le petit-déjeuner, c'est combien ?", "lemmas": ["le", "petit-déjeuner", "c'est combien"] },
+                { "who": "Camille", "fr": "C'est vingt euros.", "lemmas": ["c'est", "vingt", "euro"] }
+              ],
+              "options": ["二十歐元", "十八歐元", "十二歐元"],
+              "answer": 0,
+              "why": "Camille 說 [[C'est vingt euros.]]，[[vingt euros]] 念 [vɛ̃tøʁo]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-quiz",
+      "title": "單元小測驗",
+      "blocks": [
+        {
+          "type": "drill",
+          "title": "單元小測驗",
+          "intro": "第 1～4 課的複習：打招呼、自我介紹、市場問價錢、連音與省略、陰陽性與冠詞、數字 0～20。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "晚上走進飯店，跟櫃台打招呼要說：",
+              "options": ["Bonsoir !", "Bonne nuit !", "Au revoir !"],
+              "answer": 0,
+              "why": "晚上見面說 [[Bonsoir !]]；[[Bonne nuit !]] 是睡前道別，[[Au revoir !]] 是離開時說的。",
+              "lemmas": ["bonsoir", "bon", "nuit", "au revoir"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ___ Léa.",
+              "zh": "我叫 Léa。",
+              "options": ["m'appelle", "me appelle", "m' appelle"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[me]] 碰到母音要省略成 [[m']]，撇號後面不空格：[[Je m'appelle Léa.]]（第 1、3 課）",
+              "lemmas": ["je", "s'appeler"]
+            },
+            {
+              "kind": "choice",
+              "q": "在市場想問「多少錢？」要說：",
+              "options": ["C'est combien ?", "Qu'est-ce que c'est ?", "Ça va ?"],
+              "answer": 0,
+              "why": "問價錢說 [[C'est combien ?]]（第 2 課）；[[Qu'est-ce que c'est ?]] 是「這是什麼？」，[[Ça va ?]] 是「你好嗎？」。",
+              "lemmas": ["c'est combien", "qu'est-ce que", "c'est", "ça va"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一個字的母音是鼻音？",
+              "options": ["pain", "pomme", "rue"],
+              "answer": 0,
+              "why": "[[pain]] 的 ain 是鼻母音 [pɛ̃]（第 2 課）；[[pomme]] 的 o 後面有兩個 m，不是鼻音，[[rue]] 的 u 是 [y]。",
+              "lemmas": ["pain", "pomme", "rue"]
+            },
+            {
+              "kind": "choice",
+              "fr": "C'est ___ ami Hugo.",
+              "zh": "這是我的朋友 Hugo。",
+              "options": ["mon", "ma", "mes"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[ami]] 是陽性單數，用 [[mon]]，要連音：[mɔ̃nami]（第 3 課）。",
+              "lemmas": ["c'est", "mon", "ami"]
+            },
+            {
+              "kind": "choice",
+              "fr": "C'est ___ hôtel.",
+              "zh": "這是一間飯店。",
+              "options": ["un", "une", "des"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[hôtel]] 是陽性單數，用 [[un]]，h 不發音要連音：[œ̃notɛl]。",
+              "lemmas": ["c'est", "un", "hôtel"]
+            },
+            {
+              "kind": "choice",
+              "q": "「14」法文怎麼說？",
+              "options": ["quatorze", "quatre", "quinze"],
+              "answer": 0,
+              "why": "14 是 [[quatorze]] [katɔʁz]（第 3 課）；[[quatre]] 是 4，[[quinze]] 是 15。",
+              "lemmas": ["quatorze", "quatre", "quinze"]
+            },
+            {
+              "kind": "order",
+              "zh": "你好，我叫 Willis。",
+              "tiles": ["Bonjour,", "je", "m'appelle", "Willis."],
+              "lemmas": ["bonjour", "je", "s'appeler"],
+              "why": "先打招呼 [[Bonjour,]]，再說 [[je m'appelle]]＋名字（第 1 課）。"
+            },
+            {
+              "kind": "order",
+              "zh": "一間房，住兩晚，麻煩您。",
+              "tiles": ["Une", "chambre", "pour", "deux", "nuits,", "s'il", "vous", "plaît."],
+              "lemmas": ["un", "chambre", "pour", "deux", "nuit", "s'il vous plaît"],
+              "why": "[[chambre]] 是陰性，用 [[une]]；[[pour deux nuits]] 是「住兩晚」，[[nuits]] 是複數要加 s。"
+            },
+            {
+              "kind": "order",
+              "zh": "我喜歡巴黎的飯店。",
+              "tiles": ["J'aime", "les", "hôtels", "de", "Paris."],
+              "lemmas": ["je", "aimer", "le", "hôtel", "de", "a1-0025"],
+              "why": "[[j'aime]] 是省略（第 3 課）；[[les hôtels]] 要連音：[lezotɛl]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est dix euros.",
+              "options": ["一共十歐元。", "一共二歐元。", "一共二十歐元。"],
+              "answer": 0,
+              "why": "[[dix euros]] 的 x 念 [z]：[dizøʁo]（第 2 課）；[[deux euros]] 是 [døzøʁo]，[[vingt euros]] 是 [vɛ̃tøʁo]。",
+              "lemmas": ["c'est", "dix", "euro"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est ma sœur.",
+              "options": ["這是我的姊姊。", "這是我的哥哥。", "這是我的朋友。"],
+              "answer": 0,
+              "why": "[[sœur]] [sœʁ] 是姊妹（第 3 課）；[[frère]] [fʁɛʁ] 是兄弟。",
+              "lemmas": ["c'est", "mon", "sœur"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Où est l'ascenseur ?",
+              "options": ["電梯在哪裡？", "鑰匙在哪裡？", "飯店在哪裡？"],
+              "answer": 0,
+              "why": "[[ascenseur]] [asɑ̃sœʁ] 是電梯；鑰匙是 [[clé]]，飯店是 [[hôtel]]。",
+              "lemmas": ["où", "être", "le", "ascenseur"]
+            },
+            {
+              "kind": "talk",
+              "q": "客人買了什麼？",
+              "lines": [
+                { "who": "Hugo", "fr": "Bonjour, monsieur ! Trois pommes, s'il vous plaît.", "lemmas": ["bonjour", "monsieur", "trois", "pomme", "s'il vous plaît"] },
+                { "who": "Le vendeur", "fr": "Voilà ! C'est deux euros.", "lemmas": ["voilà", "c'est", "deux", "euro"] }
+              ],
+              "options": ["三顆蘋果，兩歐元", "兩顆蘋果，三歐元", "三根香蕉，兩歐元"],
+              "answer": 0,
+              "why": "Hugo 說 [[Trois pommes]]（三顆蘋果），老闆說 [[C'est deux euros.]]（兩歐元）（第 2 課）。"
+            },
+            {
+              "kind": "talk",
+              "q": "Willis 住幾號房？",
+              "lines": [
+                { "who": "Willis", "fr": "Bonsoir ! J'ai une réservation.", "lemmas": ["bonsoir", "je", "avoir", "un", "réservation"] },
+                { "who": "Camille", "fr": "Merci, monsieur. Voici la clé, c'est la chambre seize.", "lemmas": ["merci", "monsieur", "voici", "le", "clé", "c'est", "chambre", "seize"] }
+              ],
+              "options": ["十六號房", "六號房", "十九號房"],
+              "answer": 0,
+              "why": "Camille 說 [[la chambre seize]]，[[seize]] [sɛz] 是 16；[[six]] [sis] 是 6，[[dix-neuf]] 是 19。"
+            },
+            {
+              "kind": "talk",
+              "q": "Léa 介紹的人是誰？",
+              "lines": [
+                { "who": "Léa", "fr": "Salut, Willis ! C'est mon frère Hugo.", "lemmas": ["salut", "c'est", "mon", "frère"] },
+                { "who": "Hugo", "fr": "Enchanté !", "lemmas": ["enchanté"] }
+              ],
+              "options": ["她的哥哥", "她的朋友", "她的姊姊"],
+              "answer": 0,
+              "why": "Léa 說 [[C'est mon frère Hugo.]]，[[frère]] 是兄弟（第 3 課）。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，每次先聽再跟著說；特別注意 j'ai、l'ascenseur 的省略和 vous avez 的連音。",
+    "對比念五遍：l'hôtel／le haricot、les hôtels／les haricots、un hôtel／un haricot、seize／dix-sept、dix-huit／vingt，錄下來聽聽看。",
+    {
+      "text": "用法文在飯店櫃台說：「晚安！我有訂房。」",
+      "answers": ["Bonsoir ! J'ai une réservation."],
+      "check": [
+        "晚上見面用 bonsoir，不用 bonne nuit",
+        "j'ai 用直的撇號，後面不空格",
+        "réservation 是陰性，用 une；! 前面空一格"
+      ]
+    },
+    {
+      "text": "在空格填 le、la、l' 或 les：___ chambre、___ hôtel、___ haricot、___ clés。",
+      "answers": ["la chambre, l'hôtel, le haricot, les clés"],
+      "check": [
+        "chambre 是陰性，用 la",
+        "hôtel 的 h 不發音，要省略成 l'",
+        "haricot 是 h aspiré，不省略，用 le",
+        "複數不分陰陽性都用 les"
+      ]
+    },
+    {
+      "text": "用法文問：「電梯在哪裡？」",
+      "answers": ["Où est l'ascenseur ?"],
+      "check": [
+        "où 的 ù 要寫重音，沒有重音的 ou 是「或者」",
+        "ascenseur 開頭是母音，冠詞省略成 l'；? 前面空一格"
+      ]
+    },
+    {
+      "text": "用法文從 17 寫到 20。",
+      "answers": ["dix-sept, dix-huit, dix-neuf, vingt"],
+      "check": [
+        "17 到 19 中間有連字號",
+        "vingt 有不發音的 g 和 t"
+      ]
+    }
+  ]
+}
