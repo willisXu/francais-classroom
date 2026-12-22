@@ -16,7 +16,7 @@
     {"id": "a1-0088", "lemma": "homme", "pos": "noun", "gender": "m", "zh": "男人", "ex": {"fr": "L'homme de la chambre seize.", "zh": "十六號房的那位先生。"}, "note": "h 不發音：l'homme、un homme [œ̃nɔm]", "level": "A1", "lesson": 4, "topic": "陰陽性與冠詞"},
     {"id": "a1-0089", "lemma": "femme", "pos": "noun", "gender": "f", "zh": "女人；太太", "ex": {"fr": "Un homme et une femme.", "zh": "一個男人和一個女人。"}, "note": "emm 念 [am]：[fam]", "level": "A1", "lesson": 4, "topic": "陰陽性與冠詞"},
     {"id": "a1-0090", "lemma": "ascenseur", "pos": "noun", "gender": "m", "zh": "電梯", "ex": {"fr": "Où est l'ascenseur ?", "zh": "電梯在哪裡？"}, "note": "sc 念 [s]：[asɑ̃sœʁ]；開頭是母音，用 l'ascenseur", "level": "A1", "lesson": 4, "topic": "在飯店"},
-    {"id": "a1-0091", "lemma": "petit-déjeuner", "pos": "noun", "gender": "m", "plural": "petits-déjeuners", "zh": "早餐", "ex": {"fr": "Le petit-déjeuner, c'est combien ?", "zh": "早餐多少錢？"}, "note": "[pətidejœne]；複數兩個字都加 s", "level": "A1", "lesson": 4, "topic": "在飯店"},
+    {"id": "a1-0091", "lemma": "petit-déjeuner", "pos": "noun", "gender": "m", "plural": "petits-déjeuners", "zh": "早餐", "ex": {"fr": "Le petit-déjeuner, c'est combien ?", "zh": "早餐多少錢？"}, "note": "[pətideʒœne]；複數兩個字都加 s", "level": "A1", "lesson": 4, "topic": "在飯店"},
     {"id": "a1-0092", "lemma": "voici", "pos": "adverb", "zh": "這是；給您", "ex": {"fr": "Voici mon passeport.", "zh": "這是我的護照。"}, "note": "把東西遞給別人時說；voilà 也常這樣用", "level": "A1", "lesson": 4, "topic": "在飯店"},
     {"id": "a1-0093", "lemma": "où", "pos": "adverb", "zh": "哪裡", "ex": {"fr": "Où est l'ascenseur ?", "zh": "電梯在哪裡？"}, "note": "ù 上面的符號不能省：ou 是「或者」，où 是「哪裡」，念法一樣 [u]", "level": "A1", "lesson": 4, "topic": "在飯店"}
   ]

@@ -96,7 +96,7 @@
           "items": [
             { "fr": "Le café et la baguette, s'il vous plaît.", "zh": "咖啡和長棍麵包，麻煩您。", "lemmas": ["le", "café", "et", "baguette", "s'il vous plaît"], "note": "[[café]] 是陽性，用 [[le]]；[[baguette]] 是陰性，用 [[la]]。" },
             { "fr": "Voici la clé de la chambre.", "zh": "這是房間的鑰匙。", "lemmas": ["voici", "le", "clé", "de", "chambre"], "note": "[[clé]]、[[chambre]] 都是陰性。" },
-            { "fr": "J'aime l'orange.", "zh": "我喜歡柳橙。", "lemmas": ["je", "aimer", "le", "orange"], "note": "[[orange]] 是陰性，可是開頭是母音，[[la]] 要省略成 [[l']]。" },
+            { "fr": "L'orange est bonne.", "zh": "這顆柳橙很好吃。", "lemmas": ["le", "orange", "être", "bon"], "note": "[[orange]] 是陰性，可是開頭是母音，[[la]] 要省略成 [[l']]。" },
             { "fr": "J'aime les pommes et les croissants.", "zh": "我喜歡蘋果和可頌。", "lemmas": ["je", "aimer", "le", "pomme", "et", "croissant"], "note": "複數一律用 [[les]]，陰性的 [[pommes]]、陽性的 [[croissants]] 都一樣。" }
           ]
         }
@@ -492,7 +492,7 @@
             {
               "kind": "listen",
               "fr": "C'est dix euros.",
-              "options": ["一共十歐元。", "一共二歐元。", "一共二十歐元。"],
+              "options": ["一共十歐元。", "一共兩歐元。", "一共二十歐元。"],
               "answer": 0,
               "why": "[[dix euros]] 的 x 念 [z]：[dizøʁo]（第 2 課）；[[deux euros]] 是 [døzøʁo]，[[vingt euros]] 是 [vɛ̃tøʁo]。",
               "lemmas": ["c'est", "dix", "euro"]
