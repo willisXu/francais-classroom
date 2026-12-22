@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "id": 2,
+    "unit": "入門",
+    "title": "C'est combien ?",
+    "headline": "發音入門二：鼻母音、u／ou、eu、R",
+    "summary": "分清楚鼻母音 an／en、on、in／un，和後面有母音就不是鼻音的 bonne、banane；分辨 u 和 ou（tu／tout、rue／roue）、eu（deux、heure）；練喉嚨後面的 R。數 6 到 10，在市場用 C'est combien ? 問價錢。",
+    "minutes": 25,
+    "goals": [
+      "念出三種鼻母音：[[orange]]、[[bon]]、[[vin]]，知道 [[bonne]]、[[banane]] 不是鼻音",
+      "分清楚 u 和 ou：[[tu]]／[[tout]]、[[rue]]／[[roue]]",
+      "念出 eu 的兩種音：[[deux]]、[[heure]]",
+      "在喉嚨後面念 R：[[rue]]、[[fromage]]、[[merci]]",
+      "數 6 到 10：[[six, sept, huit, neuf, dix]]",
+      "在市場用 [[C'est combien ?]] 問價錢、用 [[C'est tout.]] 結帳"
+    ],
+    "grammar": [
+      "鼻母音 an／en、on、in／un",
+      "u [y] 和 ou [u]",
+      "eu 的兩種音",
+      "喉音 R",
+      "數字 6–10",
+      "C'est combien ?（整句當片語學）"
+    ],
+    "words": [
+      "a1-0032", "a1-0033", "a1-0034", "a1-0035", "a1-0036", "a1-0037", "a1-0038", "a1-0039", "a1-0040", "a1-0041",
+      "a1-0042", "a1-0043", "a1-0044", "a1-0045", "a1-0046", "a1-0047", "a1-0048", "a1-0049", "a1-0050", "a1-0051",
+      "a1-0052", "a1-0053", "a1-0054", "a1-0055", "a1-0056", "a1-0057"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在市場",
+          "scene": "星期六早上，Willis 在巴黎的傳統市場買水果，攤販是一位女士。",
+          "lines": [
+            { "who": "攤販", "fr": "Bonjour, monsieur !", "zh": "先生，您好！", "lemmas": ["bonjour", "monsieur"] },
+            { "who": "Willis", "fr": "Bonjour, madame. Les tomates, c'est combien ?", "zh": "女士，您好。番茄多少錢？", "lemmas": ["bonjour", "madame", "le", "tomate", "c'est combien"] },
+            { "who": "攤販", "fr": "C'est trois euros le kilo.", "zh": "一公斤三歐元。", "lemmas": ["c'est", "trois", "euro", "le", "kilo"] },
+            { "who": "Willis", "fr": "Un kilo de tomates et six pommes, s'il vous plaît.", "zh": "一公斤番茄和六顆蘋果，麻煩您。", "lemmas": ["un", "kilo", "de", "tomate", "et", "six", "pomme", "s'il vous plaît"] },
+            { "who": "攤販", "fr": "Voilà, monsieur. C'est tout ?", "zh": "先生，好了。就這些嗎？", "lemmas": ["voilà", "monsieur", "c'est", "tout"] },
+            { "who": "Willis", "fr": "Oui, c'est tout. C'est combien ?", "zh": "對，就這些。多少錢？", "lemmas": ["oui", "c'est", "tout", "c'est combien"] },
+            { "who": "攤販", "fr": "Huit euros, s'il vous plaît.", "zh": "一共八歐元，麻煩您。", "lemmas": ["huit", "euro", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Voilà dix euros.", "zh": "這是十歐元。", "lemmas": ["voilà", "dix", "euro"] },
+            { "who": "攤販", "fr": "Merci ! Et voilà deux euros. Au revoir, monsieur !", "zh": "謝謝！找您兩歐元。先生，再見！", "lemmas": ["merci", "et", "voilà", "deux", "euro", "au revoir", "monsieur"] },
+            { "who": "Willis", "fr": "Merci, madame. Au revoir !", "zh": "謝謝您，女士。再見！", "lemmas": ["merci", "madame", "au revoir"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "買東西",
+          "items": [
+            "問價錢說 [[C'est combien ?]]；想問哪一樣，就放在前面：[[Les tomates, c'est combien ?]]",
+            "市場的水果、蔬菜常常一公斤一個價錢：[[C'est trois euros le kilo.]] 是「一公斤三歐元」。",
+            "店員問 [[C'est tout ?]]（就這些嗎？），買好了就回答 [[Oui, c'est tout.]]",
+            "[[huit euros]]、[[dix euros]]、[[six euros]] 的數字和 euros 要連起來念：[ɥitøʁo]、[dizøʁo]、[sizøʁo]。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nasales",
+      "title": "發音：鼻母音",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "母音後面接 **n** 或 **m**，而且後面沒有母音時，這個母音要從鼻子出來，**n、m 本身不念**。法文有三種常用的鼻母音。念的時候嘴巴先擺好母音的形狀，再讓氣從鼻子出來，舌頭不要碰上顎。"
+        },
+        {
+          "type": "table",
+          "head": ["拼法", "念法", "例字"],
+          "rows": [
+            ["an、am、en、em", "[ɑ̃]，嘴巴張大、舌頭往後", "[[orange]]、[[vendeur]]、[[croissant]]"],
+            ["on、om", "[ɔ̃]，嘴巴圓、往前嘟", "[[bon]]、[[bonjour]]、[[combien]]"],
+            ["in、im、ain、un、um", "[ɛ̃]／[œ̃]，嘴角往兩邊拉", "[[vin]]、[[pain]]、[[cinq]]、[[un]]、[[parfum]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "n、m 後面還有母音，或是寫成 nn、mm 時，就**不是**鼻音，n、m 要念出來：[[bon]] [bɔ̃]／[[bonne]] [bɔn]、[[banane]] [banan]、[[pomme]] [pɔm]。",
+            "[[vin]] 念 [vɛ̃]，不要照英文念成 {{vin}} [vin]，也不要在後面多念一個 n 的音。",
+            "[[un]] 的 [œ̃] 現在很多人念成和 [[vin]] 一樣的 [ɛ̃]，兩種都聽得懂。",
+            "[[combien]] 有兩個鼻音：com [kɔ̃]、bien [bjɛ̃]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "對比念念看",
+          "items": [
+            { "fr": "C'est un bon vin.", "zh": "這是好喝的葡萄酒。", "lemmas": ["c'est", "un", "bon", "vin"], "note": "[[un]]、[[bon]]、[[vin]] 三個都是鼻音：[sɛtœ̃ bɔ̃ vɛ̃]。" },
+            { "fr": "C'est une bonne orange.", "zh": "這是好吃的柳橙。", "lemmas": ["c'est", "un", "bon", "orange"], "note": "陰性的 [[bonne]] 不是鼻音，n 要念：[bɔn]；[[orange]] 的 an 是鼻音。" },
+            { "fr": "Une banane et une orange, s'il vous plaît.", "zh": "一根香蕉和一顆柳橙，麻煩您。", "lemmas": ["un", "banane", "et", "orange", "s'il vous plaît"], "note": "[[banane]] 的 an 後面有母音，不是鼻音：[banan]；[[orange]] 是鼻音：[ɔʁɑ̃ʒ]。" },
+            { "fr": "Un pain, s'il vous plaît.", "zh": "一個麵包，麻煩您。", "lemmas": ["un", "pain", "s'il vous plaît"], "note": "[[pain]] 的 ain 念 [ɛ̃]，和 [[vin]] 的 in 一樣。" },
+            { "fr": "Le parfum, c'est combien ?", "zh": "這瓶香水多少錢？", "lemmas": ["le", "parfum", "c'est combien"], "note": "[[parfum]] 的 um 是鼻音，m 不念：[paʁfœ̃]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u-ou",
+      "title": "發音：u 和 ou",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**ou** 念 [u]，像中文的「烏」。**u** 念 [y]：嘴巴嘟成「烏」的樣子，舌頭卻擺在念「一」的位置，像注音的「ㄩ」。這兩個音一換，意思就不一樣了。"
+        },
+        {
+          "type": "table",
+          "head": ["u [y]", "ou [u]", "提醒"],
+          "rows": [
+            ["[[tu]] 你", "[[tout]] 全部", "tout 的 t 不念：[tu]"],
+            ["[[rue]] 街", "[[roue]] 輪子", "兩個字的 e 都不念"],
+            ["[[salut]] 嗨", "[[bonjour]] 你好", "salut 的 t 不念：[saly]"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "對比念念看",
+          "items": [
+            { "fr": "C'est une petite rue.", "zh": "這是一條小街。", "lemmas": ["c'est", "un", "petit", "rue"], "note": "[[rue]] 念 [ʁy]：嘴巴嘟起來、舌頭念「一」。" },
+            { "fr": "C'est une roue.", "zh": "這是一個輪子。", "lemmas": ["c'est", "un", "roue"], "note": "[[roue]] 念 [ʁu]，像「烏」。" },
+            { "fr": "Oui, c'est tout, merci.", "zh": "對，就這些，謝謝。", "lemmas": ["oui", "c'est", "tout", "merci"], "note": "[[tout]] 念 [tu]，不要念成 [[tu]] [ty]「你」。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu",
+      "title": "發音：eu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**eu** 有兩種念法：字尾、或後面的子音不念時，念閉口的 [ø]，嘴巴圓、舌頭念「欸」：[[deux]] [dø]。後面有要念的子音（常常是 r）時，念開口的 [œ]，嘴巴再張大一點：[[heure]] [œʁ]、[[fleur]] [flœʁ]、[[beurre]] [bœʁ]。初學時兩個念得接近也聽得懂，重點是嘴巴要圓，不要念成「歐」或「烏」。"
+        },
+        {
+          "type": "table",
+          "head": ["念法", "例字"],
+          "rows": [
+            ["[ø] 閉口", "[[deux]]、[[euro]]、[[monsieur]]"],
+            ["[œ] 開口", "[[heure]]、[[fleur]]、[[beurre]]、[[neuf]]、[[vendeur]]"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Deux fleurs, s'il vous plaît.", "zh": "兩朵花，麻煩您。", "lemmas": ["deux", "fleur", "s'il vous plaît"], "note": "[[deux]] 念 [dø]，[[fleurs]] 念 [flœʁ]，s 不念。" },
+            { "fr": "Du beurre, s'il vous plaît.", "zh": "要一些奶油，麻煩您。", "lemmas": ["du", "beurre", "s'il vous plaît"], "note": "[[du]] 的 u 是 [y]，[[beurre]] 的 eu 是 [œ]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "title": "發音：喉音 R",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文的 **R** 不捲舌，在喉嚨後面發音：舌尖輕輕抵住下排牙齒，舌頭後面抬高，讓氣在喉嚨後面摩擦，有點像漱口、或輕輕念「喝」的感覺。字尾的 r 也常要念：[[bonjour]]、[[fleur]]。"
+        },
+        {
+          "type": "callout",
+          "label": "練習方法",
+          "items": [
+            "先念「喝」，再加上聲音，就接近 [ʁ]。",
+            "從字尾開始練最容易：[[bonjour]]、[[heure]]；再練字中間：[[euro]]、[[orange]]；最後練開頭：[[rue]]、[[roue]]。",
+            "[[merci]] 的 r 要念出來，但很輕：[mɛʁsi]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Du fromage, s'il vous plaît.", "zh": "要一些乳酪，麻煩您。", "lemmas": ["du", "fromage", "s'il vous plaît"], "note": "[[fromage]] 念 [fʁɔmaʒ]：f 後面接喉嚨的 r。" },
+            { "fr": "Trois tomates, s'il vous plaît.", "zh": "三顆番茄，麻煩您。", "lemmas": ["trois", "tomate", "s'il vous plaît"], "note": "[[trois]] 念 [tʁwa]：t 後面接喉嚨的 r。" },
+            { "fr": "Merci, monsieur. Au revoir !", "zh": "謝謝您，先生。再見！", "lemmas": ["merci", "monsieur", "au revoir"], "note": "[[merci]]、[[au revoir]] 的 r 要念；[[monsieur]] 的 r 不念。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 6–10",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["6", "[[six]]", "[sis]"],
+            ["7", "[[sept]]", "[sɛt]，p 不念"],
+            ["8", "[[huit]]", "[ɥit]，h 不念"],
+            ["9", "[[neuf]]", "[nœf]"],
+            ["10", "[[dix]]", "[dis]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[six]]、[[dix]] 單獨念時 x 念 [s]；接子音開頭的字時 x 不念：[[six pommes]] [si pɔm]；接母音開頭的字時念 [z]：[[six euros]] [sizøʁo]。",
+            "[[huit]] 接子音開頭的字時 t 常常不念：[[huit pommes]] [ɥi pɔm]；接母音時要念：[[huit euros]] [ɥitøʁo]。",
+            "[[sept]] 的 t 一直都要念，p 一直都不念。",
+            "[[neuf euros]] 的 f 念成 [v]：[nœvøʁo]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Six, sept, huit, neuf, dix !", "zh": "六、七、八、九、十！", "lemmas": ["six", "sept", "huit", "neuf", "dix"] },
+            { "fr": "Six pommes, s'il vous plaît.", "zh": "六顆蘋果，麻煩您。", "lemmas": ["six", "pomme", "s'il vous plaît"], "note": "[[six]] 後面是子音，x 不念：[si pɔm]。" },
+            { "fr": "Dix euros, s'il vous plaît.", "zh": "一共十歐元，麻煩您。", "lemmas": ["dix", "euro", "s'il vous plaît"], "note": "[[dix euros]] 要連音，x 念 [z]：[dizøʁo]。" },
+            { "fr": "C'est sept euros le kilo.", "zh": "一公斤七歐元。", "lemmas": ["c'est", "sept", "euro", "le", "kilo"], "note": "[[sept euros]] 念 [sɛtøʁo]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "在市場",
+          "items": [
+            { "id": "a1-0040", "fr": "marché", "zh": "市場；傳統市集" },
+            { "id": "a1-0056", "fr": "vendeur", "zh": "店員；攤販", "note": "女生是 [[vendeuse]]" },
+            { "id": "a1-0039", "fr": "c'est combien", "zh": "多少錢？" },
+            { "id": "a1-0037", "fr": "combien", "zh": "多少" },
+            { "id": "a1-0038", "fr": "c'est", "zh": "這是；是" },
+            { "id": "a1-0051", "fr": "tout", "zh": "全部；一切", "note": "[[C'est tout.]] 就這些。" },
+            { "id": "a1-0045", "fr": "kilo", "zh": "公斤" },
+            { "id": "a1-0041", "fr": "tomate", "zh": "番茄" },
+            { "id": "a1-0042", "fr": "pomme", "zh": "蘋果" },
+            { "id": "a1-0043", "fr": "orange", "zh": "柳橙" },
+            { "id": "a1-0044", "fr": "banane", "zh": "香蕉" },
+            { "id": "a1-0046", "fr": "pain", "zh": "麵包" },
+            { "id": "a1-0054", "fr": "fromage", "zh": "乳酪" },
+            { "id": "a1-0053", "fr": "beurre", "zh": "奶油" },
+            { "id": "a1-0047", "fr": "vin", "zh": "葡萄酒" },
+            { "id": "a1-0057", "fr": "fleur", "zh": "花" },
+            { "id": "a1-0055", "fr": "parfum", "zh": "香水；香味" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "發音對比",
+          "items": [
+            { "id": "a1-0048", "fr": "bon", "zh": "好的；好吃的、好喝的", "note": "陰性 [[bonne]] 不是鼻音" },
+            { "id": "a1-0049", "fr": "rue", "zh": "街；路" },
+            { "id": "a1-0050", "fr": "roue", "zh": "輪子" },
+            { "id": "a1-0052", "fr": "heure", "zh": "小時；點鐘" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0032", "fr": "six", "zh": "六（6）" },
+            { "id": "a1-0033", "fr": "sept", "zh": "七（7）" },
+            { "id": "a1-0034", "fr": "huit", "zh": "八（8）" },
+            { "id": "a1-0035", "fr": "neuf", "zh": "九（9）" },
+            { "id": "a1-0036", "fr": "dix", "zh": "十（10）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "下面哪一個字的母音是鼻音？",
+              "options": ["bon", "bonne", "banane"],
+              "answer": 0,
+              "why": "[[bon]] 的 on 後面沒有母音，是鼻音 [bɔ̃]。[[bonne]] 有兩個 n、後面有 e，[[banane]] 的 an 後面有母音，n 都要念，不是鼻音。",
+              "lemmas": ["bon", "banane"]
+            },
+            {
+              "kind": "choice",
+              "q": "[[vin]]（葡萄酒）怎麼念？",
+              "options": ["[vɛ̃]：鼻音，n 不念", "[vin]：像英文的 vin", "[vɛn]：n 要念"],
+              "optionsZh": true,
+              "answer": 0,
+              "why": "in 後面沒有母音，是鼻音 [ɛ̃]，n 不另外念。照英文念成 [vin] 是最常見的錯。"
+            },
+            {
+              "kind": "choice",
+              "q": "「街；路」法文是哪一個？",
+              "options": ["rue", "roue", "tout"],
+              "answer": 0,
+              "why": "[[rue]] [ʁy] 是街；[[roue]] [ʁu] 是輪子；[[tout]] 是全部。u 和 ou 念錯，意思就變了。",
+              "lemmas": ["rue", "roue", "tout"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一個字要嘟嘴、舌頭念「一」（[y]）？",
+              "options": ["tu", "tout", "roue"],
+              "answer": 0,
+              "why": "單獨的 u 念 [y]：[[tu]] [ty]。[[tout]]、[[roue]] 的 ou 念 [u]，像「烏」。",
+              "lemmas": ["tu", "tout", "roue"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Les tomates, c'est ___ ?",
+              "zh": "番茄多少錢？",
+              "options": ["combien", "tout", "bon"],
+              "answer": 0,
+              "why": "問價錢說 [[C'est combien ?]]；[[C'est tout ?]] 是「就這些嗎？」，[[C'est bon.]] 是「很好吃」。",
+              "lemmas": ["le", "tomate", "c'est combien", "c'est", "tout", "bon"]
+            },
+            {
+              "kind": "choice",
+              "q": "「8」法文怎麼說？",
+              "options": ["huit", "neuf", "six"],
+              "answer": 0,
+              "why": "8 是 [[huit]]；[[neuf]] 是 9，[[six]] 是 6。",
+              "lemmas": ["huit", "neuf", "six"]
+            },
+            {
+              "kind": "choice",
+              "q": "[[sept]]（7）怎麼念？",
+              "options": ["[sɛt]：p 不念，t 要念", "[sɛpt]：p 和 t 都念", "[sɛ]：p 和 t 都不念"],
+              "optionsZh": true,
+              "answer": 0,
+              "why": "[[sept]] 的 p 不念，t 一直都要念：[sɛt]。"
+            },
+            {
+              "kind": "choice",
+              "q": "在市場買好了，攤販問 [[C'est tout ?]]，你不要別的了，回答：",
+              "options": ["Oui, c'est tout, merci.", "Non, c'est combien ?", "Bonsoir, madame."],
+              "answer": 0,
+              "why": "[[C'est tout ?]] 是「就這些嗎？」，買好了就說 [[Oui, c'est tout, merci.]]",
+              "lemmas": ["oui", "c'est", "tout", "merci", "non", "c'est combien", "bonsoir", "madame"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一個字的 eu 念開口的 [œ]？",
+              "options": ["heure", "deux", "euro"],
+              "answer": 0,
+              "why": "eu 後面有要念的 r 時念開口的 [œ]：[[heure]] [œʁ]。[[deux]] [dø]、[[euro]] [øʁo] 念閉口的 [ø]。",
+              "lemmas": ["heure", "deux", "euro"]
+            },
+            {
+              "kind": "order",
+              "zh": "番茄多少錢？",
+              "tiles": ["Les", "tomates,", "c'est", "combien ?"],
+              "lemmas": ["le", "tomate", "c'est combien"],
+              "why": "想問的東西放在前面，後面接 [[c'est combien ?]]；? 前面空一格。"
+            },
+            {
+              "kind": "order",
+              "zh": "一公斤番茄，麻煩您。",
+              "tiles": ["Un", "kilo", "de", "tomates,", "s'il", "vous", "plaît."],
+              "lemmas": ["un", "kilo", "de", "tomate", "s'il vous plaît"],
+              "why": "「一公斤的番茄」是 [[un kilo de tomates]]，[[de]] 後面的番茄用複數。"
+            },
+            {
+              "kind": "order",
+              "zh": "對，就這些，謝謝。",
+              "tiles": ["Oui,", "c'est", "tout,", "merci."],
+              "lemmas": ["oui", "c'est", "tout", "merci"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est huit euros.",
+              "options": ["一共八歐元。", "一共六歐元。", "一共十歐元。"],
+              "answer": 0,
+              "why": "[[huit euros]] 念 [ɥitøʁo]；[[six euros]] 是 [sizøʁo]，[[dix euros]] 是 [dizøʁo]。",
+              "lemmas": ["c'est", "huit", "euro"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est une roue.",
+              "options": ["這是一個輪子。", "這是一條街。", "這是一個麵包。"],
+              "answer": 0,
+              "why": "聽到 [ʁu]，像「烏」，是 [[roue]]（輪子）；[[rue]]（街）念 [ʁy]。",
+              "lemmas": ["c'est", "un", "roue"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est un bon vin.",
+              "options": ["這是好喝的葡萄酒。", "這是好吃的麵包。", "這是好聞的香水。"],
+              "answer": 0,
+              "why": "[[vin]] [vɛ̃] 是葡萄酒；[[pain]] [pɛ̃] 是麵包，[[parfum]] [paʁfœ̃] 是香水。",
+              "lemmas": ["c'est", "un", "bon", "vin"]
+            },
+            {
+              "kind": "talk",
+              "q": "蘋果一公斤多少錢？",
+              "lines": [
+                { "who": "Willis", "fr": "Bonjour, madame. Les pommes, c'est combien ?", "lemmas": ["bonjour", "madame", "le", "pomme", "c'est combien"] },
+                { "who": "攤販", "fr": "C'est quatre euros le kilo.", "lemmas": ["c'est", "quatre", "euro", "le", "kilo"] },
+                { "who": "Willis", "fr": "Un kilo, s'il vous plaît.", "lemmas": ["un", "kilo", "s'il vous plaît"] }
+              ],
+              "options": ["四歐元", "一歐元", "八歐元"],
+              "answer": 0,
+              "why": "攤販說 [[C'est quatre euros le kilo.]]：一公斤四歐元。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把市場的會話念三遍，每次先聽再跟著說；特別注意 combien、bon 的鼻音和喉嚨的 R。",
+    "對比念五遍：bon／bonne、vin／pain、tu／tout、rue／roue、deux／heure，錄下來聽聽看分不分得出來。",
+    {
+      "text": "用法文寫：「番茄多少錢？」",
+      "answers": ["Les tomates, c'est combien ?"],
+      "check": [
+        "tomates 是複數，有 s，念的時候不念",
+        "c'est 用直的撇號；? 前面空一格"
+      ]
+    },
+    {
+      "text": "在市場點東西，用法文寫：「一公斤蘋果，麻煩您。」",
+      "answers": ["Un kilo de pommes, s'il vous plaît."],
+      "check": [
+        "kilo 後面接 de，pommes 有 s",
+        "pomme 是兩個 m，不念鼻音"
+      ]
+    },
+    {
+      "text": "用法文寫：「對，就這些，謝謝。」",
+      "answers": ["Oui, c'est tout, merci.", "Oui, c'est tout. Merci."],
+      "check": [
+        "tout 是 ou，不是 u",
+        "逗號前面不空格、後面空一格，句尾有句號"
+      ]
+    },
+    {
+      "text": "用法文從 6 寫到 10。",
+      "answers": ["six, sept, huit, neuf, dix"],
+      "check": [
+        "sept 有不念的 p，huit 開頭的 h 不念",
+        "six、dix 結尾是 x"
+      ]
+    }
+  ]
+}

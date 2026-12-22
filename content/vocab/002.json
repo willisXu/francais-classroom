@@ -1,0 +1,30 @@
+{
+  "items": [
+    {"id": "a1-0032", "lemma": "six", "pos": "number", "zh": "六（6）", "ex": {"fr": "Six pommes, s'il vous plaît.", "zh": "六顆蘋果，麻煩您。"}, "note": "單獨念 [sis]；子音前 x 不念：six pommes [si pɔm]；母音前念 [z]：six euros [sizøʁo]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0033", "lemma": "sept", "pos": "number", "zh": "七（7）", "note": "p 不念，t 要念：[sɛt]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0034", "lemma": "huit", "pos": "number", "h_aspire": true,"zh": "八（8）", "ex": {"fr": "Huit euros, s'il vous plaît.", "zh": "一共八歐元，麻煩您。"}, "note": "單獨念 [ɥit]，h 不念，但前面不省略：le huit；子音前 t 常不念：huit pommes [ɥi pɔm]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0035", "lemma": "neuf", "pos": "number", "zh": "九（9）", "note": "eu 念開口的 [œ]，f 要念：[nœf]；neuf euros 的 f 念成 [v]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0036", "lemma": "dix", "pos": "number", "zh": "十（10）", "ex": {"fr": "Dix euros, s'il vous plaît.", "zh": "一共十歐元，麻煩您。"}, "note": "單獨念 [dis]；子音前 x 不念：dix pommes [di pɔm]；母音前念 [z]：dix euros [dizøʁo]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0037", "lemma": "combien", "pos": "adverb", "zh": "多少", "note": "ien 是鼻音 [jɛ̃]，n 不念：[kɔ̃bjɛ̃]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0038", "lemma": "c'est", "pos": "expression", "zh": "這是；是", "ex": {"fr": "C'est un bon vin.", "zh": "這是好喝的葡萄酒。"}, "note": "撇號後面直接接 est；st 不念：[sɛ]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0039", "lemma": "c'est combien", "pos": "expression", "zh": "多少錢？", "ex": {"fr": "Les tomates, c'est combien ?", "zh": "番茄多少錢？"}, "note": "買東西問價錢最常用的一句；? 前面空一格", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0040", "lemma": "marché", "pos": "noun", "gender": "m", "zh": "市場；傳統市集", "note": "ch 念 [ʃ]，é 要念：[maʁʃe]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0041", "lemma": "tomate", "pos": "noun", "gender": "f", "zh": "番茄", "ex": {"fr": "Un kilo de tomates, s'il vous plaît.", "zh": "一公斤番茄，麻煩您。"}, "note": "字尾的 e 不念：[tɔmat]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0042", "lemma": "pomme", "pos": "noun", "gender": "f", "zh": "蘋果", "ex": {"fr": "Six pommes, s'il vous plaît.", "zh": "六顆蘋果，麻煩您。"}, "note": "mm 後面有母音，不是鼻音：[pɔm]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0043", "lemma": "orange", "pos": "noun", "gender": "f", "zh": "柳橙", "ex": {"fr": "Une banane et une orange, s'il vous plaît.", "zh": "一根香蕉和一顆柳橙，麻煩您。"}, "note": "an 是鼻音 [ɑ̃]：[ɔʁɑ̃ʒ]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0044", "lemma": "banane", "pos": "noun", "gender": "f", "zh": "香蕉", "note": "n 後面有母音，an 不是鼻音：[banan]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0045", "lemma": "kilo", "pos": "noun", "gender": "m", "zh": "公斤", "ex": {"fr": "C'est trois euros le kilo.", "zh": "一公斤三歐元。"}, "note": "le kilo 是「每公斤」", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0046", "lemma": "pain", "pos": "noun", "gender": "m", "zh": "麵包", "ex": {"fr": "Un pain, s'il vous plaît.", "zh": "一個麵包，麻煩您。"}, "note": "ain 是鼻音 [ɛ̃]，n 不念：[pɛ̃]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0047", "lemma": "vin", "pos": "noun", "gender": "m", "zh": "葡萄酒", "ex": {"fr": "C'est un bon vin.", "zh": "這是好喝的葡萄酒。"}, "note": "in 是鼻音 [vɛ̃]，不要念成英文的 [vin]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0048", "lemma": "bon", "pos": "adjective", "zh": "好的；好吃的、好喝的", "ex": {"fr": "C'est une bonne orange.", "zh": "這是好吃的柳橙。"}, "note": "陽性 bon 是鼻音 [bɔ̃]；陰性 bonne 不是鼻音，n 要念：[bɔn]", "level": "A1", "lesson": 2, "topic": "發音"},
+    {"id": "a1-0049", "lemma": "rue", "pos": "noun", "gender": "f", "zh": "街；路", "ex": {"fr": "C'est une petite rue.", "zh": "這是一條小街。"}, "note": "u 嘴巴嘟起來、舌頭念「一」：[ʁy]；和 roue 不一樣", "level": "A1", "lesson": 2, "topic": "發音"},
+    {"id": "a1-0050", "lemma": "roue", "pos": "noun", "gender": "f", "zh": "輪子", "ex": {"fr": "C'est une roue.", "zh": "這是一個輪子。"}, "note": "ou 像「烏」：[ʁu]；和 rue 不一樣", "level": "A1", "lesson": 2, "topic": "發音"},
+    {"id": "a1-0051", "lemma": "tout", "pos": "pronoun", "zh": "全部；一切", "ex": {"fr": "Oui, c'est tout, merci.", "zh": "對，就這些，謝謝。"}, "note": "ou 像「烏」，t 不念：[tu]；和 tu「你」不一樣", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0052", "lemma": "heure", "pos": "noun", "gender": "f", "zh": "小時；點鐘", "note": "h 不念，eu 念開口的 [œ]：[œʁ]", "level": "A1", "lesson": 2, "topic": "發音"},
+    {"id": "a1-0053", "lemma": "beurre", "pos": "noun", "gender": "m", "count": "mass", "zh": "奶油", "ex": {"fr": "Du beurre, s'il vous plaît.", "zh": "要一些奶油，麻煩您。"}, "note": "eu 念開口的 [œ]：[bœʁ]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0054", "lemma": "fromage", "pos": "noun", "gender": "m", "zh": "乳酪", "ex": {"fr": "Du fromage, s'il vous plaît.", "zh": "要一些乳酪，麻煩您。"}, "note": "r 在喉嚨後面摩擦，g 念 [ʒ]：[fʁɔmaʒ]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0055", "lemma": "parfum", "pos": "noun", "gender": "m", "zh": "香水；香味", "note": "um 是鼻音 [œ̃]，m 不念：[paʁfœ̃]；很多人念成 [ɛ̃]，也聽得懂", "level": "A1", "lesson": 2, "topic": "發音"},
+    {"id": "a1-0056", "lemma": "vendeur", "pos": "noun", "gender": "m", "fem": "vendeuse", "zh": "店員；攤販", "note": "en 是鼻音 [ɑ̃]，eu 念 [œ]：[vɑ̃dœʁ]；女生是 vendeuse [vɑ̃døz]", "level": "A1", "lesson": 2, "topic": "買東西"},
+    {"id": "a1-0057", "lemma": "fleur", "pos": "noun", "gender": "f", "zh": "花", "ex": {"fr": "Deux fleurs, s'il vous plaît.", "zh": "兩朵花，麻煩您。"}, "note": "eu 念開口的 [œ]，r 要念：[flœʁ]", "level": "A1", "lesson": 2, "topic": "買東西"}
+  ]
+}
