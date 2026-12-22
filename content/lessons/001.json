@@ -60,11 +60,11 @@
           "title": "在飯店",
           "scene": "晚上，Willis 出門吃飯，經過飯店櫃台，跟櫃台的女士打招呼。",
           "lines": [
-            { "who": "Madame", "fr": "Bonsoir, monsieur !", "zh": "先生，晚上好！", "lemmas": ["bonsoir", "monsieur"] },
-            { "who": "Willis", "fr": "Bonsoir, madame. Comment allez-vous ?", "zh": "女士，晚上好。您好嗎？", "lemmas": ["bonsoir", "madame", "comment allez-vous"] },
+            { "who": "Madame", "fr": "Bonsoir, monsieur !", "zh": "先生，晚安！", "lemmas": ["bonsoir", "monsieur"] },
+            { "who": "Willis", "fr": "Bonsoir, madame. Comment allez-vous ?", "zh": "女士，晚安。您好嗎？", "lemmas": ["bonsoir", "madame", "comment allez-vous"] },
             { "who": "Madame", "fr": "Très bien, merci. Et vous ?", "zh": "非常好，謝謝。您呢？", "lemmas": ["très", "bien", "merci", "et", "vous"] },
             { "who": "Willis", "fr": "Bien, merci. Au revoir, madame !", "zh": "很好，謝謝。女士，再見！", "lemmas": ["bien", "merci", "au revoir", "madame"] },
-            { "who": "Madame", "fr": "Au revoir, monsieur. À bientôt !", "zh": "先生，再見。待會見！", "lemmas": ["au revoir", "monsieur", "à bientôt"] }
+            { "who": "Madame", "fr": "Au revoir, monsieur. À bientôt !", "zh": "先生，再見。下次見！", "lemmas": ["au revoir", "monsieur", "à bientôt"] }
           ]
         },
         {
@@ -170,6 +170,7 @@
             "字尾的 c、r、f、l 常常要念：[[bonsoir]]、[[bonjour]] 的 r 要念。",
             "[[cinq]] 的 q 要念：[sɛ̃k]。",
             "[[monsieur]] 是例外，r 不念：[məsjø]。",
+            "[[Comment allez-vous ?]] 的 comment 單獨念時 t 不念，這裡要和 allez 連起來念出 t：[kɔmɑ̃talevu]。",
             "名詞變複數加的 s 也不念：[[croissant]] 和 [[croissants]] 念起來一樣，要聽前面的數字。"
           ]
         },
@@ -177,9 +178,9 @@
           "type": "examples",
           "title": "念念看",
           "items": [
-            { "fr": "Un petit café, s'il vous plaît.", "zh": "一杯小杯的咖啡，麻煩您。", "lemmas": ["un", "petit", "café", "s'il vous plaît"], "marks": "Un peti{t} café, s'il vous plaî{t}.", "note": "[[petit]] 的 t、[[plaît]] 的 t 都不念。" },
-            { "fr": "Deux croissants, s'il vous plaît.", "zh": "兩個可頌，麻煩您。", "lemmas": ["deux", "croissant", "s'il vous plaît"], "marks": "Deu{x} croissan{ts}, s'il vous plaî{t}.", "note": "[[deux]] 的 x、[[croissants]] 的 t 和 s 都不念：[dø kʁwasɑ̃]。" },
-            { "fr": "Trois baguettes, s'il vous plaît.", "zh": "三條長棍麵包，麻煩您。", "lemmas": ["trois", "baguette", "s'il vous plaît"], "marks": "Troi{s} baguett{es}, s'il vous plaî{t}.", "note": "[[baguettes]] 的 e 和 s 不念，tt 要念：[bagɛt]。" },
+            { "fr": "Un petit café, s'il vous plaît.", "zh": "一杯小杯的咖啡，麻煩您。", "lemmas": ["un", "petit", "café", "s'il vous plaît"], "marks": "Un peti{t} café, s'il vou{s} plaî{t}.", "note": "[[petit]] 的 t、[[plaît]] 的 t 都不念。" },
+            { "fr": "Deux croissants, s'il vous plaît.", "zh": "兩個可頌，麻煩您。", "lemmas": ["deux", "croissant", "s'il vous plaît"], "marks": "Deu{x} croissan{ts}, s'il vou{s} plaî{t}.", "note": "[[deux]] 的 x、[[croissants]] 的 t 和 s 都不念：[dø kʁwasɑ̃]。" },
+            { "fr": "Trois baguettes, s'il vous plaît.", "zh": "三條長棍麵包，麻煩您。", "lemmas": ["trois", "baguette", "s'il vous plaît"], "marks": "Troi{s} baguett{es}, s'il vou{s} plaî{t}.", "note": "[[baguettes]] 的 e 和 s 不念，tt 要念：[bagɛt]。" },
             { "fr": "Salut, Léa !", "zh": "嗨，Léa！", "lemmas": ["salut"], "marks": "Salu{t}, Léa !", "note": "[[salut]] 的 t 不念：[saly]。" },
             { "fr": "Bonjour, Paris !", "zh": "巴黎，你好！", "lemmas": ["bonjour", "a1-0025"], "marks": "Bonjour, Pari{s} !", "note": "[[bonjour]] 的 r 要念，[[Paris]] 的 s 不念。" },
             { "fr": "Bonjour, monsieur. Je m'appelle Willis.", "zh": "先生，您好。我叫 Willis。", "lemmas": ["bonjour", "monsieur", "je", "s'appeler"], "marks": "Bonjour, monsieu{r}. Je m'appelle Willis.", "note": "[[monsieur]] 的 r 不念，mon 念 [mə]：[məsjø]。" }
@@ -200,7 +201,7 @@
           "items": [
             { "fr": "Je m'appelle Léa.", "zh": "我叫 Léa。", "lemmas": ["je", "s'appeler"] },
             { "fr": "Bonjour ! Je m'appelle Willis.", "zh": "您好！我叫 Willis。", "lemmas": ["bonjour", "je", "s'appeler"] },
-            { "fr": "Bonsoir, madame. Je m'appelle Willis.", "zh": "女士，晚上好。我叫 Willis。", "lemmas": ["bonsoir", "madame", "je", "s'appeler"], "note": "在飯店櫃台報名字時這樣說。" }
+            { "fr": "Bonsoir, madame. Je m'appelle Willis.", "zh": "女士，晚安。我叫 Willis。", "lemmas": ["bonsoir", "madame", "je", "s'appeler"], "note": "在飯店櫃台報名字時這樣說。" }
           ]
         }
       ]
@@ -248,14 +249,14 @@
           "title": "打招呼",
           "items": [
             { "id": "a1-0001", "fr": "bonjour", "zh": "你好；早安、日安（白天見面時）" },
-            { "id": "a1-0010", "fr": "bonsoir", "zh": "晚上好（傍晚以後見面時）" },
+            { "id": "a1-0010", "fr": "bonsoir", "zh": "晚安（傍晚以後見面時）" },
             { "id": "a1-0011", "fr": "salut", "zh": "嗨；掰掰（朋友之間）" },
             { "id": "a1-0003", "fr": "au revoir", "zh": "再見" },
-            { "id": "a1-0018", "fr": "à bientôt", "zh": "待會見；下次見" },
+            { "id": "a1-0018", "fr": "à bientôt", "zh": "下次見；改天見" },
             { "id": "a1-0002", "fr": "merci", "zh": "謝謝" },
             { "id": "a1-0012", "fr": "s'il vous plaît", "zh": "麻煩您；請" },
             { "id": "a1-0013", "fr": "ça va", "zh": "你好嗎？；我很好" },
-            { "id": "a1-0014", "fr": "comment allez-vous", "zh": "您好嗎？" },
+            { "id": "a1-0014", "fr": "comment allez-vous", "zh": "您好嗎？", "note": "comment 的 t 要和 allez 連起來念：[kɔmɑ̃talevu]" },
             { "id": "a1-0015", "fr": "bien", "zh": "好；很好" },
             { "id": "a1-0016", "fr": "très", "zh": "很；非常" },
             { "id": "a1-0017", "fr": "aussi", "zh": "也" },
@@ -377,7 +378,7 @@
             },
             {
               "kind": "order",
-              "zh": "女士，晚上好。您好嗎？",
+              "zh": "女士，晚安。您好嗎？",
               "tiles": ["Bonsoir,", "madame.", "Comment", "allez-vous ?"],
               "lemmas": ["bonsoir", "madame", "comment allez-vous"]
             },
@@ -403,7 +404,7 @@
             {
               "kind": "listen",
               "fr": "Bonsoir, madame. Comment allez-vous ?",
-              "options": ["女士，晚上好。您好嗎？", "女士，再見。下次見！", "女士，謝謝您。"],
+              "options": ["女士，晚安。您好嗎？", "女士，再見。下次見！", "女士，謝謝您。"],
               "answer": 0,
               "lemmas": ["bonsoir", "madame", "comment allez-vous"]
             },
@@ -418,7 +419,7 @@
             {
               "kind": "listen",
               "fr": "Salut ! Ça va ?",
-              "options": ["嗨！你好嗎？", "再見！謝謝！", "晚上好！"],
+              "options": ["嗨！你好嗎？", "再見！謝謝！", "晚安！"],
               "answer": 0,
               "lemmas": ["salut", "ça va"]
             },
@@ -443,7 +444,7 @@
     "把三段會話各念三遍，每次先聽再跟著說；特別注意字尾不念的字母。",
     "用法文字母拼自己的名字，念給自己聽（例如 W-I-L-L-I-S）。",
     {
-      "text": "用法文寫：「女士，晚上好。」",
+      "text": "用法文寫：「女士，晚安。」",
       "answers": ["Bonsoir, madame."],
       "check": [
         "Bonsoir 開頭大寫，madame 小寫",

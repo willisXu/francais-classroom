@@ -136,7 +136,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "**eu** 有兩種念法：字尾、或後面的子音不念時，念閉口的 [ø]，嘴巴圓、舌頭念「欸」：[[deux]] [dø]。後面有要念的子音（常常是 r）時，念開口的 [œ]，嘴巴再張大一點：[[heure]] [œʁ]、[[fleur]] [flœʁ]、[[beurre]] [bœʁ]。初學時兩個念得接近也聽得懂，重點是嘴巴要圓，不要念成「歐」或「烏」。"
+          "text": "**eu** 有兩種念法：字尾、或後面的子音不念時，念閉口的 [ø]，嘴巴圓、舌頭念「欸」：[[deux]] [dø]。同一個音節裡，後面有要念的子音（常常是 r）時，念開口的 [œ]，嘴巴再張大一點：[[heure]] [œʁ]、[[fleur]] [flœʁ]、[[beurre]] [bœʁ]。[[euro]] 的 r 屬於下一個音節（eu-ro），所以念 [ø]；字尾的 -euse 也念 [ø]。初學時兩個念得接近也聽得懂，重點是嘴巴要圓，不要念成「歐」或「烏」。"
         },
         {
           "type": "table",
@@ -151,7 +151,7 @@
           "title": "念念看",
           "items": [
             { "fr": "Deux fleurs, s'il vous plaît.", "zh": "兩朵花，麻煩您。", "lemmas": ["deux", "fleur", "s'il vous plaît"], "note": "[[deux]] 念 [dø]，[[fleurs]] 念 [flœʁ]，s 不念。" },
-            { "fr": "Du beurre, s'il vous plaît.", "zh": "要一些奶油，麻煩您。", "lemmas": ["du", "beurre", "s'il vous plaît"], "note": "[[du]] 的 u 是 [y]，[[beurre]] 的 eu 是 [œ]。" }
+            { "fr": "Du beurre, s'il vous plaît.", "zh": "要一些奶油，麻煩您。", "lemmas": ["du", "beurre", "s'il vous plaît"], "note": "[[du]] 是「一些」，先整句記；u 念 [y]，[[beurre]] 的 eu 念 [œ]。" }
           ]
         }
       ]
@@ -177,7 +177,7 @@
           "type": "examples",
           "title": "念念看",
           "items": [
-            { "fr": "Du fromage, s'il vous plaît.", "zh": "要一些乳酪，麻煩您。", "lemmas": ["du", "fromage", "s'il vous plaît"], "note": "[[fromage]] 念 [fʁɔmaʒ]：f 後面接喉嚨的 r。" },
+            { "fr": "Du fromage, s'il vous plaît.", "zh": "要一些乳酪，麻煩您。", "lemmas": ["du", "fromage", "s'il vous plaît"], "note": "[[du]] 是「一些」，先整句記。[[fromage]] 念 [fʁɔmaʒ]：f 後面接喉嚨的 r。" },
             { "fr": "Trois tomates, s'il vous plaît.", "zh": "三顆番茄，麻煩您。", "lemmas": ["trois", "tomate", "s'il vous plaît"], "note": "[[trois]] 念 [tʁwa]：t 後面接喉嚨的 r。" },
             { "fr": "Merci, monsieur. Au revoir !", "zh": "謝謝您，先生。再見！", "lemmas": ["merci", "monsieur", "au revoir"], "note": "[[merci]]、[[au revoir]] 的 r 要念；[[monsieur]] 的 r 不念。" }
           ]
@@ -206,7 +206,7 @@
             "[[six]]、[[dix]] 單獨念時 x 念 [s]；接子音開頭的字時 x 不念：[[six pommes]] [si pɔm]；接母音開頭的字時念 [z]：[[six euros]] [sizøʁo]。",
             "[[huit]] 接子音開頭的字時 t 常常不念：[[huit pommes]] [ɥi pɔm]；接母音時要念：[[huit euros]] [ɥitøʁo]。",
             "[[sept]] 的 t 一直都要念，p 一直都不念。",
-            "[[neuf euros]] 的 f 念成 [v]：[nœvøʁo]。"
+            "[[neuf euros]] 的 f 照念 [f]：[nœføʁo]；只有 [[neuf heures]] [nœvœʁ] 這類少數說法念成 [v]。"
           ]
         },
         {
@@ -346,10 +346,10 @@
             {
               "kind": "choice",
               "q": "下面哪一個字的 eu 念開口的 [œ]？",
-              "options": ["heure", "deux", "euro"],
+              "options": ["heure", "deux", "monsieur"],
               "answer": 0,
-              "why": "eu 後面有要念的 r 時念開口的 [œ]：[[heure]] [œʁ]。[[deux]] [dø]、[[euro]] [øʁo] 念閉口的 [ø]。",
-              "lemmas": ["heure", "deux", "euro"]
+              "why": "[[heure]] 的 r 要念，eu 念開口的 [œ]：[œʁ]。[[deux]] 的 x、[[monsieur]] 的 r 都不念，eu 念閉口的 [ø]：[dø]、[məsjø]。",
+              "lemmas": ["heure", "deux", "monsieur"]
             },
             {
               "kind": "order",

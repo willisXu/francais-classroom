@@ -3,7 +3,7 @@
     {"id": "a1-0032", "lemma": "six", "pos": "number", "zh": "六（6）", "ex": {"fr": "Six pommes, s'il vous plaît.", "zh": "六顆蘋果，麻煩您。"}, "note": "單獨念 [sis]；子音前 x 不念：six pommes [si pɔm]；母音前念 [z]：six euros [sizøʁo]", "level": "A1", "lesson": 2, "topic": "數字"},
     {"id": "a1-0033", "lemma": "sept", "pos": "number", "zh": "七（7）", "note": "p 不念，t 要念：[sɛt]", "level": "A1", "lesson": 2, "topic": "數字"},
     {"id": "a1-0034", "lemma": "huit", "pos": "number", "h_aspire": true,"zh": "八（8）", "ex": {"fr": "Huit euros, s'il vous plaît.", "zh": "一共八歐元，麻煩您。"}, "note": "單獨念 [ɥit]，h 不念，但前面不省略：le huit；子音前 t 常不念：huit pommes [ɥi pɔm]", "level": "A1", "lesson": 2, "topic": "數字"},
-    {"id": "a1-0035", "lemma": "neuf", "pos": "number", "zh": "九（9）", "note": "eu 念開口的 [œ]，f 要念：[nœf]；neuf euros 的 f 念成 [v]", "level": "A1", "lesson": 2, "topic": "數字"},
+    {"id": "a1-0035", "lemma": "neuf", "pos": "number", "zh": "九（9）", "note": "eu 念開口的 [œ]，f 要念：[nœf]；neuf heures 的 f 念成 [v]，neuf euros 的 f 照念 [f]", "level": "A1", "lesson": 2, "topic": "數字"},
     {"id": "a1-0036", "lemma": "dix", "pos": "number", "zh": "十（10）", "ex": {"fr": "Dix euros, s'il vous plaît.", "zh": "一共十歐元，麻煩您。"}, "note": "單獨念 [dis]；子音前 x 不念：dix pommes [di pɔm]；母音前念 [z]：dix euros [dizøʁo]", "level": "A1", "lesson": 2, "topic": "數字"},
     {"id": "a1-0037", "lemma": "combien", "pos": "adverb", "zh": "多少", "note": "ien 是鼻音 [jɛ̃]，n 不念：[kɔ̃bjɛ̃]", "level": "A1", "lesson": 2, "topic": "買東西"},
     {"id": "a1-0038", "lemma": "c'est", "pos": "expression", "zh": "這是；是", "ex": {"fr": "C'est un bon vin.", "zh": "這是好喝的葡萄酒。"}, "note": "撇號後面直接接 est；st 不念：[sɛ]", "level": "A1", "lesson": 2, "topic": "買東西"},

@@ -84,7 +84,7 @@
           "items": [
             "[[et]]（和）的 t 永遠不念，後面也**不連音**：[[Léa et Hugo]] 念 [lea e ygo]，不念 {{[leatygo]}}。",
             "[[onze]] 前面不連音、也不省略：[[les onze]] [le ɔ̃z]、[[le onze]]。",
-            "h aspiré 開頭的字前面也不連，例如 [[huit]] 前面：[[le huit]]。",
+            "有些 h 開頭的字前面不連音、也不省略，叫做 h aspiré，例如 [[huit]]：[[les huit]] [le ɥit]、[[le huit]]。",
             "字尾的子音本來就要念的（[[sept]]、[[neuf]]）不叫連音，只是自然地接到下一個字。"
           ]
         },
@@ -96,7 +96,7 @@
             { "fr": "Vous êtes étudiants ?", "zh": "你們是大學生嗎？", "lemmas": ["vous", "être", "étudiant"], "marks": "Vous‿êtes étudian{ts} ?", "accept": ["Vous êtes étudiant ?"], "note": "[[vous êtes]] 要連音：[vuzɛt]。" },
             { "fr": "C'est mon ami Hugo.", "zh": "這是我的朋友 Hugo。", "lemmas": ["c'est", "mon", "ami"], "marks": "C'est mon‿ami Hugo.", "note": "[[mon ami]] 的 n 接到後面：[mɔ̃nami]。" },
             { "fr": "Un ami et une amie.", "zh": "一個男生朋友和一個女生朋友。", "lemmas": ["un", "ami", "et"], "marks": "Un‿ami et une amie.", "note": "[[un ami]] 要連音；[[et]] 後面不連：[e yn ami]。" },
-            { "fr": "Ce sont deux étudiants.", "zh": "他們是兩個大學生。", "lemmas": ["ce", "être", "deux", "étudiant"], "marks": "Ce son{t} deux‿étudian{ts}.", "accept": ["Ce sont deux étudiantes."], "note": "[[deux étudiants]] 的 x 念 [z]：[døzetydjɑ̃]。" }
+            { "fr": "Ce sont deux étudiants.", "zh": "他們是兩個大學生。", "lemmas": ["ce", "être", "deux", "étudiant"], "marks": "Ce son{t} deux‿étudian{ts}.", "note": "[[deux étudiants]] 的 x 念 [z]：[døzetydjɑ̃]。" }
           ]
         }
       ]
@@ -138,7 +138,7 @@
             { "fr": "J'aime le thé.", "zh": "我喜歡喝茶。", "lemmas": ["je", "aimer", "le", "thé"], "note": "[[j'aime]] 念 [ʒɛm]，一個音節。" },
             { "fr": "Qu'est-ce que c'est ?", "zh": "這是什麼？", "lemmas": ["qu'est-ce que", "c'est"], "note": "整句連起來念：[kɛskəsɛ]。" },
             { "fr": "Qu'est-ce que tu aimes ?", "zh": "你喜歡什麼？", "lemmas": ["qu'est-ce que", "tu", "aimer"], "note": "[[tu]] 不省略：不寫 {{t'aimes}}。" },
-            { "fr": "Ce n'est pas un thé, c'est un café.", "zh": "這不是茶，是咖啡。", "lemmas": ["ce", "ne", "être", "pas", "un", "thé", "c'est", "café"], "note": "[[n'est]] 是 [[ne]]＋[[est]] 省略：[nɛ]。" }
+            { "fr": "Ce n'est pas un thé, c'est un café.", "zh": "這不是茶，是咖啡。", "lemmas": ["ce", "ne", "être", "pas", "un", "thé", "c'est", "café"], "note": "[[n'est]] 是 [[ne]]＋[[est]] 省略：[nɛ]。[[ne…pas]] 是「不」，之後再教，先整句記。" }
           ]
         }
       ]
@@ -179,7 +179,7 @@
           "items": [
             { "fr": "C'est mon frère.", "zh": "這是我的哥哥。", "lemmas": ["c'est", "mon", "frère"], "note": "[[frère]] 的 è 念開口的 [ɛ]：[fʁɛʁ]。" },
             { "fr": "C'est ma sœur.", "zh": "這是我的姊姊。", "lemmas": ["c'est", "mon", "sœur"], "note": "[[sœur]] 念 [sœʁ]，和 [[fleur]] 的 eu 一樣。" },
-            { "fr": "C'est une fête entre amis.", "zh": "這是朋友之間的派對。", "lemmas": ["c'est", "un", "fête", "entre", "ami"], "note": "[[fête]] 的 ê 念 [ɛ]：[fɛt]。" },
+            { "fr": "C'est une fête entre amis.", "zh": "這是朋友之間的派對。", "lemmas": ["c'est", "un", "fête", "entre", "ami"], "accept": ["C'est une fête entre amies."], "note": "[[fête]] 的 ê 念 [ɛ]：[fɛt]。" },
             { "fr": "C'est un petit garçon.", "zh": "這是一個小男孩。", "lemmas": ["c'est", "un", "petit", "garçon"], "note": "[[garçon]] 的 ç 念 [s]：[gaʁsɔ̃]。" },
             { "fr": "C'est Noël !", "zh": "耶誕節到了！", "lemmas": ["c'est", "a1-0073"], "note": "[[Noël]] 念兩個音節：[nɔɛl]。" }
           ]
