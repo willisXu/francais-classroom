@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "id": 3,
+    "unit": "入門",
+    "title": "C'est mon ami !",
+    "headline": "發音入門三：連音、省略、重音符號",
+    "summary": "學會把字連起來念的連音（les amis、vous êtes）和不能連的 et；母音前面要省略的 c'est、l'ami、j'aime、qu'est-ce que；分清楚 é è ê ë ç œ 怎麼念。數 11 到 16，用 C'est mon ami. 介紹新朋友。",
+    "minutes": 25,
+    "goals": [
+      "念出連音：[[les amis]]、[[vous êtes]]、[[mon ami]]，知道 [[et]] 後面不連音",
+      "母音前面要省略：[[c'est]]、[[l'ami]]、[[j'aime]]、[[qu'est-ce que]]",
+      "分清楚 é、è、ê、ë、ç、œ 的念法：[[thé]]、[[frère]]、[[fête]]、[[Noël]]、[[garçon]]、[[sœur]]",
+      "數 11 到 16：[[onze, douze, treize, quatorze, quinze, seize]]",
+      "用 [[C'est mon ami.]] 介紹朋友、用 [[Qu'est-ce que tu aimes ?]] 問對方喜歡什麼"
+    ],
+    "grammar": [
+      "連音（liaison）與不連音的 et",
+      "省略（élision）：le、la、je、ce、que、de、ne",
+      "重音符號 é è ê ë 與 ç、œ",
+      "數字 11–16",
+      "C'est mon ami.／C'est mon amie.",
+      "être 的現在式（先認得 je suis、tu es、vous êtes）"
+    ],
+    "words": [
+      "a1-0058", "a1-0059", "a1-0060", "a1-0061", "a1-0062", "a1-0063", "a1-0064", "a1-0065", "a1-0066", "a1-0067",
+      "a1-0068", "a1-0069", "a1-0070", "a1-0071", "a1-0072", "a1-0073", "a1-0074"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "認識新朋友",
+          "scene": "下午在巴黎的咖啡館，Willis 遇到朋友 Léa，Léa 帶著她的朋友 Hugo。",
+          "lines": [
+            { "who": "Léa", "fr": "Salut, Willis ! Ça va ?", "zh": "嗨，Willis！你好嗎？", "lemmas": ["salut", "ça va"] },
+            { "who": "Willis", "fr": "Salut, Léa ! Ça va bien, merci.", "zh": "嗨，Léa！我很好，謝謝。", "lemmas": ["salut", "ça va", "bien", "merci"] },
+            { "who": "Léa", "fr": "Willis, c'est mon ami Hugo.", "zh": "Willis，這是我的朋友 Hugo。", "lemmas": ["c'est", "mon", "ami"], "marks": "Willis, c'est mon‿ami Hugo." },
+            { "who": "Hugo", "fr": "Enchanté, Willis !", "zh": "Willis，很高興認識你！", "lemmas": ["enchanté"], "accept": ["Enchantée, Willis !"] },
+            { "who": "Willis", "fr": "Enchanté, Hugo ! Vous êtes étudiants ?", "zh": "Hugo，很高興認識你！你們是大學生嗎？", "lemmas": ["enchanté", "vous", "être", "étudiant"], "marks": "Enchanté, Hugo ! Vous‿êtes étudian{ts} ?", "accept": ["Enchantée, Hugo ! Vous êtes étudiants ?", "Enchanté, Hugo ! Vous êtes étudiant ?"] },
+            { "who": "Hugo", "fr": "Oui, Léa et moi, nous sommes étudiants. Et toi ?", "zh": "對，Léa 和我都是大學生。那你呢？", "lemmas": ["oui", "et", "moi", "nous", "être", "étudiant", "toi"] },
+            { "who": "Willis", "fr": "Moi aussi, je suis étudiant.", "zh": "我也是，我是大學生。", "lemmas": ["moi", "aussi", "je", "être", "étudiant"] },
+            { "who": "Hugo", "fr": "Qu'est-ce que tu aimes à Paris ?", "zh": "你喜歡巴黎的什麼？", "lemmas": ["qu'est-ce que", "tu", "aimer", "à", "a1-0025"] },
+            { "who": "Willis", "fr": "J'aime les cafés et les amis !", "zh": "我喜歡咖啡館，還有朋友！", "lemmas": ["je", "aimer", "le", "café", "et", "ami"], "marks": "J'aime les cafés et les‿amis !", "accept": ["J'aime les cafés et les amies !"] },
+            { "who": "Léa", "fr": "Très bien ! Trois cafés ?", "zh": "太好了！那就來三杯咖啡？", "lemmas": ["très", "bien", "trois", "café"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "介紹朋友",
+          "items": [
+            "介紹別人說 [[C'est mon ami Hugo.]]（這是我的朋友 Hugo）；介紹女生朋友說 [[C'est mon amie Léa.]]，念法一樣。",
+            "[[amie]] 是陰性，可是開頭是母音，前面照樣用 [[mon]]，不說 {{ma amie}}。[[mon amie]] 要連音：[mɔ̃nami]。",
+            "初次見面說 [[Enchanté !]]；女生說 [[Enchantée !]]，多一個 e，念法一樣。",
+            "跟朋友、同學說話用 [[tu]]；對一群人說話用 [[vous]]：[[Vous êtes étudiants ?]]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liaison",
+      "title": "發音：連音",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文字尾的子音常常不念，例如 [[les]] [le]、[[vous]] [vu]。可是下一個字是母音或不發音的 h 開頭時，這個子音會念出來，和下一個字連成一個音節，這叫做**連音**。s、x 連音時念 [z]，n 念 [n]，t、d 念 [t]。"
+        },
+        {
+          "type": "table",
+          "head": ["什麼時候", "例子", "念法"],
+          "rows": [
+            ["冠詞＋名詞", "[[les amis]]、[[un ami]]", "[lezami]、[œ̃nami]"],
+            ["代名詞＋動詞", "[[vous êtes]]", "[vuzɛt]"],
+            ["mon、ton、son＋名詞", "[[mon ami]]", "[mɔ̃nami]"],
+            ["數字＋名詞", "[[deux amis]]、[[six amis]]", "[døzami]、[sizami]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "不能連",
+          "items": [
+            "[[et]]（和）的 t 永遠不念，後面也**不連音**：[[Léa et Hugo]] 念 [lea e ygo]，不念 {{[leatygo]}}。",
+            "[[onze]] 前面不連音、也不省略：[[les onze]] [le ɔ̃z]、[[le onze]]。",
+            "h aspiré 開頭的字前面也不連，例如 [[huit]] 前面：[[le huit]]。",
+            "字尾的子音本來就要念的（[[sept]]、[[neuf]]）不叫連音，只是自然地接到下一個字。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Ce sont les amis de Léa.", "zh": "這些是 Léa 的朋友。", "lemmas": ["ce", "être", "le", "ami", "de"], "marks": "Ce son{t} les‿amis de Léa.", "accept": ["Ce sont les amies de Léa."], "note": "[[les amis]] 的 s 念 [z]：[lezami]。" },
+            { "fr": "Vous êtes étudiants ?", "zh": "你們是大學生嗎？", "lemmas": ["vous", "être", "étudiant"], "marks": "Vous‿êtes étudian{ts} ?", "accept": ["Vous êtes étudiant ?"], "note": "[[vous êtes]] 要連音：[vuzɛt]。" },
+            { "fr": "C'est mon ami Hugo.", "zh": "這是我的朋友 Hugo。", "lemmas": ["c'est", "mon", "ami"], "marks": "C'est mon‿ami Hugo.", "note": "[[mon ami]] 的 n 接到後面：[mɔ̃nami]。" },
+            { "fr": "Un ami et une amie.", "zh": "一個男生朋友和一個女生朋友。", "lemmas": ["un", "ami", "et"], "marks": "Un‿ami et une amie.", "note": "[[un ami]] 要連音；[[et]] 後面不連：[e yn ami]。" },
+            { "fr": "Ce sont deux étudiants.", "zh": "他們是兩個大學生。", "lemmas": ["ce", "être", "deux", "étudiant"], "marks": "Ce son{t} deux‿étudian{ts}.", "accept": ["Ce sont deux étudiantes."], "note": "[[deux étudiants]] 的 x 念 [z]：[døzetydjɑ̃]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elision",
+      "title": "發音：省略",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "幾個很短的字（le、la、je、ce、que、de、ne、me）碰到母音或不發音的 h 開頭的字時，字尾的母音要拿掉，換成撇號 '，和下一個字黏在一起寫、一起念，這叫做**省略**。這不是可有可無：{{le ami}}、{{je aime}} 是錯的寫法。"
+        },
+        {
+          "type": "table",
+          "head": ["原來", "省略以後", "例子"],
+          "rows": [
+            ["ce＋est", "c'", "[[c'est]] [sɛ]"],
+            ["le、la＋母音", "l'", "[[l'ami]]、[[l'amie]]、[[l'heure]]"],
+            ["je＋母音", "j'", "[[j'aime]] [ʒɛm]"],
+            ["que＋母音", "qu'", "[[qu'est-ce que]] [kɛskə]"],
+            ["de、ne＋母音", "d'、n'", "[[Ce n'est pas un thé.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "撇號用直的 '，後面**不空格**：[[j'aime]]，不寫 {{j' aime}}。",
+            "[[la]] 碰到母音也一樣省略：[[l'amie]]，看不出陰陽性，要記單字卡上的 m.、f.。",
+            "h 不發音的字也要省略：[[l'heure]]；[[huit]]、[[onze]] 前面不省略：[[le huit]]、[[le onze]]。",
+            "[[qu'est-ce que]] 是「什麼」，放在問句開頭：[[Qu'est-ce que c'est ?]]（這是什麼？）。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "C'est l'amie de Léa.", "zh": "這是 Léa 的朋友（女生）。", "lemmas": ["c'est", "le", "ami", "de"], "accept": ["C'est l'ami de Léa."], "note": "[[l'amie]] 念 [lami]，和 [[l'ami]] 一樣。" },
+            { "fr": "J'aime le thé.", "zh": "我喜歡喝茶。", "lemmas": ["je", "aimer", "le", "thé"], "note": "[[j'aime]] 念 [ʒɛm]，一個音節。" },
+            { "fr": "Qu'est-ce que c'est ?", "zh": "這是什麼？", "lemmas": ["qu'est-ce que", "c'est"], "note": "整句連起來念：[kɛskəsɛ]。" },
+            { "fr": "Qu'est-ce que tu aimes ?", "zh": "你喜歡什麼？", "lemmas": ["qu'est-ce que", "tu", "aimer"], "note": "[[tu]] 不省略：不寫 {{t'aimes}}。" },
+            { "fr": "Ce n'est pas un thé, c'est un café.", "zh": "這不是茶，是咖啡。", "lemmas": ["ce", "ne", "être", "pas", "un", "thé", "c'est", "café"], "note": "[[n'est]] 是 [[ne]]＋[[est]] 省略：[nɛ]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accents",
+      "title": "發音：重音符號",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文字母上面的小符號不是裝飾，會改變念法，也會改變意思，寫的時候**不能省略**。"
+        },
+        {
+          "type": "table",
+          "head": ["寫法", "念法", "例字"],
+          "rows": [
+            ["é", "閉口的 [e]，嘴角往兩邊拉", "[[thé]]、[[café]]、[[étudiant]]"],
+            ["è", "開口的 [ɛ]，嘴巴張大一點", "[[frère]]、[[très]]"],
+            ["ê", "開口的 [ɛ]，和 è 一樣", "[[fête]]、[[êtes]]"],
+            ["ë", "和前面的母音分開念", "[[Noël]] [nɔɛl]"],
+            ["ç", "念 [s]，不念 [k]", "[[ça va]]、[[garçon]]"],
+            ["œ", "o 和 e 黏在一起，念 [œ]", "[[sœur]] [sœʁ]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[thé]] [te] 嘴巴比較閉，[[très]] [tʁɛ] 嘴巴比較開，先分清楚這兩個音。",
+            "c 在 a、o、u 前面念 [k]（[[café]]），要念 [s] 就加小尾巴寫成 ç：[[garçon]]。",
+            "[[Noël]] 沒有 ë 的兩點，oe 就會念錯；ë 表示 o、e 各念各的。",
+            "大寫字母也要寫重音：[[Ça va ?]]、[[À bientôt !]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "C'est mon frère.", "zh": "這是我的哥哥。", "lemmas": ["c'est", "mon", "frère"], "note": "[[frère]] 的 è 念開口的 [ɛ]：[fʁɛʁ]。" },
+            { "fr": "C'est ma sœur.", "zh": "這是我的姊姊。", "lemmas": ["c'est", "mon", "sœur"], "note": "[[sœur]] 念 [sœʁ]，和 [[fleur]] 的 eu 一樣。" },
+            { "fr": "C'est une fête entre amis.", "zh": "這是朋友之間的派對。", "lemmas": ["c'est", "un", "fête", "entre", "ami"], "note": "[[fête]] 的 ê 念 [ɛ]：[fɛt]。" },
+            { "fr": "C'est un petit garçon.", "zh": "這是一個小男孩。", "lemmas": ["c'est", "un", "petit", "garçon"], "note": "[[garçon]] 的 ç 念 [s]：[gaʁsɔ̃]。" },
+            { "fr": "C'est Noël !", "zh": "耶誕節到了！", "lemmas": ["c'est", "a1-0073"], "note": "[[Noël]] 念兩個音節：[nɔɛl]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 11–16",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["11", "[[onze]]", "[ɔ̃z]"],
+            ["12", "[[douze]]", "[duz]"],
+            ["13", "[[treize]]", "[tʁɛz]"],
+            ["14", "[[quatorze]]", "[katɔʁz]"],
+            ["15", "[[quinze]]", "[kɛ̃z]"],
+            ["16", "[[seize]]", "[sɛz]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "11 到 16 都是 -ze 結尾，字尾的 e 不念、z 要念 [z]。",
+            "[[onze]] 前面不省略、不連音：[[le onze]]、[[les onze]] [le ɔ̃z]。",
+            "[[quatorze]]、[[quinze]] 的 qu 只念 [k]，u 不念。",
+            "[[douze euros]] 的 z 直接接到後面：[duzøʁo]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Onze, douze, treize, quatorze, quinze, seize !", "zh": "十一、十二、十三、十四、十五、十六！", "lemmas": ["onze", "douze", "treize", "quatorze", "quinze", "seize"] },
+            { "fr": "C'est douze euros.", "zh": "一共十二歐元。", "lemmas": ["c'est", "douze", "euro"], "note": "[duzøʁo]，z 接到 euros。" },
+            { "fr": "Quinze croissants, s'il vous plaît.", "zh": "十五個可頌，麻煩您。", "lemmas": ["quinze", "croissant", "s'il vous plaît"], "note": "[[quinze]] 的 in 是鼻音：[kɛ̃z]。" },
+            { "fr": "C'est seize euros le kilo.", "zh": "一公斤十六歐元。", "lemmas": ["c'est", "seize", "euro", "le", "kilo"], "note": "[[seize]] 念 [sɛz]，不要和 [[six]] [sis] 弄混。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "認識新朋友",
+          "items": [
+            { "id": "a1-0066", "fr": "ami", "zh": "朋友", "note": "女生是 [[amie]]，念法一樣" },
+            { "id": "a1-0067", "fr": "étudiant", "zh": "大學生", "note": "女生是 [[étudiante]]，t 要念" },
+            { "id": "a1-0064", "fr": "être", "zh": "是；在", "note": "[[je suis]]、[[tu es]]、[[vous êtes]]" },
+            { "id": "a1-0065", "fr": "aimer", "zh": "喜歡；愛", "note": "[[J'aime le thé.]]" },
+            { "id": "a1-0068", "fr": "qu'est-ce que", "zh": "什麼（問句開頭）" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "重音符號",
+          "items": [
+            { "id": "a1-0069", "fr": "thé", "zh": "茶" },
+            { "id": "a1-0070", "fr": "frère", "zh": "兄弟；哥哥、弟弟" },
+            { "id": "a1-0071", "fr": "sœur", "zh": "姊妹；姊姊、妹妹" },
+            { "id": "a1-0072", "fr": "fête", "zh": "派對；節日" },
+            { "id": "a1-0073", "fr": "Noël", "zh": "耶誕節" },
+            { "id": "a1-0074", "fr": "garçon", "zh": "男孩" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0058", "fr": "onze", "zh": "十一（11）" },
+            { "id": "a1-0059", "fr": "douze", "zh": "十二（12）" },
+            { "id": "a1-0060", "fr": "treize", "zh": "十三（13）" },
+            { "id": "a1-0061", "fr": "quatorze", "zh": "十四（14）" },
+            { "id": "a1-0062", "fr": "quinze", "zh": "十五（15）" },
+            { "id": "a1-0063", "fr": "seize", "zh": "十六（16）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "下面哪一組要連音？",
+              "options": ["les amis", "Léa et Hugo", "les onze"],
+              "answer": 0,
+              "why": "[[les amis]] 的 s 接到母音念 [z]：[lezami]。[[et]] 後面永遠不連音，[[onze]] 前面也不連音。",
+              "lemmas": ["le", "ami", "et", "onze"]
+            },
+            {
+              "kind": "choice",
+              "q": "[[vous êtes]] 怎麼念？",
+              "options": ["[vuzɛt]：s 念成 [z] 接到後面", "[vu ɛt]：分開念", "[vusɛt]：s 念 [s]"],
+              "optionsZh": true,
+              "answer": 0,
+              "why": "代名詞後面接母音開頭的動詞要連音，s 念 [z]：[vuzɛt]。"
+            },
+            {
+              "kind": "choice",
+              "fr": "___ aime le thé.",
+              "zh": "我喜歡喝茶。",
+              "options": ["J'", "Je", "J"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[je]] 碰到母音開頭的 [[aime]] 要省略成 [[j'aime]]，撇號後面不空格。",
+              "lemmas": ["je", "aimer", "le", "thé"]
+            },
+            {
+              "kind": "choice",
+              "fr": "C'est ___ amie Léa.",
+              "zh": "這是我的朋友 Léa。",
+              "options": ["mon", "ma", "m'"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[amie]] 是陰性，但開頭是母音，用 [[mon]]：[[mon amie]]，念 [mɔ̃nami]。",
+              "lemmas": ["c'est", "mon", "ami"]
+            },
+            {
+              "kind": "choice",
+              "q": "「這是什麼？」法文怎麼說？",
+              "options": ["Qu'est-ce que c'est ?", "Que est-ce que c'est ?", "Qu'est-ce que ce est ?"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[que]]、[[ce]] 碰到母音都要省略：[[qu'est-ce que]]、[[c'est]]。",
+              "lemmas": ["qu'est-ce que", "c'est"]
+            },
+            {
+              "kind": "choice",
+              "q": "下面哪一個字的念法是開口的 [ɛ]？",
+              "options": ["frère", "thé", "café"],
+              "answer": 0,
+              "why": "è 念開口的 [ɛ]：[[frère]] [fʁɛʁ]。[[thé]]、[[café]] 的 é 念閉口的 [e]。",
+              "lemmas": ["frère", "thé", "café"]
+            },
+            {
+              "kind": "choice",
+              "q": "「男孩」的正確拼法是哪一個？",
+              "options": ["garçon", "garcon", "garsson"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "c 在 o 前面念 [k]，要念 [s] 就寫成 ç：[[garçon]] [gaʁsɔ̃]。",
+              "lemmas": ["garçon"]
+            },
+            {
+              "kind": "choice",
+              "q": "「15」法文怎麼說？",
+              "options": ["quinze", "quatorze", "seize"],
+              "answer": 0,
+              "why": "15 是 [[quinze]] [kɛ̃z]；[[quatorze]] 是 14，[[seize]] 是 16。",
+              "lemmas": ["quinze", "quatorze", "seize"]
+            },
+            {
+              "kind": "choice",
+              "q": "Léa 介紹 Hugo 給你，你要說：",
+              "options": ["Enchanté !", "Au revoir !", "C'est combien ?"],
+              "answer": 0,
+              "why": "初次見面說 [[Enchanté !]]（女生寫 [[Enchantée !]]）。",
+              "lemmas": ["enchanté", "au revoir", "c'est combien"]
+            },
+            {
+              "kind": "order",
+              "zh": "這是我的朋友 Hugo。",
+              "tiles": ["C'est", "mon", "ami", "Hugo."],
+              "lemmas": ["c'est", "mon", "ami"],
+              "why": "[[C'est]] 後面接 [[mon ami]]，名字放最後；[[mon ami]] 要連音。"
+            },
+            {
+              "kind": "order",
+              "zh": "你喜歡什麼？",
+              "tiles": ["Qu'est-ce", "que", "tu", "aimes ?"],
+              "lemmas": ["qu'est-ce que", "tu", "aimer"],
+              "why": "[[Qu'est-ce que]] 放在開頭，後面接 [[tu aimes]]；? 前面空一格。"
+            },
+            {
+              "kind": "order",
+              "zh": "你們是大學生嗎？",
+              "tiles": ["Vous", "êtes", "étudiants ?"],
+              "lemmas": ["vous", "être", "étudiant"],
+              "why": "[[vous êtes]] 要連音：[vuzɛt]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est mon frère.",
+              "options": ["這是我的哥哥。", "這是我的姊姊。", "這是我的朋友。"],
+              "answer": 0,
+              "why": "[[frère]] [fʁɛʁ] 是兄弟；[[sœur]] [sœʁ] 是姊妹，[[ami]] [ami] 是朋友。",
+              "lemmas": ["c'est", "mon", "frère"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est seize euros.",
+              "options": ["一共十六歐元。", "一共六歐元。", "一共十二歐元。"],
+              "answer": 0,
+              "why": "[[seize]] 念 [sɛz]；[[six euros]] 是 [sizøʁo]，[[douze euros]] 是 [duzøʁo]。",
+              "lemmas": ["c'est", "seize", "euro"]
+            },
+            {
+              "kind": "listen",
+              "fr": "J'aime le thé.",
+              "options": ["我喜歡喝茶。", "我喜歡喝咖啡。", "我喜歡派對。"],
+              "answer": 0,
+              "why": "[[thé]] [te] 是茶；[[café]] [kafe] 是咖啡，[[fête]] [fɛt] 是派對。",
+              "lemmas": ["je", "aimer", "le", "thé"]
+            },
+            {
+              "kind": "talk",
+              "q": "Hugo 喜歡什麼？",
+              "lines": [
+                { "who": "Léa", "fr": "Qu'est-ce que tu aimes, Hugo ?", "lemmas": ["qu'est-ce que", "tu", "aimer"] },
+                { "who": "Hugo", "fr": "J'aime le thé et les fêtes entre amis.", "lemmas": ["je", "aimer", "le", "thé", "et", "fête", "entre", "ami"] }
+              ],
+              "options": ["茶和朋友之間的派對", "咖啡和可頌", "巴黎的咖啡館"],
+              "answer": 0,
+              "why": "Hugo 說 [[J'aime le thé et les fêtes entre amis.]]：他喜歡茶和朋友之間的派對。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把會話念三遍，每次先聽再跟著說；特別注意 mon ami、vous êtes、les amis 的連音和 j'aime、qu'est-ce que 的省略。",
+    "對比念五遍：thé／très、café／garçon、les amis／Léa et Hugo、six／seize、deux amis／douze amis，錄下來聽聽看。",
+    {
+      "text": "用法文介紹你的朋友：「這是我的朋友 Léa。」",
+      "answers": ["C'est mon amie Léa."],
+      "check": [
+        "amie 是陰性，但開頭是母音，用 mon，不用 ma",
+        "c'est 用直的撇號，撇號後面不空格"
+      ]
+    },
+    {
+      "text": "用法文寫：「我喜歡喝茶。」",
+      "answers": ["J'aime le thé."],
+      "check": [
+        "je 要省略成 j'，和 aime 黏在一起",
+        "thé 的 é 要寫重音"
+      ]
+    },
+    {
+      "text": "用法文問朋友：「你喜歡什麼？」",
+      "answers": ["Qu'est-ce que tu aimes ?"],
+      "check": [
+        "qu'est-ce que 有撇號和連字號",
+        "tu 後面的動詞是 aimes，有 s；? 前面空一格"
+      ]
+    },
+    {
+      "text": "用法文從 11 寫到 16。",
+      "answers": ["onze, douze, treize, quatorze, quinze, seize"],
+      "check": [
+        "每個字都是 -ze 結尾",
+        "quatorze、quinze 開頭是 qu"
+      ]
+    }
+  ]
+}

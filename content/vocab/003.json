@@ -1,0 +1,21 @@
+{
+  "items": [
+    {"id": "a1-0058", "lemma": "onze", "pos": "number", "zh": "十一（11）", "ex": {"fr": "C'est onze euros.", "zh": "一共十一歐元。"}, "note": "o 是鼻音 [ɔ̃z]；前面的字不省略也不連音：le onze、les onze [le ɔ̃z]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0059", "lemma": "douze", "pos": "number", "zh": "十二（12）", "ex": {"fr": "Douze croissants, s'il vous plaît.", "zh": "十二個可頌，麻煩您。"}, "note": "ou 像「烏」，z 要念：[duz]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0060", "lemma": "treize", "pos": "number", "zh": "十三（13）", "note": "ei 念 [ɛ]，z 要念：[tʁɛz]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0061", "lemma": "quatorze", "pos": "number", "zh": "十四（14）", "note": "qu 念 [k]：[katɔʁz]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0062", "lemma": "quinze", "pos": "number", "zh": "十五（15）", "ex": {"fr": "Quinze euros, s'il vous plaît.", "zh": "一共十五歐元，麻煩您。"}, "note": "qu 念 [k]，in 是鼻音：[kɛ̃z]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0063", "lemma": "seize", "pos": "number", "zh": "十六（16）", "note": "ei 念 [ɛ]，s 念 [s]、z 念 [z]：[sɛz]", "level": "A1", "lesson": 3, "topic": "數字"},
+    {"id": "a1-0064", "lemma": "être", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "été"}, "zh": "是；在", "ex": {"fr": "Vous êtes étudiants ?", "zh": "你們是大學生嗎？"}, "note": "je suis、tu es、il est、nous sommes、vous êtes、ils sont；vous êtes 要連音：[vuzɛt]", "level": "A1", "lesson": 3, "topic": "認識新朋友"},
+    {"id": "a1-0065", "lemma": "aimer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "喜歡；愛", "ex": {"fr": "J'aime le thé.", "zh": "我喜歡喝茶。"}, "note": "je 後面是母音，要省略成 j'aime；字尾的 e 不念：[ʒɛm]", "level": "A1", "lesson": 3, "topic": "認識新朋友"},
+    {"id": "a1-0066", "lemma": "ami", "pos": "noun", "gender": "m", "fem": "amie", "zh": "朋友", "ex": {"fr": "C'est mon ami Hugo.", "zh": "這是我的朋友 Hugo。"}, "note": "ami、amie 念法一樣 [ami]；女生朋友也說 mon amie，不說 ma amie", "level": "A1", "lesson": 3, "topic": "認識新朋友"},
+    {"id": "a1-0067", "lemma": "étudiant", "pos": "noun", "gender": "m", "fem": "étudiante", "zh": "大學生", "ex": {"fr": "Je suis étudiant.", "zh": "我是大學生。"}, "note": "男生 [etydjɑ̃]，t 不念；女生 étudiante [etydjɑ̃t]，t 要念", "level": "A1", "lesson": 3, "topic": "認識新朋友"},
+    {"id": "a1-0068", "lemma": "qu'est-ce que", "pos": "expression", "zh": "什麼（問句開頭）", "ex": {"fr": "Qu'est-ce que c'est ?", "zh": "這是什麼？"}, "note": "整句當片語記：[kɛskə]；後面接母音時寫成 qu'est-ce qu'il", "level": "A1", "lesson": 3, "topic": "認識新朋友"},
+    {"id": "a1-0069", "lemma": "thé", "pos": "noun", "gender": "m", "zh": "茶", "ex": {"fr": "Un thé, s'il vous plaît.", "zh": "一杯茶，麻煩您。"}, "note": "th 念 [t]，é 念閉口的 [e]：[te]", "level": "A1", "lesson": 3, "topic": "發音"},
+    {"id": "a1-0070", "lemma": "frère", "pos": "noun", "gender": "m", "zh": "兄弟；哥哥、弟弟", "ex": {"fr": "C'est mon frère.", "zh": "這是我的哥哥。"}, "note": "è 念開口的 [ɛ]：[fʁɛʁ]", "level": "A1", "lesson": 3, "topic": "發音"},
+    {"id": "a1-0071", "lemma": "sœur", "pos": "noun", "gender": "f", "zh": "姊妹；姊姊、妹妹", "ex": {"fr": "C'est ma sœur.", "zh": "這是我的姊姊。"}, "note": "œu 念開口的 [œ]：[sœʁ]；o 和 e 黏在一起寫", "level": "A1", "lesson": 3, "topic": "發音"},
+    {"id": "a1-0072", "lemma": "fête", "pos": "noun", "gender": "f", "zh": "派對；節日", "ex": {"fr": "C'est une fête entre amis.", "zh": "這是朋友之間的派對。"}, "note": "ê 念開口的 [ɛ]：[fɛt]", "level": "A1", "lesson": 3, "topic": "發音"},
+    {"id": "a1-0073", "lemma": "Noël", "pos": "noun", "gender": "m", "proper": true, "zh": "耶誕節", "ex": {"fr": "C'est Noël !", "zh": "耶誕節到了！"}, "note": "ë 表示和前面的 o 分開念：[nɔɛl]", "level": "A1", "lesson": 3, "topic": "發音"},
+    {"id": "a1-0074", "lemma": "garçon", "pos": "noun", "gender": "m", "zh": "男孩", "ex": {"fr": "C'est un petit garçon.", "zh": "這是一個小男孩。"}, "note": "ç 念 [s]：[gaʁsɔ̃]；沒有下面的小尾巴就會念成 [k]", "level": "A1", "lesson": 3, "topic": "發音"}
+  ]
+}
