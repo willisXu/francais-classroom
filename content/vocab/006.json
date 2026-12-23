@@ -1,0 +1,27 @@
+{
+  "items": [
+    {"id": "a1-0111", "lemma": "médecin", "pos": "noun", "gender": "m", "fem": "médecin", "zh": "醫生", "ex": {"fr": "Elle est médecin.", "zh": "她是醫生。"}, "note": "中間的 e 不念，in 是鼻音：[medsɛ̃]；男生、女生都說 médecin", "level": "A1", "lesson": 6, "topic": "職業"},
+    {"id": "a1-0112", "lemma": "professeur", "pos": "noun", "gender": "m", "fem": "professeure", "zh": "老師", "ex": {"fr": "Il est professeur de français.", "zh": "他是法文老師。"}, "note": "一個 f、兩個 s：[pʁɔfɛsœʁ]；女生寫 professeure，念法一樣", "level": "A1", "lesson": 6, "topic": "職業"},
+    {"id": "a1-0113", "lemma": "serveur", "pos": "noun", "gender": "m", "fem": "serveuse", "zh": "（餐廳、咖啡館的）服務生", "ex": {"fr": "Je suis serveur.", "zh": "我是服務生。"}, "note": "男生 [sɛʁvœʁ]；女生 serveuse [sɛʁvøz]，s 念 [z]", "level": "A1", "lesson": 6, "topic": "職業"},
+    {"id": "a1-0114", "lemma": "habiter", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "住", "ex": {"fr": "J'habite à Taipei.", "zh": "我住在台北。"}, "note": "h 不發音，je 要省略：j'habite [ʒabit]；vous habitez 要連音：[vuzabite]。住在哪個城市用 à", "level": "A1", "lesson": 6, "topic": "住哪裡"},
+    {"id": "a1-0115", "lemma": "parler", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "說話；說（某種語言）", "ex": {"fr": "Vous parlez anglais ?", "zh": "您會說英文嗎？"}, "note": "je parle、tu parles、il parle 念法一樣：[paʁl]；vous parlez [vu paʁle]", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0116", "lemma": "français", "pos": "noun", "gender": "m", "proper": true, "zh": "法文", "ex": {"fr": "Je parle un peu français.", "zh": "我會說一點法文。"}, "note": "語言名稱開頭小寫；和「法國的」陽性寫法一樣：[fʁɑ̃sɛ]", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0117", "lemma": "anglais", "pos": "noun", "gender": "m", "proper": true, "zh": "英文", "ex": {"fr": "Tu parles anglais ?", "zh": "你會說英文嗎？"}, "note": "an 是鼻音，字尾的 s 不念：[ɑ̃glɛ]", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0118", "lemma": "chinois", "pos": "noun", "gender": "m", "proper": true, "zh": "中文", "ex": {"fr": "Je parle chinois.", "zh": "我會說中文。"}, "note": "ch 念 [ʃ]，oi 念 [wa]，字尾的 s 不念：[ʃinwa]", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0119", "lemma": "japonais", "pos": "noun", "gender": "m", "proper": true, "zh": "日文", "ex": {"fr": "Je ne parle pas japonais.", "zh": "我不會說日文。"}, "note": "語言名稱開頭小寫；和「日本的」陽性寫法一樣：[ʒapɔnɛ]", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0120", "lemma": "école", "pos": "noun", "gender": "f", "zh": "學校", "ex": {"fr": "C'est une école de français.", "zh": "這是一間法文學校。"}, "note": "開頭是母音，用 l'école [lekɔl]；une école 的 n 接到後面：[ynekɔl]", "level": "A1", "lesson": 6, "topic": "語言學校"},
+    {"id": "a1-0121", "lemma": "salle", "pos": "noun", "gender": "f", "zh": "（公共場所的）廳室；教室", "ex": {"fr": "C'est la salle trente-deux.", "zh": "這是三十二號教室。"}, "note": "兩個 l，字尾的 e 不念：[sal]；飯店的房間、臥室是 chambre", "level": "A1", "lesson": 6, "topic": "語言學校"},
+    {"id": "a1-0122", "lemma": "un peu", "pos": "expression", "zh": "一點", "ex": {"fr": "Je parle un peu anglais.", "zh": "我會說一點英文。"}, "note": "eu 念 [ø]：[œ̃ pø]；放在動詞後面、語言名稱前面", "level": "A1", "lesson": 6, "topic": "語言"},
+    {"id": "a1-0123", "lemma": "Taipei", "pos": "noun", "gender": "m", "proper": true, "zh": "台北", "ex": {"fr": "J'habite à Taipei.", "zh": "我住在台北。"}, "note": "城市名稱前面不加冠詞；「在台北」是 à Taipei", "level": "A1", "lesson": 6, "topic": "住哪裡"},
+    {"id": "a1-0124", "lemma": "trente", "pos": "number", "zh": "三十（30）", "ex": {"fr": "C'est trente euros.", "zh": "一共三十歐元。"}, "note": "en 是鼻音 [ɑ̃]，後面的 t 要念：[tʁɑ̃t]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0125", "lemma": "trente et un", "pos": "number", "zh": "三十一（31）", "ex": {"fr": "C'est la chambre trente et un.", "zh": "這是三十一號房。"}, "note": "中間有 et：[tʁɑ̃teœ̃]；陰性的名詞前面說 trente et une", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0126", "lemma": "trente-deux", "pos": "number", "zh": "三十二（32）", "ex": {"fr": "C'est la salle trente-deux.", "zh": "這是三十二號教室。"}, "note": "deux 的 x 不念：[tʁɑ̃tdø]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0127", "lemma": "trente-trois", "pos": "number", "zh": "三十三（33）", "note": "trois 的 s 不念：[tʁɑ̃ttʁwa]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0128", "lemma": "trente-quatre", "pos": "number", "zh": "三十四（34）", "ex": {"fr": "Nous sommes trente-quatre.", "zh": "我們有三十四個人。"}, "note": "qu 念 [k]：[tʁɑ̃tkatʁ]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0129", "lemma": "trente-cinq", "pos": "number", "zh": "三十五（35）", "ex": {"fr": "C'est trente-cinq euros.", "zh": "一共三十五歐元。"}, "note": "cinq 的 q 要念：[tʁɑ̃tsɛ̃k]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0130", "lemma": "trente-six", "pos": "number", "zh": "三十六（36）", "note": "單獨念 [tʁɑ̃tsis]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0131", "lemma": "trente-sept", "pos": "number", "zh": "三十七（37）", "note": "sept 的 p 不念，t 要念：[tʁɑ̃tsɛt]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0132", "lemma": "trente-huit", "pos": "number", "zh": "三十八（38）", "ex": {"fr": "Nous sommes trente-huit.", "zh": "我們有三十八個人。"}, "note": "trente 的 t 接到 huit：[tʁɑ̃tɥit]", "level": "A1", "lesson": 6, "topic": "數字"},
+    {"id": "a1-0133", "lemma": "trente-neuf", "pos": "number", "zh": "三十九（39）", "note": "neuf 的 f 要念：[tʁɑ̃tnœf]", "level": "A1", "lesson": 6, "topic": "數字"}
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "id": 6,
+    "unit": "A1-1",
+    "title": "Tu parles anglais ?",
+    "headline": "認識你二：職業、住哪裡、說什麼語言",
+    "summary": "到巴黎的語言學校報到：用 être 說職業（不加冠詞）、用 habiter à 說住在哪個城市、用 parler 說會哪些語言。-er 動詞先學 je、tu、il／elle、vous 四個形，問句只要句尾語調上揚。數字學到 39。",
+    "minutes": 30,
+    "goals": [
+      "說職業，前面不加冠詞：[[Je suis étudiant.]]、[[Elle est médecin.]]",
+      "用 [[habiter à]]＋城市說住在哪裡：[[J'habite à Taipei.]]",
+      "用 [[parler]]＋語言說會什麼語言：[[Je parle un peu français.]]",
+      "用語調問問題：[[Tu parles anglais ?]]、[[Vous habitez où ?]]",
+      "數 30 到 39：[[trente, trente et un, trente-deux]]…"
+    ],
+    "grammar": [
+      "être＋職業（不加冠詞）",
+      "-er 動詞現在式：je、tu、il／elle、vous",
+      "habiter à＋城市",
+      "parler＋語言",
+      "語調問句",
+      "數字 30–39"
+    ],
+    "words": [
+      "a1-0111", "a1-0112", "a1-0113", "a1-0114", "a1-0115", "a1-0116", "a1-0117", "a1-0118", "a1-0119", "a1-0120", "a1-0121", "a1-0122",
+      "a1-0123", "a1-0124", "a1-0125", "a1-0126", "a1-0127", "a1-0128", "a1-0129", "a1-0130", "a1-0131", "a1-0132", "a1-0133"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在語言學校報到",
+          "scene": "早上，Willis 到巴黎的一間法文學校報到。櫃台的 Leroy 女士問他基本資料，兩個人用 vous。",
+          "lines": [
+            { "who": "Madame Leroy", "fr": "Bonjour, monsieur. Votre nom, s'il vous plaît ?", "zh": "先生，您好。請問您的大名？", "lemmas": ["bonjour", "monsieur", "votre", "nom", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Bonjour, madame. Je m'appelle Willis. Voici mon passeport.", "zh": "女士，您好。我叫 Willis。這是我的護照。", "lemmas": ["bonjour", "madame", "je", "s'appeler", "voici", "mon", "passeport"] },
+            { "who": "Madame Leroy", "fr": "Merci. Vous êtes étudiant ?", "zh": "謝謝。您是大學生嗎？", "lemmas": ["merci", "vous", "être", "étudiant"], "marks": "Merci. Vous‿êtes étudiant ?", "accept": ["Merci. Vous êtes étudiants ?"] },
+            { "who": "Willis", "fr": "Oui, je suis étudiant.", "zh": "對，我是大學生。", "lemmas": ["oui", "je", "être", "étudiant"] },
+            { "who": "Madame Leroy", "fr": "Vous habitez où ?", "zh": "您住在哪裡？", "lemmas": ["vous", "habiter", "où"], "marks": "Vous‿habitez où ?" },
+            { "who": "Willis", "fr": "J'habite à Taipei. À Paris, je suis à l'hôtel.", "zh": "我住在台北。在巴黎，我住飯店。", "lemmas": ["je", "habiter", "à", "a1-0123", "a1-0025", "être", "le", "hôtel"] },
+            { "who": "Madame Leroy", "fr": "Très bien. Vous parlez anglais ?", "zh": "好的。您會說英文嗎？", "lemmas": ["très", "bien", "vous", "parler", "a1-0117"] },
+            { "who": "Willis", "fr": "Oui, je parle chinois, anglais et un peu français.", "zh": "會，我會說中文、英文，還有一點法文。", "lemmas": ["oui", "je", "parler", "a1-0118", "a1-0117", "et", "un peu", "a1-0116"] },
+            { "who": "Madame Leroy", "fr": "Vous parlez bien français ! Voilà, c'est la salle trente-deux.", "zh": "您法文說得很好！好了，是三十二號教室。", "lemmas": ["vous", "parler", "bien", "a1-0116", "voilà", "c'est", "le", "salle", "trente-deux"] },
+            { "who": "Willis", "fr": "Merci, madame. Au revoir !", "zh": "謝謝您，女士。再見！", "lemmas": ["merci", "madame", "au revoir"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "在教室認識同學",
+          "scene": "三十二號教室裡，日本同學 Kenji 坐在 Willis 旁邊。兩個人是同學，用 tu。",
+          "lines": [
+            { "who": "Kenji", "fr": "Salut ! Moi, c'est Kenji. Et toi ?", "zh": "嗨！我是 Kenji。你呢？", "lemmas": ["salut", "moi", "c'est", "et", "toi"] },
+            { "who": "Willis", "fr": "Moi, c'est Willis. Tu habites à Paris ?", "zh": "我是 Willis。你住在巴黎嗎？", "lemmas": ["moi", "c'est", "tu", "habiter", "à", "a1-0025"] },
+            { "who": "Kenji", "fr": "Oui, j'habite à Paris. Je suis serveur. Et toi, tu es étudiant ?", "zh": "對，我住在巴黎。我是服務生。那你呢，你是大學生嗎？", "lemmas": ["oui", "je", "habiter", "à", "a1-0025", "être", "serveur", "et", "toi", "tu", "étudiant"] },
+            { "who": "Willis", "fr": "Oui, je suis étudiant. Tu parles anglais ?", "zh": "對，我是大學生。你會說英文嗎？", "lemmas": ["oui", "je", "être", "étudiant", "tu", "parler", "a1-0117"] },
+            { "who": "Kenji", "fr": "Non, je ne parle pas anglais. Je parle japonais et un peu français.", "zh": "不會，我不會說英文。我會說日文和一點法文。", "lemmas": ["non", "je", "ne", "parler", "pas", "a1-0117", "a1-0119", "et", "un peu", "a1-0116"] },
+            { "who": "Willis", "fr": "Et la professeure ?", "zh": "那老師呢？", "lemmas": ["et", "le", "professeur"] },
+            { "who": "Willis", "fr": "Elle parle japonais ?", "zh": "她會說日文嗎？", "lemmas": ["elle", "parler", "a1-0119"], "accept": ["Elles parlent japonais ?"] },
+            { "who": "Kenji", "fr": "Oui, elle parle très bien japonais !", "zh": "會，她日文說得非常好！", "lemmas": ["oui", "elle", "parler", "très", "bien", "a1-0119"], "accept": ["Oui, elles parlent très bien japonais !"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "報到",
+          "items": [
+            "櫃台常問的三件事：[[Votre nom, s'il vous plaît ?]]（請問您的大名？）、[[Vous habitez où ?]]（您住在哪裡？）、[[Vous parlez anglais ?]]（您會說英文嗎？）",
+            "法文只會一點時說 [[un peu]]：[[Je parle un peu français.]]",
+            "稱讚別人說得好，把 [[bien]] 放在動詞後面：[[Vous parlez bien français !]]",
+            "教室號碼放在 [[salle]] 後面，和房號一樣：[[la salle trente-deux]]、[[la chambre trente-deux]]。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metiers",
+      "title": "être＋職業",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說職業用 [[être]]＋職業，中間**不加冠詞**。中文可以說「我是一個大學生」，法文直接說 [[Je suis étudiant.]]，不說 {{Je suis un étudiant}}。"
+        },
+        {
+          "type": "table",
+          "head": ["中文", "男生", "女生"],
+          "rows": [
+            ["大學生", "[[étudiant]] [etydjɑ̃]", "[[étudiante]] [etydjɑ̃t]"],
+            ["服務生", "[[serveur]] [sɛʁvœʁ]", "[[serveuse]] [sɛʁvøz]"],
+            ["店員", "[[vendeur]] [vɑ̃dœʁ]", "[[vendeuse]] [vɑ̃døz]"],
+            ["老師", "[[professeur]] [pʁɔfɛsœʁ]", "[[professeure]] [pʁɔfɛsœʁ]"],
+            ["工程師", "[[ingénieur]] [ɛ̃ʒenjœʁ]", "[[ingénieure]] [ɛ̃ʒenjœʁ]"],
+            ["醫生", "[[médecin]] [medsɛ̃]", "[[médecin]] [medsɛ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "-eur 結尾的職業，女生的寫法不只一種，這一課有兩種：[[serveur]] 變 [[serveuse]]，念法不同；[[professeur]] 變 [[professeure]]，念法一樣。學新的職業時兩個一起記。",
+            "[[médecin]] 男生、女生寫法一樣。",
+            "用 [[c'est]] 介紹一個人的職業時，前面要加冠詞：[[C'est un médecin.]]（這是一位醫生。）不加冠詞的是 [[il est]]、[[elle est]]：[[Il est médecin.]]",
+            "「不是」照樣用 [[ne…pas|ne, pas]] 夾住 [[être]]：[[Je ne suis pas médecin.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Elle est médecin.", "zh": "她是醫生。", "lemmas": ["elle", "être", "médecin"], "note": "[[médecin]] 中間的 e 不念：[medsɛ̃]。" },
+            { "fr": "Il est professeur de français.", "zh": "他是法文老師。", "lemmas": ["il", "être", "professeur", "de", "a1-0116"], "note": "教哪一科用 [[de]] 接在後面，科目前面不加冠詞。" },
+            { "fr": "Emma est serveuse.", "zh": "Emma 是服務生。", "lemmas": ["être", "serveur"], "note": "Emma 是女生，用 [[serveuse]]，s 念 [z]。" },
+            { "fr": "Vous êtes médecin ?", "zh": "您是醫生嗎？", "lemmas": ["vous", "être", "médecin"], "marks": "Vous‿êtes médecin ?", "accept": ["Vous êtes médecins ?"], "note": "[[vous êtes]] 要連音：[vuzɛt]。" },
+            { "fr": "Je ne suis pas vendeur, je suis étudiant.", "zh": "我不是店員，我是大學生。", "lemmas": ["je", "ne", "être", "pas", "vendeur", "étudiant"], "note": "兩個職業前面都沒有冠詞。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbes-er",
+      "title": "-er 動詞：parler 和 habiter",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[[parler]]（說）和 [[habiter]]（住）的原形都是 **-er** 結尾。拿掉 -er，再照主詞換字尾。這一課先學四個形："
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "字尾", "parler", "habiter"],
+          "rows": [
+            ["我", "-e", "[[je parle]] [ʒə paʁl]", "[[j'habite]] [ʒabit]"],
+            ["你", "-es", "[[tu parles]] [ty paʁl]", "[[tu habites]] [ty abit]"],
+            ["他", "-e", "[[il parle]] [il paʁl]", "[[il habite]] [ilabit]"],
+            ["她", "-e", "[[elle parle]] [ɛl paʁl]", "[[elle habite]] [ɛlabit]"],
+            ["您；你們", "-ez", "[[vous parlez]] [vu paʁle]", "[[vous habitez]] [vuzabite]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "字尾 -e、-es 都不念：[[parle]]、[[parles]] 念法一樣 [paʁl]，寫的時候 [[tu]] 要加 s。",
+            "字尾 -ez 念 [e]：[[parlez]] [paʁle]，和原形 [[parler]] 念法一樣。",
+            "[[habiter]] 的 h 不發音，所以 [[je]] 要省略成 [[j'habite]]，不寫 {{je habite}}；[[tu]] 不省略。",
+            "[[vous habitez]] 要連音，s 念成 z：[vuzabite]；[[vous parlez]] 後面是子音，s 不念。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第 3 課的 [[J'aime le thé.]] 也是同一種動詞：[[aimer]] 拿掉 -er，加上 -e，就是 [[j'aime]]。"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je parle chinois.", "zh": "我會說中文。", "lemmas": ["je", "parler", "a1-0118"], "note": "法文用 [[parler]] 就能表示「會說」。" },
+            { "fr": "Tu habites à Paris.", "zh": "你住在巴黎。", "lemmas": ["tu", "habiter", "à", "a1-0025"], "note": "[[tu]] 的字尾是 -es，s 不念。" },
+            { "fr": "Il parle anglais.", "zh": "他會說英文。", "lemmas": ["il", "parler", "a1-0117"], "accept": ["Ils parlent anglais."], "note": "[[il]] 的字尾是 -e，沒有 s。" },
+            { "fr": "Vous parlez japonais, madame ?", "zh": "女士，您會說日文嗎？", "lemmas": ["vous", "parler", "a1-0119", "madame"], "note": "字尾 -ez 念 [e]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habiter",
+      "title": "habiter à＋城市",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說住在哪個城市用 [[habiter]]＋[[à]]＋城市：[[J'habite à Taipei.]] 大部分的城市名稱前面不加冠詞。問「住在哪裡」把 [[où]] 放在最後：[[Tu habites où ?]]、[[Vous habitez où ?]]"
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[à]] 要寫重音，後面直接接城市，不說 {{J'habite Taipei à}}。",
+            "來自哪個城市用 [[de]]，住在哪個城市用 [[à]]：[[Je suis de Taipei, mais j'habite à Paris.]]（我是台北人，但是我住在巴黎。）",
+            "「不住在」：[[habite]] 開頭是母音的音，[[ne]] 省略成 [[n']]：[[Je n'habite pas à Paris.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "J'habite à Taipei.", "zh": "我住在台北。", "lemmas": ["je", "habiter", "à", "a1-0123"], "note": "[[j'habite]] 念 [ʒabit]，中間不停。" },
+            { "fr": "Mon frère habite à Paris.", "zh": "我哥哥住在巴黎。", "lemmas": ["mon", "frère", "habiter", "à", "a1-0025"], "note": "[[mon frère]] 就是「他」，動詞和 [[il]] 用一樣的。" },
+            { "fr": "Elle habite à Taipei, elle est professeure.", "zh": "她住在台北，是老師。", "lemmas": ["elle", "habiter", "à", "a1-0123", "être", "professeur"], "note": "[[elle habite]] 的 l 接到後面：[ɛlabit]。" },
+            { "fr": "Je n'habite pas à Paris.", "zh": "我不住在巴黎。", "lemmas": ["je", "ne", "habiter", "pas", "à", "a1-0025"], "note": "[[n'habite]] 念 [nabit]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langues",
+      "title": "parler＋語言，用語調問問題",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說會什麼語言用 [[parler]]＋語言，中間通常不加冠詞：[[Je parle français.]] 語言名稱開頭**小寫**。"
+        },
+        {
+          "type": "table",
+          "head": ["語言", "法文", "念法"],
+          "rows": [
+            ["中文", "[[chinois]]", "[ʃinwa]"],
+            ["英文", "[[anglais]]", "[ɑ̃glɛ]"],
+            ["法文", "[[français]]", "[fʁɑ̃sɛ]"],
+            ["日文", "[[japonais]]", "[ʒapɔnɛ]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "語言名稱不跟著人變：女生也說 [[Je parle français.]]；說國籍才要變：[[Je suis française.]]",
+            "看動詞分清楚：[[Il est japonais.]] 是「他是日本人」，[[Il parle japonais.]] 是「他會說日文」。",
+            "[[bien]]、[[un peu]] 放在動詞後面、語言前面：[[Elle parle bien anglais.]]、[[Je parle un peu français.]]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "平常說話時，問「是不是、會不會」不用換順序：句子照舊，**句尾語調上揚**就是問句，寫的時候把句號換成問號（前面空一格）。"
+        },
+        {
+          "type": "table",
+          "head": ["直述句（語調往下）", "問句（語調上揚）"],
+          "rows": [
+            ["[[Tu parles anglais.]] 你會說英文。", "[[Tu parles anglais ?]] 你會說英文嗎？"],
+            ["[[Vous habitez à Paris.]] 您住在巴黎。", "[[Vous habitez à Paris ?]] 您住在巴黎嗎？"],
+            ["[[Il est médecin.]] 他是醫生。", "[[Il est médecin ?]] 他是醫生嗎？"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Tu parles anglais ?", "zh": "你會說英文嗎？", "lemmas": ["tu", "parler", "a1-0117"], "note": "最後的 [[anglais]] 語調往上。" },
+            { "fr": "Oui, je parle un peu anglais.", "zh": "會，我會說一點英文。", "lemmas": ["oui", "je", "parler", "un peu", "a1-0117"], "note": "先回答 [[oui]] 或 [[non]]，再說完整的句子。" },
+            { "fr": "Non, je ne parle pas japonais.", "zh": "不會，我不會說日文。", "lemmas": ["non", "je", "ne", "parler", "pas", "a1-0119"], "note": "[[ne]] 和 [[pas]] 夾住 [[parle]]。" },
+            { "fr": "Elle parle bien français.", "zh": "她法文說得很好。", "lemmas": ["elle", "parler", "bien", "a1-0116"], "accept": ["Elles parlent bien français."], "note": "[[bien]] 放在動詞後面。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 30–39",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["30", "[[trente]]", "[tʁɑ̃t]"],
+            ["31", "[[trente et un]]", "[tʁɑ̃teœ̃]"],
+            ["32", "[[trente-deux]]", "[tʁɑ̃tdø]"],
+            ["33", "[[trente-trois]]", "[tʁɑ̃ttʁwa]"],
+            ["34", "[[trente-quatre]]", "[tʁɑ̃tkatʁ]"],
+            ["35", "[[trente-cinq]]", "[tʁɑ̃tsɛ̃k]"],
+            ["36", "[[trente-six]]", "[tʁɑ̃tsis]"],
+            ["37", "[[trente-sept]]", "[tʁɑ̃tsɛt]"],
+            ["38", "[[trente-huit]]", "[tʁɑ̃tɥit]"],
+            ["39", "[[trente-neuf]]", "[tʁɑ̃tnœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "規則和 21 到 29 一樣：31 中間有 [[et]]，32 到 39 用連字號。",
+            "[[trente]] 單獨念時後面的 t 就要念：[tʁɑ̃t]；[[vingt]] 單獨念時 t 不念：[vɛ̃]。",
+            "[[trois]] 是 3、[[treize]] 是 13、[[trente]] 是 30，開頭的音很像，聽後面：[tʁwa]、[tʁɛz]、[tʁɑ̃t]。",
+            "陰性的名詞前面，31 說 [[trente et une]]：[[trente et une chambres]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Trente, trente et un, trente-deux !", "zh": "三十、三十一、三十二！", "lemmas": ["trente", "trente et un", "trente-deux"] },
+            { "fr": "C'est trente-cinq euros.", "zh": "一共三十五歐元。", "lemmas": ["c'est", "trente-cinq", "euro"], "note": "[[cinq]] 的 q 接到後面：[tʁɑ̃tsɛ̃køʁo]。" },
+            { "fr": "Nous sommes trente-huit.", "zh": "我們有三十八個人。", "lemmas": ["nous", "être", "trente-huit"], "note": "[[huit]] 在句尾，t 要念。" },
+            { "fr": "C'est la salle trente-neuf.", "zh": "這是三十九號教室。", "lemmas": ["c'est", "le", "salle", "trente-neuf"], "note": "號碼放在 [[salle]] 後面。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "職業",
+          "items": [
+            { "id": "a1-0111", "fr": "médecin", "zh": "醫生", "note": "男生、女生寫法一樣" },
+            { "id": "a1-0112", "fr": "professeur", "zh": "老師", "note": "女生寫 [[professeure]]，念法一樣" },
+            { "id": "a1-0113", "fr": "serveur", "zh": "（餐廳、咖啡館的）服務生", "note": "女生是 [[serveuse]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "住哪裡、語言學校",
+          "items": [
+            { "id": "a1-0114", "fr": "habiter", "zh": "住", "note": "[[J'habite à Taipei.]]" },
+            { "id": "a1-0123", "fr": "Taipei", "zh": "台北" },
+            { "id": "a1-0120", "fr": "école", "zh": "學校", "note": "陰性：[[une école de français]]（法文學校）" },
+            { "id": "a1-0121", "fr": "salle", "zh": "（公共場所的）廳室；教室", "note": "陰性：[[la salle trente-deux]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "語言",
+          "items": [
+            { "id": "a1-0115", "fr": "parler", "zh": "說話；說（某種語言）", "note": "[[Tu parles anglais ?]]" },
+            { "id": "a1-0118", "fr": "chinois", "zh": "中文" },
+            { "id": "a1-0117", "fr": "anglais", "zh": "英文" },
+            { "id": "a1-0116", "fr": "français", "zh": "法文" },
+            { "id": "a1-0119", "fr": "japonais", "zh": "日文" },
+            { "id": "a1-0122", "fr": "un peu", "zh": "一點", "note": "[[Je parle un peu français.]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0124", "fr": "trente", "zh": "三十（30）" },
+            { "id": "a1-0125", "fr": "trente et un", "zh": "三十一（31）" },
+            { "id": "a1-0126", "fr": "trente-deux", "zh": "三十二（32）" },
+            { "id": "a1-0127", "fr": "trente-trois", "zh": "三十三（33）" },
+            { "id": "a1-0128", "fr": "trente-quatre", "zh": "三十四（34）" },
+            { "id": "a1-0129", "fr": "trente-cinq", "zh": "三十五（35）" },
+            { "id": "a1-0130", "fr": "trente-six", "zh": "三十六（36）" },
+            { "id": "a1-0131", "fr": "trente-sept", "zh": "三十七（37）" },
+            { "id": "a1-0132", "fr": "trente-huit", "zh": "三十八（38）" },
+            { "id": "a1-0133", "fr": "trente-neuf", "zh": "三十九（39）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "「她是醫生。」法文怎麼說？",
+              "options": ["Elle est médecin.", "Elle est une médecin.", "Elle est la médecin."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[elle est]] 後面直接接職業，不加冠詞。",
+              "lemmas": ["elle", "être", "médecin"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Léa est ___.",
+              "zh": "Léa 是服務生。（Léa 是女生）",
+              "options": ["serveuse", "serveur", "serveurs"],
+              "answer": 0,
+              "why": "女服務生是 [[serveuse]] [sɛʁvøz]；[[serveur]] 是男生。",
+              "lemmas": ["être", "serveur"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Tu ___ anglais ?",
+              "zh": "你會說英文嗎？",
+              "options": ["parles", "parle", "parlez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[tu]] 的字尾是 -es。[[parles]] 和 [[parle]] 念法一樣，寫的時候要分清楚。",
+              "lemmas": ["tu", "parler", "a1-0117"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous ___ à Paris ?",
+              "zh": "您住在巴黎嗎？",
+              "options": ["habitez", "habites", "habite"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[vous]] 的字尾是 -ez，而且要連音：[vuzabite]。",
+              "lemmas": ["vous", "habiter", "à", "a1-0025"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我住在台北。」哪一個寫法對？",
+              "options": ["J'habite à Taipei.", "Je habite à Taipei.", "J'habite de Taipei."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[habite]] 的 h 不發音，[[je]] 省略成 [[j']]；住在哪個城市用 [[à]]。",
+              "lemmas": ["je", "habiter", "à", "de", "a1-0123"]
+            },
+            {
+              "kind": "choice",
+              "q": "「他會說日文。」法文怎麼說？",
+              "options": ["Il parle japonais.", "Il est japonais.", "Il habite à Paris."],
+              "answer": 0,
+              "why": "會說語言用 [[parler]]；[[Il est japonais.]] 是「他是日本人」。",
+              "lemmas": ["il", "parler", "a1-0119", "être", "a1-0097", "habiter", "à", "a1-0025"]
+            },
+            {
+              "kind": "choice",
+              "q": "在語言學校的櫃台，你想請問那位女士會不會說英文：",
+              "options": ["Vous parlez anglais ?", "Tu parles anglais ?", "Vous êtes étudiante ?"],
+              "answer": 0,
+              "why": "對櫃台人員用 [[vous]]，動詞是 [[parlez]]；[[Tu parles anglais ?]] 是問同學、朋友的。",
+              "lemmas": ["vous", "tu", "parler", "a1-0117", "être", "étudiant"]
+            },
+            {
+              "kind": "choice",
+              "q": "「31」法文怎麼說？",
+              "options": ["trente et un", "vingt et un", "trente-trois"],
+              "answer": 0,
+              "why": "31 中間有 [[et]]：[[trente et un]]；[[vingt et un]] 是 21，[[trente-trois]] 是 33。",
+              "lemmas": ["trente et un", "vingt et un", "trente-trois"]
+            },
+            {
+              "kind": "order",
+              "zh": "我會說一點法文。",
+              "tiles": ["Je", "parle", "un peu", "français."],
+              "lemmas": ["je", "parler", "un peu", "a1-0116"],
+              "why": "[[un peu]] 放在動詞後面、語言前面。"
+            },
+            {
+              "kind": "order",
+              "zh": "我不住在巴黎。",
+              "tiles": ["Je", "n'", "habite", "pas", "à", "Paris."],
+              "lemmas": ["je", "ne", "habiter", "pas", "à", "a1-0025"],
+              "why": "[[n']] 和 [[pas]] 夾住動詞 [[habite]]，城市前面用 [[à]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "他是法文老師。",
+              "tiles": ["Il", "est", "professeur", "de", "français."],
+              "lemmas": ["il", "être", "professeur", "de", "a1-0116"],
+              "why": "職業前面不加冠詞；教哪一科用 [[de]] 接在後面。"
+            },
+            {
+              "kind": "listen",
+              "fr": "J'habite à Paris.",
+              "options": ["我住在巴黎。", "我是巴黎人。", "我住在台北。"],
+              "answer": 0,
+              "why": "[[j'habite à]] 是「我住在」；「我是巴黎人」是 [[Je suis de Paris.]]",
+              "lemmas": ["je", "habiter", "à", "a1-0025"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Vous parlez chinois ?",
+              "options": ["您會說中文嗎？", "您會說日文嗎？", "您住在台北嗎？"],
+              "answer": 0,
+              "why": "[[vous parlez]] 是「您說」，[[chinois]] [ʃinwa] 是中文；日文是 [[japonais]]。",
+              "lemmas": ["vous", "parler", "a1-0118"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est la salle trente-six.",
+              "options": ["這是三十六號教室。", "這是二十六號教室。", "這是三十號教室。"],
+              "answer": 0,
+              "why": "[[trente-six]] 念 [tʁɑ̃tsis]；[[vingt-six]] 是 26，[[trente]] 是 30。",
+              "lemmas": ["c'est", "le", "salle", "trente-six"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Tu habites où ?",
+              "options": ["J'habite à Taipei.", "Je parle chinois.", "Je suis médecin."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問題是「你住在哪裡？」，回答城市：[[J'habite à Taipei.]]（我住在台北。）",
+              "lemmas": ["tu", "habiter", "où", "je", "à", "a1-0123", "parler", "a1-0118", "être", "médecin"]
+            },
+            {
+              "kind": "talk",
+              "q": "這位先生做什麼工作？",
+              "lines": [
+                { "who": "Léa", "fr": "Bonjour, monsieur. Vous êtes médecin ?", "lemmas": ["bonjour", "monsieur", "vous", "être", "médecin"] },
+                { "who": "Monsieur", "fr": "Non, je ne suis pas médecin. Je suis professeur d'anglais.", "lemmas": ["non", "je", "ne", "être", "pas", "médecin", "professeur", "de", "a1-0117"] }
+              ],
+              "options": ["英文老師", "醫生", "法文老師"],
+              "answer": 0,
+              "why": "他先說 [[Je ne suis pas médecin]]（我不是醫生），後面的 [[professeur d'anglais]] 才是答案；[[anglais]] 開頭是母音，[[de]] 省略成 [[d']]。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；注意第一段用 vous、第二段用 tu。",
+    "同一句念兩次，先語調往下、再語調上揚：Tu parles anglais.／Tu parles anglais ?、Vous habitez à Paris.／Vous habitez à Paris ?，錄下來聽聽看。",
+    {
+      "text": "用法文寫：「我住在台北。我會說中文和一點法文。」",
+      "answers": ["J'habite à Taipei. Je parle chinois et un peu français."],
+      "check": [
+        "je 在 habite 前面省略成 j'",
+        "à 有重音；語言名稱開頭小寫，前面沒有冠詞"
+      ]
+    },
+    {
+      "text": "用法文寫：「她是老師。」「他是醫生。」",
+      "answers": ["Elle est professeure. Il est médecin."],
+      "check": [
+        "職業前面沒有 un、une",
+        "女老師寫 professeure，最後多一個 e"
+      ]
+    },
+    {
+      "text": "用法文問「會說英文嗎？」，寫兩句：先問同學，再問學校櫃台的女士。",
+      "answers": ["Tu parles anglais ? Vous parlez anglais ?"],
+      "check": [
+        "同學用 tu，字尾 -es；櫃台的女士用 vous，字尾 -ez",
+        "? 前面空一格"
+      ]
+    },
+    {
+      "text": "在空格填 habiter 的現在式：J'___、Tu ___、Il ___、Vous ___。",
+      "answers": ["J'habite, Tu habites, Il habite, Vous habitez"],
+      "check": [
+        "只有 tu 的字尾有 s",
+        "vous habitez 念的時候要連音"
+      ]
+    },
+    {
+      "text": "用法文寫 30、31、34、38。",
+      "answers": ["trente, trente et un, trente-quatre, trente-huit"],
+      "check": [
+        "31 中間是 et，34、38 用連字號",
+        "念的時候 trente 的第二個 t 要出聲"
+      ]
+    }
+  ]
+}
