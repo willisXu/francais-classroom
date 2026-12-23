@@ -44,9 +44,9 @@
             { "who": "Willis", "fr": "Et toi, tu es d'où ?", "zh": "那你呢，你是哪裡人？", "lemmas": ["et", "toi", "tu", "être", "de", "où"] },
             { "who": "Paul", "fr": "Je suis français, je suis de Paris. Tu es étudiant ?", "zh": "我是法國人，巴黎人。你是大學生嗎？", "lemmas": ["je", "être", "français", "de", "a1-0025", "tu", "étudiant"] },
             { "who": "Willis", "fr": "Oui, je suis étudiant. Et toi ?", "zh": "對，我是大學生。你呢？", "lemmas": ["oui", "je", "être", "étudiant", "et", "toi"] },
-            { "who": "Paul", "fr": "Moi, je suis ingénieur. Voici mon amie Giulia.", "zh": "我是工程師。這是我的朋友 Giulia。", "lemmas": ["moi", "je", "être", "ingénieur", "voici", "mon", "ami"], "marks": "Moi, je suis ingénieur. Voici mon‿amie Giulia.", "accept": ["Moi, je suis ingénieure. Voici mon amie Giulia."] },
-            { "who": "Willis", "fr": "Enchanté, Giulia ! Tu es française aussi ?", "zh": "Giulia，很高興認識妳！妳也是法國人嗎？", "lemmas": ["enchanté", "tu", "être", "français", "aussi"], "accept": ["Enchantée, Giulia ! Tu es française aussi ?"] },
-            { "who": "Giulia", "fr": "Non, je suis italienne. Enchantée, Willis !", "zh": "不是，我是義大利人。Willis，很高興認識你！", "lemmas": ["non", "je", "être", "italien", "enchanté"], "accept": ["Non, je suis italienne. Enchanté, Willis !"] }
+            { "who": "Paul", "fr": "Moi, je suis ingénieur. Voici mon amie Emma.", "zh": "我是工程師。這是我的朋友 Emma。", "lemmas": ["moi", "je", "être", "ingénieur", "voici", "mon", "ami"], "marks": "Moi, je suis ingénieur. Voici mon‿amie Emma.", "accept": ["Moi, je suis ingénieure. Voici mon amie Emma."] },
+            { "who": "Willis", "fr": "Enchanté, Emma ! Tu es française aussi ?", "zh": "Emma，很高興認識妳！妳也是法國人嗎？", "lemmas": ["enchanté", "tu", "être", "français", "aussi"], "accept": ["Enchantée, Emma ! Tu es française aussi ?"] },
+            { "who": "Emma", "fr": "Non, je suis canadienne. Enchantée, Willis !", "zh": "不是，我是加拿大人。Willis，很高興認識你！", "lemmas": ["non", "je", "être", "canadien", "enchanté"], "accept": ["Non, je suis canadienne. Enchanté, Willis !"] }
           ]
         },
         {
@@ -180,7 +180,7 @@
             ["法國人", "[[français]] [fʁɑ̃sɛ]", "[[française]] [fʁɑ̃sɛz]"],
             ["日本人", "[[japonais]] [ʒapɔnɛ]", "[[japonaise]] [ʒapɔnɛz]"],
             ["美國人", "[[américain]] [ameʁikɛ̃]", "[[américaine]] [ameʁikɛn]"],
-            ["義大利人", "[[italien]] [italjɛ̃]", "[[italienne]] [italjɛn]"],
+            ["加拿大人", "[[canadien]] [kanadjɛ̃]", "[[canadienne]] [kanadjɛn]"],
             ["比利時人", "[[belge]] [bɛlʒ]", "[[belge]] [bɛlʒ]"]
           ]
         },
@@ -189,7 +189,7 @@
           "label": "注意",
           "items": [
             "-ais 變 -aise：陽性的 s 不念，陰性的 s 念 [z]。",
-            "-ain 變 -aine、-ien 變 -ienne：陽性是鼻音，陰性不是鼻音，n 要念。[[italienne]] 要寫兩個 n。",
+            "-ain 變 -aine、-ien 變 -ienne：陽性是鼻音，陰性不是鼻音，n 要念。[[canadienne]] 的字尾 -enne 有兩個 n。",
             "字尾本來就有 e 的（[[belge]]），陰陽性一樣。",
             "很多人的時候加 s：[[Ils sont belges.]]、[[Elles sont françaises.]]；本來就是 s 結尾的不再加：[[Ils sont français.]]",
             "[[Je suis français.]] 的國籍是形容詞，開頭**小寫**，前面不加冠詞。"
@@ -200,7 +200,7 @@
           "title": "念念看",
           "items": [
             { "fr": "Je suis taïwanaise.", "zh": "我是台灣人。（女生說）", "lemmas": ["je", "être", "taïwanais"], "note": "字尾的 [z] 要念清楚：[tajwanɛz]。" },
-            { "fr": "Paul est français, Giulia est italienne.", "zh": "Paul 是法國人，Giulia 是義大利人。", "lemmas": ["être", "français", "italien"], "note": "Paul 是男生，用 [[français]]；Giulia 是女生，用 [[italienne]]。" },
+            { "fr": "Paul est français, Emma est canadienne.", "zh": "Paul 是法國人，Emma 是加拿大人。", "lemmas": ["être", "français", "canadien"], "note": "Paul 是男生，用 [[français]]；Emma 是女生，用 [[canadienne]]。" },
             { "fr": "Vous êtes japonaise, madame ?", "zh": "女士，您是日本人嗎？", "lemmas": ["vous", "être", "japonais", "madame"], "marks": "Vous‿êtes japonaise, madame ?", "note": "用 [[vous]] 問一位女士，國籍用陰性單數。" },
             { "fr": "Ils sont américains.", "zh": "他們是美國人。", "lemmas": ["ils", "être", "américain"], "note": "複數加 s，s 不念。" },
             { "fr": "Elles sont taïwanaises.", "zh": "她們是台灣人。", "lemmas": ["elles", "être", "taïwanais"], "note": "陰性複數：先加 e，再加 s。" }
@@ -301,7 +301,7 @@
             { "id": "a1-0096", "fr": "français", "zh": "法國的；法國人", "note": "陰性 [[française]]" },
             { "id": "a1-0097", "fr": "japonais", "zh": "日本的；日本人", "note": "陰性 [[japonaise]]" },
             { "id": "a1-0098", "fr": "américain", "zh": "美國的；美國人", "note": "陰性 [[américaine]]" },
-            { "id": "a1-0099", "fr": "italien", "zh": "義大利的；義大利人", "note": "陰性 [[italienne]]" },
+            { "id": "a1-0099", "fr": "canadien", "zh": "加拿大的；加拿大人", "note": "陰性 [[canadienne]]" },
             { "id": "a1-0100", "fr": "belge", "zh": "比利時的；比利時人", "note": "陰陽性一樣" }
           ]
         },
@@ -394,13 +394,13 @@
             },
             {
               "kind": "choice",
-              "fr": "Elle ___ italienne.",
-              "zh": "她不是義大利人。",
+              "fr": "Elle ___ canadienne.",
+              "zh": "她不是加拿大人。",
               "options": ["n'est pas", "ne est pas", "est ne pas"],
               "spellingOptions": true,
               "answer": 0,
               "why": "[[est]] 開頭是母音，[[ne]] 省略成 [[n']]；動詞夾在 [[n']] 和 [[pas]] 中間。",
-              "lemmas": ["elle", "ne", "être", "pas", "italien"]
+              "lemmas": ["elle", "ne", "être", "pas", "canadien"]
             },
             {
               "kind": "choice",
@@ -442,7 +442,7 @@
             {
               "kind": "listen",
               "fr": "Ils sont américains.",
-              "options": ["他們是美國人。", "他是美國人。", "他們是義大利人。"],
+              "options": ["他們是美國人。", "他是美國人。", "他們是加拿大人。"],
               "answer": 0,
               "why": "[[ils sont]] [il sɔ̃] 是「他們是」；一個人是 [[il est]] [ilɛ]。",
               "lemmas": ["ils", "être", "américain"]
@@ -459,7 +459,7 @@
               "kind": "listen",
               "q": "聽問題，選出合適的回答。",
               "fr": "Tu es étudiante ?",
-              "options": ["Non, je suis ingénieure.", "Non, je m'appelle Giulia.", "Très bien, merci."],
+              "options": ["Non, je suis ingénieure.", "Non, je m'appelle Emma.", "Très bien, merci."],
               "optionsFr": true,
               "answer": 0,
               "why": "問題是「妳是大學生嗎？」，回答身分：[[Non, je suis ingénieure.]]（不是，我是工程師。）",
@@ -472,7 +472,7 @@
                 { "who": "Willis", "fr": "Bonjour, madame. Vous êtes française ?", "lemmas": ["bonjour", "madame", "vous", "être", "français"] },
                 { "who": "Madame", "fr": "Non, monsieur. Je ne suis pas française, je suis belge.", "lemmas": ["non", "monsieur", "je", "ne", "être", "pas", "français", "belge"] }
               ],
-              "options": ["比利時人", "法國人", "義大利人"],
+              "options": ["比利時人", "法國人", "加拿大人"],
               "answer": 0,
               "why": "她說 [[Je ne suis pas française]]（我不是法國人），後面的 [[je suis belge]] 才是答案。"
             }
