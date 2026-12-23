@@ -1,0 +1,528 @@
+{
+  "meta": {
+    "id": 5,
+    "unit": "A1-1",
+    "title": "Tu es français ?",
+    "headline": "認識你一：être、tu 和 vous、國籍",
+    "summary": "在巴黎的語言交換活動認識新朋友：用 être 說自己是誰、是哪國人，用 ne…pas 說「不是」；分清楚什麼時候用 tu、什麼時候用 vous，問對方叫什麼名字。國籍分陰陽性：taïwanais、taïwanaise。數字學到 29。",
+    "minutes": 30,
+    "goals": [
+      "用 [[être]] 的現在式說自己和別人：[[je suis]]、[[tu es]]、[[vous êtes]]、[[ils sont]]",
+      "分清楚 [[tu]] 和 [[vous]]，用 [[Tu t'appelles comment ?]]、[[Vous vous appelez comment ?]] 問名字",
+      "說國籍，陰陽性用對：[[Je suis taïwanais.]]、[[Je suis taïwanaise.]]",
+      "用 [[ne…pas|ne, pas]] 說「不是」：[[Je ne suis pas japonais.]]",
+      "數 21 到 29：[[vingt et un, vingt-deux, vingt-trois]]…"
+    ],
+    "grammar": [
+      "主詞代名詞 je、tu、il、elle、on、nous、vous、ils、elles",
+      "être 的現在式",
+      "tu 和 vous",
+      "Je m'appelle…、Tu t'appelles comment ?、Vous vous appelez comment ?（當句型學）",
+      "國籍形容詞的陰陽性與複數",
+      "否定 ne…pas",
+      "數字 21–29"
+    ],
+    "words": [
+      "a1-0094", "a1-0095", "a1-0096", "a1-0097", "a1-0098", "a1-0099", "a1-0100", "a1-0101", "a1-0102",
+      "a1-0103", "a1-0104", "a1-0105", "a1-0106", "a1-0107", "a1-0108", "a1-0109", "a1-0110"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "語言交換活動",
+          "scene": "晚上，巴黎一間咖啡館有語言交換活動。Willis 第一次參加，年紀差不多的 Paul 過來打招呼，兩個人用 tu。",
+          "lines": [
+            { "who": "Paul", "fr": "Salut ! Je m'appelle Paul. Tu t'appelles comment ?", "zh": "嗨！我叫 Paul。你叫什麼名字？", "lemmas": ["salut", "je", "s'appeler", "tu", "comment"] },
+            { "who": "Willis", "fr": "Moi, c'est Willis. Enchanté !", "zh": "我是 Willis。很高興認識你！", "lemmas": ["moi", "c'est", "enchanté"], "accept": ["Moi, c'est Willis. Enchantée !"] },
+            { "who": "Paul", "fr": "Enchanté, Willis ! Tu es japonais ?", "zh": "Willis，很高興認識你！你是日本人嗎？", "lemmas": ["enchanté", "tu", "être", "japonais"], "accept": ["Enchantée, Willis ! Tu es japonais ?"] },
+            { "who": "Willis", "fr": "Non, je ne suis pas japonais. Je suis taïwanais.", "zh": "不是，我不是日本人。我是台灣人。", "lemmas": ["non", "je", "ne", "être", "pas", "japonais", "taïwanais"] },
+            { "who": "Willis", "fr": "Et toi, tu es d'où ?", "zh": "那你呢，你是哪裡人？", "lemmas": ["et", "toi", "tu", "être", "de", "où"] },
+            { "who": "Paul", "fr": "Je suis français, je suis de Paris. Tu es étudiant ?", "zh": "我是法國人，巴黎人。你是大學生嗎？", "lemmas": ["je", "être", "français", "de", "a1-0025", "tu", "étudiant"] },
+            { "who": "Willis", "fr": "Oui, je suis étudiant. Et toi ?", "zh": "對，我是大學生。你呢？", "lemmas": ["oui", "je", "être", "étudiant", "et", "toi"] },
+            { "who": "Paul", "fr": "Moi, je suis ingénieur. Voici mon amie Giulia.", "zh": "我是工程師。這是我的朋友 Giulia。", "lemmas": ["moi", "je", "être", "ingénieur", "voici", "mon", "ami"], "marks": "Moi, je suis ingénieur. Voici mon‿amie Giulia.", "accept": ["Moi, je suis ingénieure. Voici mon amie Giulia."] },
+            { "who": "Willis", "fr": "Enchanté, Giulia ! Tu es française aussi ?", "zh": "Giulia，很高興認識妳！妳也是法國人嗎？", "lemmas": ["enchanté", "tu", "être", "français", "aussi"], "accept": ["Enchantée, Giulia ! Tu es française aussi ?"] },
+            { "who": "Giulia", "fr": "Non, je suis italienne. Enchantée, Willis !", "zh": "不是，我是義大利人。Willis，很高興認識你！", "lemmas": ["non", "je", "être", "italien", "enchanté"], "accept": ["Non, je suis italienne. Enchanté, Willis !"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "和主辦人說話",
+          "scene": "同一個晚上，主辦活動的 Moreau 女士過來招呼 Willis。她年紀比較大，兩個人又是第一次見面，所以用 vous。",
+          "lines": [
+            { "who": "Madame Moreau", "fr": "Bonsoir, monsieur ! Vous vous appelez comment ?", "zh": "先生，晚安！您叫什麼名字？", "lemmas": ["bonsoir", "monsieur", "vous", "s'appeler", "comment"], "marks": "Bonsoir, monsieur ! Vous vous‿appelez comment ?" },
+            { "who": "Willis", "fr": "Bonsoir, madame. Je m'appelle Willis.", "zh": "女士，晚安。我叫 Willis。", "lemmas": ["bonsoir", "madame", "je", "s'appeler"] },
+            { "who": "Madame Moreau", "fr": "Enchantée ! Vous êtes étudiant ?", "zh": "很高興認識您！您是大學生嗎？", "lemmas": ["enchanté", "vous", "être", "étudiant"], "marks": "Enchantée ! Vous‿êtes étudiant ?", "accept": ["Enchanté ! Vous êtes étudiant ?", "Enchantée ! Vous êtes étudiants ?", "Enchanté ! Vous êtes étudiants ?"] },
+            { "who": "Willis", "fr": "Oui, madame. Je suis taïwanais. Et vous ?", "zh": "是的，女士。我是台灣人。您呢？", "lemmas": ["oui", "madame", "je", "être", "taïwanais", "et", "vous"] },
+            { "who": "Madame Moreau", "fr": "Moi, je suis belge.", "zh": "我是比利時人。", "lemmas": ["moi", "je", "être", "belge"] },
+            { "who": "Willis", "fr": "Très bien ! Nous sommes combien ?", "zh": "太好了！我們有多少人？", "lemmas": ["très", "bien", "nous", "être", "combien"] },
+            { "who": "Madame Moreau", "fr": "Nous sommes vingt-quatre !", "zh": "我們有二十四個人！", "lemmas": ["nous", "être", "vingt-quatre"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "認識新朋友",
+          "items": [
+            "說自己的名字有兩種：[[Je m'appelle Willis.]] 和 [[Moi, c'est Willis.]]，後面這種比較口語。",
+            "[[Tu es d'où ?]] 是「你是哪裡人？」：[[d'où]] 是 [[de]]＋[[où]] 省略。回答城市用 [[de]]：[[Je suis de Paris.]]",
+            "句子不變、句尾語調上揚，就是問句：[[Tu es français.]]（你是法國人。）、[[Tu es français ?]]（你是法國人嗎？）",
+            "說有幾個人可以用 [[Nous sommes]]＋數字：[[Nous sommes vingt-quatre.]]（我們有二十四個人。）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etre",
+      "title": "主詞代名詞與 être",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[[être]] 是「是；在」，每個主詞用的寫法都不一樣，要整組背。中文說「是台灣人」可以省掉「我」，法文要把主詞說出來：[[Je suis taïwanais.]]"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "être 的現在式", "念法"],
+          "rows": [
+            ["我", "[[je suis]]", "[ʒə sɥi]"],
+            ["你", "[[tu es]]", "[ty ɛ]"],
+            ["他", "[[il est]]", "[ilɛ]"],
+            ["她", "[[elle est]]", "[ɛlɛ]"],
+            ["我們（口語）", "[[on est]]", "[ɔ̃nɛ]"],
+            ["我們", "[[nous sommes]]", "[nu sɔm]"],
+            ["您；你們", "[[vous êtes]]", "[vuzɛt]"],
+            ["他們", "[[ils sont]]", "[il sɔ̃]"],
+            ["她們", "[[elles sont]]", "[ɛl sɔ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[on]] 在口語裡常常是「我們」，動詞和 [[il]]、[[elle]] 用一樣的：[[on est]]。",
+            "全部是女生才用 [[elles]]；只要有一個男生就用 [[ils]]。",
+            "[[es]]、[[est]] 念法一樣 [ɛ]，字尾都不念；[[suis]] 的 s、[[sont]] 的 t 單獨念時也不念。",
+            "[[vous êtes]]、[[on est]] 要連音：[vuzɛt]、[ɔ̃nɛ]。",
+            "說職業、身分時前面不加冠詞：[[Je suis ingénieur.]]、[[Je suis étudiante.]]，不說 {{Je suis un ingénieur}}。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je suis à Paris.", "zh": "我在巴黎。", "lemmas": ["je", "être", "à", "a1-0025"], "note": "[[être]] 也可以說「在」哪裡。" },
+            { "fr": "Il est ingénieur.", "zh": "他是工程師。", "lemmas": ["il", "être", "ingénieur"], "note": "[[il est]] 的 l 接到後面：[ilɛ]。" },
+            { "fr": "On est à l'hôtel.", "zh": "我們在飯店。", "lemmas": ["on", "être", "à", "le", "hôtel"], "marks": "On‿est à l'hôtel.", "note": "[[on est]] 要連音：[ɔ̃nɛ]。" },
+            { "fr": "Nous sommes étudiants.", "zh": "我們是大學生。", "lemmas": ["nous", "être", "étudiant"], "note": "[[nous]] 是很多人，[[étudiants]] 要加 s。" },
+            { "fr": "Elles sont à la fête.", "zh": "她們在派對上。", "lemmas": ["elles", "être", "à", "le", "fête"], "note": "[[elles]] 的 s 不念，聽 [[sont]] [sɔ̃] 就知道是很多人。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tu-vous",
+      "title": "tu 和 vous",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "對一個人說話有兩種說法：熟的人用 **tu**（你），不熟或要客氣的人用 **vous**（您）。對兩個人以上，不管熟不熟都用 **vous**（你們）。"
+        },
+        {
+          "type": "table",
+          "head": ["對誰說話", "用哪一個", "問名字"],
+          "rows": [
+            ["朋友、家人、小孩、同學", "[[tu]]", "[[Tu t'appelles comment ?]]"],
+            ["店員、櫃台、陌生的大人、長輩", "[[vous]]", "[[Vous vous appelez comment ?]]"],
+            ["兩個人以上", "[[vous]]", "[[Vous vous appelez comment ?]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "分寸",
+          "items": [
+            "不確定的時候先用 [[vous]]，比較不會失禮；對方請你用 [[tu]] 再換。",
+            "年輕人在派對、語言交換活動上，第一次見面也常常直接用 [[tu]]。",
+            "選了一個就用到底：用 [[tu]] 就問 [[Et toi ?]]，用 [[vous]] 就問 [[Et vous ?]]。",
+            "[[Vous êtes étudiant ?]] 是問一位先生，[[Vous êtes étudiants ?]] 是問好幾個人：動詞一樣，後面的字看人數加 s，念法一樣。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "問名字的三句先整句記起來，[[s'appeler]] 怎麼變之後再教："
+        },
+        {
+          "type": "examples",
+          "title": "名字的句型",
+          "items": [
+            { "fr": "Je m'appelle Léa.", "zh": "我叫 Léa。", "lemmas": ["je", "s'appeler"], "note": "[[je m'appelle]] 念 [ʒə mapɛl]，兩個 l。" },
+            { "fr": "Tu t'appelles comment ?", "zh": "你叫什麼名字？", "lemmas": ["tu", "s'appeler", "comment"], "note": "[[tu t'appelles]] 念 [ty tapɛl]：兩個 l，字尾多一個不念的 s。" },
+            { "fr": "Vous vous appelez comment ?", "zh": "您叫什麼名字？", "lemmas": ["vous", "s'appeler", "comment"], "marks": "Vous vous‿appelez comment ?", "note": "兩個 [[vous]] 都要說；第二個要連音：[vu vuzaple]。[[appelez]] 只有一個 l。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nationalites",
+      "title": "國籍的陰陽性",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說「我是台灣人」用 [[être]]＋國籍，國籍要跟著人變**陰陽性**：男生說 [[Je suis taïwanais.]]，女生說 [[Je suis taïwanaise.]]。大多是陽性加 e 變陰性，念法也跟著變。"
+        },
+        {
+          "type": "table",
+          "head": ["中文", "陽性", "陰性"],
+          "rows": [
+            ["台灣人", "[[taïwanais]] [tajwanɛ]", "[[taïwanaise]] [tajwanɛz]"],
+            ["法國人", "[[français]] [fʁɑ̃sɛ]", "[[française]] [fʁɑ̃sɛz]"],
+            ["日本人", "[[japonais]] [ʒapɔnɛ]", "[[japonaise]] [ʒapɔnɛz]"],
+            ["美國人", "[[américain]] [ameʁikɛ̃]", "[[américaine]] [ameʁikɛn]"],
+            ["義大利人", "[[italien]] [italjɛ̃]", "[[italienne]] [italjɛn]"],
+            ["比利時人", "[[belge]] [bɛlʒ]", "[[belge]] [bɛlʒ]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "-ais 變 -aise：陽性的 s 不念，陰性的 s 念 [z]。",
+            "-ain 變 -aine、-ien 變 -ienne：陽性是鼻音，陰性不是鼻音，n 要念。[[italienne]] 要寫兩個 n。",
+            "字尾本來就有 e 的（[[belge]]），陰陽性一樣。",
+            "很多人的時候加 s：[[Ils sont belges.]]、[[Elles sont françaises.]]；本來就是 s 結尾的不再加：[[Ils sont français.]]",
+            "[[Je suis français.]] 的國籍是形容詞，開頭**小寫**，前面不加冠詞。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je suis taïwanaise.", "zh": "我是台灣人。（女生說）", "lemmas": ["je", "être", "taïwanais"], "note": "字尾的 [z] 要念清楚：[tajwanɛz]。" },
+            { "fr": "Paul est français, Giulia est italienne.", "zh": "Paul 是法國人，Giulia 是義大利人。", "lemmas": ["être", "français", "italien"], "note": "Paul 是男生，用 [[français]]；Giulia 是女生，用 [[italienne]]。" },
+            { "fr": "Vous êtes japonaise, madame ?", "zh": "女士，您是日本人嗎？", "lemmas": ["vous", "être", "japonais", "madame"], "marks": "Vous‿êtes japonaise, madame ?", "note": "用 [[vous]] 問一位女士，國籍用陰性單數。" },
+            { "fr": "Ils sont américains.", "zh": "他們是美國人。", "lemmas": ["ils", "être", "américain"], "note": "複數加 s，s 不念。" },
+            { "fr": "Elles sont taïwanaises.", "zh": "她們是台灣人。", "lemmas": ["elles", "être", "taïwanais"], "note": "陰性複數：先加 e，再加 s。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "否定 ne…pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "說「不是」要用兩個字，把動詞夾在中間：[[ne]]＋動詞＋[[pas]]。動詞開頭是母音時，[[ne]] 省略成 [[n']]。"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "肯定", "否定"],
+          "rows": [
+            ["我", "[[je suis]]", "[[je ne suis pas]]"],
+            ["你", "[[tu es]]", "[[tu n'es pas]]"],
+            ["他、她", "[[il est]]、[[elle est]]", "[[il n'est pas]]、[[elle n'est pas]]"],
+            ["我們", "[[nous sommes]]", "[[nous ne sommes pas]]"],
+            ["您；你們", "[[vous êtes]]", "[[vous n'êtes pas]]"],
+            ["他們、她們", "[[ils sont]]、[[elles sont]]", "[[ils ne sont pas]]、[[elles ne sont pas]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[es]]、[[est]]、[[êtes]] 開頭是母音，用 [[n']]；[[suis]]、[[sommes]]、[[sont]] 開頭是子音，用 [[ne]]。",
+            "[[vous n'êtes pas]] 的 [[vous]] 後面是 n，s 不念：[vu nɛt pa]。",
+            "[[pas]] 的 s 單獨念時不念：[pa]。",
+            "法國人平常說話時常常省掉 [[ne]]，只說 [[pas]]；寫的時候兩個都要寫。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je ne suis pas japonais.", "zh": "我不是日本人。", "lemmas": ["je", "ne", "être", "pas", "japonais"], "note": "[[ne]] 在動詞前面，[[pas]] 在動詞後面。" },
+            { "fr": "Tu n'es pas étudiante ?", "zh": "妳不是大學生嗎？", "lemmas": ["tu", "ne", "être", "pas", "étudiant"], "note": "問女生，用 [[étudiante]]，最後的 t 要念。" },
+            { "fr": "Elle n'est pas française, elle est belge.", "zh": "她不是法國人，是比利時人。", "lemmas": ["elle", "ne", "être", "pas", "français", "belge"], "note": "[[n'est]] 念 [nɛ]。" },
+            { "fr": "Nous ne sommes pas à l'hôtel.", "zh": "我們不在飯店。", "lemmas": ["nous", "ne", "être", "pas", "à", "le", "hôtel"], "note": "[[être]] 是「在」的時候，否定就是「不在」。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 21–29",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["21", "[[vingt et un]]", "[vɛ̃teœ̃]"],
+            ["22", "[[vingt-deux]]", "[vɛ̃tdø]"],
+            ["23", "[[vingt-trois]]", "[vɛ̃ttʁwa]"],
+            ["24", "[[vingt-quatre]]", "[vɛ̃tkatʁ]"],
+            ["25", "[[vingt-cinq]]", "[vɛ̃tsɛ̃k]"],
+            ["26", "[[vingt-six]]", "[vɛ̃tsis]"],
+            ["27", "[[vingt-sept]]", "[vɛ̃tsɛt]"],
+            ["28", "[[vingt-huit]]", "[vɛ̃tɥit]"],
+            ["29", "[[vingt-neuf]]", "[vɛ̃tnœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[vingt]] 單獨念 [vɛ̃]，t 不念；可是 21 到 29 的 t **都要念**。",
+            "21 中間多一個 [[et]]：[[vingt et un]]；22 到 29 直接用連字號接起來。",
+            "陰性的名詞前面，21 說 [[vingt et une]]：[[vingt et une chambres]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Vingt et un, vingt-deux, vingt-trois !", "zh": "二十一、二十二、二十三！", "lemmas": ["vingt et un", "vingt-deux", "vingt-trois"] },
+            { "fr": "C'est vingt et un euros.", "zh": "一共二十一歐元。", "lemmas": ["c'est", "vingt et un", "euro"], "marks": "C'est vingt et un‿euros.", "note": "[[un euro]] 要連音，n 接到後面：[vɛ̃teœ̃nøʁo]。" },
+            { "fr": "Nous sommes vingt-six.", "zh": "我們有二十六個人。", "lemmas": ["nous", "être", "vingt-six"], "note": "[[vingt-six]] 在句尾，x 念 [s]：[vɛ̃tsis]。" },
+            { "fr": "C'est la chambre vingt-neuf.", "zh": "這是二十九號房。", "lemmas": ["c'est", "le", "chambre", "vingt-neuf"], "note": "房號放在 [[chambre]] 後面。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "國籍",
+          "items": [
+            { "id": "a1-0095", "fr": "taïwanais", "zh": "台灣的；台灣人", "note": "陰性 [[taïwanaise]]" },
+            { "id": "a1-0096", "fr": "français", "zh": "法國的；法國人", "note": "陰性 [[française]]" },
+            { "id": "a1-0097", "fr": "japonais", "zh": "日本的；日本人", "note": "陰性 [[japonaise]]" },
+            { "id": "a1-0098", "fr": "américain", "zh": "美國的；美國人", "note": "陰性 [[américaine]]" },
+            { "id": "a1-0099", "fr": "italien", "zh": "義大利的；義大利人", "note": "陰性 [[italienne]]" },
+            { "id": "a1-0100", "fr": "belge", "zh": "比利時的；比利時人", "note": "陰陽性一樣" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "認識新朋友",
+          "items": [
+            { "id": "a1-0094", "fr": "comment", "zh": "怎麼；如何", "note": "[[Tu t'appelles comment ?]]" },
+            { "id": "a1-0101", "fr": "ingénieur", "zh": "工程師", "note": "女生寫 [[ingénieure]]，念法一樣" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0102", "fr": "vingt et un", "zh": "二十一（21）" },
+            { "id": "a1-0103", "fr": "vingt-deux", "zh": "二十二（22）" },
+            { "id": "a1-0104", "fr": "vingt-trois", "zh": "二十三（23）" },
+            { "id": "a1-0105", "fr": "vingt-quatre", "zh": "二十四（24）" },
+            { "id": "a1-0106", "fr": "vingt-cinq", "zh": "二十五（25）" },
+            { "id": "a1-0107", "fr": "vingt-six", "zh": "二十六（26）" },
+            { "id": "a1-0108", "fr": "vingt-sept", "zh": "二十七（27）" },
+            { "id": "a1-0109", "fr": "vingt-huit", "zh": "二十八（28）" },
+            { "id": "a1-0110", "fr": "vingt-neuf", "zh": "二十九（29）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Nous ___ étudiants.",
+              "zh": "我們是大學生。",
+              "options": ["sommes", "êtes", "sont"],
+              "answer": 0,
+              "why": "[[nous]] 用 [[sommes]]；[[êtes]] 配 [[vous]]，[[sont]] 配 [[ils]]、[[elles]]。",
+              "lemmas": ["nous", "être", "étudiant"]
+            },
+            {
+              "kind": "choice",
+              "fr": "On ___ à Paris.",
+              "zh": "我們在巴黎。",
+              "options": ["est", "sommes", "suis"],
+              "answer": 0,
+              "why": "[[on]] 的意思是「我們」，動詞卻和 [[il]]、[[elle]] 一樣用 [[est]]：[[on est]] [ɔ̃nɛ]。",
+              "lemmas": ["on", "être", "à", "a1-0025"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Léa est ___.",
+              "zh": "Léa 是法國人。（Léa 是女生）",
+              "options": ["française", "français", "françaises"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "Léa 是一個女生，用陰性單數 [[française]]，s 念 [z]。",
+              "lemmas": ["être", "français"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Paul et Hugo sont ___.",
+              "zh": "Paul 和 Hugo 是法國人。（兩個都是男生）",
+              "options": ["français", "française", "françaises"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "兩個男生用陽性複數；[[français]] 本來就是 s 結尾，複數不再加 s。",
+              "lemmas": ["et", "être", "français"]
+            },
+            {
+              "kind": "choice",
+              "q": "在飯店遇到一位不認識的老先生，要問他的名字：",
+              "options": ["Vous vous appelez comment ?", "Tu t'appelles comment ?", "Je m'appelle comment ?"],
+              "answer": 0,
+              "why": "不認識的長輩用 [[vous]]；[[Tu t'appelles comment ?]] 是問朋友、同學、小孩的。",
+              "lemmas": ["vous", "tu", "je", "s'appeler", "comment"]
+            },
+            {
+              "kind": "choice",
+              "q": "朋友 Léa 帶妹妹來，妹妹六歲。你問妹妹的名字：",
+              "options": ["Tu t'appelles comment ?", "Vous vous appelez comment ?", "C'est combien ?"],
+              "answer": 0,
+              "why": "對小孩用 [[tu]]；[[C'est combien ?]] 是問價錢。",
+              "lemmas": ["tu", "vous", "s'appeler", "comment", "c'est combien"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Elle ___ italienne.",
+              "zh": "她不是義大利人。",
+              "options": ["n'est pas", "ne est pas", "est ne pas"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[est]] 開頭是母音，[[ne]] 省略成 [[n']]；動詞夾在 [[n']] 和 [[pas]] 中間。",
+              "lemmas": ["elle", "ne", "être", "pas", "italien"]
+            },
+            {
+              "kind": "choice",
+              "q": "「21」法文怎麼說？",
+              "options": ["vingt et un", "vingt-deux", "vingt-sept"],
+              "answer": 0,
+              "why": "21 中間有 [[et]]，寫成 [[vingt et un]]；[[vingt-deux]] 是 22，[[vingt-sept]] 是 27。",
+              "lemmas": ["vingt et un", "vingt-deux", "vingt-sept"]
+            },
+            {
+              "kind": "order",
+              "zh": "我不是日本人。",
+              "tiles": ["Je", "ne", "suis", "pas", "japonais."],
+              "lemmas": ["je", "ne", "être", "pas", "japonais"],
+              "why": "[[ne]] 在動詞 [[suis]] 前面，[[pas]] 在後面。"
+            },
+            {
+              "kind": "order",
+              "zh": "您叫什麼名字？",
+              "tiles": ["Vous", "vous", "appelez", "comment ?"],
+              "lemmas": ["vous", "s'appeler", "comment"],
+              "why": "兩個 [[vous]] 都要說，第二個要連音：[vu vuzaple]。"
+            },
+            {
+              "kind": "order",
+              "zh": "那你呢，你是哪裡人？",
+              "tiles": ["Et", "toi,", "tu", "es", "d'où ?"],
+              "lemmas": ["et", "toi", "tu", "être", "de", "où"],
+              "why": "先用 [[Et toi,]] 反問，再接 [[tu es d'où ?]]；[[d'où]] 是 [[de]]＋[[où]]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Elle est taïwanaise.",
+              "options": ["她是台灣人。", "他是台灣人。", "她是日本人。"],
+              "answer": 0,
+              "why": "[[elle]] 是「她」，字尾也聽得到陰性的 [z]：[tajwanɛz]。「他是台灣人」是 [[Il est taïwanais.]]",
+              "lemmas": ["elle", "être", "taïwanais"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ils sont américains.",
+              "options": ["他們是美國人。", "他是美國人。", "他們是義大利人。"],
+              "answer": 0,
+              "why": "[[ils sont]] [il sɔ̃] 是「他們是」；一個人是 [[il est]] [ilɛ]。",
+              "lemmas": ["ils", "être", "américain"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Nous sommes vingt-cinq.",
+              "options": ["我們有二十五個人。", "我們有二十個人。", "我們有五個人。"],
+              "answer": 0,
+              "why": "[[vingt-cinq]] 念 [vɛ̃tsɛ̃k]，兩個部分都要聽到；[[vingt]] 是 20，[[cinq]] 是 5。",
+              "lemmas": ["nous", "être", "vingt-cinq"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Tu es étudiante ?",
+              "options": ["Non, je suis ingénieure.", "Non, je m'appelle Giulia.", "Très bien, merci."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問題是「妳是大學生嗎？」，回答身分：[[Non, je suis ingénieure.]]（不是，我是工程師。）",
+              "lemmas": ["tu", "être", "étudiant", "non", "je", "ingénieur", "s'appeler", "très", "bien", "merci"]
+            },
+            {
+              "kind": "talk",
+              "q": "這位女士是哪國人？",
+              "lines": [
+                { "who": "Willis", "fr": "Bonjour, madame. Vous êtes française ?", "lemmas": ["bonjour", "madame", "vous", "être", "français"] },
+                { "who": "Madame", "fr": "Non, monsieur. Je ne suis pas française, je suis belge.", "lemmas": ["non", "monsieur", "je", "ne", "être", "pas", "français", "belge"] }
+              ],
+              "options": ["比利時人", "法國人", "義大利人"],
+              "answer": 0,
+              "why": "她說 [[Je ne suis pas française]]（我不是法國人），後面的 [[je suis belge]] 才是答案。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；注意第一段用 tu、第二段用 vous。",
+    "對比念五遍：taïwanais／taïwanaise、français／française、américain／américaine、il est／ils sont、vingt／vingt-deux，錄下來聽聽看。",
+    {
+      "text": "用法文介紹自己：「我叫…，我是台灣人。」（換成自己的名字）",
+      "answers": ["Je m'appelle Willis. Je suis taïwanais.", "Je m'appelle Léa. Je suis taïwanaise."],
+      "check": [
+        "男生寫 taïwanais，女生寫 taïwanaise",
+        "國籍開頭小寫，前面不加冠詞；ï 有兩點"
+      ]
+    },
+    {
+      "text": "用法文寫：「我不是日本人。」",
+      "answers": ["Je ne suis pas japonais.", "Je ne suis pas japonaise."],
+      "check": [
+        "ne 在 suis 前面，pas 在 suis 後面，兩個都要寫",
+        "女生寫 japonaise"
+      ]
+    },
+    {
+      "text": "用法文問名字，寫兩句：先問同學，再問飯店櫃台的女士。",
+      "answers": ["Tu t'appelles comment ? Vous vous appelez comment ?"],
+      "check": [
+        "同學用 tu，櫃台的女士用 vous",
+        "t'appelles 兩個 l、字尾有 s；appelez 一個 l；? 前面空一格"
+      ]
+    },
+    {
+      "text": "在空格填 être 的現在式：Je ___、Tu ___、Elle ___、Nous ___、Vous ___、Ils ___。",
+      "answers": ["Je suis, Tu es, Elle est, Nous sommes, Vous êtes, Ils sont"],
+      "check": [
+        "tu 用 es、elle 用 est，念法一樣、寫法不同",
+        "êtes 的 ê 要寫重音"
+      ]
+    },
+    {
+      "text": "用法文寫 21、22、25、28。",
+      "answers": ["vingt et un, vingt-deux, vingt-cinq, vingt-huit"],
+      "check": [
+        "21 中間是 et，22 以後用連字號",
+        "念的時候 vingt 的 t 都要出聲"
+      ]
+    }
+  ]
+}

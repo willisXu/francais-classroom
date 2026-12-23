@@ -1,0 +1,21 @@
+{
+  "items": [
+    {"id": "a1-0094", "lemma": "comment", "pos": "adverb", "zh": "怎麼；如何", "ex": {"fr": "Tu t'appelles comment ?", "zh": "你叫什麼名字？"}, "note": "en 是鼻音，字尾的 t 單獨念時不念：[kɔmɑ̃]；問名字時中文說「什麼」，法文用 comment", "level": "A1", "lesson": 5, "topic": "認識新朋友"},
+    {"id": "a1-0095", "lemma": "taïwanais", "pos": "adjective", "zh": "台灣的；台灣人", "ex": {"fr": "Je suis taïwanais.", "zh": "我是台灣人。"}, "note": "男生 [tajwanɛ]，s 不念；女生 taïwanaise [tajwanɛz]，s 念 [z]。ï 有兩點", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0096", "lemma": "français", "pos": "adjective", "zh": "法國的；法國人", "ex": {"fr": "Tu es français ?", "zh": "你是法國人嗎？"}, "note": "男生 [fʁɑ̃sɛ]，s 不念；女生 française [fʁɑ̃sɛz]，s 念 [z]。ç 不能寫成 c", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0097", "lemma": "japonais", "pos": "adjective", "zh": "日本的；日本人", "ex": {"fr": "Je ne suis pas japonais.", "zh": "我不是日本人。"}, "note": "男生 [ʒapɔnɛ]，s 不念；女生 japonaise [ʒapɔnɛz]，s 念 [z]", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0098", "lemma": "américain", "pos": "adjective", "zh": "美國的；美國人", "ex": {"fr": "Il est américain.", "zh": "他是美國人。"}, "note": "男生 [ameʁikɛ̃] 是鼻音；女生 américaine [ameʁikɛn] 不是鼻音，n 要念", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0099", "lemma": "italien", "pos": "adjective", "zh": "義大利的；義大利人", "ex": {"fr": "Elle est italienne.", "zh": "她是義大利人。"}, "note": "男生 [italjɛ̃] 是鼻音；女生 italienne [italjɛn] 不是鼻音，要寫兩個 n", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0100", "lemma": "belge", "pos": "adjective", "zh": "比利時的；比利時人", "ex": {"fr": "Ils sont belges.", "zh": "他們是比利時人。"}, "note": "男生、女生寫法和念法都一樣：[bɛlʒ]", "level": "A1", "lesson": 5, "topic": "國籍"},
+    {"id": "a1-0101", "lemma": "ingénieur", "pos": "noun", "gender": "m", "fem": "ingénieure", "zh": "工程師", "ex": {"fr": "Moi, je suis ingénieur.", "zh": "我是工程師。"}, "note": "in 是鼻音 [ɛ̃]：[ɛ̃ʒenjœʁ]；女生寫 ingénieure，念法一樣", "level": "A1", "lesson": 5, "topic": "認識新朋友"},
+    {"id": "a1-0102", "lemma": "vingt et un", "pos": "number", "zh": "二十一（21）", "ex": {"fr": "C'est vingt et un euros.", "zh": "一共二十一歐元。"}, "note": "vingt 的 t 要念：[vɛ̃teœ̃]；陰性的名詞前面說 vingt et une", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0103", "lemma": "vingt-deux", "pos": "number", "zh": "二十二（22）", "ex": {"fr": "C'est la chambre vingt-deux.", "zh": "這是二十二號房。"}, "note": "vingt 的 t 要念，deux 的 x 不念：[vɛ̃tdø]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0104", "lemma": "vingt-trois", "pos": "number", "zh": "二十三（23）", "note": "vingt 的 t 要念，trois 的 s 不念：[vɛ̃ttʁwa]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0105", "lemma": "vingt-quatre", "pos": "number", "zh": "二十四（24）", "ex": {"fr": "Nous sommes vingt-quatre.", "zh": "我們有二十四個人。"}, "note": "vingt 的 t 要念：[vɛ̃tkatʁ]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0106", "lemma": "vingt-cinq", "pos": "number", "zh": "二十五（25）", "ex": {"fr": "C'est vingt-cinq euros.", "zh": "一共二十五歐元。"}, "note": "vingt 的 t、cinq 的 q 都要念：[vɛ̃tsɛ̃k]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0107", "lemma": "vingt-six", "pos": "number", "zh": "二十六（26）", "note": "單獨念 [vɛ̃tsis]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0108", "lemma": "vingt-sept", "pos": "number", "zh": "二十七（27）", "note": "sept 的 p 不念，t 要念：[vɛ̃tsɛt]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0109", "lemma": "vingt-huit", "pos": "number", "zh": "二十八（28）", "ex": {"fr": "Nous sommes vingt-huit.", "zh": "我們有二十八個人。"}, "note": "vingt 的 t 接到 huit：[vɛ̃tɥit]", "level": "A1", "lesson": 5, "topic": "數字"},
+    {"id": "a1-0110", "lemma": "vingt-neuf", "pos": "number", "zh": "二十九（29）", "note": "vingt 的 t、neuf 的 f 都要念：[vɛ̃tnœf]", "level": "A1", "lesson": 5, "topic": "數字"}
+  ]
+}
