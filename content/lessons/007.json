@@ -1,0 +1,572 @@
+{
+  "meta": {
+    "id": 7,
+    "unit": "A1-1",
+    "title": "Quel âge avez-vous ?",
+    "headline": "認識你三：avoir、年齡、三種問句",
+    "summary": "在巴黎的社區中心報名耶誕派對：用 avoir 說年齡和家人，學會同一個問題的三種問法（語調、est-ce que、倒裝），看懂報名表上的欄位。數字學到 59。",
+    "minutes": 30,
+    "goals": [
+      "用 [[avoir]] 的現在式說「有」：[[J'ai un frère.]]、[[Ils ont une sœur.]]",
+      "用 [[avoir]]＋數字＋[[ans]] 說年齡：[[J'ai vingt-cinq ans.]]",
+      "用三種方式問問題：[[Tu as quel âge ?]]、[[Est-ce que tu as des frères ?]]、[[Quel âge avez-vous ?]]",
+      "看懂報名表的欄位：[[nom]]、[[prénom]]、[[âge]]、[[adresse]]、[[numéro de téléphone]]",
+      "數 40 到 59：[[quarante, quarante et un, cinquante, cinquante et un]]…"
+    ],
+    "grammar": [
+      "avoir 的現在式",
+      "年齡：avoir＋數字＋ans",
+      "沒有：ne…pas de",
+      "語調問句",
+      "est-ce que 問句",
+      "倒裝問句",
+      "quel、quelle",
+      "數字 40–59"
+    ],
+    "words": [
+      "a1-0134", "a1-0135", "a1-0136", "a1-0137", "a1-0138", "a1-0139", "a1-0140", "a1-0141", "a1-0142", "a1-0143", "a1-0144",
+      "a1-0145", "a1-0146", "a1-0147", "a1-0148", "a1-0149", "a1-0150", "a1-0151", "a1-0152", "a1-0153", "a1-0154",
+      "a1-0155", "a1-0156", "a1-0157", "a1-0158", "a1-0159", "a1-0160", "a1-0161", "a1-0162", "a1-0163", "a1-0164"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在社區中心報名",
+          "scene": "下午，巴黎一間社區中心開放報名耶誕派對。Willis 走到報名桌前，負責報名的 Girard 女士一邊問、一邊幫他填表，兩個人用 vous。",
+          "lines": [
+            { "who": "Madame Girard", "fr": "Bonjour, monsieur ! C'est pour l'inscription ?", "zh": "先生，您好！您是來報名的嗎？", "lemmas": ["bonjour", "monsieur", "c'est", "pour", "le", "inscription"] },
+            { "who": "Willis", "fr": "Oui, madame. C'est pour la fête de Noël.", "zh": "是的，女士。我要報名耶誕派對。", "lemmas": ["oui", "madame", "c'est", "pour", "le", "fête", "de", "a1-0073"] },
+            { "who": "Madame Girard", "fr": "Très bien. Voici le formulaire. Quel est votre prénom ?", "zh": "好的。這是報名表。您的名字是什麼？", "lemmas": ["très", "bien", "voici", "le", "formulaire", "quel", "être", "votre", "prénom"] },
+            { "who": "Willis", "fr": "Je m'appelle Willis.", "zh": "我叫 Willis。", "lemmas": ["je", "s'appeler"] },
+            { "who": "Madame Girard", "fr": "Quel âge avez-vous ?", "zh": "您幾歲？", "lemmas": ["quel", "âge", "avoir", "vous"] },
+            { "who": "Willis", "fr": "J'ai vingt-cinq ans.", "zh": "我二十五歲。", "lemmas": ["je", "avoir", "vingt-cinq", "an"] },
+            { "who": "Madame Girard", "fr": "Est-ce que vous avez des enfants ?", "zh": "您有小孩嗎？", "lemmas": ["est-ce que", "vous", "avoir", "un", "enfant"], "marks": "Est-ce que vous‿avez des‿enfants ?" },
+            { "who": "Willis", "fr": "Non, je n'ai pas d'enfants.", "zh": "沒有，我沒有小孩。", "lemmas": ["non", "je", "ne", "avoir", "pas", "de", "enfant"], "accept": ["Non, je n'ai pas d'enfant."] },
+            { "who": "Madame Girard", "fr": "Et votre numéro de téléphone, s'il vous plaît ?", "zh": "那您的電話號碼呢？麻煩您。", "lemmas": ["et", "votre", "numéro", "de", "téléphone", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Voici mon numéro. La fête, c'est combien ?", "zh": "這是我的號碼。派對多少錢？", "lemmas": ["voici", "mon", "numéro", "le", "fête", "c'est combien"] },
+            { "who": "Madame Girard", "fr": "C'est dix euros. Voilà, vous êtes le numéro quarante-deux !", "zh": "十歐元。好了，您是四十二號！", "lemmas": ["c'est", "dix", "euro", "voilà", "vous", "être", "le", "numéro", "quarante-deux"] },
+            { "who": "Willis", "fr": "Merci, madame. À bientôt !", "zh": "謝謝您，女士。下次見！", "lemmas": ["merci", "madame", "à bientôt"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "和一起報名的人聊天",
+          "scene": "旁邊也在填表的 Inès 看到 Willis 表格上的年齡，過來打招呼。兩個人年紀一樣，用 tu。",
+          "lines": [
+            { "who": "Inès", "fr": "Salut ! Tu as vingt-cinq ans ? Moi aussi !", "zh": "嗨！你二十五歲嗎？我也是！", "lemmas": ["salut", "tu", "avoir", "vingt-cinq", "an", "moi", "aussi"] },
+            { "who": "Willis", "fr": "Salut ! Moi, c'est Willis. Est-ce que tu habites à Paris ?", "zh": "嗨！我是 Willis。你住在巴黎嗎？", "lemmas": ["salut", "moi", "c'est", "est-ce que", "tu", "habiter", "à", "a1-0025"] },
+            { "who": "Inès", "fr": "Oui, avec mes deux frères. Moi, c'est Inès.", "zh": "對，和我的兩個弟弟一起住。我是 Inès。", "lemmas": ["oui", "avec", "mon", "deux", "frère", "moi", "c'est"] },
+            { "who": "Willis", "fr": "Ils ont quel âge ?", "zh": "他們幾歲？", "lemmas": ["ils", "avoir", "quel", "âge"], "marks": "Ils‿ont quel âge ?" },
+            { "who": "Inès", "fr": "Tom a dix-huit ans et Louis a vingt ans.", "zh": "Tom 十八歲，Louis 二十歲。", "lemmas": ["avoir", "dix-huit", "an", "et", "vingt"] },
+            { "who": "Inès", "fr": "Et toi, est-ce que tu as des frères ?", "zh": "那你呢，你有兄弟嗎？", "lemmas": ["et", "toi", "est-ce que", "tu", "avoir", "un", "frère"] },
+            { "who": "Willis", "fr": "Non, mais j'ai une sœur. Elle a trente ans.", "zh": "沒有，但是我有一個姊姊。她三十歲。", "lemmas": ["non", "mais", "je", "avoir", "un", "sœur", "elle", "trente", "an"] },
+            { "who": "Inès", "fr": "Elle est à Paris aussi ?", "zh": "她也在巴黎嗎？", "lemmas": ["elle", "être", "à", "a1-0025", "aussi"] },
+            { "who": "Willis", "fr": "Non, elle habite à Taipei.", "zh": "不是，她住在台北。", "lemmas": ["non", "elle", "habiter", "à", "a1-0123"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "報名",
+          "items": [
+            "說明來意用 [[C'est pour…|c'est pour]]：[[C'est pour l'inscription.]]（我是來報名的。）",
+            "表格上 [[nom]] 填姓、[[prénom]] 填名；平常說 [[nom]] 也可以是「名字」。",
+            "年齡是私事，剛認識的大人之間不會隨便問；報名、填表時問才自然。",
+            "法國的電話號碼兩個數字一組念，0 開頭的先念 [[zéro]]：06 42 念 [[zéro six, quarante-deux]]。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avoir",
+      "title": "avoir 的現在式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 4 課先認得 [[j'ai]]、[[tu as]]、[[vous avez]]，這一課把 [[avoir]]（有）整組學完。它和 [[être]] 一樣不規則，要整組背。"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "avoir 的現在式", "念法"],
+          "rows": [
+            ["我", "[[j'ai]]", "[ʒe]"],
+            ["你", "[[tu as]]", "[ty a]"],
+            ["他", "[[il a]]", "[ila]"],
+            ["她", "[[elle a]]", "[ɛla]"],
+            ["我們（口語）", "[[on a]]", "[ɔ̃na]"],
+            ["我們", "[[nous avons]]", "[nuzavɔ̃]"],
+            ["您；你們", "[[vous avez]]", "[vuzave]"],
+            ["他們", "[[ils ont]]", "[ilzɔ̃]"],
+            ["她們", "[[elles ont]]", "[ɛlzɔ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "每個形開頭都是母音，所以 [[je]] 要省略成 [[j'ai]]，[[on]]、[[nous]]、[[vous]]、[[ils]]、[[elles]] 都要連音。",
+            "[[ils ont]] 是「他們有」，s 念 [z]：[ilzɔ̃]；[[ils sont]] 是「他們是」，念 [s]：[il sɔ̃]。只差一個音，意思不同。",
+            "[[tu as]] 的 s 單獨念時不念，和 [[il a]] 的 [[a]] 一樣念 [a]。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "說「沒有」用 [[ne…pas|ne, pas]] 夾住 [[avoir]]，後面的 [[un]]、[[une]]、[[des]] 要換成 [[de]]，碰到母音省略成 [[d']]：[[J'ai un frère.]] 變成 [[Je n'ai pas de frère.]]"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "J'ai un frère.", "zh": "我有一個哥哥。", "lemmas": ["je", "avoir", "un", "frère"], "note": "[[j'ai]] 念 [ʒe]，一個音節。" },
+            { "fr": "Ils ont une sœur.", "zh": "他們有一個姊姊。", "lemmas": ["ils", "avoir", "un", "sœur"], "marks": "Ils‿ont une sœur.", "note": "[[ils ont]] 要連音，s 念 [z]。" },
+            { "fr": "On a deux enfants.", "zh": "我們有兩個小孩。", "lemmas": ["on", "avoir", "deux", "enfant"], "marks": "On‿a deux‿enfants.", "note": "[[deux enfants]] 也要連音，x 念 [z]：[døzɑ̃fɑ̃]。" },
+            { "fr": "Nous avons une chambre à Paris.", "zh": "我們在巴黎有一個房間。", "lemmas": ["nous", "avoir", "un", "chambre", "à", "a1-0025"], "marks": "Nous‿avons une chambre à Paris.", "note": "[[nous avons]] 念 [nuzavɔ̃]。" },
+            { "fr": "Je n'ai pas de frère.", "zh": "我沒有兄弟。", "lemmas": ["je", "ne", "avoir", "pas", "de", "frère"], "accept": ["Je n'ai pas de frères."], "note": "[[un frère]] 的 [[un]] 換成 [[de]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "title": "說年齡",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法文說年齡用 [[avoir]]，字面上是「有幾歲」：[[avoir]]＋數字＋[[ans]]。[[J'ai vingt-cinq ans.]] 是「我二十五歲。」"
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "不用 [[être]]：不說 {{Je suis vingt-cinq ans}}。",
+            "[[ans]] 不要漏掉：完整的句子是 [[J'ai vingt-cinq ans.]]，不是 {{J'ai vingt-cinq}}。",
+            "一歲是 [[un an]]，兩歲以上加 s：[[deux ans]]。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[[an]] 開頭是母音，前面的數字要和它連起來念："
+        },
+        {
+          "type": "table",
+          "head": ["年齡", "法文", "念法"],
+          "rows": [
+            ["一歲", "[[un an]]", "[œ̃nɑ̃]"],
+            ["兩歲", "[[deux ans]]", "[døzɑ̃]"],
+            ["二十歲", "[[vingt ans]]", "[vɛ̃tɑ̃]"],
+            ["二十五歲", "[[vingt-cinq ans]]", "[vɛ̃tsɛ̃kɑ̃]"],
+            ["四十歲", "[[quarante ans]]", "[kaʁɑ̃tɑ̃]"],
+            ["四十九歲", "[[quarante-neuf ans]]", "[kaʁɑ̃tnœvɑ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[vingt]] 單獨念時 t 不念，在 [[ans]] 前面要念：[vɛ̃tɑ̃]。",
+            "[[neuf]] 在 [[ans]] 前面，f 念成 [v]：[[neuf ans]] [nœvɑ̃]，和 [[neuf heures]] 一樣。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "J'ai vingt-cinq ans.", "zh": "我二十五歲。", "lemmas": ["je", "avoir", "vingt-cinq", "an"], "note": "[[cinq]] 的 q 接到 [[ans]]：[sɛ̃kɑ̃]。" },
+            { "fr": "Ma sœur a quarante ans.", "zh": "我姊姊四十歲。", "lemmas": ["mon", "sœur", "avoir", "quarante", "an"], "note": "[[ma sœur]] 就是「她」，動詞用 [[a]]。" },
+            { "fr": "Il a cinquante-quatre ans.", "zh": "他五十四歲。", "lemmas": ["il", "avoir", "cinquante-quatre", "an"], "note": "[[il a]] 的 l 接到後面：[ila]。" },
+            { "fr": "Elles ont vingt ans.", "zh": "她們二十歲。", "lemmas": ["elles", "avoir", "vingt", "an"], "marks": "Elles‿ont vingt‿ans.", "note": "兩個地方要連音：[ɛlzɔ̃ vɛ̃tɑ̃]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "三種問句",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "同一個問題有三種問法，意思一樣，差別在口語還是正式。"
+        },
+        {
+          "type": "table",
+          "head": ["問法", "怎麼做", "你有兄弟嗎？", "什麼時候用"],
+          "rows": [
+            ["語調", "句子不變，句尾語調上揚", "[[Tu as des frères ?]]", "平常聊天"],
+            ["est-ce que", "句子前面加 [[est-ce que]]", "[[Est-ce que tu as des frères ?]]", "說話、寫字都可以"],
+            ["倒裝", "動詞放到主詞前面，中間加連字號", "[[As-tu des frères ?]]", "比較正式的場合、書面"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "問「幾歲」用 [[quel âge]]（什麼年紀）。語調問句把它放在最後，另外兩種放在最前面："
+        },
+        {
+          "type": "table",
+          "head": ["問法", "你幾歲？", "您幾歲？"],
+          "rows": [
+            ["語調", "[[Tu as quel âge ?]]", "[[Vous avez quel âge ?]]"],
+            ["est-ce que", "[[Quel âge est-ce que tu as ?]]", "[[Quel âge est-ce que vous avez ?]]"],
+            ["倒裝", "[[Quel âge as-tu ?]]", "[[Quel âge avez-vous ?]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[est-ce que]] 念 [ɛskə]，後面的句子**不換順序**：[[Est-ce que vous avez des enfants ?]]，不說 {{Est-ce que avez-vous des enfants ?}}。",
+            "後面是母音時省略成 [[est-ce qu']]：[[Est-ce qu'il a des enfants ?]]、[[Est-ce qu'elle habite à Paris ?]]",
+            "[[est-ce que]] 放在句子開頭，問「是不是、有沒有」；[[qu'est-ce que]] 問「什麼」：[[Qu'est-ce que tu aimes ?]]（第 3 課）。",
+            "倒裝時 [[a]] 和 [[il]]、[[elle]] 中間要加一個 t，前後都是連字號：[[Quel âge a-t-il ?]]、[[Quel âge a-t-elle ?]]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[[quel]]（哪個；什麼）要跟著名詞變：陽性 [[quel]]、陰性 [[quelle]]，單獨念都是 [kɛl]。填表時常聽到的問題："
+        },
+        {
+          "type": "table",
+          "head": ["欄位", "中文", "怎麼問"],
+          "rows": [
+            ["[[nom]]", "姓", "[[Quel est votre nom ?]]"],
+            ["[[prénom]]", "名字", "[[Quel est votre prénom ?]]"],
+            ["[[âge]]", "年齡", "[[Quel âge avez-vous ?]]"],
+            ["[[adresse]]", "地址", "[[Quelle est votre adresse ?]]"],
+            ["[[numéro de téléphone]]", "電話號碼", "[[Quel est votre numéro de téléphone ?]]"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Tu as quel âge ?", "zh": "你幾歲？", "lemmas": ["tu", "avoir", "quel", "âge"], "note": "[[quel âge]] 連起來念：[kɛlɑʒ]。" },
+            { "fr": "Est-ce que tu as des frères ?", "zh": "你有兄弟嗎？", "lemmas": ["est-ce que", "tu", "avoir", "un", "frère"], "note": "[[est-ce que]] 後面照平常的順序：[[tu as]]。" },
+            { "fr": "Quel âge avez-vous ?", "zh": "您幾歲？", "lemmas": ["quel", "âge", "avoir", "vous"], "note": "動詞 [[avez]] 在 [[vous]] 前面，中間有連字號。" },
+            { "fr": "Avez-vous une réservation ?", "zh": "您有訂房嗎？", "lemmas": ["avoir", "vous", "un", "réservation"], "note": "倒裝比較正式，櫃台人員也會這樣問。" },
+            { "fr": "Est-ce qu'il a des enfants ?", "zh": "他有小孩嗎？", "lemmas": ["est-ce que", "il", "avoir", "un", "enfant"], "marks": "Est-ce qu'il a des‿enfants ?", "note": "[[est-ce qu'il a]] 連起來念：[ɛskila]。" },
+            { "fr": "Quelle est votre adresse ?", "zh": "您的地址是什麼？", "lemmas": ["quel", "être", "votre", "adresse"], "note": "[[adresse]] 是陰性，寫 [[quelle]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 40–59",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["40", "[[quarante]]", "[kaʁɑ̃t]"],
+            ["41", "[[quarante et un]]", "[kaʁɑ̃teœ̃]"],
+            ["42", "[[quarante-deux]]", "[kaʁɑ̃tdø]"],
+            ["43", "[[quarante-trois]]", "[kaʁɑ̃ttʁwa]"],
+            ["44", "[[quarante-quatre]]", "[kaʁɑ̃tkatʁ]"],
+            ["45", "[[quarante-cinq]]", "[kaʁɑ̃tsɛ̃k]"],
+            ["46", "[[quarante-six]]", "[kaʁɑ̃tsis]"],
+            ["47", "[[quarante-sept]]", "[kaʁɑ̃tsɛt]"],
+            ["48", "[[quarante-huit]]", "[kaʁɑ̃tɥit]"],
+            ["49", "[[quarante-neuf]]", "[kaʁɑ̃tnœf]"]
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["50", "[[cinquante]]", "[sɛ̃kɑ̃t]"],
+            ["51", "[[cinquante et un]]", "[sɛ̃kɑ̃teœ̃]"],
+            ["52", "[[cinquante-deux]]", "[sɛ̃kɑ̃tdø]"],
+            ["53", "[[cinquante-trois]]", "[sɛ̃kɑ̃ttʁwa]"],
+            ["54", "[[cinquante-quatre]]", "[sɛ̃kɑ̃tkatʁ]"],
+            ["55", "[[cinquante-cinq]]", "[sɛ̃kɑ̃tsɛ̃k]"],
+            ["56", "[[cinquante-six]]", "[sɛ̃kɑ̃tsis]"],
+            ["57", "[[cinquante-sept]]", "[sɛ̃kɑ̃tsɛt]"],
+            ["58", "[[cinquante-huit]]", "[sɛ̃kɑ̃tɥit]"],
+            ["59", "[[cinquante-neuf]]", "[sɛ̃kɑ̃tnœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "規則和 20 幾、30 幾一樣：41、51 中間有 [[et]]，其他用連字號。",
+            "[[quatre]] 是 4、[[quatorze]] 是 14、[[quarante]] 是 40：[katʁ]、[katɔʁz]、[kaʁɑ̃t]。",
+            "[[cinq]] 是 5、[[quinze]] 是 15、[[cinquante]] 是 50：[sɛ̃k]、[kɛ̃z]、[sɛ̃kɑ̃t]。",
+            "陰性的名詞前面，41、51 說 [[quarante et une]]、[[cinquante et une]]：[[quarante et une chambres]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Quarante, quarante et un, quarante-deux !", "zh": "四十、四十一、四十二！", "lemmas": ["quarante", "quarante et un", "quarante-deux"] },
+            { "fr": "C'est cinquante euros.", "zh": "一共五十歐元。", "lemmas": ["c'est", "cinquante", "euro"], "note": "[[cinquante]] 的 t 接到後面：[sɛ̃kɑ̃tøʁo]。" },
+            { "fr": "C'est la salle quarante-sept.", "zh": "這是四十七號教室。", "lemmas": ["c'est", "le", "salle", "quarante-sept"], "note": "號碼放在 [[salle]] 後面。" },
+            { "fr": "Nous sommes cinquante-six.", "zh": "我們有五十六個人。", "lemmas": ["nous", "être", "cinquante-six"], "note": "說有幾個人用 [[nous sommes]]，不用 [[avoir]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "年齡、家人、問問題",
+          "items": [
+            { "id": "a1-0134", "fr": "âge", "zh": "年齡；年紀", "note": "[[Tu as quel âge ?]]" },
+            { "id": "a1-0135", "fr": "an", "zh": "歲；年", "note": "[[J'ai vingt-cinq ans.]]" },
+            { "id": "a1-0138", "fr": "enfant", "zh": "小孩；孩子", "note": "男生 [[un enfant]]、女生 [[une enfant]]" },
+            { "id": "a1-0136", "fr": "quel", "zh": "哪個；什麼", "note": "陰性 [[quelle]]" },
+            { "id": "a1-0137", "fr": "est-ce que", "zh": "…嗎？（問句開頭）" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "填報名表",
+          "items": [
+            { "id": "a1-0139", "fr": "inscription", "zh": "報名；註冊", "note": "陰性：[[une inscription]]" },
+            { "id": "a1-0140", "fr": "formulaire", "zh": "表格", "note": "陽性：[[un formulaire]]" },
+            { "id": "a1-0141", "fr": "prénom", "zh": "名字（不含姓）" },
+            { "id": "a1-0142", "fr": "adresse", "zh": "地址", "note": "陰性：[[une adresse]]" },
+            { "id": "a1-0143", "fr": "numéro", "zh": "號碼" },
+            { "id": "a1-0144", "fr": "téléphone", "zh": "電話", "note": "[[mon numéro de téléphone]]（我的電話號碼）" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0145", "fr": "quarante", "zh": "四十（40）" },
+            { "id": "a1-0146", "fr": "quarante et un", "zh": "四十一（41）" },
+            { "id": "a1-0147", "fr": "quarante-deux", "zh": "四十二（42）" },
+            { "id": "a1-0148", "fr": "quarante-trois", "zh": "四十三（43）" },
+            { "id": "a1-0149", "fr": "quarante-quatre", "zh": "四十四（44）" },
+            { "id": "a1-0150", "fr": "quarante-cinq", "zh": "四十五（45）" },
+            { "id": "a1-0151", "fr": "quarante-six", "zh": "四十六（46）" },
+            { "id": "a1-0152", "fr": "quarante-sept", "zh": "四十七（47）" },
+            { "id": "a1-0153", "fr": "quarante-huit", "zh": "四十八（48）" },
+            { "id": "a1-0154", "fr": "quarante-neuf", "zh": "四十九（49）" },
+            { "id": "a1-0155", "fr": "cinquante", "zh": "五十（50）" },
+            { "id": "a1-0156", "fr": "cinquante et un", "zh": "五十一（51）" },
+            { "id": "a1-0157", "fr": "cinquante-deux", "zh": "五十二（52）" },
+            { "id": "a1-0158", "fr": "cinquante-trois", "zh": "五十三（53）" },
+            { "id": "a1-0159", "fr": "cinquante-quatre", "zh": "五十四（54）" },
+            { "id": "a1-0160", "fr": "cinquante-cinq", "zh": "五十五（55）" },
+            { "id": "a1-0161", "fr": "cinquante-six", "zh": "五十六（56）" },
+            { "id": "a1-0162", "fr": "cinquante-sept", "zh": "五十七（57）" },
+            { "id": "a1-0163", "fr": "cinquante-huit", "zh": "五十八（58）" },
+            { "id": "a1-0164", "fr": "cinquante-neuf", "zh": "五十九（59）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Nous ___ deux enfants.",
+              "zh": "我們有兩個小孩。",
+              "options": ["avons", "avez", "ont"],
+              "answer": 0,
+              "why": "[[nous]] 用 [[avons]]，要連音：[nuzavɔ̃]；[[avez]] 配 [[vous]]，[[ont]] 配 [[ils]]、[[elles]]。",
+              "lemmas": ["nous", "avoir", "deux", "enfant"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Ils ___ une sœur.",
+              "zh": "他們有一個姊姊。",
+              "options": ["ont", "sont", "a"],
+              "answer": 0,
+              "why": "「有」用 [[avoir]]：[[ils ont]] [ilzɔ̃]；[[ils sont]] 是「他們是」，[[a]] 配 [[il]]、[[elle]]。",
+              "lemmas": ["ils", "avoir", "être", "un", "sœur"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我二十五歲。」法文怎麼說？",
+              "options": ["J'ai vingt-cinq ans.", "Je suis vingt-cinq ans.", "J'ai vingt-cinq an."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "年齡用 [[avoir]]，不用 [[être]]；兩歲以上 [[ans]] 要加 s。",
+              "lemmas": ["je", "avoir", "être", "vingt-cinq", "an"]
+            },
+            {
+              "kind": "choice",
+              "fr": "___ tu as des frères ?",
+              "zh": "你有兄弟嗎？",
+              "options": ["Est-ce que", "Qu'est-ce que", "Quel"],
+              "answer": 0,
+              "why": "問「有沒有」用 [[est-ce que]]；[[qu'est-ce que]] 是問「什麼」。",
+              "lemmas": ["est-ce que", "qu'est-ce que", "quel", "tu", "avoir", "un", "frère"]
+            },
+            {
+              "kind": "choice",
+              "q": "「他有小孩嗎？」哪一個寫法對？",
+              "options": ["Est-ce qu'il a des enfants ?", "Est-ce que il a des enfants ?", "Est-ce qu'il as des enfants ?"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[il]] 開頭是母音，[[que]] 省略成 [[qu']]；[[il]] 用 [[a]]，[[as]] 配 [[tu]]。",
+              "lemmas": ["est-ce que", "il", "avoir", "un", "enfant"]
+            },
+            {
+              "kind": "choice",
+              "q": "Tu as quel âge ? 改成用 vous 的倒裝問句：",
+              "options": ["Quel âge avez-vous ?", "Quel âge vous avez-vous ?", "Quel âge avez vous ?"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "倒裝是動詞＋連字號＋主詞：[[avez-vous]]，主詞只說一次，連字號不能漏。",
+              "lemmas": ["quel", "âge", "avoir", "vous"]
+            },
+            {
+              "kind": "choice",
+              "fr": "___ est votre adresse ?",
+              "zh": "您的地址是什麼？",
+              "options": ["Quelle", "Quel", "Quels"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[adresse]] 是陰性單數，用 [[quelle]]；念法和 [[quel]] 一樣，寫的時候要分清楚。",
+              "lemmas": ["quel", "être", "votre", "adresse"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je n'ai pas ___ frère.",
+              "zh": "我沒有兄弟。",
+              "options": ["de", "un", "le"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "說「沒有」時，[[un]]、[[une]]、[[des]] 換成 [[de]]：[[Je n'ai pas de frère.]]",
+              "lemmas": ["je", "ne", "avoir", "pas", "de", "un", "le", "frère"]
+            },
+            {
+              "kind": "choice",
+              "q": "「51」法文怎麼說？",
+              "options": ["cinquante et un", "quarante et un", "cinquante-cinq"],
+              "answer": 0,
+              "why": "50 是 [[cinquante]]，51 中間有 [[et]]；[[quarante et un]] 是 41，[[cinquante-cinq]] 是 55。",
+              "lemmas": ["cinquante et un", "quarante et un", "cinquante-cinq"]
+            },
+            {
+              "kind": "order",
+              "zh": "你住在巴黎嗎？",
+              "tiles": ["Est-ce que", "tu", "habites", "à", "Paris ?"],
+              "lemmas": ["est-ce que", "tu", "habiter", "à", "a1-0025"],
+              "why": "[[est-ce que]] 放在最前面，後面照平常的順序：主詞、動詞。"
+            },
+            {
+              "kind": "order",
+              "zh": "我姊姊四十八歲。",
+              "tiles": ["Ma", "sœur", "a", "quarante-huit", "ans."],
+              "lemmas": ["mon", "sœur", "avoir", "quarante-huit", "an"],
+              "why": "[[ma sœur]] 就是「她」，用 [[a]]；數字後面要有 [[ans]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "我沒有小孩。",
+              "tiles": ["Je", "n'", "ai", "pas", "d'", "enfants."],
+              "lemmas": ["je", "ne", "avoir", "pas", "de", "enfant"],
+              "why": "[[n']] 和 [[pas]] 夾住 [[ai]]；[[enfants]] 開頭是母音，[[de]] 省略成 [[d']]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Elle a cinquante ans.",
+              "options": ["她五十歲。", "她四十歲。", "她十五歲。"],
+              "answer": 0,
+              "why": "[[cinquante]] [sɛ̃kɑ̃t] 是 50；[[quarante]] 是 40，[[quinze]] 是 15。",
+              "lemmas": ["elle", "avoir", "cinquante", "an"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ils ont un frère.",
+              "options": ["他們有一個哥哥。", "他們是兄弟。", "他有一個哥哥。"],
+              "answer": 0,
+              "why": "聽到 [z] 就是 [[ils ont]] [ilzɔ̃]（他們有）；一個人是 [[il a]] [ila]。",
+              "lemmas": ["ils", "avoir", "un", "frère"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Vous êtes le numéro quarante-quatre.",
+              "options": ["您是四十四號。", "您是十四號。", "您是五十四號。"],
+              "answer": 0,
+              "why": "[[quarante-quatre]] 念 [kaʁɑ̃tkatʁ]；14 是 [[quatorze]]，54 是 [[cinquante-quatre]]。",
+              "lemmas": ["vous", "être", "le", "numéro", "quarante-quatre"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Quel âge avez-vous ?",
+              "options": ["J'ai trente ans.", "J'ai un frère.", "J'habite à Taipei."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問題是「您幾歲？」，回答年齡：[[J'ai trente ans.]]（我三十歲。）",
+              "lemmas": ["quel", "âge", "avoir", "vous", "je", "trente", "an", "un", "frère", "habiter", "à", "a1-0123"]
+            },
+            {
+              "kind": "talk",
+              "q": "Moreau 先生有幾個小孩？",
+              "lines": [
+                { "who": "Madame Girard", "fr": "Monsieur Moreau, est-ce que vous avez des enfants ?", "lemmas": ["monsieur", "est-ce que", "vous", "avoir", "un", "enfant"] },
+                { "who": "Monsieur Moreau", "fr": "Oui, j'ai trois enfants. Ils ont deux ans, cinq ans et dix ans.", "lemmas": ["oui", "je", "avoir", "trois", "enfant", "ils", "deux", "an", "cinq", "et", "dix"] }
+              ],
+              "options": ["三個", "兩個", "五個"],
+              "answer": 0,
+              "why": "他說 [[j'ai trois enfants]]（我有三個小孩）；後面的 [[deux ans]]、[[cinq ans]]、[[dix ans]] 是小孩的年齡。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；注意第一段用 vous、第二段用 tu。",
+    "對比念五遍：ils ont／ils sont、quatre／quatorze／quarante、cinq／quinze／cinquante，錄下來聽聽看。",
+    {
+      "text": "用法文介紹自己：「我…歲。我有一個姊姊。」（換成自己的年齡）",
+      "answers": ["J'ai vingt-cinq ans. J'ai une sœur.", "J'ai quarante-deux ans. J'ai une sœur."],
+      "check": [
+        "年齡用 j'ai，不用 je suis",
+        "數字後面有 ans，最後有 s；sœur 前面用 une"
+      ]
+    },
+    {
+      "text": "用三種問法寫「你有兄弟嗎？」：語調、est-ce que、倒裝。",
+      "answers": ["Tu as des frères ? Est-ce que tu as des frères ? As-tu des frères ?"],
+      "check": [
+        "est-ce que 後面還是 tu as，不換順序",
+        "倒裝的 as-tu 有連字號；? 前面空一格"
+      ]
+    },
+    {
+      "text": "你在活動的報名桌幫忙。用法文問一位女士三件事：名字、年齡、地址。",
+      "answers": ["Quel est votre prénom ? Quel âge avez-vous ? Quelle est votre adresse ?"],
+      "check": [
+        "對不認識的女士用 votre、vous",
+        "adresse 是陰性，前面寫 quelle；âge 的 â 有重音"
+      ]
+    },
+    {
+      "text": "在空格填 avoir 的現在式：J'___、Tu ___、Elle ___、Nous ___、Vous ___、Ils ___。",
+      "answers": ["J'ai, Tu as, Elle a, Nous avons, Vous avez, Ils ont"],
+      "check": [
+        "tu 用 as、elle 用 a，念法一樣、寫法不同",
+        "nous avons、vous avez、ils ont 念的時候要連音"
+      ]
+    },
+    {
+      "text": "用法文寫 40、41、48、50、55。",
+      "answers": ["quarante, quarante et un, quarante-huit, cinquante, cinquante-cinq"],
+      "check": [
+        "41 中間是 et，48、55 用連字號",
+        "quarante、cinquante 的 qu 都念 [k]"
+      ]
+    }
+  ]
+}
