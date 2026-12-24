@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "id": 9,
+    "unit": "A1-2",
+    "title": "Je voudrais un café.",
+    "headline": "咖啡館一：點早餐、prendre 和 boire",
+    "summary": "在巴黎的咖啡館點早餐：用 je voudrais 客氣地說想要什麼，用 prendre（點；吃、喝）和 boire（喝）問朋友、回答服務生，最後問 C'est combien ? 付錢。數字學到 79，聽得懂「七歐元七十分」這種價錢。",
+    "minutes": 30,
+    "goals": [
+      "客氣地點東西：[[Je voudrais un café au lait, s'il vous plaît.]]",
+      "聽懂服務生的問題：[[Vous désirez ?]]、[[Qu'est-ce que vous prenez ?]]",
+      "用 [[je prends]]、[[tu prends]]、[[vous prenez]] 說要點什麼",
+      "用 [[je bois]]、[[tu bois]]、[[vous buvez]] 說喝什麼",
+      "問價錢、聽懂價錢：[[C'est combien ?]]、[[Ça fait sept euros soixante-dix.]]"
+    ],
+    "grammar": [
+      "je voudrais＋東西（當句型學）",
+      "prendre 的 je、tu、vous",
+      "boire 的 je、tu、vous",
+      "s'il vous plaît、C'est combien ?",
+      "數字 70–79"
+    ],
+    "words": [
+      "a1-0182", "a1-0183", "a1-0184", "a1-0185", "a1-0186", "a1-0187", "a1-0188", "a1-0189", "a1-0190", "a1-0191", "a1-0192",
+      "a1-0193", "a1-0194", "a1-0195", "a1-0196", "a1-0197", "a1-0198", "a1-0199", "a1-0200", "a1-0201", "a1-0202", "a1-0203"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在咖啡館點早餐",
+          "scene": "早上，Willis 走進巴黎街角的一間咖啡館坐下，服務生過來招呼。他吃完以後到櫃台付錢。兩個人用 vous。",
+          "lines": [
+            { "who": "Le serveur", "fr": "Bonjour, monsieur ! Vous désirez ?", "zh": "先生，早安！您想要什麼？", "lemmas": ["bonjour", "monsieur", "vous", "désirer"] },
+            { "who": "Willis", "fr": "Bonjour ! Je voudrais un café au lait, s'il vous plaît.", "zh": "早安！我想要一杯咖啡歐蕾，麻煩您。", "lemmas": ["bonjour", "je", "vouloir", "un", "café au lait", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Très bien. Vous prenez un croissant aussi ?", "zh": "好的。您也要一個可頌嗎？", "lemmas": ["très", "bien", "vous", "prendre", "un", "croissant", "aussi"] },
+            { "who": "Willis", "fr": "Oui, un croissant et une tartine, s'il vous plaît.", "zh": "好，一個可頌和一份抹醬麵包，麻煩您。", "lemmas": ["oui", "un", "croissant", "et", "tartine", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Et un jus d'orange ?", "zh": "那柳橙汁呢？", "lemmas": ["et", "un", "jus d'orange"] },
+            { "who": "Willis", "fr": "Non, merci. Un verre d'eau, s'il vous plaît.", "zh": "不用，謝謝。一杯水，麻煩您。", "lemmas": ["non", "merci", "un", "verre", "de", "eau", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Voici le café au lait, le croissant et la tartine.", "zh": "這是咖啡歐蕾、可頌和抹醬麵包。", "lemmas": ["voici", "le", "café au lait", "croissant", "et", "tartine"] },
+            { "who": "Willis", "fr": "Merci beaucoup !", "zh": "非常謝謝！", "lemmas": ["merci", "beaucoup"] },
+            { "who": "Willis", "fr": "C'est combien, s'il vous plaît ?", "zh": "請問多少錢？", "lemmas": ["c'est combien", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Ça fait sept euros soixante-dix.", "zh": "一共七歐元七十分。", "lemmas": ["ça fait", "sept", "euro", "soixante-dix"] },
+            { "who": "Willis", "fr": "Voilà. Merci, au revoir !", "zh": "給您。謝謝，再見！", "lemmas": ["voilà", "merci", "au revoir"] },
+            { "who": "Le serveur", "fr": "Au revoir, monsieur !", "zh": "先生，再見！", "lemmas": ["au revoir", "monsieur"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "和朋友一起點",
+          "scene": "星期天早上，Willis 和 Léa 在另一間咖啡館吃早餐。兩個人是朋友，用 tu；服務生對他們兩個人說話，用 vous。",
+          "lines": [
+            { "who": "Léa", "fr": "Qu'est-ce que tu prends ?", "zh": "你要點什麼？", "lemmas": ["qu'est-ce que", "tu", "prendre"] },
+            { "who": "Willis", "fr": "Je prends un café et une tartine. Et toi ?", "zh": "我要一杯咖啡和一份抹醬麵包。妳呢？", "lemmas": ["je", "prendre", "un", "café", "et", "tartine", "toi"] },
+            { "who": "Léa", "fr": "Moi, je prends un chocolat chaud et un croissant.", "zh": "我要一杯熱巧克力和一個可頌。", "lemmas": ["moi", "je", "prendre", "un", "chocolat chaud", "et", "croissant"] },
+            { "who": "Willis", "fr": "Tu ne bois pas de café ?", "zh": "妳不喝咖啡嗎？", "lemmas": ["tu", "ne", "boire", "pas", "de", "café"] },
+            { "who": "Léa", "fr": "Non, je n'aime pas le café.", "zh": "不喝，我不喜歡咖啡。", "lemmas": ["non", "je", "ne", "aimer", "pas", "le", "café"] },
+            { "who": "La serveuse", "fr": "Bonjour ! Qu'est-ce que vous prenez ?", "zh": "早安！兩位要點什麼？", "lemmas": ["bonjour", "qu'est-ce que", "vous", "prendre"] },
+            { "who": "Léa", "fr": "Bonjour ! Un croissant et une tartine, s'il vous plaît.", "zh": "早安！一個可頌和一份抹醬麵包，麻煩您。", "lemmas": ["bonjour", "un", "croissant", "et", "tartine", "s'il vous plaît"] },
+            { "who": "La serveuse", "fr": "Très bien. Et qu'est-ce que vous buvez ?", "zh": "好的。那兩位要喝什麼？", "lemmas": ["très", "bien", "et", "qu'est-ce que", "vous", "boire"] },
+            { "who": "Willis", "fr": "Un café pour moi et un chocolat chaud pour Léa.", "zh": "我要一杯咖啡，Léa 要一杯熱巧克力。", "lemmas": ["un", "café", "pour", "moi", "et", "chocolat chaud"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "在咖啡館",
+          "items": [
+            "先說 [[Bonjour !]]，再點東西；最後加 [[s'il vous plaît]]。",
+            "[[Vous désirez ?]] 是店員招呼客人的說法，回答時直接說想要的東西：[[Un café, s'il vous plaît.]]",
+            "服務生問要不要加點，不要就說 [[Non, merci.]]",
+            "朋友之間用 [[tu]]：[[Qu'est-ce que tu prends ?]]；服務生和客人之間用 [[vous]]：[[Qu'est-ce que vous prenez ?]]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je-voudrais",
+      "title": "je voudrais：我想要…",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "點東西、買東西時，客氣的說法是 [[je voudrais]]＋**東西**：[[Je voudrais un croissant.]] 它來自動詞 [[vouloir]]（想要），怎麼變之後再教，這一課先整句當句型記。"
+        },
+        {
+          "type": "table",
+          "head": ["順序", "法文", "中文"],
+          "rows": [
+            ["1. 打招呼", "[[Bonjour !]]", "早安！／您好！"],
+            ["2. 說想要什麼", "[[Je voudrais un thé,]]", "我想要一杯茶，"],
+            ["3. 加上「麻煩您」", "[[s'il vous plaît.]]", "麻煩您。"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "東西前面要有 [[un]] 或 [[une]]，照名詞的陰陽性：[[un croissant]]、[[une tartine]]，不說 {{Je voudrais croissant}}。",
+            "點飲料時，[[un café]] 就是「一杯咖啡」，不用另外說「杯」；水說 [[un verre d'eau]]（一杯水）。",
+            "只說 [[Un café, s'il vous plaît.]] 也可以，加上 [[je voudrais]] 句子更完整。",
+            "[[s'il vous plaît]] 是分開的三段：[[s'il]]、[[vous]]、[[plaît]]；撇號後面不空格，[[plaît]] 的 î 有小帽子。"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[je voudrais]] 念 [ʒə vudʁɛ]：ou 念 [u]，ai 念 [ɛ]，字尾的 s 不念。",
+            "[[s'il vous plaît]] 念 [sil vu plɛ]：[[vous]] 的 s、[[plaît]] 的 t 都不念。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je voudrais un thé, s'il vous plaît.", "zh": "我想要一杯茶，麻煩您。", "lemmas": ["je", "vouloir", "un", "thé", "s'il vous plaît"], "note": "[[thé]] 是陽性，用 [[un]]。" },
+            { "fr": "Je voudrais une tartine et un jus d'orange.", "zh": "我想要一份抹醬麵包和一杯柳橙汁。", "lemmas": ["je", "vouloir", "un", "tartine", "et", "jus d'orange"], "note": "兩樣東西各有自己的冠詞：[[une tartine]]、[[un jus d'orange]]。" },
+            { "fr": "Je voudrais deux cafés au lait.", "zh": "我想要兩杯咖啡歐蕾。", "lemmas": ["je", "vouloir", "deux", "café au lait"], "note": "複數的 s 加在 [[cafés]] 後面，不念。" },
+            { "fr": "Je voudrais une chambre pour deux nuits.", "zh": "我想要一間房，住兩晚。", "lemmas": ["je", "vouloir", "un", "chambre", "pour", "deux", "nuit"], "note": "不只咖啡館，在飯店也用得到。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prendre-boire",
+      "title": "prendre 和 boire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[[prendre]] 本來是「拿」，在咖啡館、餐廳是「點；吃、喝」，吃的、喝的都可以用。[[boire]] 是「喝」，只用在飲料。兩個都是不規則動詞，這一課先學 [[je]]、[[tu]]、[[vous]] 三個形。"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "prendre", "boire"],
+          "rows": [
+            ["我", "[[je prends]] [ʒə pʁɑ̃]", "[[je bois]] [ʒə bwa]"],
+            ["你", "[[tu prends]] [ty pʁɑ̃]", "[[tu bois]] [ty bwa]"],
+            ["您；你們", "[[vous prenez]] [vu pʁəne]", "[[vous buvez]] [vu byve]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[je]] 和 [[tu]] 的寫法一樣，字尾都有 s：[[je prends]]、[[tu prends]]；[[je bois]]、[[tu bois]]。",
+            "[[vous prenez]] 沒有 d，不寫 {{vous prendez}}；[[vous buvez]] 的開頭換成 buv-，不寫 {{vous boivez}}。",
+            "[[je prends]] 也可以拿來點餐：[[Je prends un café, s'il vous plaît.]]"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[prends]] 的 en 是鼻音 [ɑ̃]，後面的 d、s 都不念；[[prenez]] 的 en 不是鼻音，n 要念。",
+            "[[bois]] 的 oi 念 [wa]，和 [[trois]]、[[moi]] 一樣；[[buvez]] 的 u 念 [y]，嘴巴要嘟起來。",
+            "[[prenez]]、[[buvez]] 都是子音開頭，所以前面 [[vous]] 的 s 不念，和 [[vous avez]] 不一樣。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "問「要點什麼、喝什麼」，把第 3 課的 [[qu'est-ce que]] 放在最前面：[[Qu'est-ce que vous prenez ?]]、[[Qu'est-ce que tu bois ?]] 問「要不要這個」就用語調：[[Tu prends un croissant ?]]"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je prends un croissant.", "zh": "我要一個可頌。", "lemmas": ["je", "prendre", "un", "croissant"], "note": "[[prends]] 念 [pʁɑ̃]，字尾兩個子音都不念。" },
+            { "fr": "Tu prends un café ou un thé ?", "zh": "你要咖啡還是茶？", "lemmas": ["tu", "prendre", "un", "café", "ou", "thé"], "note": "沒有重音符號的 [[ou]] 是「或者、還是」。" },
+            { "fr": "Qu'est-ce que vous prenez, madame ?", "zh": "女士，您要點什麼？", "lemmas": ["qu'est-ce que", "vous", "prendre", "madame"], "note": "對客人用 [[vous]]，動詞是 [[prenez]]。" },
+            { "fr": "Je bois un chocolat chaud.", "zh": "我在喝一杯熱巧克力。", "lemmas": ["je", "boire", "un", "chocolat chaud"], "note": "[[chaud]] 是「熱的」，放在後面。" },
+            { "fr": "Vous buvez un jus d'orange ?", "zh": "您要喝一杯柳橙汁嗎？", "lemmas": ["vous", "boire", "un", "jus d'orange"], "note": "句尾語調上揚就是問句。" },
+            { "fr": "Je ne prends pas de croissant.", "zh": "我不要可頌。", "lemmas": ["je", "ne", "prendre", "pas", "de", "croissant"], "note": "和第 7 課的 [[avoir]] 一樣，否定時 [[un]] 換成 [[de]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combien",
+      "title": "C'est combien ? 問價錢、聽價錢",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "付錢時說 [[C'est combien ?]]，加上 [[s'il vous plaît]] 更客氣。店員會用 [[C'est…]] 或 [[Ça fait…]] 回答；好幾樣東西加起來，常說 [[Ça fait…]]（一共是…）。"
+        },
+        {
+          "type": "table",
+          "head": ["價錢", "法文", "中文"],
+          "rows": [
+            ["5.00", "[[Ça fait cinq euros.]]", "一共五歐元。"],
+            ["3.70", "[[Ça fait trois euros soixante-dix.]]", "一共三歐元七十分。"],
+            ["9.75", "[[Ça fait neuf euros soixante-quinze.]]", "一共九歐元七十五分。"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "聽價錢",
+          "items": [
+            "[[euros]] 放在中間：前面是歐元，後面是「分」。「分」這個字平常不說出來。",
+            "[[ça fait]] 念 [sa fɛ]；[[ça]] 的 ç 念 [s]，不能寫成 {{ca}}。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Un café et une tartine, c'est combien ?", "zh": "一杯咖啡和一份抹醬麵包，多少錢？", "lemmas": ["un", "café", "et", "tartine", "c'est combien"], "note": "想問的東西放在前面，和第 2 課一樣。" },
+            { "fr": "Ça fait dix euros, madame.", "zh": "女士，一共十歐元。", "lemmas": ["ça fait", "dix", "euro", "madame"], "note": "[[dix euros]] 的 x 念 [z]：[dizøʁo]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 70–79",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "法國的法文沒有另外一個字說「七十」，而是用 60 往上加：70 是「六十＋十」，71 是「六十＋十一」，一直加到 79「六十＋十九」。第 3、4 課的 11 到 19 會了，這裡就會了。"
+        },
+        {
+          "type": "table",
+          "head": ["數字", "怎麼加", "法文", "念法"],
+          "rows": [
+            ["70", "60＋10", "[[soixante-dix]]", "[swasɑ̃tdis]"],
+            ["71", "60＋11", "[[soixante et onze]]", "[swasɑ̃teɔ̃z]"],
+            ["72", "60＋12", "[[soixante-douze]]", "[swasɑ̃tduz]"],
+            ["73", "60＋13", "[[soixante-treize]]", "[swasɑ̃ttʁɛz]"],
+            ["74", "60＋14", "[[soixante-quatorze]]", "[swasɑ̃tkatɔʁz]"],
+            ["75", "60＋15", "[[soixante-quinze]]", "[swasɑ̃tkɛ̃z]"],
+            ["76", "60＋16", "[[soixante-seize]]", "[swasɑ̃tsɛz]"],
+            ["77", "60＋17", "[[soixante-dix-sept]]", "[swasɑ̃tdisɛt]"],
+            ["78", "60＋18", "[[soixante-dix-huit]]", "[swasɑ̃tdizɥit]"],
+            ["79", "60＋19", "[[soixante-dix-neuf]]", "[swasɑ̃tdiznœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "71 中間有 [[et]]：[[soixante et onze]]；其他用連字號。",
+            "聽到 [[soixante]] 先不要寫 6，等後面的字：[[soixante-deux]] 是 62，[[soixante-douze]] 是 72。",
+            "容易聽錯的三組：63 [[soixante-trois]]／73 [[soixante-treize]]、64 [[soixante-quatre]]／74 [[soixante-quatorze]]、66 [[soixante-six]]／76 [[soixante-seize]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Soixante-dix, soixante et onze, soixante-douze !", "zh": "七十、七十一、七十二！", "lemmas": ["soixante-dix", "soixante et onze", "soixante-douze"] },
+            { "fr": "La chambre, c'est soixante-dix euros la nuit.", "zh": "房間一晚七十歐元。", "lemmas": ["le", "chambre", "c'est", "soixante-dix", "euro", "nuit"], "note": "後面接 [[euros]]，[[dix]] 的 x 念 [z]：[swasɑ̃tdizøʁo]。" },
+            { "fr": "Elle a soixante-quatorze ans.", "zh": "她七十四歲。", "lemmas": ["elle", "avoir", "soixante-quatorze", "an"], "note": "年齡用 [[avoir]]，最後要有 [[ans]]。" },
+            { "fr": "C'est la chambre soixante-dix-huit.", "zh": "這是七十八號房。", "lemmas": ["c'est", "le", "chambre", "soixante-dix-huit"], "note": "[[huit]] 在句尾，t 要念。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "點餐、付錢",
+          "items": [
+            { "id": "a1-0182", "fr": "vouloir", "zh": "想要", "note": "[[je voudrais]] 我想要（比較客氣）" },
+            { "id": "a1-0183", "fr": "prendre", "zh": "拿；點（餐）；吃、喝", "note": "[[je prends]]、[[tu prends]]、[[vous prenez]]" },
+            { "id": "a1-0184", "fr": "boire", "zh": "喝", "note": "[[je bois]]、[[tu bois]]、[[vous buvez]]" },
+            { "id": "a1-0185", "fr": "désirer", "zh": "想要（店員招呼客人時說）", "note": "[[Vous désirez ?]]" },
+            { "id": "a1-0192", "fr": "ça fait", "zh": "一共是…（報價錢）", "note": "[[Ça fait sept euros.]]" },
+            { "id": "a1-0193", "fr": "beaucoup", "zh": "很多；非常", "note": "[[Merci beaucoup !]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "早餐",
+          "items": [
+            { "id": "a1-0186", "fr": "café au lait", "zh": "咖啡歐蕾（加牛奶的咖啡）", "note": "陽性，[[un café au lait]]" },
+            { "id": "a1-0187", "fr": "chocolat chaud", "zh": "熱巧克力", "note": "陽性，[[un chocolat chaud]]" },
+            { "id": "a1-0188", "fr": "jus d'orange", "zh": "柳橙汁", "note": "陽性，[[un jus d'orange]]" },
+            { "id": "a1-0189", "fr": "verre", "zh": "玻璃杯；一杯（的量）", "note": "陽性，[[un verre d'eau]]" },
+            { "id": "a1-0190", "fr": "eau", "zh": "水", "note": "陰性，[[l'eau]]" },
+            { "id": "a1-0191", "fr": "tartine", "zh": "抹醬麵包（麵包片抹奶油或果醬）", "note": "陰性，[[une tartine]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0194", "fr": "soixante-dix", "zh": "七十（70）" },
+            { "id": "a1-0195", "fr": "soixante et onze", "zh": "七十一（71）" },
+            { "id": "a1-0196", "fr": "soixante-douze", "zh": "七十二（72）" },
+            { "id": "a1-0197", "fr": "soixante-treize", "zh": "七十三（73）" },
+            { "id": "a1-0198", "fr": "soixante-quatorze", "zh": "七十四（74）" },
+            { "id": "a1-0199", "fr": "soixante-quinze", "zh": "七十五（75）" },
+            { "id": "a1-0200", "fr": "soixante-seize", "zh": "七十六（76）" },
+            { "id": "a1-0201", "fr": "soixante-dix-sept", "zh": "七十七（77）" },
+            { "id": "a1-0202", "fr": "soixante-dix-huit", "zh": "七十八（78）" },
+            { "id": "a1-0203", "fr": "soixante-dix-neuf", "zh": "七十九（79）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je ___ un café au lait, s'il vous plaît.",
+              "zh": "我想要一杯咖啡歐蕾，麻煩您。",
+              "options": ["voudrais", "prenez", "buvez"],
+              "answer": 0,
+              "why": "「我想要」客氣地說 [[je voudrais]]；[[prenez]]、[[buvez]] 都配 [[vous]]。",
+              "lemmas": ["je", "vouloir", "prendre", "boire", "un", "café au lait", "s'il vous plaît"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je voudrais ___ tartine.",
+              "zh": "我想要一份抹醬麵包。",
+              "options": ["une", "un", "des"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[tartine]] 是陰性單數，用 [[une]]。",
+              "lemmas": ["je", "vouloir", "un", "tartine"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Tu ___ un croissant ?",
+              "zh": "你要一個可頌嗎？",
+              "options": ["prends", "prenez", "prendre"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[tu]] 配 [[prends]]，d、s 都不念；[[prenez]] 配 [[vous]]，[[prendre]] 是原形。",
+              "lemmas": ["tu", "prendre", "un", "croissant"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Qu'est-ce que vous ___, monsieur ?",
+              "zh": "先生，您要點什麼？",
+              "options": ["prenez", "prends", "prendez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[vous]] 配 [[prenez]]，中間沒有 d。",
+              "lemmas": ["qu'est-ce que", "vous", "prendre", "monsieur"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous ___ un thé, madame ?",
+              "zh": "女士，您要喝一杯茶嗎？",
+              "options": ["buvez", "boivez", "bois"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[boire]] 配 [[vous]] 時開頭換成 buv-：[[vous buvez]] [byve]；[[bois]] 配 [[je]]、[[tu]]。",
+              "lemmas": ["vous", "boire", "un", "thé", "madame"]
+            },
+            {
+              "kind": "choice",
+              "q": "服務生過來問 [[Vous désirez ?]]，怎麼回答？",
+              "options": ["Un thé, s'il vous plaît.", "Ça fait cinq euros.", "Au revoir, monsieur !"],
+              "answer": 0,
+              "why": "[[Vous désirez ?]] 是問您想要什麼，直接說東西，再加 [[s'il vous plaît]]；[[Ça fait cinq euros.]] 是店員報價錢。",
+              "lemmas": ["un", "thé", "s'il vous plaît", "ça fait", "cinq", "euro", "au revoir", "monsieur"]
+            },
+            {
+              "kind": "choice",
+              "q": "吃完早餐要付錢，問服務生：",
+              "options": ["C'est combien, s'il vous plaît ?", "Qu'est-ce que tu prends ?", "Vous buvez un café ?"],
+              "answer": 0,
+              "why": "問價錢說 [[C'est combien ?]]；另外兩句是「你要點什麼？」和「您要喝一杯咖啡嗎？」。",
+              "lemmas": ["c'est combien", "s'il vous plaît", "qu'est-ce que", "tu", "vous", "prendre", "boire", "un", "café"]
+            },
+            {
+              "kind": "choice",
+              "q": "「麻煩您」哪一個寫法對？",
+              "options": ["s'il vous plaît", "sil vous plaît", "s'ils vous plaît"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[s'il]] 有撇號，[[il]] 後面沒有 s。",
+              "lemmas": ["s'il vous plaît"]
+            },
+            {
+              "kind": "choice",
+              "q": "「71」法文怎麼說？",
+              "options": ["soixante et onze", "soixante et un", "soixante-dix-un"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "71 是「六十＋十一」，中間有 [[et]]；[[soixante et un]] 是 61。",
+              "lemmas": ["soixante et onze", "soixante et un"]
+            },
+            {
+              "kind": "choice",
+              "q": "「75」法文怎麼說？",
+              "options": ["soixante-quinze", "soixante-cinq", "soixante-quatorze"],
+              "answer": 0,
+              "why": "75 是「六十＋十五」：[[soixante-quinze]]；[[soixante-cinq]] 是 65，[[soixante-quatorze]] 是 74。",
+              "lemmas": ["soixante-quinze", "soixante-cinq", "soixante-quatorze"]
+            },
+            {
+              "kind": "order",
+              "zh": "我想要一杯柳橙汁，麻煩您。",
+              "tiles": ["Je", "voudrais", "un", "jus", "d'orange,", "s'il", "vous", "plaît."],
+              "lemmas": ["je", "vouloir", "un", "jus d'orange", "s'il vous plaît"],
+              "why": "[[je voudrais]]＋東西，最後加 [[s'il vous plaît]]；[[jus]] 是陽性，用 [[un]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "你要喝什麼？",
+              "tiles": ["Qu'est-ce que", "tu", "bois ?"],
+              "lemmas": ["qu'est-ce que", "tu", "boire"],
+              "why": "[[qu'est-ce que]] 放在最前面，後面不換順序：[[tu bois]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "一共六歐元七十二分。",
+              "tiles": ["Ça", "fait", "six", "euros", "soixante-douze."],
+              "lemmas": ["ça fait", "six", "euro", "soixante-douze"],
+              "why": "[[euros]] 放在歐元和「分」中間；72 是「六十＋十二」。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Je voudrais un chocolat chaud, s'il vous plaît.",
+              "options": ["我想要一杯熱巧克力，麻煩您。", "我想要一杯咖啡歐蕾，麻煩您。", "我想要一杯柳橙汁，麻煩您。"],
+              "answer": 0,
+              "why": "[[chocolat chaud]] [ʃɔkɔla ʃo] 是熱巧克力；咖啡歐蕾是 [[café au lait]]，柳橙汁是 [[jus d'orange]]。",
+              "lemmas": ["je", "vouloir", "un", "chocolat chaud", "s'il vous plaît"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ça fait trois euros soixante-treize.",
+              "options": ["一共三歐元七十三分。", "一共三歐元六十三分。", "一共十三歐元七十分。"],
+              "answer": 0,
+              "why": "[[soixante-treize]] 是「六十＋十三」，73；63 是 [[soixante-trois]]，十三歐元是 [[treize euros]]。",
+              "lemmas": ["ça fait", "trois", "euro", "soixante-treize"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Qu'est-ce que vous buvez ?",
+              "options": ["Un verre d'eau, s'il vous plaît.", "Un croissant, s'il vous plaît.", "Ça fait dix euros."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "[[buvez]] 是「喝」，回答飲料：[[un verre d'eau]]（一杯水）；[[croissant]] 是吃的。",
+              "lemmas": ["qu'est-ce que", "vous", "boire", "un", "verre", "de", "eau", "s'il vous plaît", "croissant", "ça fait", "dix", "euro"]
+            },
+            {
+              "kind": "talk",
+              "q": "Inès 點了什麼？",
+              "lines": [
+                { "who": "Paul", "fr": "Inès, tu prends un croissant ?", "lemmas": ["tu", "prendre", "un", "croissant"] },
+                { "who": "Inès", "fr": "Non, je prends une tartine et un thé.", "lemmas": ["non", "je", "prendre", "un", "tartine", "et", "thé"] }
+              ],
+              "options": ["抹醬麵包和茶", "可頌和茶", "抹醬麵包和咖啡"],
+              "answer": 0,
+              "why": "Paul 問要不要可頌，Inès 說 [[Non]]，再說 [[je prends une tartine et un thé]]。"
+            },
+            {
+              "kind": "talk",
+              "q": "一共多少錢？",
+              "lines": [
+                { "who": "Emma", "fr": "Un café et un jus d'orange, c'est combien ?", "lemmas": ["un", "café", "et", "jus d'orange", "c'est combien"] },
+                { "who": "Le serveur", "fr": "Ça fait sept euros soixante-seize, madame.", "lemmas": ["ça fait", "sept", "euro", "soixante-seize", "madame"] }
+              ],
+              "options": ["七歐元七十六分", "七歐元六十六分", "六歐元七十七分"],
+              "answer": 0,
+              "why": "[[soixante-seize]] 是「六十＋十六」，76；66 是 [[soixante-six]]，77 是 [[soixante-dix-sept]]。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；第三遍自己當客人，把點的東西換成自己想吃的。",
+    "對比念五遍：je prends／vous prenez、je bois／vous buvez、soixante-deux／soixante-douze、soixante-trois／soixante-treize、soixante-six／soixante-seize，錄下來聽聽看。",
+    {
+      "text": "在咖啡館點早餐，用法文寫：「早安！我想要一杯咖啡歐蕾和一個可頌，麻煩您。」",
+      "answers": ["Bonjour ! Je voudrais un café au lait et un croissant, s'il vous plaît."],
+      "check": [
+        "先打招呼，最後有 s'il vous plaît",
+        "voudrais 的字尾有 s",
+        "café au lait、croissant 都是陽性，用 un"
+      ]
+    },
+    {
+      "text": "用法文問「要點什麼？」，寫兩句：先問朋友，再當服務生問客人。",
+      "answers": ["Qu'est-ce que tu prends ? Qu'est-ce que vous prenez ?"],
+      "check": [
+        "朋友用 tu prends，客人用 vous prenez",
+        "prenez 沒有 d；? 前面空一格"
+      ]
+    },
+    {
+      "text": "在空格填 prendre 或 boire 的現在式：Je ___ une tartine. Tu ___ un verre d'eau ? Vous ___ un croissant ? Vous ___ un thé ?（喝的東西用 boire）",
+      "answers": ["Je prends une tartine. Tu bois un verre d'eau ? Vous prenez un croissant ? Vous buvez un thé ?"],
+      "check": [
+        "je、tu 的字尾都是 s",
+        "vous 的字尾是 -ez：prenez、buvez"
+      ]
+    },
+    {
+      "text": "用法文寫付錢時的兩句話：客人問「請問多少錢？」，服務生回答「一共八歐元七十五分。」",
+      "answers": ["C'est combien, s'il vous plaît ? Ça fait huit euros soixante-quinze."],
+      "check": [
+        "ça 的 ç 有小尾巴",
+        "euros 放在 huit 和 soixante-quinze 中間"
+      ]
+    },
+    {
+      "text": "用法文寫 70、71、74、78。",
+      "answers": ["soixante-dix, soixante et onze, soixante-quatorze, soixante-dix-huit"],
+      "check": [
+        "71 中間是 et，不用連字號",
+        "78 是「六十＋十八」，有兩個連字號"
+      ]
+    }
+  ]
+}

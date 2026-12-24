@@ -1,0 +1,26 @@
+{
+  "items": [
+    {"id": "a1-0182", "lemma": "vouloir", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "voulu"}, "zh": "想要（je voudrais：我想要，比較客氣）", "ex": {"fr": "Je voudrais un café, s'il vous plaît.", "zh": "我想要一杯咖啡，麻煩您。"}, "note": "先整句記 je voudrais：[ʒə vudʁɛ]，字尾的 s 不念", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0183", "lemma": "prendre", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "pris"}, "zh": "拿；點（餐）；吃、喝", "ex": {"fr": "Je prends un croissant.", "zh": "我要一個可頌。"}, "note": "je prends、tu prends 都念 [pʁɑ̃]，d、s 不念；vous prenez [pʁəne] 沒有 d", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0184", "lemma": "boire", "pos": "verb", "verb": {"class": "irregular", "aux": "avoir", "pp": "bu"}, "zh": "喝", "ex": {"fr": "Qu'est-ce que tu bois ?", "zh": "你要喝什麼？"}, "note": "je bois、tu bois 都念 [bwa]，s 不念；vous buvez [byve] 換成 buv-", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0185", "lemma": "désirer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "想要（店員招呼客人時說）", "ex": {"fr": "Bonjour, madame. Vous désirez ?", "zh": "女士，您好。您想要什麼？"}, "note": "中間的 s 念 [z]：vous désirez [deziʁe]。客人點餐時說 je voudrais", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0186", "lemma": "café au lait", "pos": "noun", "gender": "m", "plural": "cafés au lait", "zh": "咖啡歐蕾（加牛奶的咖啡）", "ex": {"fr": "Un café au lait, s'il vous plaît.", "zh": "一杯咖啡歐蕾，麻煩您。"}, "note": "au 念 [o]，lait 的 t 不念：[kafe o lɛ]；兩杯以上，s 加在 café 後面", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0187", "lemma": "chocolat chaud", "pos": "noun", "gender": "m", "plural": "chocolats chauds", "zh": "熱巧克力", "ex": {"fr": "Je voudrais un chocolat chaud.", "zh": "我想要一杯熱巧克力。"}, "note": "ch 念 [ʃ]，字尾的 t、d 都不念：[ʃɔkɔla ʃo]", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0188", "lemma": "jus d'orange", "pos": "noun", "gender": "m", "plural": "jus d'orange", "zh": "柳橙汁", "ex": {"fr": "Vous prenez un jus d'orange ?", "zh": "您要一杯柳橙汁嗎？"}, "note": "jus 的 s 不念，u 念 [y]：[ʒy dɔʁɑ̃ʒ]；orange 是陰性，可是 jus 是陽性，所以說 un jus d'orange", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0189", "lemma": "verre", "pos": "noun", "gender": "m", "zh": "玻璃杯；一杯（的量）", "ex": {"fr": "Je voudrais un verre d'eau.", "zh": "我想要一杯水。"}, "note": "念 [vɛʁ]，字尾的 e 不念", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0190", "lemma": "eau", "pos": "noun", "gender": "f", "count": "mass", "zh": "水", "ex": {"fr": "Un verre d'eau, s'il vous plaît.", "zh": "一杯水，麻煩您。"}, "note": "三個字母合起來念 [o]；開頭是母音，la 省略成 l'：l'eau [lo]", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0191", "lemma": "tartine", "pos": "noun", "gender": "f", "zh": "抹醬麵包（麵包片抹奶油或果醬）", "ex": {"fr": "Je prends une tartine.", "zh": "我要一份抹醬麵包。"}, "note": "ine 不是鼻音，n 要念：[taʁtin]", "level": "A1", "lesson": 9, "topic": "咖啡館"},
+    {"id": "a1-0192", "lemma": "ça fait", "pos": "expression", "zh": "一共是…（報價錢）", "ex": {"fr": "Ça fait sept euros.", "zh": "一共七歐元。"}, "note": "ça 的 c 有小尾巴，念 [s]；fait 單獨念時 t 不念：[sa fɛ]", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0193", "lemma": "beaucoup", "pos": "adverb", "zh": "很多；非常", "ex": {"fr": "Merci beaucoup !", "zh": "非常謝謝！"}, "note": "eau 念 [o]，ou 念 [u]，字尾的 p 不念：[boku]", "level": "A1", "lesson": 9, "topic": "點餐"},
+    {"id": "a1-0194", "lemma": "soixante-dix", "pos": "number", "zh": "七十（70）", "ex": {"fr": "C'est soixante-dix euros.", "zh": "一共七十歐元。"}, "note": "六十＋十。單獨念 [swasɑ̃tdis]；後面接 euros 時 x 念 [z]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0195", "lemma": "soixante et onze", "pos": "number", "zh": "七十一（71）", "ex": {"fr": "Il a soixante et onze ans.", "zh": "他七十一歲。"}, "note": "六十＋十一，中間有 et；et 的 t 不念：[swasɑ̃teɔ̃z]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0196", "lemma": "soixante-douze", "pos": "number", "zh": "七十二（72）", "note": "六十＋十二：[swasɑ̃tduz]。62 是 soixante-deux", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0197", "lemma": "soixante-treize", "pos": "number", "zh": "七十三（73）", "note": "六十＋十三：[swasɑ̃ttʁɛz]。63 是 soixante-trois", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0198", "lemma": "soixante-quatorze", "pos": "number", "zh": "七十四（74）", "note": "六十＋十四，qu 念 [k]：[swasɑ̃tkatɔʁz]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0199", "lemma": "soixante-quinze", "pos": "number", "zh": "七十五（75）", "ex": {"fr": "Ça fait neuf euros soixante-quinze.", "zh": "一共九歐元七十五分。"}, "note": "六十＋十五，in 是鼻音：[swasɑ̃tkɛ̃z]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0200", "lemma": "soixante-seize", "pos": "number", "zh": "七十六（76）", "note": "六十＋十六：[swasɑ̃tsɛz]。66 是 soixante-six", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0201", "lemma": "soixante-dix-sept", "pos": "number", "zh": "七十七（77）", "note": "六十＋十七，兩個連字號：[swasɑ̃tdisɛt]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0202", "lemma": "soixante-dix-huit", "pos": "number", "zh": "七十八（78）", "ex": {"fr": "C'est la chambre soixante-dix-huit.", "zh": "這是七十八號房。"}, "note": "六十＋十八，dix 的 x 念 [z]：[swasɑ̃tdizɥit]", "level": "A1", "lesson": 9, "topic": "數字"},
+    {"id": "a1-0203", "lemma": "soixante-dix-neuf", "pos": "number", "zh": "七十九（79）", "note": "六十＋十九，dix 的 x 念 [z]：[swasɑ̃tdiznœf]", "level": "A1", "lesson": 9, "topic": "數字"}
+  ]
+}
