@@ -32,7 +32,7 @@
   - 日文教室選「含」是因為打包了第三方的筆順資料（CC BY-SA 3.0），App 裡有標出處和授權全文
 - 年齡分級：**13+**（日文教室的實際設定也是 13+：問卷「酒精、菸草或藥物的使用或提及」照實選「不頻繁」，因為有啤酒、清酒、香菸）。
   法文教室同一題選「不頻繁」，其餘全部「無／否」
-  - 理由：冠詞練習的名詞有 bière（啤酒）、vin（葡萄酒），發音表的例字有 vin、champagne（香檳），聽寫的詞對有 rosé（粉紅酒）；
+  - 理由：冠詞練習的名詞有 bière（啤酒）、vin（葡萄酒），發音表的例字有 vin、champagne（香檳），聽寫的詞對有 rosé（粉紅酒），課文第 2 課有 vin、第 12 課有 une bouteille de vin；
     照實回答是「不頻繁」。日文教室同樣的回答，App Store Connect 算出來是 13+（越南、韓國 12+，巴西 A14）；填完以 App Store Connect 算出來的為準
   - 家長控制、年齡驗證：否；不受限制的網頁存取：否（外部連結交給 Safari）；使用者產生的內容、訊息與聊天、廣告：否；
     醫療或健康主題：否；其餘暴力、性、賭博、競賽等：無
@@ -63,7 +63,8 @@
 
 - 宣傳文字（170 字內）：從打招呼到點餐結帳，12 課旅遊與日常生活的 A1 入門法文：發音表與對比練習、聽寫、冠詞練習、動詞練習、單字卡間隔複習。不用帳號，離線也能學。
 - 關鍵字（100 字內，逗號分隔不空格）：法語,自學,發音,聽寫,冠詞,單字卡,背單字,文法,會話,A1,Français,French
-  （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」不重複放）
+  （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」不重複放。
+  Apple 說明寫每個關鍵字要超過兩個字元：App Store Connect 不收兩個字的詞時，改填 法語學習,法語發音,法語聽寫,單字卡,背單字,法文文法,法文會話,Français,French）
 - 支援網址：https://willisxu.github.io/francais-classroom/support.html
 - 行銷網址：（不填）
 - 描述（送審前照當時的課數、功能再看一次；只寫 App 裡真的有的功能）：
@@ -84,7 +85,7 @@
 le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說明為什麼，也練看字尾猜陰陽性。
 
 動詞練習
-現在式、複合過去式、近未來、剛剛過去，看主詞寫對，也用聽的分辨。
+現在式、複合過去式、近未來、剛剛過去，看主詞選出寫對的，也用聽的分辨。
 
 單字卡與錯題本
 間隔複習：記得的越久才出現，忘記的很快再練，單字卡標出名詞的陰陽性；常忘的單字、聽錯的音、答錯的冠詞集中在錯題本。學習日曆、每週練習量，看得到自己的累積。
@@ -92,7 +93,7 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 不用帳號，資料在你手上
 打開就能用，不用註冊或登入，沒有廣告、沒有追蹤。學習紀錄只存在這台裝置上，可以匯出備份，換手機時再匯入。沒有網路也能學。
 
-發音使用 iOS 內建的法文語音（可以在「設定 → 輔助使用 → 朗讀內容」下載更自然的版本）。iPhone、iPad 都能用。
+發音使用 iOS 內建的法文語音（可以在「設定 → 輔助使用 → 朗讀內容（或「閱讀與朗讀」）」下載更自然的版本）。iPhone、iPad 都能用。
 ```
 
 - 版本：1.0（建置號碼由 `ios/tools/archive.sh` 用封存的日期時間填，每次上傳都不一樣）；發布方式：**自動**（審核通過後自動發布，和日文教室的實際設定一樣）
@@ -131,7 +132,7 @@ How to try it:
 5. 單字 (Vocabulary) and 錯題本 (Mistakes): flashcards with spaced repetition, showing the gender of each noun.
 6. 設定 (Settings): choice of French voice, a daily reminder (opens Google Calendar in Safari), backup export (through the iOS share sheet) and import (from the Files picker), privacy policy and support.
 
-If no French voice is installed, everything else still works; a voice can be downloaded in Settings > Accessibility > Spoken Content > Voices > French.
+If no French voice is installed, everything else still works; a voice can be downloaded in Settings > Accessibility > Read & Speak (Spoken Content on older iOS) > Voices > French.
 Privacy: the app collects no data; study records stay on the device.
 ```
 
@@ -144,7 +145,8 @@ Willis 在 Mac 與 App Store Connect 依序做：
 
 1. `bash ios/tools/mac-check.sh`：App 在 iPhone、iPad 模擬器的自我測試（要 PASS）
 2. `bash ios/tools/store-shots.sh`：商店截圖，每張看過
-3. App Store Connect 新增 App（上面「新增 App」）。套裝識別碼的選單裡沒有時，先做第 4 步，Xcode 會登記
+3. App Store Connect 新增 App（上面「新增 App」）。套裝識別碼的選單裡沒有時，先到 developer.apple.com →
+   Certificates, Identifiers & Profiles → Identifiers → ＋ → App IDs，登記明確的 io.github.willisxu.francais（不用勾任何功能）
 4. `bash ios/tools/archive.sh`：封存，完成後在 Organizer 按 Distribute App → App Store Connect
 5. TestFlight 裝到自己的 iPhone、iPad，照 `docs/device-checklist.md` 走語音、備份、飛航模式
    （第 10 課的 de l' 念成 de l'eau；聽得到法國口音的法文）

@@ -262,7 +262,7 @@ describe('裝置的語音（假的語音合成）', () => {
     vi.advanceTimersByTime(speech.VOICE_WAIT_MS);
     expect(speech.noFrenchVoice(speech.speechState())).toBe(true);
     const card = html(NoVoiceHint);
-    for (const must of ['iPhone、iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 法文', 'Windows：', 'Android：', '發音鍵先換成這張說明', '課文、單字卡、練習題照常可以用'])
+    for (const must of ['iPhone、iPad：設定 → 輔助使用 → 朗讀內容（新版系統叫「閱讀與朗讀」）→ 聲音 → 法文', 'Windows：', 'Android：', '發音鍵先換成這張說明', '課文、單字卡、練習題照常可以用'])
       expect(card, must).toContain(must);
   });
 

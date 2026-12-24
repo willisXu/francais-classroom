@@ -166,7 +166,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible, input[type='t
 
 /* ============ 今日 ============ */
 .tasks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
-.task { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.task { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px dashed var(--line); }
 .task:first-child { border-top: 0; }
 .task-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .task-title { font-weight: 600; }

@@ -1,8 +1,8 @@
 #!/bin/bash
 # 封存 App Store 用的版本（Release），完成後打開 Xcode 的 Organizer；上傳由 Willis 在 Organizer 按。不上傳、不送審、不改 repo。
 # 用法（在 repo 根目錄）：bash ios/tools/archive.sh
-# 需要 Xcode 已登入 Apple ID（Settings → Accounts，團隊 AH6JQ2CLG9）。Xcode 可能會在開發者帳號自動建立簽署憑證、
-# 描述檔與 App ID（-allowProvisioningUpdates）。結束碼：0 封存完成、1 失敗。
+# 需要 Xcode 已登入 Apple ID（Settings → Accounts，團隊 AH6JQ2CLG9）。Xcode 可能會在開發者帳號自動建立簽署憑證與
+# 描述檔（-allowProvisioningUpdates）。結束碼：0 封存完成、1 失敗。
 set -u
 ROOT="$(cd "$(dirname "${0}")/../.." && pwd)"
 PLISTBUDDY="${PLISTBUDDY:-/usr/libexec/PlistBuddy}" # 測試可以換成假的

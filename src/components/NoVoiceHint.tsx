@@ -25,8 +25,8 @@ export const CANADIAN_ONLY = '這台裝置只有加拿大法文語音，口音�
 export function InstallSteps() {
   return (
     <ul className="vnote-steps">
-      <li>iPhone、iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 法文，下載一個「法文（法國）」的聲音。</li>
-      <li>Mac：系統設定 → 輔助使用 → 朗讀內容 → 系統語音 → 管理語音，加入法文（法國）。</li>
+      <li>iPhone、iPad：設定 → 輔助使用 → 朗讀內容（新版系統叫「閱讀與朗讀」）→ 聲音 → 法文，下載一個「法文（法國）」的聲音。</li>
+      <li>Mac：系統設定 → 輔助使用 → 朗讀內容（新版系統叫「閱讀與朗讀」）→ 系統語音 → 管理語音，加入法文（法國）。</li>
       <li>Windows：用 Edge 打開這個網站（有線上的法文語音）；或到設定 → 時間與語言 → 語音 → 新增語音，加入「法文（法國）」（Chrome 可能看不到這種語音）。</li>
       <li>Android：設定 → 系統 → 語言（或「語言與輸入設定」）→ 文字轉語音輸出 → 偏好的引擎旁的設定 → 安裝語音資料 → 法文（法國）（各廠牌的選單名稱不太一樣，三星在「一般管理」底下）。</li>
     </ul>
@@ -73,7 +73,7 @@ export const MUTE_HINT = '聽不到？請檢查靜音開關與音量';
 export function MuteHint() {
   if (noFrenchVoice(useSpeech())) return null;
   // App 裡的發音用 playback（ios/Francais/FrancaisApp.swift），下面那段講網頁的說明不適用
-  if (isNativeApp()) return <p className="small">{MUTE_HINT}，也看看是不是連著耳機或藍牙喇叭。</p>;
+  if (isNativeApp()) return <p className="small">聽不到？請檢查音量，也看看是不是連著耳機或藍牙喇叭。</p>;
   return (
     <p className="small">
       {MUTE_HINT}：iPhone、iPad 開了靜音模式時，網頁念的法文可能沒有聲音，也不會出現錯誤訊息；關掉靜音、把音量調大，再按一次播放。
