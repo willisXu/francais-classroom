@@ -19,7 +19,11 @@ describe('隱私權政策與支援頁', () => {
       for (const m of html.matchAll(/href="(https?:[^"]+)"/g)) expect(m[1]).toMatch(/^https:\/\/github\.com\/willisXu\/francais-classroom/);
       expect([...html].filter((c) => SIMPLIFIED_ONLY.includes(c))).toEqual([]);
       expect(Object.keys(MAINLAND_TERMS).filter((t) => html.includes(t))).toEqual([]);
-      expect(html).not.toMatch(/mailto:|@icloud|@gmail/);
+      // 聯絡信箱只有這一個（Willis 2026-12-24 指定公開；App Store 的支援網址要有實際的聯絡方式）
+      const mails = [...html.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)].map((m) => m[0]);
+      expect(mails.length).toBeGreaterThan(0);
+      expect([...new Set(mails)]).toEqual(['zhixuan.willis@gmail.com']);
+      expect(html).toContain('href="mailto:zhixuan.willis@gmail.com"');
     });
 
   it('隱私權政策：不收集任何資料、App 與網頁版分開說明、第三方、兒童、變更、聯絡、英文摘要', () => {

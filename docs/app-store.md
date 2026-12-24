@@ -65,7 +65,7 @@
 - 關鍵字（100 字內，逗號分隔不空格）：法語,自學,發音,聽寫,冠詞,單字卡,背單字,文法,會話,A1,Français,French
   （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」不重複放。
   Apple 說明寫每個關鍵字要超過兩個字元：App Store Connect 不收兩個字的詞時，改填 法語學習,法語發音,單字卡,背單字,法文文法,法文會話,Français,French，88 個位元組）
-- 支援網址：https://willisxu.github.io/francais-classroom/support.html
+- 支援網址：https://willisxu.github.io/francais-classroom/support.html （有聯絡信箱：zhixuan.willis@gmail.com，Willis 2026-12-24 指定）
 - 行銷網址：（不填）
 - 描述（送審前照當時的課數、功能再看一次；只寫 App 裡真的有的功能）：
 
