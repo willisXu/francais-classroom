@@ -1,0 +1,669 @@
+{
+  "meta": {
+    "id": 12,
+    "unit": "A1-2",
+    "title": "Ça fait combien ?",
+    "headline": "餐廳二：數量、價格、結帳、單元複習",
+    "summary": "在市場買水果、在餐廳結帳：用 un kilo de、une bouteille de、un peu de、beaucoup de 說數量，用 coûter 問價錢，看懂、念出 4,50 € 這種標價，吃完會說 L'addition, s'il vous plaît. 最後複習第 9 到 12 課，做單元小測驗。",
+    "minutes": 35,
+    "goals": [
+      "說數量：[[un kilo de pommes]]、[[une bouteille d'eau]]、[[un peu de lait]]、[[beaucoup de fruits]]",
+      "問價錢：[[Les fraises coûtent combien ?]]、[[Ça fait combien ?]]",
+      "看懂、念出標價：[[4,50 €|quatre euros cinquante]]",
+      "說貴不貴：[[C'est un peu cher.]]",
+      "在餐廳結帳：[[L'addition, s'il vous plaît.]]"
+    ],
+    "grammar": [
+      "數量＋de、d'",
+      "beaucoup 和 beaucoup de",
+      "coûter：coûte、coûtent",
+      "價錢的寫法和念法",
+      "第 9–12 課複習"
+    ],
+    "words": [
+      "a1-0248", "a1-0249", "a1-0250", "a1-0251", "a1-0252", "a1-0253", "a1-0254", "a1-0255", "a1-0256", "a1-0257"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在市場買水果",
+          "scene": "星期六早上，Willis 在巴黎的市場買番茄和水果。他和攤販用 vous。",
+          "lines": [
+            { "who": "La vendeuse", "fr": "Bonjour, monsieur ! Vous désirez ?", "zh": "先生，早安！您想要什麼？", "lemmas": ["bonjour", "monsieur", "vous", "désirer"] },
+            { "who": "Willis", "fr": "Bonjour ! Je voudrais un kilo de tomates, s'il vous plaît.", "zh": "早安！我想要一公斤番茄，麻煩您。", "lemmas": ["bonjour", "je", "vouloir", "un", "kilo", "de", "tomate", "s'il vous plaît"] },
+            { "who": "La vendeuse", "fr": "Voilà. Et avec ça ?", "zh": "給您。還要什麼嗎？", "lemmas": ["voilà", "et avec ça"] },
+            { "who": "Willis", "fr": "Les fraises coûtent combien ?", "zh": "草莓多少錢？", "lemmas": ["le", "fraise", "coûter", "combien"] },
+            { "who": "La vendeuse", "fr": "Huit euros le kilo.", "zh": "一公斤八歐元。", "lemmas": ["huit", "euro", "le", "kilo"] },
+            { "who": "Willis", "fr": "C'est un peu cher. Et les pommes ?", "zh": "有點貴。那蘋果呢？", "lemmas": ["c'est", "un peu", "cher", "et", "le", "pomme"] },
+            { "who": "La vendeuse", "fr": "Trois euros le kilo. Elles sont très bonnes !", "zh": "一公斤三歐元。很好吃喔！", "lemmas": ["trois", "euro", "le", "kilo", "elles", "être", "très", "bon"] },
+            { "who": "Willis", "fr": "Alors, un kilo de pommes et deux poires.", "zh": "那就一公斤蘋果和兩顆梨子。", "lemmas": ["alors", "un", "kilo", "de", "pomme", "et", "deux", "poire"] },
+            { "who": "La vendeuse", "fr": "Très bien. C'est tout ?", "zh": "好的。就這些嗎？", "lemmas": ["très", "bien", "c'est", "tout"] },
+            { "who": "Willis", "fr": "Oui, c'est tout. Ça fait combien ?", "zh": "對，就這些。一共多少錢？", "lemmas": ["oui", "c'est", "tout", "ça fait", "combien"] },
+            { "who": "La vendeuse", "fr": "Ça fait 6,50 €.", "say": "Ça fait six euros cinquante.", "zh": "一共六歐元五十分。", "lemmas": ["ça fait", "six", "euro", "cinquante"] },
+            { "who": "Willis", "fr": "Voilà. Merci, au revoir !", "zh": "給您。謝謝，再見！", "lemmas": ["voilà", "merci", "au revoir"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "在餐廳結帳",
+          "scene": "晚上，Willis 和 Inès 在餐廳吃完主菜，服務生過來問要不要甜點。兩個人之間用 tu，和服務生用 vous。",
+          "lines": [
+            { "who": "Le serveur", "fr": "Vous prenez un dessert ?", "zh": "兩位要點甜點嗎？", "lemmas": ["vous", "prendre", "un", "dessert"] },
+            { "who": "Inès", "fr": "Oui, une salade de fruits, s'il vous plaît.", "zh": "要，一份水果沙拉，麻煩您。", "lemmas": ["oui", "un", "salade", "de", "fruit", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Et pour moi, un peu de fromage, s'il vous plaît.", "zh": "我要一點乳酪，麻煩您。", "lemmas": ["et", "pour", "moi", "un peu", "de", "fromage", "s'il vous plaît"] },
+            { "who": "Inès", "fr": "Tu manges beaucoup de fromage !", "zh": "你吃好多乳酪！", "lemmas": ["tu", "manger", "beaucoup", "de", "fromage"] },
+            { "who": "Willis", "fr": "Oui, j'aime beaucoup le fromage français !", "zh": "對，我很喜歡法國的乳酪！", "lemmas": ["oui", "je", "aimer", "beaucoup", "le", "fromage", "a1-0096"] },
+            { "who": "Willis", "fr": "Monsieur, l'addition, s'il vous plaît.", "zh": "先生，請給我們帳單，麻煩您。", "lemmas": ["monsieur", "le", "addition", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Voici l'addition.", "zh": "這是帳單。", "lemmas": ["voici", "le", "addition"] },
+            { "who": "Inès", "fr": "Ça fait combien ?", "zh": "一共多少錢？", "lemmas": ["ça fait", "combien"] },
+            { "who": "Willis", "fr": "Ça fait 38,90 €.", "say": "Ça fait trente-huit euros quatre-vingt-dix.", "zh": "一共三十八歐元九十分。", "lemmas": ["ça fait", "trente-huit", "euro", "quatre-vingt-dix"] },
+            { "who": "Inès", "fr": "Ce n'est pas cher !", "zh": "不貴耶！", "lemmas": ["ce", "ne", "être", "pas", "cher"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "買東西、結帳",
+          "items": [
+            "攤販問 [[Et avec ça ?]] 是問還要什麼。還要就接著說東西，不要了就說 [[C'est tout, merci.]]",
+            "在市場、商店付錢時問 [[Ça fait combien ?]] 或 [[C'est combien ?]]；在餐廳、咖啡館請服務生拿帳單，說 [[L'addition, s'il vous plaît.]]",
+            "[[la carte]] 是菜單，[[l'addition]] 是帳單，不要說反了。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantite",
+      "title": "數量＋de",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 10 課學過 [[un verre de lait]]：前面有「一杯」這種量的時候，後面只用 [[de]]。「一公斤」「一瓶」「一點」「很多」都一樣：**數量＋[[de]]＋名詞**，名詞前面不再放 [[le]]、[[la]]、[[les]]，碰到母音省略成 [[d'|de]]。"
+        },
+        {
+          "type": "table",
+          "head": ["數量", "子音前面", "母音前面"],
+          "rows": [
+            ["一公斤 [[un kilo de]]", "[[un kilo de tomates]]", "[[un kilo d'oranges]]"],
+            ["一瓶 [[une bouteille de]]", "[[une bouteille de vin]]", "[[une bouteille d'eau]]"],
+            ["一點 [[un peu de]]", "[[un peu de sucre]]", "[[un peu d'eau]]"],
+            ["很多 [[beaucoup de]]", "[[beaucoup de fruits]]", "[[beaucoup d'amis]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "不說 {{un kilo des tomates}}、{{beaucoup du fromage}}、{{une bouteille de l'eau}}，只用 [[de]] 或 [[d'|de]]。",
+            "可以一個一個數的東西用複數：[[un kilo de pommes]]、[[beaucoup de légumes]]；不能一個一個數的用單數：[[beaucoup de lait]]。",
+            "[[un peu de]] 後面接不能一個一個數的東西：[[un peu de lait]]、[[un peu de fromage]]。",
+            "兩公斤是 [[deux kilos de pommes]]，兩瓶是 [[deux bouteilles d'eau]]：[[kilos]]、[[bouteilles]] 要加 s，[[de]] 不變。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[[beaucoup]] 有兩種用法。說「很喜歡」時修飾動詞，後面照樣是 [[le]]、[[la]]、[[les]]；說「很多東西」時接 [[de]]。"
+        },
+        {
+          "type": "table",
+          "head": ["意思", "法文", "中文"],
+          "rows": [
+            ["很喜歡", "[[J'aime beaucoup le fromage.]]", "我很喜歡乳酪。"],
+            ["很多東西", "[[Je mange beaucoup de fromage.]]", "我吃很多乳酪。"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je voudrais deux kilos d'oranges.", "zh": "我想要兩公斤柳橙。", "lemmas": ["je", "vouloir", "deux", "kilo", "de", "orange"], "note": "[[oranges]] 是母音開頭，[[de]] 省略成 [[d'|de]]。" },
+            { "fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "一瓶水，麻煩您。", "lemmas": ["un", "bouteille", "de", "eau", "s'il vous plaît"], "note": "[[bouteille]] 念 [butɛj]，是陰性，用 [[une]]。" },
+            { "fr": "Je prends du thé avec un peu de miel.", "zh": "我喝茶加一點蜂蜜。", "lemmas": ["je", "prendre", "de", "le", "thé", "avec", "un peu", "miel"], "note": "[[thé]] 前面沒有數量，用 [[du]]；[[miel]] 前面有 [[un peu]]，用 [[de]]。" },
+            { "fr": "Elle mange beaucoup de fruits.", "zh": "她吃很多水果。", "lemmas": ["elle", "manger", "beaucoup", "de", "fruit"], "accept": ["Elles mangent beaucoup de fruits."], "note": "水果可以一個一個數，用複數 [[fruits]]；字尾的 ts 不念。" },
+            { "fr": "Vous buvez beaucoup d'eau ?", "zh": "您喝很多水嗎？", "lemmas": ["vous", "boire", "beaucoup", "de", "eau"], "note": "水不能一個一個數，用單數 [[eau]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prix",
+      "title": "問價錢、看標價",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 2 課學過 [[Les tomates, c'est combien ?]]，也可以用動詞 [[coûter]]（價錢是…）來問。它是 -er 動詞，字尾照第 11 課的規則：一樣東西用 [[coûte]]，複數用 [[coûtent]]，念法都是 [kut]。"
+        },
+        {
+          "type": "table",
+          "head": ["幾樣東西", "問", "回答"],
+          "rows": [
+            ["單數", "[[Le poulet coûte combien ?]]", "[[Il coûte neuf euros.]]"],
+            ["複數", "[[Les cerises coûtent combien ?]]", "[[Elles coûtent sept euros le kilo.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "「一公斤三歐元」是 [[trois euros le kilo]]，價錢在前、[[le kilo]] 在後。",
+            "一共多少錢用 [[ça fait]]：[[Ça fait combien ?]]；問其中一樣東西的價錢，用 [[coûter]] 或 [[c'est combien]]。",
+            "說「有點貴」用 [[C'est un peu cher.]]，形容詞前面的 [[un peu]] 不加 [[de]]；「很貴」是 [[C'est très cher.]]",
+            "[[cher]] 要跟著名詞變：[[Le vin est cher.]]、[[La chambre est chère.]]、[[Les fraises sont chères.]] 念法都一樣：[ʃɛʁ]。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "標價的寫法和台灣不一樣：小數點寫成**逗號**，[[€|euros]] 放在數字**後面**。念的時候，[[euros]] 移到中間，後面直接說幾分。"
+        },
+        {
+          "type": "table",
+          "head": ["標價", "念出來", "中文"],
+          "rows": [
+            ["[[1,20 €|un euro vingt]]", "[[un euro vingt]]", "一歐元二十分"],
+            ["[[4,50 €|quatre euros cinquante]]", "[[quatre euros cinquante]]", "四歐元五十分"],
+            ["[[9,95 €|neuf euros quatre-vingt-quinze]]", "[[neuf euros quatre-vingt-quinze]]", "九歐元九十五分"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Ça fait 4,50 €, madame.", "say": "Ça fait quatre euros cinquante, madame.", "zh": "女士，一共四歐元五十分。", "lemmas": ["ça fait", "quatre", "euro", "cinquante", "madame"], "note": "逗號不念，照 [[quatre euros cinquante]] 的順序說。" },
+            { "fr": "Une bouteille de lait coûte 1,20 €.", "say": "Une bouteille de lait coûte un euro vingt.", "zh": "一瓶牛奶一歐元二十分。", "lemmas": ["un", "bouteille", "de", "lait", "coûter", "euro", "vingt"], "note": "只有一歐元，[[euro]] 沒有 s。" },
+            { "fr": "Les cerises coûtent combien ?", "zh": "櫻桃多少錢？", "lemmas": ["le", "cerise", "coûter", "combien"], "note": "[[les cerises]] 是複數，寫 [[coûtent]]；字尾的 ent 不念。" },
+            { "fr": "Les fraises sont chères.", "zh": "草莓很貴。", "lemmas": ["le", "fraise", "être", "cher"], "note": "[[fraises]] 是陰性複數，寫 [[chères]]，念 [ʃɛʁ]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "買東西、結帳",
+          "items": [
+            { "id": "a1-0248", "fr": "coûter", "zh": "價錢是；花（多少錢）", "note": "[[il coûte]]、[[ils coûtent]]" },
+            { "id": "a1-0249", "fr": "cher", "zh": "貴的", "note": "陰性 [[chère]]" },
+            { "id": "a1-0250", "fr": "et avec ça", "zh": "還要什麼嗎？（店員問客人）", "note": "[[Et avec ça ?]]" },
+            { "id": "a1-0251", "fr": "alors", "zh": "那麼；那就", "note": "[[Alors, deux pommes.]]" },
+            { "id": "a1-0252", "fr": "bouteille", "zh": "瓶子；一瓶（的量）", "note": "陰性，[[une bouteille d'eau]]" },
+            { "id": "a1-0253", "fr": "addition", "zh": "（餐廳的）帳單", "note": "陰性，[[l'addition]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "水果",
+          "items": [
+            { "id": "a1-0254", "fr": "fruit", "zh": "水果", "note": "陽性，常用複數 [[des fruits]]" },
+            { "id": "a1-0255", "fr": "fraise", "zh": "草莓", "note": "陰性，[[une fraise]]" },
+            { "id": "a1-0256", "fr": "cerise", "zh": "櫻桃", "note": "陰性，[[une cerise]]" },
+            { "id": "a1-0257", "fr": "poire", "zh": "梨子", "note": "陰性，[[une poire]]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je voudrais un kilo ___ tomates.",
+              "zh": "我想要一公斤番茄。",
+              "options": ["de", "des", "les"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "數量後面只用 [[de]]：[[un kilo de tomates]]。",
+              "lemmas": ["je", "vouloir", "un", "kilo", "de", "le", "tomate"]
+            },
+            {
+              "kind": "choice",
+              "q": "「一瓶水」哪一個寫法對？",
+              "options": ["une bouteille d'eau", "une bouteille de l'eau", "une bouteille de eau"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "數量後面只用 [[de]]，碰到母音省略成 [[d'|de]]：[[une bouteille d'eau]]。",
+              "lemmas": ["un", "bouteille", "de", "eau"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je mange beaucoup ___ légumes.",
+              "zh": "我吃很多蔬菜。",
+              "options": ["de", "des", "les"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "「很多蔬菜」是 [[beaucoup de légumes]]，[[légumes]] 照樣有 s。",
+              "lemmas": ["je", "manger", "beaucoup", "de", "le", "légume"]
+            },
+            {
+              "kind": "choice",
+              "fr": "J'aime beaucoup ___ fromage.",
+              "zh": "我很喜歡乳酪。",
+              "options": ["le", "de", "du"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "這裡的 [[beaucoup]] 是說「很」喜歡，不是「很多」，[[aimer]] 後面照樣用 [[le]]。",
+              "lemmas": ["je", "aimer", "beaucoup", "le", "fromage"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Les pommes ___ combien ?",
+              "zh": "蘋果多少錢？",
+              "options": ["coûtent", "coûte", "coûtez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[les pommes]] 是複數，字尾用 -ent，不念；[[coûte]] 配單數，[[coûtez]] 配 [[vous]]。",
+              "lemmas": ["le", "pomme", "coûter", "combien"]
+            },
+            {
+              "kind": "choice",
+              "q": "「有點貴。」哪一個寫法對？",
+              "options": ["C'est un peu cher.", "C'est un peu de cher.", "C'est peu un cher."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[un peu]] 後面接名詞才加 [[de]]；[[cher]] 是形容詞，直接接。",
+              "lemmas": ["c'est", "un peu", "cher"]
+            },
+            {
+              "kind": "choice",
+              "q": "標價寫 4,50 €，怎麼念？",
+              "options": ["quatre euros cinquante", "quatre cinquante euros", "quarante-cinq euros"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[euros]] 放在中間，逗號不念；[[quarante-cinq euros]] 是四十五歐元。",
+              "lemmas": ["quatre", "euro", "cinquante", "quarante-cinq"]
+            },
+            {
+              "kind": "choice",
+              "q": "在餐廳吃完了，要請服務生拿帳單：",
+              "options": ["L'addition, s'il vous plaît.", "La carte, s'il vous plaît.", "Une table pour deux, s'il vous plaît."],
+              "answer": 0,
+              "why": "[[l'addition]] 是帳單，[[la carte]] 是菜單；第三句是進門要位子時說的。",
+              "lemmas": ["le", "addition", "carte", "un", "table", "pour", "deux", "s'il vous plaît"]
+            },
+            {
+              "kind": "choice",
+              "q": "攤販問 [[Et avec ça ?]]，你不用再買了，怎麼回答？",
+              "options": ["C'est tout, merci.", "Ça fait cinq euros.", "Enchanté, madame."],
+              "answer": 0,
+              "why": "[[C'est tout, merci.]] 是「就這些，謝謝」；第二句是攤販報價錢，第三句是初次見面時說的。",
+              "lemmas": ["c'est", "tout", "merci", "ça fait", "cinq", "euro", "enchanté", "madame"]
+            },
+            {
+              "kind": "order",
+              "zh": "我想要一瓶水，麻煩您。",
+              "tiles": ["Je", "voudrais", "une", "bouteille", "d'", "eau,", "s'il", "vous", "plaît."],
+              "lemmas": ["je", "vouloir", "un", "bouteille", "de", "eau", "s'il vous plaît"],
+              "why": "[[bouteille]] 是陰性，用 [[une]]；[[eau]] 前面的 [[de]] 省略成 [[d'|de]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "草莓一公斤八歐元。",
+              "tiles": ["Les", "fraises", "coûtent", "huit", "euros", "le", "kilo."],
+              "lemmas": ["le", "fraise", "coûter", "huit", "euro", "kilo"],
+              "why": "先說價錢，再說 [[le kilo]]（每公斤）。"
+            },
+            {
+              "kind": "order",
+              "zh": "我喝咖啡加一點牛奶。",
+              "tiles": ["Je", "prends", "du", "café", "avec", "un peu", "de", "lait."],
+              "lemmas": ["je", "prendre", "de", "le", "café", "avec", "un peu", "lait"],
+              "why": "[[café]] 前面沒有數量，用 [[du]]；[[lait]] 前面有 [[un peu]]，用 [[de]]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Ça fait sept euros soixante.",
+              "options": ["一共七歐元六十分。", "一共六歐元七十分。", "一共十七歐元六十分。"],
+              "answer": 0,
+              "why": "[[euros]] 前面是歐元 [[sept]]，後面是幾分 [[soixante]]；十七是 [[dix-sept]]。",
+              "lemmas": ["ça fait", "sept", "euro", "soixante"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Je voudrais un peu de lait.",
+              "options": ["我想要一點牛奶。", "我想要一瓶牛奶。", "我想要一杯牛奶。"],
+              "answer": 0,
+              "why": "[[un peu de]] 是「一點」；一瓶是 [[une bouteille de]]，一杯是 [[un verre de]]。",
+              "lemmas": ["je", "vouloir", "un peu", "de", "lait"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Les cerises coûtent cinq euros le kilo.",
+              "options": ["櫻桃一公斤五歐元。", "草莓一公斤五歐元。", "櫻桃一公斤十五歐元。"],
+              "answer": 0,
+              "why": "[[cerises]] [səʁiz] 是櫻桃，草莓是 [[fraises]] [fʁɛz]；十五是 [[quinze]]。",
+              "lemmas": ["le", "cerise", "coûter", "cinq", "euro", "kilo"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Ça fait combien ?",
+              "options": ["Ça fait neuf euros.", "Un kilo, s'il vous plaît.", "J'ai trente ans."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問的是一共多少錢，用 [[ça fait]]＋價錢回答；另外兩句說的是買多少和年齡。",
+              "lemmas": ["ça fait", "combien", "neuf", "euro", "un", "kilo", "s'il vous plaît", "je", "avoir", "trente", "an"]
+            },
+            {
+              "kind": "talk",
+              "q": "Emma 買了什麼？",
+              "lines": [
+                { "who": "Emma", "fr": "Les fraises coûtent combien ?", "lemmas": ["le", "fraise", "coûter", "combien"] },
+                { "who": "Le vendeur", "fr": "Dix euros le kilo, madame.", "lemmas": ["dix", "euro", "le", "kilo", "madame"] },
+                { "who": "Emma", "fr": "C'est cher ! Alors, un kilo de poires, s'il vous plaît.", "lemmas": ["c'est", "cher", "alors", "un", "kilo", "de", "poire", "s'il vous plaît"] }
+              ],
+              "options": ["一公斤梨子", "一公斤草莓", "十顆梨子"],
+              "answer": 0,
+              "why": "Emma 覺得草莓貴，改說 [[Alors, un kilo de poires]]；[[dix]] 是草莓的價錢。"
+            },
+            {
+              "kind": "talk",
+              "q": "一共多少錢？",
+              "lines": [
+                { "who": "Hugo", "fr": "L'addition, s'il vous plaît.", "lemmas": ["le", "addition", "s'il vous plaît"] },
+                { "who": "La serveuse", "fr": "Voilà, monsieur. Ça fait vingt-quatre euros trente.", "lemmas": ["voilà", "monsieur", "ça fait", "vingt-quatre", "euro", "trente"] }
+              ],
+              "options": ["二十四歐元三十分", "三十四歐元二十分", "八十四歐元三十分"],
+              "answer": 0,
+              "why": "[[vingt-quatre]] 是 24，後面的 [[trente]] 是三十分；84 是 [[quatre-vingt-quatre]]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "title": "單元複習：第 9–12 課",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "這個單元從咖啡館、朋友家走到餐廳和市場。做小測驗以前，先看一遍重點；不熟的回到那一課再看。"
+        },
+        {
+          "type": "table",
+          "head": ["課", "重點", "例子"],
+          "rows": [
+            ["第 9 課", "客氣地點東西；[[prendre]]、[[boire]]", "[[Je voudrais un café.]]、[[Vous prenez un thé ?]]、[[Tu bois un verre d'eau ?]]"],
+            ["第 10 課", "部分冠詞；否定後的 [[de]]", "[[Je prends du pain.]]、[[Je ne prends pas de pain.]]"],
+            ["第 11 課", "-er 動詞六個人稱；喜歡什麼、不吃什麼", "[[Nous mangeons.]]、[[Je préfère le poisson.]]"],
+            ["第 12 課", "數量＋[[de]]；問價錢、結帳", "[[un kilo de pommes]]、[[Ça fait combien ?]]"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "同一個名詞前面放什麼，看你要說什麼："
+        },
+        {
+          "type": "table",
+          "head": ["要說什麼", "用什麼", "例子"],
+          "rows": [
+            ["喜歡這種東西", "[[le]]、[[la]]、[[les]]", "[[J'aime le lait.]]"],
+            ["吃、喝一些", "[[du]]、[[de la]]、[[des]]", "[[Je bois du lait.]]"],
+            ["不吃、不喝", "[[pas de]]", "[[Je ne bois pas de lait.]]"],
+            ["說出數量", "數量＋[[de]]", "[[Je bois un peu de lait.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "數字",
+          "items": [
+            "70 到 79 是 60 往上加：[[soixante-douze]] 是 72。",
+            "80 到 99 是 80 往上加：[[quatre-vingt-deux]] 是 82，[[quatre-vingt-douze]] 是 92。",
+            "70 到 99 裡，只有 71 有 [[et]]：[[soixante et onze]]；81、91 沒有：[[quatre-vingt-un]]、[[quatre-vingt-onze]]。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-quiz",
+      "title": "單元小測驗",
+      "blocks": [
+        {
+          "type": "drill",
+          "title": "單元小測驗",
+          "intro": "第 9～12 課的複習：點餐、prendre 和 boire、部分冠詞、否定後的 de、-er 動詞、喜歡什麼、數量、價錢與結帳、數字 70～99。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Qu'est-ce que vous ___, madame ?",
+              "zh": "女士，您要喝什麼？",
+              "options": ["buvez", "bois", "boivez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[boire]] 配 [[vous]] 是 [[vous buvez]]；[[bois]] 配 [[je]]、[[tu]]（第 9 課）。",
+              "lemmas": ["qu'est-ce que", "vous", "boire", "madame"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Tu ___ un thé ou un café ?",
+              "zh": "你要茶還是咖啡？",
+              "options": ["prends", "prenez", "prendre"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[tu]] 配 [[prends]]；[[prenez]] 配 [[vous]]，[[prendre]] 是原形（第 9 課）。",
+              "lemmas": ["tu", "prendre", "un", "thé", "ou", "café"]
+            },
+            {
+              "kind": "choice",
+              "q": "服務生問 [[Vous désirez ?]]，怎麼回答？",
+              "options": ["Je voudrais une salade, s'il vous plaît.", "Ça fait douze euros.", "Très bien, et vous ?"],
+              "answer": 0,
+              "why": "服務生問您想要什麼，用 [[je voudrais]]＋東西回答（第 9 課）；第二句是報價錢，第三句是回答「您好嗎？」。",
+              "lemmas": ["je", "vouloir", "un", "salade", "s'il vous plaît", "ça fait", "douze", "euro", "très", "bien", "et", "vous"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je prends du pain avec ___ confiture.",
+              "zh": "我吃麵包配果醬。",
+              "options": ["de la", "du", "de l'"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[confiture]] 是陰性、子音開頭，「一些」用 [[de la]]（第 10 課）。",
+              "lemmas": ["je", "prendre", "de", "le", "pain", "avec", "confiture"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ne bois pas ___ lait.",
+              "zh": "我不喝牛奶。",
+              "options": ["de", "du", "un"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "否定以後 [[du]] 換成 [[de]]：[[pas de lait]]（第 10 課）。",
+              "lemmas": ["je", "ne", "boire", "pas", "de", "lait"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Nous ___ au restaurant.",
+              "zh": "我們在餐廳吃飯。",
+              "options": ["mangeons", "mangons", "mangez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[nous mangeons]] 的 g 後面多一個 e，才會念 [ʒ]；[[mangez]] 配 [[vous]]（第 11 課）。",
+              "lemmas": ["nous", "manger", "à", "le", "restaurant"]
+            },
+            {
+              "kind": "choice",
+              "fr": "J'aime ___ légumes.",
+              "zh": "我喜歡蔬菜。",
+              "options": ["les", "des", "de"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "說喜歡一種東西用 [[le]]、[[la]]、[[les]]；吃一些才用 [[des]]：[[Je mange des légumes.]]（第 11 課）。",
+              "lemmas": ["je", "aimer", "le", "légume"]
+            },
+            {
+              "kind": "choice",
+              "q": "「95」法文怎麼說？",
+              "options": ["quatre-vingt-quinze", "quatre-vingt-cinq", "soixante-quinze"],
+              "answer": 0,
+              "why": "95 是「八十＋十五」（第 11 課）；[[quatre-vingt-cinq]] 是 85，[[soixante-quinze]] 是 75。",
+              "lemmas": ["quatre-vingt-quinze", "quatre-vingt-cinq", "soixante-quinze"]
+            },
+            {
+              "kind": "choice",
+              "q": "「一公斤柳橙」哪一個寫法對？",
+              "options": ["un kilo d'oranges", "un kilo des oranges", "un kilo de oranges"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "數量後面只用 [[de]]，碰到母音省略成 [[d'|de]]（第 12 課）。",
+              "lemmas": ["un", "kilo", "de", "orange"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Les cerises sont ___.",
+              "zh": "櫻桃很貴。",
+              "options": ["chères", "cher", "chère"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[les cerises]] 是陰性複數，形容詞寫 [[chères]]；三個寫法念起來都一樣（第 12 課）。",
+              "lemmas": ["le", "cerise", "être", "cher"]
+            },
+            {
+              "kind": "order",
+              "zh": "你要吃麵包配奶油嗎？",
+              "tiles": ["Tu", "prends", "du", "pain", "avec", "du", "beurre ?"],
+              "lemmas": ["tu", "prendre", "de", "le", "pain", "avec", "beurre"],
+              "why": "[[pain]]、[[beurre]] 都是陽性，前面各有一個 [[du]]（第 10 課）。"
+            },
+            {
+              "kind": "order",
+              "zh": "我不吃肉，不過我喜歡魚。",
+              "tiles": ["Je", "ne", "mange", "pas", "de", "viande,", "mais", "j'", "aime", "le", "poisson."],
+              "lemmas": ["je", "ne", "manger", "pas", "de", "viande", "mais", "aimer", "le", "poisson"],
+              "why": "不吃用 [[pas de]]，喜歡用 [[le]]（第 11 課）。"
+            },
+            {
+              "kind": "order",
+              "zh": "他們吃很多水果。",
+              "tiles": ["Ils", "mangent", "beaucoup", "de", "fruits."],
+              "lemmas": ["ils", "manger", "beaucoup", "de", "fruit"],
+              "why": "[[beaucoup]] 放在動詞後面，「很多水果」是 [[beaucoup de fruits]]（第 12 課）。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Ça fait douze euros soixante-quinze.",
+              "options": ["一共十二歐元七十五分。", "一共十二歐元六十五分。", "一共兩歐元七十五分。"],
+              "answer": 0,
+              "why": "[[soixante-quinze]] 是「六十＋十五」，75（第 9 課）；65 是 [[soixante-cinq]]，兩歐元是 [[deux euros]]。",
+              "lemmas": ["ça fait", "douze", "euro", "soixante-quinze"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Je ne prends pas de sucre.",
+              "options": ["我不加糖。", "我要加糖。", "我不加牛奶。"],
+              "answer": 0,
+              "why": "聽到 [[pas de]] 就是不要；[[sucre]] 是糖，牛奶是 [[lait]]（第 10 課）。",
+              "lemmas": ["je", "ne", "prendre", "pas", "de", "sucre"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Nous préférons le thé.",
+              "options": ["我們比較喜歡茶。", "您比較喜歡茶。", "我們比較喜歡咖啡。"],
+              "answer": 0,
+              "why": "字尾 -ons 念 [ɔ̃]，配 [[nous]]；「您比較喜歡」是 [[vous préférez]]（第 11 課）。",
+              "lemmas": ["nous", "préférer", "le", "thé"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Les poires coûtent combien ?",
+              "options": ["Quatre euros le kilo.", "Deux poires, s'il vous plaît.", "Oui, c'est tout."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問的是價錢，回答 [[quatre euros le kilo]]（第 12 課）；另外兩句是客人說要買多少、就這些。",
+              "lemmas": ["le", "poire", "coûter", "combien", "quatre", "euro", "kilo", "deux", "s'il vous plaît", "oui", "c'est", "tout"]
+            },
+            {
+              "kind": "talk",
+              "q": "Hugo 要喝什麼？",
+              "lines": [
+                { "who": "Léa", "fr": "Hugo, tu prends du café ?", "lemmas": ["tu", "prendre", "de", "le", "café"] },
+                { "who": "Hugo", "fr": "Non, merci. Je préfère le thé, avec un peu de miel.", "lemmas": ["non", "merci", "je", "préférer", "le", "thé", "avec", "un peu", "de", "miel"] }
+              ],
+              "options": ["茶加一點蜂蜜", "咖啡加一點蜂蜜", "茶，什麼都不加"],
+              "answer": 0,
+              "why": "Hugo 不要咖啡，說 [[je préfère le thé]]（第 11 課），再加 [[un peu de miel]]（第 12 課）。"
+            },
+            {
+              "kind": "talk",
+              "q": "Girard 女士買了幾公斤番茄？",
+              "lines": [
+                { "who": "Le vendeur", "fr": "Bonjour, madame ! Vous désirez ?", "lemmas": ["bonjour", "madame", "vous", "désirer"] },
+                { "who": "Madame Girard", "fr": "Deux kilos de tomates et un kilo de pommes, s'il vous plaît.", "lemmas": ["deux", "kilo", "de", "tomate", "et", "un", "pomme", "s'il vous plaît"] }
+              ],
+              "options": ["兩公斤", "一公斤", "三公斤"],
+              "answer": 0,
+              "why": "[[deux kilos de tomates]] 是兩公斤番茄；一公斤的是蘋果 [[pommes]]（第 12 課）。"
+            },
+            {
+              "kind": "talk",
+              "q": "Paul 要付多少錢？",
+              "lines": [
+                { "who": "Paul", "fr": "L'addition, s'il vous plaît. Ça fait combien ?", "lemmas": ["le", "addition", "s'il vous plaît", "ça fait", "combien"] },
+                { "who": "Le serveur", "fr": "Ça fait quatre-vingt-deux euros, monsieur.", "lemmas": ["ça fait", "quatre-vingt-deux", "euro", "monsieur"] }
+              ],
+              "options": ["八十二歐元", "九十二歐元", "二十二歐元"],
+              "answer": 0,
+              "why": "[[quatre-vingt-deux]] 是「八十＋二」，82（第 10 課）；92 是 [[quatre-vingt-douze]]，22 是 [[vingt-deux]]。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；第三遍自己當客人，把水果和數量換成自己想買的。",
+    "對比念五遍：du lait／un peu de lait、des fruits／beaucoup de fruits、quatre euros cinquante／quarante-cinq euros、la carte／l'addition，錄下來聽聽看。",
+    {
+      "text": "在空格填 de 或 d'：un kilo ___ cerises、une bouteille ___ eau、un peu ___ beurre、beaucoup ___ amis、deux kilos ___ oranges。",
+      "answers": ["un kilo de cerises, une bouteille d'eau, un peu de beurre, beaucoup d'amis, deux kilos d'oranges"],
+      "check": [
+        "eau、amis、oranges 是母音開頭，用 d'，撇號後面不空格",
+        "數量後面沒有 du、de la、des"
+      ]
+    },
+    {
+      "text": "在市場買水果，用法文寫：「您好！我想要一公斤蘋果和兩顆梨子，麻煩您。」「草莓多少錢？」「有點貴。」",
+      "answers": ["Bonjour ! Je voudrais un kilo de pommes et deux poires, s'il vous plaît. Les fraises coûtent combien ? C'est un peu cher."],
+      "check": [
+        "kilo 後面接 de，pommes、poires 有 s",
+        "fraises 是複數，用 coûtent；也可以寫 Les fraises, c'est combien ?",
+        "un peu cher 中間沒有 de"
+      ]
+    },
+    {
+      "text": "把標價寫成念的樣子：2,30 €、5,75 €、8,95 €。",
+      "answers": ["deux euros trente, cinq euros soixante-quinze, huit euros quatre-vingt-quinze"],
+      "check": [
+        "euros 放在中間，逗號不寫出來",
+        "75 是「六十＋十五」，95 是「八十＋十五」"
+      ]
+    },
+    {
+      "text": "在餐廳結帳，用法文寫：客人說「請給我帳單，麻煩您。」，再問「一共多少錢？」，服務生回答「一共二十六歐元。」",
+      "answers": ["L'addition, s'il vous plaît. Ça fait combien ? Ça fait vingt-six euros."],
+      "check": [
+        "addition 是母音開頭，前面用 l'",
+        "ça 的 ç 有小尾巴；? 前面空一格"
+      ]
+    },
+    {
+      "text": "用法文寫三句話，用上 beaucoup 和 un peu：很喜歡什麼、吃很多什麼、喝什麼加一點什麼。",
+      "answers": ["J'aime beaucoup les fruits. Je mange beaucoup de légumes. Je bois du thé avec un peu de lait."],
+      "check": [
+        "很喜歡：beaucoup 後面用 le、la、les",
+        "很多、一點：後面用 de 或 d'"
+      ]
+    }
+  ]
+}

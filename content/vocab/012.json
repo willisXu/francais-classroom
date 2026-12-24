@@ -1,0 +1,14 @@
+{
+  "items": [
+    {"id": "a1-0248", "lemma": "coûter", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "價錢是；花（多少錢）", "ex": {"fr": "Les pommes coûtent combien ?", "zh": "蘋果多少錢？"}, "note": "û 有小帽子，念 [u]：[kute]；elle coûte、elles coûtent 都念 [kut]", "level": "A1", "lesson": 12, "topic": "買東西"},
+    {"id": "a1-0249", "lemma": "cher", "pos": "adjective", "zh": "貴的", "ex": {"fr": "C'est un peu cher.", "zh": "有點貴。"}, "note": "字尾的 r 要念：[ʃɛʁ]；陰性 chère 念法一樣", "level": "A1", "lesson": 12, "topic": "買東西"},
+    {"id": "a1-0250", "lemma": "et avec ça", "pos": "expression", "zh": "還要什麼嗎？（店員問客人）", "ex": {"fr": "Voilà. Et avec ça ?", "zh": "給您。還要什麼嗎？"}, "note": "avec 的 c 念 [k]，ça 的 ç 念 [s]：[e avɛk sa]", "level": "A1", "lesson": 12, "topic": "買東西"},
+    {"id": "a1-0251", "lemma": "alors", "pos": "adverb", "zh": "那麼；那就", "ex": {"fr": "Alors, deux pommes, s'il vous plaît.", "zh": "那就兩顆蘋果，麻煩您。"}, "note": "字尾的 s 不念：[alɔʁ]", "level": "A1", "lesson": 12, "topic": "買東西"},
+    {"id": "a1-0252", "lemma": "bouteille", "pos": "noun", "gender": "f", "zh": "瓶子；一瓶（的量）", "ex": {"fr": "Une bouteille d'eau, s'il vous plaît.", "zh": "一瓶水，麻煩您。"}, "note": "ou 念 [u]，eille 念 [ɛj]：[butɛj]", "level": "A1", "lesson": 12, "topic": "買東西"},
+    {"id": "a1-0253", "lemma": "addition", "pos": "noun", "gender": "f", "zh": "（餐廳的）帳單", "ex": {"fr": "L'addition, s'il vous plaît.", "zh": "請給我帳單，麻煩您。"}, "note": "tion 念 [sjɔ̃]：[adisjɔ̃]；在餐廳、咖啡館結帳時說", "level": "A1", "lesson": 12, "topic": "在餐廳"},
+    {"id": "a1-0254", "lemma": "fruit", "pos": "noun", "gender": "m", "zh": "水果", "ex": {"fr": "J'aime les fruits.", "zh": "我喜歡水果。"}, "note": "ui 念 [ɥi]，字尾的 t 不念：[fʁɥi]", "level": "A1", "lesson": 12, "topic": "水果"},
+    {"id": "a1-0255", "lemma": "fraise", "pos": "noun", "gender": "f", "zh": "草莓", "ex": {"fr": "Un kilo de fraises, s'il vous plaît.", "zh": "一公斤草莓，麻煩您。"}, "note": "ai 念 [ɛ]，s 念 [z]：[fʁɛz]", "level": "A1", "lesson": 12, "topic": "水果"},
+    {"id": "a1-0256", "lemma": "cerise", "pos": "noun", "gender": "f", "zh": "櫻桃", "ex": {"fr": "Les cerises sont un peu chères.", "zh": "櫻桃有點貴。"}, "note": "開頭的 c 念 [s]，後面的 s 念 [z]：[səʁiz]", "level": "A1", "lesson": 12, "topic": "水果"},
+    {"id": "a1-0257", "lemma": "poire", "pos": "noun", "gender": "f", "zh": "梨子", "ex": {"fr": "Je voudrais deux poires.", "zh": "我想要兩顆梨子。"}, "note": "oi 念 [wa]：[pwaʁ]", "level": "A1", "lesson": 12, "topic": "水果"}
+  ]
+}
