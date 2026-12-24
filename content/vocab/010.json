@@ -1,0 +1,21 @@
+{
+  "items": [
+    {"id": "a1-0204", "lemma": "confiture", "pos": "noun", "gender": "f", "count": "mass", "zh": "果醬", "ex": {"fr": "Je voudrais de la confiture.", "zh": "我想要一些果醬。"}, "note": "on 是鼻音，字尾的 e 不念：[kɔ̃fityʁ]；「一些果醬」是 de la confiture", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0205", "lemma": "lait", "pos": "noun", "gender": "m", "count": "mass", "zh": "牛奶", "ex": {"fr": "Je bois du lait.", "zh": "我喝牛奶。"}, "note": "ai 念 [ɛ]，字尾的 t 不念：[lɛ]；café au lait 裡的 lait 就是這個字", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0206", "lemma": "sucre", "pos": "noun", "gender": "m", "count": "mass", "zh": "糖", "ex": {"fr": "Je ne prends pas de sucre.", "zh": "我不加糖。"}, "note": "u 念 [y]，字尾的 e 不念：[sykʁ]", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0207", "lemma": "miel", "pos": "noun", "gender": "m", "count": "mass", "zh": "蜂蜜", "ex": {"fr": "Du thé avec du miel, s'il vous plaît.", "zh": "茶加蜂蜜，麻煩您。"}, "note": "字尾的 l 要念：[mjɛl]", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0208", "lemma": "brioche", "pos": "noun", "gender": "f", "zh": "布里歐麵包（加了奶油和蛋的鬆軟麵包）", "ex": {"fr": "Tu prends de la brioche ?", "zh": "你要吃布里歐麵包嗎？"}, "note": "ch 念 [ʃ]：[bʁijɔʃ]；整個是 une brioche，吃一些是 de la brioche", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0209", "lemma": "chocolat", "pos": "noun", "gender": "m", "zh": "巧克力", "ex": {"fr": "J'aime le chocolat.", "zh": "我喜歡巧克力。"}, "note": "ch 念 [ʃ]，字尾的 t 不念：[ʃɔkɔla]；「一些巧克力」是 du chocolat", "level": "A1", "lesson": 10, "topic": "早餐"},
+    {"id": "a1-0210", "lemma": "chez", "pos": "preposition", "zh": "在…家", "ex": {"fr": "Je suis chez Léa.", "zh": "我在 Léa 家。"}, "note": "後面接人：chez Léa、chez moi（我家）；字尾的 z 在子音前面不念：[ʃe]", "level": "A1", "lesson": 10, "topic": "在朋友家"},
+    {"id": "a1-0211", "lemma": "quatre-vingts", "pos": "number", "zh": "八十（80）", "ex": {"fr": "C'est quatre-vingts euros.", "zh": "一共八十歐元。"}, "note": "四個二十，字尾有 s。單獨念 [katʁəvɛ̃]；後面接 euros 時 s 念 [z]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0212", "lemma": "quatre-vingt-un", "pos": "number", "zh": "八十一（81）", "ex": {"fr": "J'ai quatre-vingt-un ans.", "zh": "我八十一歲。"}, "note": "中間沒有 et，vingt 的 t 不念：[katʁəvɛ̃ɛ̃]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0213", "lemma": "quatre-vingt-deux", "pos": "number", "zh": "八十二（82）", "note": "後面還有數字，vingt 沒有 s，t 也不念：[katʁəvɛ̃dø]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0214", "lemma": "quatre-vingt-trois", "pos": "number", "zh": "八十三（83）", "note": "vingt 的 t 不念：[katʁəvɛ̃tʁwa]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0215", "lemma": "quatre-vingt-quatre", "pos": "number", "zh": "八十四（84）", "ex": {"fr": "C'est le numéro quatre-vingt-quatre.", "zh": "這是八十四號。"}, "note": "前後各有一個 quatre：[katʁəvɛ̃katʁ]。24 是 vingt-quatre", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0216", "lemma": "quatre-vingt-cinq", "pos": "number", "zh": "八十五（85）", "ex": {"fr": "Ça fait quatre-vingt-cinq euros.", "zh": "一共八十五歐元。"}, "note": "vingt 的 t 不念：[katʁəvɛ̃sɛ̃k]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0217", "lemma": "quatre-vingt-six", "pos": "number", "zh": "八十六（86）", "note": "單獨念時字尾的 x 念 [s]：[katʁəvɛ̃sis]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0218", "lemma": "quatre-vingt-sept", "pos": "number", "zh": "八十七（87）", "note": "sept 的 p 不念，t 要念：[katʁəvɛ̃sɛt]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0219", "lemma": "quatre-vingt-huit", "pos": "number", "zh": "八十八（88）", "ex": {"fr": "C'est la chambre quatre-vingt-huit.", "zh": "這是八十八號房。"}, "note": "vingt 的 t 不念，huit 單獨念時 t 要念：[katʁəvɛ̃ɥit]", "level": "A1", "lesson": 10, "topic": "數字"},
+    {"id": "a1-0220", "lemma": "quatre-vingt-neuf", "pos": "number", "zh": "八十九（89）", "note": "neuf 的 f 要念：[katʁəvɛ̃nœf]", "level": "A1", "lesson": 10, "topic": "數字"}
+  ]
+}

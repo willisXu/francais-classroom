@@ -1,0 +1,486 @@
+{
+  "meta": {
+    "id": 10,
+    "unit": "A1-2",
+    "title": "Tu prends du café ?",
+    "headline": "咖啡館二：在朋友家吃早餐、部分冠詞、否定後的 de",
+    "summary": "到朋友家吃早餐：用 du、de la、de l' 說「一些」麵包、果醬、水，用 pas de 說不喝、不吃什麼，也分清楚「喜歡咖啡」和「喝咖啡」的冠詞。數字學到 89，聽得懂門牌和年齡。",
+    "minutes": 30,
+    "goals": [
+      "用部分冠詞說「一些」：[[du pain]]、[[de la confiture]]、[[de l'eau]]",
+      "說不吃、不喝什麼：[[Je ne bois pas de café.]]",
+      "分清楚 [[J'aime le café.]] 和 [[Je bois du café.]]",
+      "在朋友家問人、回答要吃什麼：[[Tu prends du café ?]]",
+      "聽懂、說出 80 到 89"
+    ],
+    "grammar": [
+      "部分冠詞 du、de la、de l'",
+      "否定後的 de：pas de、pas d'",
+      "aimer 後面用 le、la、l'",
+      "chez＋人",
+      "數字 80–89"
+    ],
+    "words": [
+      "a1-0204", "a1-0205", "a1-0206", "a1-0207", "a1-0208", "a1-0209", "a1-0210",
+      "a1-0211", "a1-0212", "a1-0213", "a1-0214", "a1-0215", "a1-0216", "a1-0217", "a1-0218", "a1-0219", "a1-0220"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在 Léa 家吃早餐",
+          "scene": "星期六早上，Léa 請 Willis 到家裡吃早餐。Willis 先在樓下用對講機確認門牌，再帶著可頌上樓。兩個人是朋友，用 tu。",
+          "lines": [
+            { "who": "Willis", "fr": "Bonjour, Léa ! C'est le numéro quatre-vingt-quatre ?", "zh": "Léa，早安！是八十四號嗎？", "lemmas": ["bonjour", "c'est", "le", "numéro", "quatre-vingt-quatre"] },
+            { "who": "Léa", "fr": "Oui, quatre-vingt-quatre !", "zh": "對，八十四！", "lemmas": ["oui", "quatre-vingt-quatre"] },
+            { "who": "Willis", "fr": "Voici des croissants.", "zh": "這是可頌，給妳。", "lemmas": ["voici", "un", "croissant"] },
+            { "who": "Léa", "fr": "Merci beaucoup ! Tu prends du café ?", "zh": "非常謝謝！你要喝咖啡嗎？", "lemmas": ["merci", "beaucoup", "tu", "prendre", "de", "le", "café"] },
+            { "who": "Willis", "fr": "Oui, merci. Avec du lait.", "zh": "好，謝謝。要加牛奶。", "lemmas": ["oui", "merci", "avec", "de", "le", "lait"] },
+            { "who": "Léa", "fr": "Et du sucre ?", "zh": "要糖嗎？", "lemmas": ["et", "de", "le", "sucre"] },
+            { "who": "Willis", "fr": "Non, je ne prends pas de sucre.", "zh": "不用，我不加糖。", "lemmas": ["non", "je", "ne", "prendre", "pas", "de", "sucre"] },
+            { "who": "Léa", "fr": "Tu prends du pain ou de la brioche ?", "zh": "你要吃麵包還是布里歐麵包？", "lemmas": ["tu", "prendre", "de", "le", "pain", "ou", "brioche"] },
+            { "who": "Willis", "fr": "Du pain, avec du beurre et de la confiture.", "zh": "麵包，配奶油和果醬。", "lemmas": ["de", "le", "pain", "avec", "beurre", "et", "confiture"] },
+            { "who": "Willis", "fr": "Et toi, tu prends du thé ?", "zh": "妳呢？妳喝茶嗎？", "lemmas": ["et", "toi", "tu", "prendre", "de", "le", "thé"] },
+            { "who": "Léa", "fr": "Oui, avec du miel. Je ne bois pas de café.", "zh": "對，加蜂蜜。我不喝咖啡。", "lemmas": ["oui", "avec", "de", "le", "miel", "je", "ne", "boire", "pas", "café"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "鄰居也來了",
+          "scene": "Léa 的鄰居 Dubois 女士也來一起吃早餐。Léa 和 Willis 對她用 vous。",
+          "lines": [
+            { "who": "Léa", "fr": "Voici madame Dubois, ma voisine.", "zh": "這是我的鄰居，Dubois 女士。", "lemmas": ["voici", "madame", "mon", "voisin"] },
+            { "who": "Willis", "fr": "Bonjour, madame ! Enchanté !", "zh": "女士，早安！很高興認識您！", "lemmas": ["bonjour", "madame", "enchanté"], "accept": ["Bonjour, madame ! Enchantée !"] },
+            { "who": "Léa", "fr": "Vous prenez du café, madame ?", "zh": "女士，您要喝咖啡嗎？", "lemmas": ["vous", "prendre", "de", "le", "café", "madame"] },
+            { "who": "Madame Dubois", "fr": "Non, merci. Je voudrais de l'eau, s'il vous plaît.", "zh": "不用，謝謝。我想要一些水，麻煩您。", "lemmas": ["non", "merci", "je", "vouloir", "de", "le", "eau", "s'il vous plaît"] },
+            { "who": "Willis", "fr": "Vous prenez du fromage ?", "zh": "您要吃乳酪嗎？", "lemmas": ["vous", "prendre", "de", "le", "fromage"] },
+            { "who": "Madame Dubois", "fr": "Non, je ne prends pas de fromage.", "zh": "不要，我不吃乳酪。", "lemmas": ["non", "je", "ne", "prendre", "pas", "de", "fromage"] },
+            { "who": "Madame Dubois", "fr": "Mais je voudrais du pain et du beurre.", "zh": "不過我想要一些麵包和奶油。", "lemmas": ["mais", "je", "vouloir", "de", "le", "pain", "et", "beurre"] },
+            { "who": "Madame Dubois", "fr": "J'ai quatre-vingt-un ans et j'aime le beurre !", "zh": "我八十一歲，我喜歡奶油！", "lemmas": ["je", "avoir", "quatre-vingt-un", "an", "et", "aimer", "le", "beurre"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "在朋友家",
+          "items": [
+            "「在某人家」用 [[chez]]＋人：[[chez Léa]]（在 Léa 家）、[[chez moi]]（在我家）。[[chez]] 後面接人，不接地方。",
+            "主人問 [[Tu prends du café ?]]，要就說 [[Oui, merci.]]，不要就說 [[Non, merci.]]",
+            "在咖啡館點一杯，說 [[un café]]；在家裡倒一些來喝，說 [[du café]]。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partitif",
+      "title": "部分冠詞：du、de la、de l'",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "麵包、果醬、水這些東西，吃喝的時候只取**一部分**，不是一個一個數。這時名詞前面用**部分冠詞**，意思是「一些」。中文常常不說「一些」，法文卻不能省：「我吃麵包」是 [[Je prends du pain.]]，不說 {{Je prends pain}}。"
+        },
+        {
+          "type": "table",
+          "head": ["名詞", "部分冠詞", "例子", "中文"],
+          "rows": [
+            ["陽性，子音開頭", "[[du]] [dy]", "[[du pain]]、[[du lait]]", "一些麵包、一些牛奶"],
+            ["陰性，子音開頭", "[[de la]] [də la]", "[[de la confiture]]", "一些果醬"],
+            ["母音開頭（陽性、陰性都一樣）", "[[de l'|de l]]", "[[de l'eau]] [də lo]", "一些水"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[du]] 就是 {{de le}} 合在一起，一定要寫成一個字。",
+            "[[eau]] 是陰性，可是開頭是母音，所以說 [[de l'eau]]，不說 {{de la eau}}。",
+            "可以一個一個數的東西照樣用 [[un]]、[[une]]、[[des]]：[[un croissant]]、[[des croissants]]。",
+            "有些東西兩種都能說，意思不同：[[un pain]] 是一個麵包，[[du pain]] 是一些麵包。",
+            "前面有 [[un verre]] 這種量的時候只用 [[de]]：[[un verre de lait]]、[[un verre d'eau]]。"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[du]] 念 [dy]，u 和 [[rue]] 的 u 一樣，嘴巴要嘟起來；不要念成 [du]。",
+            "[[de l'eau]] 念 [də lo]：[[l']] 和 [[eau]] 連成一個音節。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "動詞用第 9 課學過的兩個：[[prendre]] 吃的、喝的都可以，[[boire]] 只用在飲料。[[Je prends du pain.]] 是「我吃麵包」，[[Je bois du lait.]] 是「我喝牛奶」。"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je prends du pain avec du fromage.", "zh": "我吃麵包配乳酪。", "lemmas": ["je", "prendre", "de", "le", "pain", "avec", "fromage"], "note": "[[pain]]、[[fromage]] 都是陽性，兩個都用 [[du]]。" },
+            { "fr": "Vous prenez de la confiture ?", "zh": "您要果醬嗎？", "lemmas": ["vous", "prendre", "de", "le", "confiture"], "note": "[[confiture]] 是陰性，用 [[de la]]。" },
+            { "fr": "Tu bois de l'eau ?", "zh": "你喝水嗎？", "lemmas": ["tu", "boire", "de", "le", "eau"], "note": "母音開頭，用 [[de l'|de l]]。" },
+            { "fr": "Je voudrais du thé avec du lait.", "zh": "我想要茶加牛奶。", "lemmas": ["je", "vouloir", "de", "le", "thé", "avec", "lait"], "note": "[[avec]] 是「和、加」，後面照樣要有部分冠詞。" },
+            { "fr": "Je prends un croissant et de la brioche.", "zh": "我要一個可頌和一些布里歐麵包。", "lemmas": ["je", "prendre", "un", "croissant", "et", "de", "le", "brioche"], "note": "可頌一個一個數，用 [[un]]；布里歐麵包切一些來吃，用 [[de la]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pas-de",
+      "title": "否定後的 de",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 7 課學過：說「沒有」時，[[un]]、[[une]]、[[des]] 換成 [[de]]。部分冠詞也一樣，否定以後 [[du]]、[[de la]]、[[de l'|de l]] 全部換成 [[de]]，碰到母音省略成 [[d'|de]]。"
+        },
+        {
+          "type": "table",
+          "head": ["肯定", "否定", "否定的中文"],
+          "rows": [
+            ["[[Je bois du café.]]", "[[Je ne bois pas de café.]]", "我不喝咖啡。"],
+            ["[[Je prends de la confiture.]]", "[[Je ne prends pas de confiture.]]", "我不吃果醬。"],
+            ["[[Je bois de l'eau.]]", "[[Je ne bois pas d'eau.]]", "我不喝水。"],
+            ["[[Je prends un croissant.]]", "[[Je ne prends pas de croissant.]]", "我不要可頌。"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "否定後的 [[de]] 不分陰陽性：[[pas de café]]、[[pas de confiture]]，不說 {{pas du café}}、{{pas de la confiture}}。",
+            "[[ne…pas|ne, pas]] 夾住動詞，[[de]] 放在 [[pas]] 後面：[[Je ne prends pas de pain.]]",
+            "[[le]]、[[la]]、[[l'|le]] 在否定時**不變**：[[J'aime le café.]] 變成 [[Je n'aime pas le café.]]",
+            "說「這不是…」時也不變：[[C'est du thé.]] 變成 [[Ce n'est pas du thé.]]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "說喜歡、不喜歡一種東西，指的是**這種東西全部**，所以 [[aimer]] 後面用 [[le]]、[[la]]、[[l'|le]]；說吃、喝，只是其中**一些**，用部分冠詞。"
+        },
+        {
+          "type": "table",
+          "head": ["句子", "喜歡（aimer）", "喝、吃（boire、prendre）"],
+          "rows": [
+            ["肯定", "[[J'aime le thé.]]", "[[Je bois du thé.]]"],
+            ["否定", "[[Je n'aime pas le thé.]]", "[[Je ne bois pas de thé.]]"]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Je ne prends pas de beurre.", "zh": "我不吃奶油。", "lemmas": ["je", "ne", "prendre", "pas", "de", "beurre"], "note": "[[du beurre]] 的 [[du]] 換成 [[de]]。" },
+            { "fr": "Tu ne prends pas de confiture ?", "zh": "你不要果醬嗎？", "lemmas": ["tu", "ne", "prendre", "pas", "de", "confiture"], "note": "[[confiture]] 是陰性，否定以後照樣是 [[de]]。" },
+            { "fr": "Vous ne buvez pas d'eau ?", "zh": "您不喝水嗎？", "lemmas": ["vous", "ne", "boire", "pas", "de", "eau"], "note": "母音前面 [[de]] 省略：[[pas d'eau]] [pa do]。" },
+            { "fr": "J'aime le chocolat et la brioche.", "zh": "我喜歡巧克力和布里歐麵包。", "lemmas": ["je", "aimer", "le", "chocolat", "et", "brioche"], "note": "[[aimer]] 後面用 [[le]]、[[la]]，兩樣東西各有自己的冠詞。" },
+            { "fr": "J'aime le fromage, mais je ne prends pas de pain.", "zh": "我喜歡乳酪，可是我不吃麵包。", "lemmas": ["je", "aimer", "le", "fromage", "mais", "ne", "prendre", "pas", "de", "pain"], "note": "[[aimer]] 用 [[le]]；[[prendre]] 的否定用 [[de]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 80–89",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "80 的說法是「四個二十」：4 × 20，[[quatre-vingts]]。81 到 89 再往後加 1 到 9。"
+        },
+        {
+          "type": "table",
+          "head": ["數字", "怎麼算", "法文", "念法"],
+          "rows": [
+            ["80", "4 × 20", "[[quatre-vingts]]", "[katʁəvɛ̃]"],
+            ["81", "4 × 20＋1", "[[quatre-vingt-un]]", "[katʁəvɛ̃ɛ̃]"],
+            ["82", "4 × 20＋2", "[[quatre-vingt-deux]]", "[katʁəvɛ̃dø]"],
+            ["83", "4 × 20＋3", "[[quatre-vingt-trois]]", "[katʁəvɛ̃tʁwa]"],
+            ["84", "4 × 20＋4", "[[quatre-vingt-quatre]]", "[katʁəvɛ̃katʁ]"],
+            ["85", "4 × 20＋5", "[[quatre-vingt-cinq]]", "[katʁəvɛ̃sɛ̃k]"],
+            ["86", "4 × 20＋6", "[[quatre-vingt-six]]", "[katʁəvɛ̃sis]"],
+            ["87", "4 × 20＋7", "[[quatre-vingt-sept]]", "[katʁəvɛ̃sɛt]"],
+            ["88", "4 × 20＋8", "[[quatre-vingt-huit]]", "[katʁəvɛ̃ɥit]"],
+            ["89", "4 × 20＋9", "[[quatre-vingt-neuf]]", "[katʁəvɛ̃nœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "剛好 80 時 [[vingts]] 有 s：[[quatre-vingts euros]]；後面還有數字就沒有 s：[[quatre-vingt-deux euros]]。",
+            "81 沒有 [[et]]，和 [[vingt et un]]、[[soixante et onze]] 不一樣：[[quatre-vingt-un]]。",
+            "81 到 89 裡 [[vingt]] 的 t 都不念。",
+            "聽到 [[quatre]] 先不要寫 4，等後面的字：[[quatre-vingts]] 是 80；[[vingt-quatre]] 是 24，順序相反。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Quatre-vingts, quatre-vingt-un, quatre-vingt-deux !", "zh": "八十、八十一、八十二！", "lemmas": ["quatre-vingts", "quatre-vingt-un", "quatre-vingt-deux"] },
+            { "fr": "La chambre, c'est quatre-vingts euros la nuit.", "zh": "房間一晚八十歐元。", "lemmas": ["le", "chambre", "c'est", "quatre-vingts", "euro", "nuit"], "note": "[[quatre-vingts euros]] 要連音，s 念 [z]：[katʁəvɛ̃zøʁo]。" },
+            { "fr": "Il a quatre-vingt-trois ans.", "zh": "他八十三歲。", "lemmas": ["il", "avoir", "quatre-vingt-trois", "an"], "note": "年齡用 [[avoir]]，最後要有 [[ans]]。" },
+            { "fr": "J'habite au numéro quatre-vingt-sept.", "zh": "我住在八十七號。", "lemmas": ["je", "habiter", "à", "le", "numéro", "quatre-vingt-sept"], "note": "說門牌用 [[au numéro]]＋數字。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "在朋友家吃早餐",
+          "items": [
+            { "id": "a1-0210", "fr": "chez", "zh": "在…家", "note": "後面接人：[[chez Léa]]、[[chez moi]]" },
+            { "id": "a1-0209", "fr": "chocolat", "zh": "巧克力", "note": "陽性，[[du chocolat]]" },
+            { "id": "a1-0204", "fr": "confiture", "zh": "果醬", "note": "陰性，[[de la confiture]]" },
+            { "id": "a1-0205", "fr": "lait", "zh": "牛奶", "note": "陽性，[[du lait]]" },
+            { "id": "a1-0206", "fr": "sucre", "zh": "糖", "note": "陽性，[[du sucre]]" },
+            { "id": "a1-0207", "fr": "miel", "zh": "蜂蜜", "note": "陽性，[[du miel]]" },
+            { "id": "a1-0208", "fr": "brioche", "zh": "布里歐麵包（加了奶油和蛋的鬆軟麵包）", "note": "陰性，[[une brioche]]、[[de la brioche]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0211", "fr": "quatre-vingts", "zh": "八十（80）" },
+            { "id": "a1-0212", "fr": "quatre-vingt-un", "zh": "八十一（81）" },
+            { "id": "a1-0213", "fr": "quatre-vingt-deux", "zh": "八十二（82）" },
+            { "id": "a1-0214", "fr": "quatre-vingt-trois", "zh": "八十三（83）" },
+            { "id": "a1-0215", "fr": "quatre-vingt-quatre", "zh": "八十四（84）" },
+            { "id": "a1-0216", "fr": "quatre-vingt-cinq", "zh": "八十五（85）" },
+            { "id": "a1-0217", "fr": "quatre-vingt-six", "zh": "八十六（86）" },
+            { "id": "a1-0218", "fr": "quatre-vingt-sept", "zh": "八十七（87）" },
+            { "id": "a1-0219", "fr": "quatre-vingt-huit", "zh": "八十八（88）" },
+            { "id": "a1-0220", "fr": "quatre-vingt-neuf", "zh": "八十九（89）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Je prends ___ pain.",
+              "zh": "我吃（一些）麵包。",
+              "options": ["du", "de la", "de"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[pain]] 是陽性、子音開頭，「一些」用 [[du]]；只有 [[de]] 的寫法用在否定。",
+              "lemmas": ["je", "prendre", "de", "le", "pain"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je voudrais ___ confiture, s'il vous plaît.",
+              "zh": "我想要一些果醬，麻煩您。",
+              "options": ["de la", "du", "de l'"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[confiture]] 是陰性、子音開頭，用 [[de la]]。",
+              "lemmas": ["je", "vouloir", "de", "le", "confiture", "s'il vous plaît"]
+            },
+            {
+              "kind": "choice",
+              "q": "「一些水」哪一個寫法對？",
+              "options": ["de l'eau", "de la eau", "du eau"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[eau]] 開頭是母音，不管陰陽性都用 [[de l'eau]]。",
+              "lemmas": ["de", "le", "eau"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ne bois pas ___ café.",
+              "zh": "我不喝咖啡。",
+              "options": ["de", "du", "un"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "否定以後 [[du]] 換成 [[de]]：[[Je ne bois pas de café.]]",
+              "lemmas": ["je", "ne", "boire", "pas", "de", "café"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我不喝水。」哪一個寫法對？",
+              "options": ["Je ne bois pas d'eau.", "Je ne bois pas de l'eau.", "Je ne bois pas de eau."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "否定以後用 [[de]]，碰到母音省略成 [[pas d'eau]]。",
+              "lemmas": ["je", "ne", "boire", "pas", "de", "eau"]
+            },
+            {
+              "kind": "choice",
+              "fr": "J'aime ___ confiture.",
+              "zh": "我喜歡果醬。",
+              "options": ["la", "de la", "de"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[aimer]] 說的是喜歡這種東西，用 [[la]]；吃一些才用 [[de la]]：[[Je prends de la confiture.]]",
+              "lemmas": ["je", "aimer", "le", "confiture"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous ___ du fromage, madame ?",
+              "zh": "女士，您要吃乳酪嗎？",
+              "options": ["prenez", "prends", "prendre"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[vous]] 配 [[prenez]]，中間沒有 d；[[prends]] 配 [[je]]、[[tu]]，[[prendre]] 是原形。",
+              "lemmas": ["vous", "prendre", "de", "le", "fromage", "madame"]
+            },
+            {
+              "kind": "choice",
+              "q": "朋友問 [[Tu prends du café ?]]，你不喝咖啡，怎麼回答？",
+              "options": ["Non, merci. Je ne bois pas de café.", "Oui, merci. Avec du lait.", "Non, c'est du thé."],
+              "answer": 0,
+              "why": "先說 [[Non, merci.]]，再說自己不喝；第二句是「好，謝謝。要加牛奶。」，第三句是「不是，這是茶。」。",
+              "lemmas": ["non", "merci", "je", "ne", "boire", "pas", "de", "le", "café", "oui", "avec", "lait", "c'est", "thé"]
+            },
+            {
+              "kind": "choice",
+              "q": "「八十歐元」哪一個寫法對？",
+              "options": ["quatre-vingts euros", "quatre-vingt euros", "quatre-vingt-euros"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "剛好 80 時 [[vingts]] 有 s；[[euros]] 前面不用連字號。",
+              "lemmas": ["quatre-vingts", "euro"]
+            },
+            {
+              "kind": "choice",
+              "q": "「81」法文怎麼說？",
+              "options": ["quatre-vingt-un", "quatre-vingt et un", "vingt et un"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "81 沒有 [[et]]，用連字號：[[quatre-vingt-un]]；[[vingt et un]] 是 21。",
+              "lemmas": ["quatre-vingt-un", "vingt et un"]
+            },
+            {
+              "kind": "order",
+              "zh": "我不吃乳酪。",
+              "tiles": ["Je", "ne", "prends", "pas", "de", "fromage."],
+              "lemmas": ["je", "ne", "prendre", "pas", "de", "fromage"],
+              "why": "[[ne…pas|ne, pas]] 夾住 [[prends]]，後面用 [[de]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "你要喝茶加蜂蜜嗎？",
+              "tiles": ["Tu", "prends", "du", "thé", "avec", "du", "miel ?"],
+              "lemmas": ["tu", "prendre", "de", "le", "thé", "avec", "miel"],
+              "why": "[[thé]]、[[miel]] 都是陽性，前面各有一個 [[du]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "我喜歡茶，可是我不喝咖啡。",
+              "tiles": ["J'", "aime", "le", "thé,", "mais", "je", "ne", "bois", "pas", "de", "café."],
+              "lemmas": ["je", "aimer", "le", "thé", "mais", "ne", "boire", "pas", "de", "café"],
+              "why": "[[aimer]] 後面用 [[le thé]]；[[boire]] 的否定用 [[pas de café]]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Je voudrais du pain et de la confiture.",
+              "options": ["我想要一些麵包和果醬。", "我想要一些麵包和奶油。", "我想要一些布里歐麵包和果醬。"],
+              "answer": 0,
+              "why": "[[du pain]] 是一些麵包，[[de la confiture]] 是一些果醬；奶油是 [[du beurre]]，布里歐麵包是 [[de la brioche]]。",
+              "lemmas": ["je", "vouloir", "de", "le", "pain", "et", "confiture"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est le numéro quatre-vingt-quatre.",
+              "options": ["這是八十四號。", "這是二十四號。", "這是四十四號。"],
+              "answer": 0,
+              "why": "[[quatre-vingt-quatre]] 是 84；24 是 [[vingt-quatre]]，44 是 [[quarante-quatre]]。",
+              "lemmas": ["c'est", "le", "numéro", "quatre-vingt-quatre"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Vous prenez du sucre ?",
+              "options": ["Non, je ne prends pas de sucre.", "Non, je ne suis pas français.", "Oui, j'ai quatre-vingts ans."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問的是要不要糖，回答 [[Non, je ne prends pas de sucre.]]；另外兩句說的是國籍和年齡。",
+              "lemmas": ["vous", "prendre", "de", "le", "sucre", "non", "je", "ne", "pas", "être", "a1-0096", "oui", "avoir", "quatre-vingts", "an"]
+            },
+            {
+              "kind": "talk",
+              "q": "Hugo 要喝什麼？",
+              "lines": [
+                { "who": "Emma", "fr": "Hugo, tu prends du café ou du thé ?", "lemmas": ["tu", "prendre", "de", "le", "café", "ou", "thé"] },
+                { "who": "Hugo", "fr": "Je ne bois pas de café. Du thé avec du lait, merci !", "lemmas": ["je", "ne", "boire", "pas", "de", "café", "le", "thé", "avec", "lait", "merci"] }
+              ],
+              "options": ["茶加牛奶", "咖啡加牛奶", "茶加糖"],
+              "answer": 0,
+              "why": "Hugo 說 [[Je ne bois pas de café.]]，再說 [[du thé avec du lait]]。"
+            },
+            {
+              "kind": "talk",
+              "q": "Paul 的麵包配什麼？",
+              "lines": [
+                { "who": "Inès", "fr": "Paul, tu prends du pain avec du beurre ?", "lemmas": ["tu", "prendre", "de", "le", "pain", "avec", "beurre"] },
+                { "who": "Paul", "fr": "Non, pas de beurre. Je voudrais de la confiture.", "lemmas": ["non", "pas", "de", "beurre", "je", "vouloir", "le", "confiture"] }
+              ],
+              "options": ["果醬", "奶油", "奶油和果醬"],
+              "answer": 0,
+              "why": "[[pas de beurre]] 是不要奶油；Paul 要的是 [[de la confiture]]。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；第三遍自己當客人，把吃的、喝的換成自己喜歡的。",
+    "對比念五遍：du pain／pas de pain、de la confiture／pas de confiture、de l'eau／pas d'eau、vingt-quatre／quatre-vingt-quatre，錄下來聽聽看。",
+    {
+      "text": "在空格填 du、de la 或 de l'：Je prends ___ pain avec ___ confiture. Tu bois ___ eau ? Vous prenez ___ lait ?",
+      "answers": ["Je prends du pain avec de la confiture. Tu bois de l'eau ? Vous prenez du lait ?"],
+      "check": [
+        "pain、lait 是陽性，用 du",
+        "confiture 是陰性，用 de la",
+        "eau 是母音開頭，用 de l'，撇號後面不空格"
+      ]
+    },
+    {
+      "text": "把句子改成否定：Je bois du lait. Je prends de la brioche. Je bois de l'eau. J'aime le miel.",
+      "answers": ["Je ne bois pas de lait. Je ne prends pas de brioche. Je ne bois pas d'eau. Je n'aime pas le miel."],
+      "check": [
+        "ne 和 pas 夾住動詞",
+        "du、de la 換成 de，eau 前面是 d'",
+        "aimer 後面的 le 不變"
+      ]
+    },
+    {
+      "text": "在朋友家吃早餐，用法文寫：「我想要一些咖啡加牛奶。我不加糖。」（加糖用 prendre）",
+      "answers": ["Je voudrais du café avec du lait. Je ne prends pas de sucre."],
+      "check": [
+        "café、lait 前面各有一個 du",
+        "否定以後是 pas de sucre，不是 du"
+      ]
+    },
+    {
+      "text": "用法文寫三句話介紹自己的早餐：吃什麼、喝什麼、不吃或不喝什麼。",
+      "answers": ["Je prends du pain avec du beurre. Je bois du thé. Je ne bois pas de café."],
+      "check": [
+        "每個吃的、喝的前面都有冠詞",
+        "不吃、不喝的東西前面是 pas de 或 pas d'"
+      ]
+    },
+    {
+      "text": "用法文寫 80、81、85、88。",
+      "answers": ["quatre-vingts, quatre-vingt-un, quatre-vingt-cinq, quatre-vingt-huit"],
+      "check": [
+        "只有剛好 80 時 vingts 有 s",
+        "81 沒有 et，用連字號"
+      ]
+    }
+  ]
+}
