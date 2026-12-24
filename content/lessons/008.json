@@ -2,13 +2,13 @@
   "meta": {
     "id": 8,
     "unit": "A1-1",
-    "title": "Voici Léa !",
+    "title": "Voici Sophie !",
     "headline": "認識你四：on、介紹朋友、單元複習",
     "summary": "在社區中心的耶誕派對上把朋友介紹給彼此：用 on 說「我們」，用 voici、c'est、il est／elle est 介紹別人，再把 être 和 avoir 整理一遍。數字學到 69，最後有第 5～8 課的單元小測驗。",
     "minutes": 35,
     "goals": [
       "用 [[on]] 說「我們」：[[On est taïwanais.]]、[[On parle chinois.]]",
-      "介紹別人：[[Voici Léa. Elle est française.]]",
+      "介紹別人：[[Voici Sophie. Elle est française.]]",
       "問「這是誰？」：[[C'est qui ?]]、[[Qui est-ce ?]]",
       "分清楚什麼時候用 [[être]]、什麼時候用 [[avoir]]：[[On est trois.]]、[[On a vingt-cinq ans.]]",
       "數 60 到 69：[[soixante, soixante et un, soixante-deux]]…"
@@ -42,12 +42,12 @@
             { "who": "Kenji", "fr": "Non, on est copains. On parle français ensemble.", "zh": "不是，我們是朋友。我們一起說法文。", "lemmas": ["non", "on", "être", "copain", "parler", "a1-0116", "ensemble"], "marks": "Non, on‿est copains. On parle français ensemble." },
             { "who": "Willis", "fr": "Et elle, c'est qui ?", "zh": "那她呢，她是誰？", "lemmas": ["et", "elle", "c'est", "qui"] },
             { "who": "Inès", "fr": "C'est ma voisine. Elle est française.", "zh": "她是我的鄰居。她是法國人。", "lemmas": ["c'est", "mon", "voisin", "elle", "être", "a1-0096"] },
-            { "who": "Inès", "fr": "Léa, voici Willis et Kenji !", "zh": "Léa，這是 Willis 和 Kenji！", "lemmas": ["voici", "et"] },
-            { "who": "Léa", "fr": "Enchantée ! Vous êtes d'où ?", "zh": "很高興認識你們！你們是哪裡人？", "lemmas": ["enchanté", "vous", "être", "de", "où"], "marks": "Enchantée ! Vous‿êtes d'où ?", "accept": ["Enchanté ! Vous êtes d'où ?"] },
+            { "who": "Inès", "fr": "Sophie, voici Willis et Kenji !", "zh": "Sophie，這是 Willis 和 Kenji！", "lemmas": ["voici", "et"] },
+            { "who": "Sophie", "fr": "Enchantée ! Vous êtes d'où ?", "zh": "很高興認識你們！你們是哪裡人？", "lemmas": ["enchanté", "vous", "être", "de", "où"], "marks": "Enchantée ! Vous‿êtes d'où ?", "accept": ["Enchanté ! Vous êtes d'où ?"] },
             { "who": "Willis", "fr": "Moi, je suis taïwanais, et Kenji est japonais.", "zh": "我是台灣人，Kenji 是日本人。", "lemmas": ["moi", "je", "être", "taïwanais", "et", "a1-0097"] },
-            { "who": "Léa", "fr": "Vous avez quel âge ?", "zh": "你們幾歲？", "lemmas": ["vous", "avoir", "quel", "âge"], "marks": "Vous‿avez quel âge ?" },
+            { "who": "Sophie", "fr": "Vous avez quel âge ?", "zh": "你們幾歲？", "lemmas": ["vous", "avoir", "quel", "âge"], "marks": "Vous‿avez quel âge ?" },
             { "who": "Kenji", "fr": "On a vingt-cinq ans. Et toi ?", "zh": "我們二十五歲。妳呢？", "lemmas": ["on", "avoir", "vingt-cinq", "an", "et", "toi"], "marks": "On‿a vingt-cinq ans. Et toi ?" },
-            { "who": "Léa", "fr": "Moi aussi !", "zh": "我也是！", "lemmas": ["moi", "aussi"] }
+            { "who": "Sophie", "fr": "Moi aussi !", "zh": "我也是！", "lemmas": ["moi", "aussi"] }
           ]
         },
         {
@@ -72,7 +72,7 @@
           "type": "callout",
           "label": "介紹",
           "items": [
-            "介紹兩個人認識，先叫其中一個人的名字，再說 [[voici]]：[[Léa, voici Willis et Kenji !]]",
+            "介紹兩個人認識，先叫其中一個人的名字，再說 [[voici]]：[[Sophie, voici Willis et Kenji !]]",
             "被介紹的人回答 [[Enchanté !]]，女生寫 [[Enchantée !]]，念法一樣。",
             "[[on est copains]] 是「我們是朋友」；可是 [[mon copain]]、[[ma copine]] 常常指男朋友、女朋友。介紹普通朋友時說 [[mon ami]]、[[mon amie]]、[[un copain]]、[[une copine]]，比較不會誤會。",
             "問有多少人，口語說 [[On est combien ?]]，和第 5 課的 [[Nous sommes combien ?]] 意思一樣。"
@@ -138,15 +138,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "介紹別人分兩步：先用 [[voici]] 或 [[c'est]] 說這是誰，再用 [[il est]]、[[elle est]] 補充國籍或職業：[[Voici Léa. Elle est française.]]"
+          "text": "介紹別人分兩步：先用 [[voici]] 或 [[c'est]] 說這是誰，再用 [[il est]]、[[elle est]] 補充國籍或職業：[[Voici Sophie. Elle est française.]]"
         },
         {
           "type": "table",
           "head": ["要說什麼", "怎麼說", "例子"],
           "rows": [
-            ["把人帶到對方面前", "voici＋名字、mon／ma…", "[[Voici Léa.]]、[[Voici ma voisine.]]"],
+            ["把人帶到對方面前", "voici＋名字、mon／ma…", "[[Voici Sophie.]]、[[Voici ma voisine.]]"],
             ["說這是誰", "c'est＋名字、mon／ma…", "[[C'est Paul.]]、[[C'est mon collègue.]]"],
-            ["叫什麼名字", "il s'appelle、elle s'appelle", "[[Elle s'appelle Léa.]]"],
+            ["叫什麼名字", "il s'appelle、elle s'appelle", "[[Elle s'appelle Sophie.]]"],
             ["國籍", "il est、elle est＋國籍", "[[Elle est française.]]"],
             ["職業", "il est、elle est＋職業（不加冠詞）", "[[Il est professeur.]]"],
             ["年齡", "il a、elle a＋數字＋ans", "[[Il a vingt ans.]]"]
@@ -171,7 +171,7 @@
           "type": "examples",
           "title": "念念看",
           "items": [
-            { "fr": "Voici Léa. Elle est française.", "zh": "這是 Léa。她是法國人。", "lemmas": ["voici", "elle", "être", "a1-0096"], "note": "Léa 是女生，用 [[française]]，字尾的 [z] 要念。" },
+            { "fr": "Voici Sophie. Elle est française.", "zh": "這是 Sophie。她是法國人。", "lemmas": ["voici", "elle", "être", "a1-0096"], "note": "Sophie 是女生，用 [[française]]，字尾的 [z] 要念。" },
             { "fr": "C'est qui ?", "zh": "這是誰？", "lemmas": ["c'est", "qui"], "note": "[[qui]] 念 [ki]，句尾語調上揚。" },
             { "fr": "C'est mon amie Emma.", "zh": "這是我的朋友 Emma。", "lemmas": ["c'est", "mon", "ami"], "marks": "C'est mon‿amie Emma.", "note": "[[mon amie]] 要連音：[mɔ̃nami]。" },
             { "fr": "Elle s'appelle comment ?", "zh": "她叫什麼名字？", "lemmas": ["elle", "s'appeler", "comment"], "accept": ["Elles s'appellent comment ?"], "note": "問男生的名字換成 [[il]]：[[Il s'appelle comment ?]]" },
@@ -353,11 +353,11 @@
             },
             {
               "kind": "choice",
-              "q": "你要介紹 Léa：「這是 Léa。她是法國人。」",
-              "options": ["Voici Léa. Elle est française.", "Voici Léa. Elle est français.", "Voici Léa. Elle a française."],
+              "q": "你要介紹 Sophie：「這是 Sophie。她是法國人。」",
+              "options": ["Voici Sophie. Elle est française.", "Voici Sophie. Elle est français.", "Voici Sophie. Elle a française."],
               "spellingOptions": true,
               "answer": 0,
-              "why": "先用 [[voici]] 說這是誰，再用 [[elle est]] 說國籍；Léa 是女生，用 [[française]]。",
+              "why": "先用 [[voici]] 說這是誰，再用 [[elle est]] 說國籍；Sophie 是女生，用 [[française]]。",
               "lemmas": ["voici", "elle", "être", "avoir", "a1-0096"]
             },
             {
@@ -635,7 +635,7 @@
     },
     {
       "text": "用法文介紹一位朋友，寫三句：這是誰、哪國人、做什麼。",
-      "answers": ["Voici mon amie Léa. Elle est française. Elle est médecin.", "Voici mon ami Paul. Il est français. Il est ingénieur."],
+      "answers": ["Voici mon amie Sophie. Elle est française. Elle est médecin.", "Voici mon ami Paul. Il est français. Il est ingénieur."],
       "check": [
         "國籍跟著人變陰陽性，開頭小寫",
         "職業前面沒有 un、une",

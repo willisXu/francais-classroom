@@ -515,7 +515,7 @@
       "text": "用法文寫 70、71、74、78。",
       "answers": ["soixante-dix, soixante et onze, soixante-quatorze, soixante-dix-huit"],
       "check": [
-        "71 中間是 et，不用連字號",
+        "本站寫 soixante et onze，不加連字號",
         "78 是「六十＋十八」，有兩個連字號"
       ]
     }

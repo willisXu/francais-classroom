@@ -51,7 +51,7 @@
         {
           "type": "dialog",
           "title": "在餐廳結帳",
-          "scene": "晚上，Willis 和 Inès 在餐廳吃完主菜，服務生過來問要不要甜點。兩個人之間用 tu，和服務生用 vous。",
+          "scene": "晚上，Willis 和 Inès 在餐廳吃完主菜，服務生過來問要不要甜點。兩個人吃完甜點，Willis 才請服務生拿帳單。兩個人之間用 tu，和服務生用 vous。",
           "lines": [
             { "who": "Le serveur", "fr": "Vous prenez un dessert ?", "zh": "兩位要點甜點嗎？", "lemmas": ["vous", "prendre", "un", "dessert"] },
             { "who": "Inès", "fr": "Oui, une salade de fruits, s'il vous plaît.", "zh": "要，一份水果沙拉，麻煩您。", "lemmas": ["oui", "un", "salade", "de", "fruit", "s'il vous plaît"] },

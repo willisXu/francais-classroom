@@ -143,7 +143,7 @@
           "items": [
             "字尾 -e、-es 都不念：[[parle]]、[[parles]] 念法一樣 [paʁl]，寫的時候 [[tu]] 要加 s。",
             "字尾 -ez 念 [e]：[[parlez]] [paʁle]，和原形 [[parler]] 念法一樣。",
-            "[[habiter]] 的 h 不發音，所以 [[je]] 要省略成 [[j'habite]]，不寫 {{je habite}}；[[tu]] 不省略。",
+            "[[habiter]] 的 h 是啞音 h（h muet），所以 [[je]] 要省略成 [[j'habite]]，不寫 {{je habite}}；[[tu]] 不省略。",
             "[[vous habitez]] 要連音，s 念成 z：[vuzabite]；[[vous parlez]] 後面是子音，s 不念。"
           ]
         },
@@ -176,7 +176,7 @@
           "label": "注意",
           "items": [
             "[[à]] 要寫重音，後面直接接城市，不說 {{J'habite Taipei à}}。",
-            "來自哪個城市用 [[de]]，住在哪個城市用 [[à]]：[[Je suis de Taipei, mais j'habite à Paris.]]（我是台北人，但是我住在巴黎。）",
+            "來自哪個城市用 [[de]]，住在哪個城市用 [[à]]：[[Je suis de Taipei. J'habite à Paris.]]（我是台北人。我住在巴黎。）",
             "「不住在」：[[habite]] 開頭是母音的音，[[ne]] 省略成 [[n']]：[[Je n'habite pas à Paris.]]"
           ]
         },
@@ -390,7 +390,7 @@
               "options": ["J'habite à Taipei.", "Je habite à Taipei.", "J'habite de Taipei."],
               "spellingOptions": true,
               "answer": 0,
-              "why": "[[habite]] 的 h 不發音，[[je]] 省略成 [[j']]；住在哪個城市用 [[à]]。",
+              "why": "[[habite]] 的 h 是啞音 h，所以 [[je]] 省略成 [[j']]；住在哪個城市用 [[à]]。",
               "lemmas": ["je", "habiter", "à", "de", "a1-0123"]
             },
             {

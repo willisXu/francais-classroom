@@ -71,6 +71,13 @@
             "主人問 [[Tu prends du café ?]]，要就說 [[Oui, merci.]]，不要就說 [[Non, merci.]]",
             "在咖啡館點一杯，說 [[un café]]；在家裡倒一些來喝，說 [[du café]]。"
           ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Willis est chez Léa.", "zh": "Willis 在 Léa 家。", "lemmas": ["être", "chez"], "note": "[[chez]] 後面直接接人，不用再加 [[à]]。" }
+          ]
         }
       ]
     },
@@ -193,7 +200,7 @@
           "head": ["數字", "怎麼算", "法文", "念法"],
           "rows": [
             ["80", "4 × 20", "[[quatre-vingts]]", "[katʁəvɛ̃]"],
-            ["81", "4 × 20＋1", "[[quatre-vingt-un]]", "[katʁəvɛ̃ɛ̃]"],
+            ["81", "4 × 20＋1", "[[quatre-vingt-un]]", "[katʁəvɛ̃œ̃]"],
             ["82", "4 × 20＋2", "[[quatre-vingt-deux]]", "[katʁəvɛ̃dø]"],
             ["83", "4 × 20＋3", "[[quatre-vingt-trois]]", "[katʁəvɛ̃tʁwa]"],
             ["84", "4 × 20＋4", "[[quatre-vingt-quatre]]", "[katʁəvɛ̃katʁ]"],
@@ -208,7 +215,7 @@
           "type": "callout",
           "label": "注意",
           "items": [
-            "剛好 80 時 [[vingts]] 有 s：[[quatre-vingts euros]]；後面還有數字就沒有 s：[[quatre-vingt-deux euros]]。",
+            "剛好 80 時 [[vingts]] 有 s：[[quatre-vingts euros]]；後面還有數字就沒有 s：[[quatre-vingt-deux euros]]。當編號時也沒有 s：[[numéro quatre-vingt]]。",
             "81 沒有 [[et]]，和 [[vingt et un]]、[[soixante et onze]] 不一樣：[[quatre-vingt-un]]。",
             "81 到 89 裡 [[vingt]] 的 t 都不念。",
             "聽到 [[quatre]] 先不要寫 4，等後面的字：[[quatre-vingts]] 是 80；[[vingt-quatre]] 是 24，順序相反。"
@@ -478,7 +485,7 @@
       "text": "用法文寫 80、81、85、88。",
       "answers": ["quatre-vingts, quatre-vingt-un, quatre-vingt-cinq, quatre-vingt-huit"],
       "check": [
-        "只有剛好 80 時 vingts 有 s",
+        "只有剛好 80 時 vingts 有 s；當編號時沒有 s（numéro quatre-vingt）",
         "81 沒有 et，用連字號"
       ]
     }

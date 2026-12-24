@@ -68,7 +68,7 @@
           "type": "callout",
           "label": "在餐廳",
           "items": [
-            "進門先說 [[Bonsoir !]]，再說有幾個人：[[Une table pour deux, s'il vous plaît.]] 三個人就換成 [[trois]]。",
+            "進門先說 [[Bonsoir !]]（白天說 [[Bonjour !]]），再說有幾個人：[[Une table pour deux, s'il vous plaît.]] 三個人就換成 [[trois]]。",
             "要菜單說 [[La carte, s'il vous plaît.]]",
             "菜單上常分成三部分：[[une entrée]]（前菜）、[[un plat]]（主菜）、[[un dessert]]（甜點）。",
             "輪到自己點，可以說 [[Je voudrais…|je voudrais]]，也可以說 [[Pour moi, une salade, s'il vous plaît.]]"
@@ -166,7 +166,7 @@
           "type": "callout",
           "label": "注意",
           "items": [
-            "「不吃」後面一律用 [[de]]，不說 {{Je ne mange pas de la viande}}、{{Je ne mange pas des légumes}}。",
+            "「不吃」後面一律用 [[de]]，母音前面用 [[d']]，不說 {{Je ne mange pas de la viande}}、{{Je ne mange pas des légumes}}。",
             "「不喜歡」的冠詞不變：[[Je n'aime pas la viande.]]、[[Je n'aime pas les légumes.]]",
             "[[pas de légumes]] 的 [[légumes]] 照樣有 s：[[des]] 換成 [[de]]，名詞不動。",
             "很喜歡可以加 [[beaucoup]]，放在動詞後面：[[J'aime beaucoup le poisson.]]"

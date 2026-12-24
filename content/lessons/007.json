@@ -197,7 +197,7 @@
           "rows": [
             ["語調", "句子不變，句尾語調上揚", "[[Tu as des frères ?]]", "平常聊天"],
             ["est-ce que", "句子前面加 [[est-ce que]]", "[[Est-ce que tu as des frères ?]]", "說話、寫字都可以"],
-            ["倒裝", "動詞放到主詞前面，中間加連字號", "[[As-tu des frères ?]]", "比較正式的場合、書面"]
+            ["倒裝", "動詞放到主詞代名詞前面，中間加連字號", "[[As-tu des frères ?]]", "比較正式的場合、書面"]
           ]
         },
         {
@@ -219,7 +219,7 @@
           "items": [
             "[[est-ce que]] 念 [ɛskə]，後面的句子**不換順序**：[[Est-ce que vous avez des enfants ?]]，不說 {{Est-ce que avez-vous des enfants ?}}。",
             "後面是母音時省略成 [[est-ce qu']]：[[Est-ce qu'il a des enfants ?]]、[[Est-ce qu'elle habite à Paris ?]]",
-            "[[est-ce que]] 放在句子開頭，問「是不是、有沒有」；[[qu'est-ce que]] 問「什麼」：[[Qu'est-ce que tu aimes ?]]（第 3 課）。",
+            "問「是不是、有沒有」時，[[est-ce que]] 放在句子開頭；有疑問詞時放在疑問詞後面：[[Quel âge est-ce que tu as ?]]。[[qu'est-ce que]] 問「什麼」：[[Qu'est-ce que tu aimes ?]]（第 3 課）。",
             "倒裝時 [[a]] 和 [[il]]、[[elle]] 中間要加一個 t，前後都是連字號：[[Quel âge a-t-il ?]]、[[Quel âge a-t-elle ?]]"
           ]
         },

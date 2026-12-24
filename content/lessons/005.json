@@ -104,7 +104,7 @@
           "items": [
             "[[on]] 在口語裡常常是「我們」，動詞和 [[il]]、[[elle]] 用一樣的：[[on est]]。",
             "全部是女生才用 [[elles]]；只要有一個男生就用 [[ils]]。",
-            "[[es]]、[[est]] 念法一樣 [ɛ]，字尾都不念；[[suis]] 的 s、[[sont]] 的 t 單獨念時也不念。",
+            "[[es]]、[[est]] 念法一樣 [ɛ]，單獨念時字尾都不念；[[suis]] 的 s、[[sont]] 的 t 單獨念時也不念。",
             "[[vous êtes]]、[[on est]] 要連音：[vuzɛt]、[ɔ̃nɛ]。",
             "說職業、身分時前面不加冠詞：[[Je suis ingénieur.]]、[[Je suis étudiante.]]，不說 {{Je suis un ingénieur}}。"
           ]
@@ -170,7 +170,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "說「我是台灣人」用 [[être]]＋國籍，國籍要跟著人變**陰陽性**：男生說 [[Je suis taïwanais.]]，女生說 [[Je suis taïwanaise.]]。大多是陽性加 e 變陰性，念法也跟著變。"
+          "text": "說「我是台灣人」用 [[être]]＋國籍，國籍要跟著人變**陰陽性**：男生說 [[Je suis taïwanais.]]，女生說 [[Je suis taïwanaise.]]。這一課的 [[taïwanais]]、[[français]]、[[japonais]]、[[américain]]、[[canadien]] 變成陰性時，寫法和念法都會變。"
         },
         {
           "type": "table",
