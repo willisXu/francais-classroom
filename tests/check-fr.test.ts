@@ -123,7 +123,7 @@ describe('做錯的內容會報錯（tools/prove-checks.mjs 也證明一次）',
   it('新詞：lemmas 可以寫變化形（F-03），還原的原形要有卡；沒有卡、看不出是動詞的照樣報，訊息寫出還原成什麼', () => {
     const vocab = (...items: [string, string][]) => JSON.stringify({ items: items.map(([lemma, pos], i) => ({ id: `sample-${9000 + i}`, lemma, pos, zh: '測試', level: 'A1', lesson: 0, ...(pos === 'noun' ? { gender: 'm' } : {}) })) });
     const check = (cards: [string, string][], doc: unknown) => {
-      const files = new Map(BASE);
+      const files = new Map([...BASE].filter(([path]) => !path.startsWith('content/vocab/')));
       files.set('content/samples/000-vocab.json', vocab(...cards));
       files.set(SAMPLE, JSON.stringify(doc));
       return checkContent(files, { only: new Set([SAMPLE]) });
