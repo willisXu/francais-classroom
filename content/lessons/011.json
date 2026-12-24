@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "id": 11,
+    "unit": "A1-2",
+    "title": "Je ne mange pas de viande.",
+    "headline": "餐廳一：-er 動詞、喜歡什麼、不吃什麼",
+    "summary": "在餐廳點晚餐：學會 -er 動詞現在式的六個人稱（aimer、manger、préférer），說自己喜歡什麼、比較喜歡什麼、不吃什麼。數字學到 100，聽得懂一共多少錢。",
+    "minutes": 30,
+    "goals": [
+      "用 -er 動詞說六個人稱：[[j'aime]]、[[nous mangeons]]、[[ils préfèrent]]",
+      "說喜歡、比較喜歡什麼：[[J'aime le fromage.]]、[[Je préfère le poisson.]]",
+      "說不吃什麼：[[Je ne mange pas de viande.]]",
+      "在餐廳要位子、點餐：[[Une table pour deux, s'il vous plaît.]]",
+      "聽懂、說出 90 到 100"
+    ],
+    "grammar": [
+      "-er 動詞現在式：六個人稱",
+      "manger → nous mangeons",
+      "préférer → je préfère",
+      "aimer、préférer＋le、la、les；manger＋du、de la、des；pas de",
+      "數字 90–100"
+    ],
+    "words": [
+      "a1-0221", "a1-0222", "a1-0223", "a1-0224", "a1-0225", "a1-0226", "a1-0227", "a1-0228", "a1-0229", "a1-0230", "a1-0231", "a1-0232", "a1-0233", "a1-0234", "a1-0235", "a1-0236",
+      "a1-0237", "a1-0238", "a1-0239", "a1-0240", "a1-0241", "a1-0242", "a1-0243", "a1-0244", "a1-0245", "a1-0246", "a1-0247"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在餐廳點餐",
+          "scene": "晚上，Willis 和朋友 Inès 走進巴黎的一間餐廳。兩個人之間用 tu，和服務生用 vous。",
+          "lines": [
+            { "who": "Le serveur", "fr": "Bonsoir ! Une table pour deux ?", "zh": "晚安！兩位嗎？", "lemmas": ["bonsoir", "un", "table", "pour", "deux"] },
+            { "who": "Willis", "fr": "Bonsoir ! Oui, pour deux, s'il vous plaît.", "zh": "晚安！對，兩位，麻煩您。", "lemmas": ["bonsoir", "oui", "pour", "deux", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Très bien. Voici la carte.", "zh": "好的。這是菜單。", "lemmas": ["très", "bien", "voici", "le", "carte"] },
+            { "who": "Willis", "fr": "Inès, tu manges de la viande ?", "zh": "Inès，妳吃肉嗎？", "lemmas": ["tu", "manger", "de", "le", "viande"] },
+            { "who": "Inès", "fr": "Non, je ne mange pas de viande. Je suis végétarienne.", "zh": "不吃，我不吃肉。我吃素。", "lemmas": ["non", "je", "ne", "manger", "pas", "de", "viande", "être", "végétarien"] },
+            { "who": "Inès", "fr": "Et toi, qu'est-ce que tu prends ?", "zh": "那你呢，你要點什麼？", "lemmas": ["et", "toi", "qu'est-ce que", "tu", "prendre"] },
+            { "who": "Willis", "fr": "Moi, j'aime la viande, mais je préfère le poisson.", "zh": "我喜歡吃肉，不過我比較喜歡魚。", "lemmas": ["moi", "je", "aimer", "le", "viande", "mais", "préférer", "poisson"] },
+            { "who": "Le serveur", "fr": "Vous désirez ?", "zh": "兩位想要什麼？", "lemmas": ["vous", "désirer"] },
+            { "who": "Willis", "fr": "Je voudrais le poisson avec du riz, s'il vous plaît.", "zh": "我想要魚配飯，麻煩您。", "lemmas": ["je", "vouloir", "le", "poisson", "avec", "de", "riz", "s'il vous plaît"] },
+            { "who": "Inès", "fr": "Et pour moi, une salade et des frites, s'il vous plaît.", "zh": "我要一份沙拉和薯條，麻煩您。", "lemmas": ["et", "pour", "moi", "un", "salade", "frites", "s'il vous plaît"] },
+            { "who": "Le serveur", "fr": "Très bien. Et qu'est-ce que vous buvez ?", "zh": "好的。那兩位要喝什麼？", "lemmas": ["très", "bien", "et", "qu'est-ce que", "vous", "boire"] },
+            { "who": "Willis", "fr": "Deux verres d'eau, s'il vous plaît.", "zh": "兩杯水，麻煩您。", "lemmas": ["deux", "verre", "de", "eau", "s'il vous plaît"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "今晚和朋友吃飯",
+          "scene": "星期五下午，Paul 問 Hugo 晚上的計畫。Hugo 和 Léa 晚上要和朋友去餐廳。Paul 和 Hugo 是朋友，用 tu；問 Hugo 和 Léa 兩個人時用 vous。",
+          "lines": [
+            { "who": "Paul", "fr": "Léa et toi, vous mangez au restaurant ?", "zh": "你和 Léa 要去餐廳吃飯嗎？", "lemmas": ["et", "toi", "vous", "manger", "à", "le", "restaurant"] },
+            { "who": "Hugo", "fr": "Oui, nous mangeons avec des amis.", "zh": "對，我們和朋友一起吃。", "lemmas": ["oui", "nous", "manger", "avec", "un", "ami"], "accept": ["Oui, nous mangeons avec des amies."] },
+            { "who": "Paul", "fr": "Ils aiment le poisson ?", "zh": "他們喜歡吃魚嗎？", "lemmas": ["ils", "aimer", "le", "poisson"], "marks": "Ils‿aiment le poisson ?" },
+            { "who": "Hugo", "fr": "Oui, mais ils préfèrent la viande.", "zh": "喜歡，不過他們比較喜歡肉。", "lemmas": ["oui", "mais", "ils", "préférer", "le", "viande"], "accept": ["Oui, mais il préfère la viande."] },
+            { "who": "Paul", "fr": "Et Léa ?", "zh": "那 Léa 呢？", "lemmas": ["et"] },
+            { "who": "Hugo", "fr": "Léa aime les légumes et les desserts.", "zh": "Léa 喜歡蔬菜和甜點。", "lemmas": ["aimer", "le", "légume", "et", "dessert"] },
+            { "who": "Hugo", "fr": "Tu manges avec nous ?", "zh": "你要和我們一起吃嗎？", "lemmas": ["tu", "manger", "avec", "nous"] },
+            { "who": "Paul", "fr": "Oui, merci ! J'aime beaucoup la viande.", "zh": "好，謝謝！我很喜歡吃肉。", "lemmas": ["oui", "merci", "je", "aimer", "beaucoup", "le", "viande"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "在餐廳",
+          "items": [
+            "進門先說 [[Bonsoir !]]，再說有幾個人：[[Une table pour deux, s'il vous plaît.]] 三個人就換成 [[trois]]。",
+            "要菜單說 [[La carte, s'il vous plaît.]]",
+            "菜單上常分成三部分：[[une entrée]]（前菜）、[[un plat]]（主菜）、[[un dessert]]（甜點）。",
+            "輪到自己點，可以說 [[Je voudrais…|je voudrais]]，也可以說 [[Pour moi, une salade, s'il vous plaît.]]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbes-er",
+      "title": "-er 動詞：六個人稱",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 6 課學過 [[parler]] 的 [[je]]、[[tu]]、[[il]]／[[elle]]、[[vous]]，這一課補上 [[nous]] 和 [[ils]]／[[elles]]，六個人稱就齊了。做法一樣：拿掉原形的 -er，照主詞加字尾。"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "字尾", "aimer（喜歡）", "念法"],
+          "rows": [
+            ["我", "-e", "[[j'aime]]", "[ʒɛm]"],
+            ["你", "-es", "[[tu aimes]]", "[ty ɛm]"],
+            ["他／她／我們（口語）", "-e", "[[il aime]]、[[elle aime]]、[[on aime]]", "[ilɛm]、[ɛlɛm]、[ɔ̃nɛm]"],
+            ["我們", "-ons", "[[nous aimons]]", "[nuzɛmɔ̃]"],
+            ["您；你們", "-ez", "[[vous aimez]]", "[vuzɛme]"],
+            ["他們／她們", "-ent", "[[ils aiment]]、[[elles aiment]]", "[ilzɛm]、[ɛlzɛm]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "字尾 -e、-es、-ent 都不念，所以 [[mange]]、[[manges]]、[[mangent]] 念法一樣：[mɑ̃ʒ]。",
+            "-ons 念 [ɔ̃]，-ez 念 [e]，這兩個聽得出來。",
+            "[[ils aiment]] 要連音，s 念 [z]：[ilzɛm]；[[il aime]] 沒有 [z]：[ilɛm]。",
+            "子音開頭的動詞沒有連音：[[il mange]]、[[ils mangent]] 念法完全一樣，要看前後的句子才知道是幾個人。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[[manger]]（吃）和 [[préférer]]（比較喜歡）的字尾也一樣，只是各有一個小地方的寫法要注意："
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "manger", "préférer"],
+          "rows": [
+            ["我", "[[je mange]]", "[[je préfère]]"],
+            ["你", "[[tu manges]]", "[[tu préfères]]"],
+            ["他／她", "[[il mange]]、[[elle mange]]", "[[il préfère]]、[[elle préfère]]"],
+            ["我們", "**[[nous mangeons]]**", "[[nous préférons]]"],
+            ["您；你們", "[[vous mangez]]", "[[vous préférez]]"],
+            ["他們／她們", "[[ils mangent]]、[[elles mangent]]", "[[ils préfèrent]]、[[elles préfèrent]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[nous mangeons]] [nu mɑ̃ʒɔ̃] 多一個 e：g 在 o 前面會念成 [g]，加了 e 才能照樣念 [ʒ]。不寫 {{nous mangons}}。",
+            "[[préférer]] 的第二個 é，在字尾不念的時候變成 è：[[je préfère]]、[[tu préfères]]、[[il préfère]]、[[ils préfèrent]]，都念 [pʁefɛʁ]。",
+            "[[nous préférons]] [pʁefeʁɔ̃]、[[vous préférez]] [pʁefeʁe] 的字尾要念，兩個都是 é，和原形一樣。",
+            "第一個 é 從頭到尾不變，不寫 {{je prèfère}}。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Nous mangeons au restaurant.", "zh": "我們在餐廳吃飯。", "lemmas": ["nous", "manger", "à", "le", "restaurant"], "note": "[[mangeons]] 的 e 不念，只是讓 g 念 [ʒ]。" },
+            { "fr": "Elle mange du poulet avec du riz.", "zh": "她吃雞肉配飯。", "lemmas": ["elle", "manger", "de", "le", "poulet", "avec", "riz"], "accept": ["Elles mangent du poulet avec du riz."], "note": "「她」和「她們」在這一句念法一樣。" },
+            { "fr": "Ils aiment les frites.", "zh": "他們喜歡薯條。", "lemmas": ["ils", "aimer", "le", "frites"], "marks": "Ils‿aiment les frites.", "note": "聽到 [z]，就知道不只一個人。" },
+            { "fr": "Tu préfères le thé ou le café ?", "zh": "你比較喜歡茶還是咖啡？", "lemmas": ["tu", "préférer", "le", "thé", "ou", "café"], "note": "[[tu]] 的字尾有 s，不念。" },
+            { "fr": "Vous préférez une table pour trois ?", "zh": "您比較想要三個人的桌子嗎？", "lemmas": ["vous", "préférer", "un", "table", "pour", "trois"], "note": "[[vous]] 的形兩個都是 é。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gouts",
+      "title": "喜歡什麼、不吃什麼",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第 10 課學過：[[aimer]] 後面用 [[le]]、[[la]]，吃一些用 [[du]]、[[de la]]。[[préférer]] 和 [[aimer]] 一樣，[[manger]] 和 [[prendre]] 一樣。蔬菜、薯條這種一次不只一個的東西用複數：喜歡用 [[les]]，吃用 [[des]]。"
+        },
+        {
+          "type": "table",
+          "head": ["東西", "喜歡（aimer）", "吃（manger）", "不吃"],
+          "rows": [
+            ["乳酪（陽性）", "[[J'aime le fromage.]]", "[[Je mange du fromage.]]", "[[Je ne mange pas de fromage.]]"],
+            ["肉（陰性）", "[[J'aime la viande.]]", "[[Je mange de la viande.]]", "[[Je ne mange pas de viande.]]"],
+            ["蔬菜（複數）", "[[J'aime les légumes.]]", "[[Je mange des légumes.]]", "[[Je ne mange pas de légumes.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "「不吃」後面一律用 [[de]]，不說 {{Je ne mange pas de la viande}}、{{Je ne mange pas des légumes}}。",
+            "「不喜歡」的冠詞不變：[[Je n'aime pas la viande.]]、[[Je n'aime pas les légumes.]]",
+            "[[pas de légumes]] 的 [[légumes]] 照樣有 s：[[des]] 換成 [[de]]，名詞不動。",
+            "很喜歡可以加 [[beaucoup]]，放在動詞後面：[[J'aime beaucoup le poisson.]]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "問人比較喜歡哪一個，用 [[préférer]]＋兩樣東西，中間放 [[ou]]：[[Vous préférez la viande ou le poisson ?]] 回答時說 [[Je préfère le poisson.]]"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "J'aime le fromage, mais je préfère les desserts.", "zh": "我喜歡乳酪，不過我比較喜歡甜點。", "lemmas": ["je", "aimer", "le", "fromage", "mais", "préférer", "dessert"], "note": "兩個動詞後面都用 [[le]]、[[les]]。" },
+            { "fr": "Mon frère ne mange pas de poisson.", "zh": "我哥哥不吃魚。", "lemmas": ["mon", "frère", "ne", "manger", "pas", "de", "poisson"], "note": "[[ne]] 和 [[pas]] 夾住 [[mange]]，後面用 [[de]]。" },
+            { "fr": "Nous n'aimons pas la viande.", "zh": "我們不喜歡吃肉。", "lemmas": ["nous", "ne", "aimer", "pas", "le", "viande"], "note": "[[aimons]] 是母音開頭，[[ne]] 省略成 [[n']]；[[la]] 不變。" },
+            { "fr": "Je suis végétarien, je mange des légumes et du riz.", "zh": "我吃素，我吃蔬菜和飯。", "lemmas": ["je", "être", "végétarien", "manger", "un", "légume", "et", "de", "le", "riz"], "note": "女生說 [[Je suis végétarienne.]]" },
+            { "fr": "Vous mangez du poulet ?", "zh": "您吃雞肉嗎？", "lemmas": ["vous", "manger", "de", "le", "poulet"], "note": "[[mangez]] 和原形 [[manger]] 念法一樣：[mɑ̃ʒe]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 90–100",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "90 到 99 用 80 往上加 10 到 19，和 70 到 79 用 60 往上加是一樣的想法：90 是「八十＋十」，[[quatre-vingt-dix]]。到了 100 就換成一個新的字：[[cent]]。"
+        },
+        {
+          "type": "table",
+          "head": ["數字", "怎麼加", "法文", "念法"],
+          "rows": [
+            ["90", "80＋10", "[[quatre-vingt-dix]]", "[katʁəvɛ̃dis]"],
+            ["91", "80＋11", "[[quatre-vingt-onze]]", "[katʁəvɛ̃ɔ̃z]"],
+            ["92", "80＋12", "[[quatre-vingt-douze]]", "[katʁəvɛ̃duz]"],
+            ["93", "80＋13", "[[quatre-vingt-treize]]", "[katʁəvɛ̃tʁɛz]"],
+            ["94", "80＋14", "[[quatre-vingt-quatorze]]", "[katʁəvɛ̃katɔʁz]"],
+            ["95", "80＋15", "[[quatre-vingt-quinze]]", "[katʁəvɛ̃kɛ̃z]"],
+            ["96", "80＋16", "[[quatre-vingt-seize]]", "[katʁəvɛ̃sɛz]"],
+            ["97", "80＋17", "[[quatre-vingt-dix-sept]]", "[katʁəvɛ̃disɛt]"],
+            ["98", "80＋18", "[[quatre-vingt-dix-huit]]", "[katʁəvɛ̃dizɥit]"],
+            ["99", "80＋19", "[[quatre-vingt-dix-neuf]]", "[katʁəvɛ̃diznœf]"],
+            ["100", "100", "[[cent]]", "[sɑ̃]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "91 沒有 [[et]]：[[quatre-vingt-onze]]，和 [[soixante et onze]] 不一樣。",
+            "90 到 99 的 [[vingt]] 後面還有數字，所以都沒有 s，t 也不念。",
+            "「一百」只說 [[cent]]，前面不加 [[un]]，不說 {{un cent euros}}。",
+            "容易聽錯的三組：83 [[quatre-vingt-trois]]／93 [[quatre-vingt-treize]]、84 [[quatre-vingt-quatre]]／94 [[quatre-vingt-quatorze]]、86 [[quatre-vingt-six]]／96 [[quatre-vingt-seize]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Quatre-vingt-dix-huit, quatre-vingt-dix-neuf, cent !", "zh": "九十八、九十九、一百！", "lemmas": ["quatre-vingt-dix-huit", "quatre-vingt-dix-neuf", "cent"] },
+            { "fr": "Ça fait quatre-vingt-dix euros, monsieur.", "zh": "先生，一共九十歐元。", "lemmas": ["ça fait", "quatre-vingt-dix", "euro", "monsieur"], "note": "後面接 [[euros]]，[[dix]] 的 x 念 [z]：[katʁəvɛ̃dizøʁo]。" },
+            { "fr": "La chambre, c'est cent euros la nuit.", "zh": "房間一晚一百歐元。", "lemmas": ["le", "chambre", "c'est", "cent", "euro", "nuit"], "note": "[[cent euros]] 要連音，t 念出來：[sɑ̃tøʁo]。" },
+            { "fr": "Elle a quatre-vingt-quinze ans.", "zh": "她九十五歲。", "lemmas": ["elle", "avoir", "quatre-vingt-quinze", "an"], "note": "年齡用 [[avoir]]，最後要有 [[ans]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "在餐廳",
+          "items": [
+            { "id": "a1-0221", "fr": "manger", "zh": "吃", "note": "[[je mange]]、[[nous mangeons]]" },
+            { "id": "a1-0222", "fr": "préférer", "zh": "比較喜歡", "note": "[[je préfère]]、[[nous préférons]]" },
+            { "id": "a1-0223", "fr": "restaurant", "zh": "餐廳", "note": "陽性，[[au restaurant]]（在餐廳）" },
+            { "id": "a1-0224", "fr": "table", "zh": "桌子", "note": "陰性，[[une table pour deux]]" },
+            { "id": "a1-0225", "fr": "carte", "zh": "菜單；卡片；地圖", "note": "陰性，在餐廳說 [[la carte]] 是菜單" },
+            { "id": "a1-0226", "fr": "entrée", "zh": "前菜；入口", "note": "陰性，[[une entrée]]" },
+            { "id": "a1-0227", "fr": "plat", "zh": "一道菜；主菜", "note": "陽性，[[un plat]]" },
+            { "id": "a1-0228", "fr": "dessert", "zh": "甜點", "note": "陽性，[[un dessert]]" },
+            { "id": "a1-0236", "fr": "végétarien", "zh": "吃素的", "note": "女生說 [[végétarienne]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "食物",
+          "items": [
+            { "id": "a1-0229", "fr": "viande", "zh": "肉", "note": "陰性，[[de la viande]]" },
+            { "id": "a1-0230", "fr": "poulet", "zh": "雞肉；雞", "note": "陽性，[[du poulet]]" },
+            { "id": "a1-0231", "fr": "poisson", "zh": "魚；魚肉", "note": "陽性，[[du poisson]]" },
+            { "id": "a1-0232", "fr": "légume", "zh": "蔬菜", "note": "陽性，常用複數 [[des légumes]]" },
+            { "id": "a1-0233", "fr": "salade", "zh": "沙拉；生菜", "note": "陰性，[[une salade]]" },
+            { "id": "a1-0234", "fr": "frites", "zh": "薯條", "note": "陰性複數，[[des frites]]" },
+            { "id": "a1-0235", "fr": "riz", "zh": "米；飯", "note": "陽性，[[du riz]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0237", "fr": "quatre-vingt-dix", "zh": "九十（90）" },
+            { "id": "a1-0238", "fr": "quatre-vingt-onze", "zh": "九十一（91）" },
+            { "id": "a1-0239", "fr": "quatre-vingt-douze", "zh": "九十二（92）" },
+            { "id": "a1-0240", "fr": "quatre-vingt-treize", "zh": "九十三（93）" },
+            { "id": "a1-0241", "fr": "quatre-vingt-quatorze", "zh": "九十四（94）" },
+            { "id": "a1-0242", "fr": "quatre-vingt-quinze", "zh": "九十五（95）" },
+            { "id": "a1-0243", "fr": "quatre-vingt-seize", "zh": "九十六（96）" },
+            { "id": "a1-0244", "fr": "quatre-vingt-dix-sept", "zh": "九十七（97）" },
+            { "id": "a1-0245", "fr": "quatre-vingt-dix-huit", "zh": "九十八（98）" },
+            { "id": "a1-0246", "fr": "quatre-vingt-dix-neuf", "zh": "九十九（99）" },
+            { "id": "a1-0247", "fr": "cent", "zh": "一百（100）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "q": "「我們吃」哪一個寫法對？",
+              "options": ["nous mangeons", "nous mangons", "nous mangez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[nous]] 的字尾是 -ons，g 後面要多一個 e，才會念 [ʒ]：[[nous mangeons]]。",
+              "lemmas": ["nous", "manger"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ___ le poisson.",
+              "zh": "我比較喜歡魚。",
+              "options": ["préfère", "préfére", "préférer"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "字尾 -e 不念，前面的 é 變成 è：[[je préfère]]；[[préférer]] 是原形。",
+              "lemmas": ["je", "préférer", "le", "poisson"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Vous ___ la viande ou le poisson ?",
+              "zh": "您比較喜歡肉還是魚？",
+              "options": ["préférez", "préfèrez", "préfèrent"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[vous]] 的字尾 -ez 要念，兩個都是 é：[[vous préférez]]；[[préfèrent]] 配 [[ils]]、[[elles]]。",
+              "lemmas": ["vous", "préférer", "le", "viande", "ou", "poisson"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Ils ___ les légumes.",
+              "zh": "他們喜歡蔬菜。",
+              "options": ["aiment", "aime", "aimons"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[ils]] 的字尾是 -ent，不念；[[aime]] 配 [[je]]、[[il]]、[[elle]]、[[on]]，[[aimons]] 配 [[nous]]。",
+              "lemmas": ["ils", "aimer", "le", "légume"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Je ne mange pas ___ viande.",
+              "zh": "我不吃肉。",
+              "options": ["de", "de la", "la"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "否定以後 [[de la]] 換成 [[de]]：[[Je ne mange pas de viande.]]",
+              "lemmas": ["je", "ne", "manger", "pas", "de", "viande"]
+            },
+            {
+              "kind": "choice",
+              "fr": "J'aime ___ fromage.",
+              "zh": "我喜歡乳酪。",
+              "options": ["le", "du", "de"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[aimer]] 說的是喜歡這種東西，用 [[le]]；吃一些才用 [[du]]：[[Je mange du fromage.]]",
+              "lemmas": ["je", "aimer", "le", "fromage"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我不喜歡蔬菜。」哪一個寫法對？",
+              "options": ["Je n'aime pas les légumes.", "Je n'aime pas de légumes.", "Je ne aime pas les légumes."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[aimer]] 否定時冠詞不變，用 [[les]]；[[ne]] 在母音前面省略成 [[n']]。",
+              "lemmas": ["je", "ne", "aimer", "pas", "le", "légume"]
+            },
+            {
+              "kind": "choice",
+              "q": "走進餐廳，你們有兩個人，怎麼跟服務生說？",
+              "options": ["Une table pour deux, s'il vous plaît.", "Deux desserts, s'il vous plaît.", "Ça fait cent euros."],
+              "answer": 0,
+              "why": "要位子說 [[une table pour]]＋人數；第二句是點兩份甜點，第三句是「一共一百歐元」。",
+              "lemmas": ["un", "table", "pour", "deux", "s'il vous plaît", "dessert", "ça fait", "cent", "euro"]
+            },
+            {
+              "kind": "choice",
+              "q": "「91」法文怎麼說？",
+              "options": ["quatre-vingt-onze", "quatre-vingt et onze", "quatre-vingt-un"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "91 是「八十＋十一」，中間沒有 [[et]]；[[quatre-vingt-un]] 是 81。",
+              "lemmas": ["quatre-vingt-onze", "quatre-vingt-un"]
+            },
+            {
+              "kind": "choice",
+              "q": "「一百歐元」哪一個說法對？",
+              "options": ["cent euros", "un cent euros", "quatre-vingt-vingt euros"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "一百是 [[cent]]，前面不加 [[un]]。",
+              "lemmas": ["cent", "euro"]
+            },
+            {
+              "kind": "order",
+              "zh": "我們不吃肉。",
+              "tiles": ["Nous", "ne", "mangeons", "pas", "de", "viande."],
+              "lemmas": ["nous", "ne", "manger", "pas", "de", "viande"],
+              "why": "[[ne…pas|ne, pas]] 夾住 [[mangeons]]，後面用 [[de]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "我喜歡吃肉，不過我比較喜歡魚。",
+              "tiles": ["J'", "aime", "la", "viande,", "mais", "je", "préfère", "le", "poisson."],
+              "lemmas": ["je", "aimer", "le", "viande", "mais", "préférer", "poisson"],
+              "why": "[[aimer]]、[[préférer]] 後面用 [[le]]、[[la]]；[[viande]] 是陰性，[[poisson]] 是陽性。"
+            },
+            {
+              "kind": "order",
+              "zh": "我想要雞肉配薯條。",
+              "tiles": ["Je", "voudrais", "du", "poulet", "avec", "des", "frites."],
+              "lemmas": ["je", "vouloir", "de", "le", "poulet", "avec", "un", "frites"],
+              "why": "[[poulet]] 是陽性，用 [[du]]；[[frites]] 是複數，用 [[des]]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Je ne mange pas de poisson.",
+              "options": ["我不吃魚。", "我不吃肉。", "我不喜歡魚。"],
+              "answer": 0,
+              "why": "[[poisson]] [pwasɔ̃] 是魚，肉是 [[viande]]；「我不喜歡魚」是 [[Je n'aime pas le poisson.]]",
+              "lemmas": ["je", "ne", "manger", "pas", "de", "poisson"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ils aiment les desserts.",
+              "options": ["他們喜歡甜點。", "他喜歡甜點。", "我們喜歡甜點。"],
+              "answer": 0,
+              "why": "聽到 [z] 的連音 [ilzɛm]，是 [[ils aiment]]；「他喜歡」是 [[il aime]] [ilɛm]，「我們喜歡」是 [[nous aimons]]。",
+              "lemmas": ["ils", "aimer", "le", "dessert"]
+            },
+            {
+              "kind": "listen",
+              "fr": "Ça fait quatre-vingt-treize euros.",
+              "options": ["一共九十三歐元。", "一共八十三歐元。", "一共七十三歐元。"],
+              "answer": 0,
+              "why": "[[quatre-vingt-treize]] 是「八十＋十三」，93；83 是 [[quatre-vingt-trois]]，73 是 [[soixante-treize]]。",
+              "lemmas": ["ça fait", "quatre-vingt-treize", "euro"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Vous préférez la viande ou le poisson ?",
+              "options": ["Je préfère le poisson.", "Je bois du thé.", "Je suis français."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問的是比較喜歡哪一個，用 [[je préfère]] 回答；另外兩句說的是喝茶和國籍。",
+              "lemmas": ["vous", "préférer", "le", "viande", "ou", "poisson", "je", "boire", "de", "thé", "être", "a1-0096"]
+            },
+            {
+              "kind": "talk",
+              "q": "Emma 點了什麼？",
+              "lines": [
+                { "who": "Le serveur", "fr": "Bonsoir, madame. Vous désirez ?", "lemmas": ["bonsoir", "madame", "vous", "désirer"] },
+                { "who": "Emma", "fr": "Je ne mange pas de viande. Je voudrais une salade et du riz.", "lemmas": ["je", "ne", "manger", "pas", "de", "viande", "vouloir", "un", "salade", "et", "le", "riz"] }
+              ],
+              "options": ["沙拉和飯", "雞肉和飯", "沙拉和薯條"],
+              "answer": 0,
+              "why": "Emma 先說不吃肉，再說 [[une salade et du riz]]。"
+            },
+            {
+              "kind": "talk",
+              "q": "Hugo 比較喜歡什麼？",
+              "lines": [
+                { "who": "Léa", "fr": "Hugo, tu aimes les légumes ?", "lemmas": ["tu", "aimer", "le", "légume"] },
+                { "who": "Hugo", "fr": "Oui, mais je préfère les frites !", "lemmas": ["oui", "mais", "je", "préférer", "le", "frites"] }
+              ],
+              "options": ["薯條", "蔬菜", "甜點"],
+              "answer": 0,
+              "why": "Hugo 也喜歡蔬菜，但是 [[je préfère les frites]] 才是他比較喜歡的。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；第三遍自己當客人，把點的東西換成自己想吃的。",
+    "對比念五遍：il aime／ils aiment、je préfère／nous préférons、je mange／nous mangeons、quatre-vingt-trois／quatre-vingt-treize、quatre-vingt-six／quatre-vingt-seize，錄下來聽聽看。",
+    {
+      "text": "在空格填 manger 的現在式：Je ___ du riz. Tu ___ des frites ? Nous ___ au restaurant. Vous ___ de la viande ? Ils ___ du poisson.",
+      "answers": ["Je mange du riz. Tu manges des frites ? Nous mangeons au restaurant. Vous mangez de la viande ? Ils mangent du poisson."],
+      "check": [
+        "tu 的字尾有 s，ils 的字尾是 -ent",
+        "nous mangeons 的 g 後面有 e"
+      ]
+    },
+    {
+      "text": "在空格填 préférer 的現在式：Je ___ le thé. Nous ___ le café. Vous ___ la viande ? Elles ___ le poisson.",
+      "answers": ["Je préfère le thé. Nous préférons le café. Vous préférez la viande ? Elles préfèrent le poisson."],
+      "check": [
+        "je、elles 的第二個 é 變成 è",
+        "nous、vous 兩個都是 é"
+      ]
+    },
+    {
+      "text": "用法文寫：「我喜歡乳酪，可是我不吃肉。」",
+      "answers": ["J'aime le fromage, mais je ne mange pas de viande."],
+      "check": [
+        "aimer 後面用 le",
+        "不吃的東西前面是 pas de，不是 pas de la"
+      ]
+    },
+    {
+      "text": "在餐廳點餐，用法文寫三句話：「晚安！一張兩個人的桌子，麻煩您。」「我想要雞肉配飯，麻煩您。」「我比較喜歡魚。」",
+      "answers": ["Bonsoir ! Une table pour deux, s'il vous plaît. Je voudrais du poulet avec du riz, s'il vous plaît. Je préfère le poisson."],
+      "check": [
+        "table 是陰性，用 une",
+        "poulet、riz 前面各有一個 du",
+        "préfère 先 é 再 è"
+      ]
+    },
+    {
+      "text": "用法文寫三句話介紹自己的口味：喜歡什麼、比較喜歡什麼、不吃什麼。",
+      "answers": ["J'aime les légumes. Je préfère le poisson. Je ne mange pas de fromage."],
+      "check": [
+        "aimer、préférer 後面用 le、la、les",
+        "不吃的東西前面是 pas de 或 pas d'"
+      ]
+    },
+    {
+      "text": "用法文寫 90、91、96、99、100。",
+      "answers": ["quatre-vingt-dix, quatre-vingt-onze, quatre-vingt-seize, quatre-vingt-dix-neuf, cent"],
+      "check": [
+        "vingt 後面還有數字，沒有 s",
+        "91 沒有 et；100 前面沒有 un"
+      ]
+    }
+  ]
+}

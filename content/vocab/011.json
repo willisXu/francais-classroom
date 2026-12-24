@@ -1,0 +1,31 @@
+{
+  "items": [
+    {"id": "a1-0221", "lemma": "manger", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "吃", "ex": {"fr": "Je ne mange pas de viande.", "zh": "我不吃肉。"}, "note": "an 是鼻音，g 念 [ʒ]：[mɑ̃ʒe]；nous 的形多一個 e：nous mangeons [mɑ̃ʒɔ̃]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0222", "lemma": "préférer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "比較喜歡", "ex": {"fr": "Je préfère le poisson.", "zh": "我比較喜歡魚。"}, "note": "原形 [pʁefeʁe]；je、tu、il、ils 的第二個 é 變成 è：je préfère [pʁefɛʁ]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0223", "lemma": "restaurant", "pos": "noun", "gender": "m", "zh": "餐廳", "ex": {"fr": "Nous mangeons au restaurant.", "zh": "我們在餐廳吃飯。"}, "note": "au 念 [o]，字尾的 t 不念：[ʁɛstoʁɑ̃]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0224", "lemma": "table", "pos": "noun", "gender": "f", "zh": "桌子", "ex": {"fr": "Une table pour deux, s'il vous plaît.", "zh": "一張兩個人的桌子，麻煩您。"}, "note": "字尾的 e 不念：[tabl]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0225", "lemma": "carte", "pos": "noun", "gender": "f", "zh": "菜單；卡片；地圖", "ex": {"fr": "La carte, s'il vous plaît.", "zh": "請給我菜單，麻煩您。"}, "note": "在餐廳是「菜單」；字尾的 e 不念，t 要念：[kaʁt]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0226", "lemma": "entrée", "pos": "noun", "gender": "f", "zh": "前菜；入口", "ex": {"fr": "Vous prenez une entrée ?", "zh": "您要點前菜嗎？"}, "note": "在餐廳是「前菜」，不是主菜：[ɑ̃tʁe]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0227", "lemma": "plat", "pos": "noun", "gender": "m", "zh": "一道菜；主菜", "ex": {"fr": "Je prends un plat et un dessert.", "zh": "我要一道主菜和一份甜點。"}, "note": "字尾的 t 不念：[pla]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0228", "lemma": "dessert", "pos": "noun", "gender": "m", "zh": "甜點", "ex": {"fr": "J'aime les desserts.", "zh": "我喜歡甜點。"}, "note": "ss 念 [s]，字尾的 t 不念：[desɛʁ]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0229", "lemma": "viande", "pos": "noun", "gender": "f", "count": "mass", "zh": "肉", "ex": {"fr": "Tu manges de la viande ?", "zh": "你吃肉嗎？"}, "note": "an 是鼻音，d 要念：[vjɑ̃d]；「一些肉」是 de la viande", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0230", "lemma": "poulet", "pos": "noun", "gender": "m", "zh": "雞肉；雞", "ex": {"fr": "Je voudrais du poulet avec du riz.", "zh": "我想要雞肉配飯。"}, "note": "ou 念 [u]，字尾的 t 不念：[pulɛ]", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0231", "lemma": "poisson", "pos": "noun", "gender": "m", "zh": "魚；魚肉", "ex": {"fr": "Vous aimez le poisson ?", "zh": "您喜歡吃魚嗎？"}, "note": "oi 念 [wa]，兩個 s 念 [s]：[pwasɔ̃]", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0232", "lemma": "légume", "pos": "noun", "gender": "m", "zh": "蔬菜", "ex": {"fr": "J'aime les légumes.", "zh": "我喜歡蔬菜。"}, "note": "é 念 [e]，u 念 [y]：[legym]；常用複數 les légumes", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0233", "lemma": "salade", "pos": "noun", "gender": "f", "zh": "沙拉；生菜", "ex": {"fr": "Une salade, s'il vous plaît.", "zh": "一份沙拉，麻煩您。"}, "note": "字尾的 e 不念，d 要念：[salad]", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0234", "lemma": "frites", "pos": "noun", "gender": "f", "number": "pl", "zh": "薯條", "ex": {"fr": "Je voudrais des frites.", "zh": "我想要薯條。"}, "note": "t 要念，字尾的 es 不念：[fʁit]；平常用複數 des frites", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0235", "lemma": "riz", "pos": "noun", "gender": "m", "count": "mass", "zh": "米；飯", "ex": {"fr": "Je mange du riz.", "zh": "我吃飯。"}, "note": "字尾的 z 不念：[ʁi]；「一些飯」是 du riz", "level": "A1", "lesson": 11, "topic": "食物"},
+    {"id": "a1-0236", "lemma": "végétarien", "pos": "adjective", "zh": "吃素的", "ex": {"fr": "Je suis végétarien.", "zh": "我吃素。"}, "note": "[veʒetaʁjɛ̃]；女生說 végétarienne [veʒetaʁjɛn]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0237", "lemma": "quatre-vingt-dix", "pos": "number", "zh": "九十（90）", "ex": {"fr": "C'est quatre-vingt-dix euros.", "zh": "一共九十歐元。"}, "note": "80＋10。單獨念 [katʁəvɛ̃dis]；後面接 euros 時 x 念 [z]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0238", "lemma": "quatre-vingt-onze", "pos": "number", "zh": "九十一（91）", "ex": {"fr": "Il a quatre-vingt-onze ans.", "zh": "他九十一歲。"}, "note": "80＋11，中間沒有 et，vingt 的 t 不念：[katʁəvɛ̃ɔ̃z]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0239", "lemma": "quatre-vingt-douze", "pos": "number", "zh": "九十二（92）", "note": "80＋12：[katʁəvɛ̃duz]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0240", "lemma": "quatre-vingt-treize", "pos": "number", "zh": "九十三（93）", "note": "80＋13：[katʁəvɛ̃tʁɛz]。83 是 quatre-vingt-trois", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0241", "lemma": "quatre-vingt-quatorze", "pos": "number", "zh": "九十四（94）", "note": "80＋14：[katʁəvɛ̃katɔʁz]。84 是 quatre-vingt-quatre", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0242", "lemma": "quatre-vingt-quinze", "pos": "number", "zh": "九十五（95）", "ex": {"fr": "Ça fait quatre-vingt-quinze euros.", "zh": "一共九十五歐元。"}, "note": "80＋15：[katʁəvɛ̃kɛ̃z]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0243", "lemma": "quatre-vingt-seize", "pos": "number", "zh": "九十六（96）", "note": "80＋16：[katʁəvɛ̃sɛz]。86 是 quatre-vingt-six", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0244", "lemma": "quatre-vingt-dix-sept", "pos": "number", "zh": "九十七（97）", "note": "80＋17，三個連字號：[katʁəvɛ̃disɛt]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0245", "lemma": "quatre-vingt-dix-huit", "pos": "number", "zh": "九十八（98）", "ex": {"fr": "C'est la chambre quatre-vingt-dix-huit.", "zh": "這是九十八號房。"}, "note": "80＋18，x 念 [z]：[katʁəvɛ̃dizɥit]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0246", "lemma": "quatre-vingt-dix-neuf", "pos": "number", "zh": "九十九（99）", "note": "80＋19，x 念 [z]：[katʁəvɛ̃diznœf]", "level": "A1", "lesson": 11, "topic": "數字"},
+    {"id": "a1-0247", "lemma": "cent", "pos": "number", "zh": "一百（100）", "ex": {"fr": "C'est cent euros.", "zh": "一共一百歐元。"}, "note": "前面不加 un。單獨念時 t 不念：[sɑ̃]；cent euros 要連音，t 要念", "level": "A1", "lesson": 11, "topic": "數字"}
+  ]
+}
