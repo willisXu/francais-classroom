@@ -1,0 +1,670 @@
+{
+  "meta": {
+    "id": 8,
+    "unit": "A1-1",
+    "title": "Voici Léa !",
+    "headline": "認識你四：on、介紹朋友、單元複習",
+    "summary": "在社區中心的耶誕派對上把朋友介紹給彼此：用 on 說「我們」，用 voici、c'est、il est／elle est 介紹別人，再把 être 和 avoir 整理一遍。數字學到 69，最後有第 5～8 課的單元小測驗。",
+    "minutes": 35,
+    "goals": [
+      "用 [[on]] 說「我們」：[[On est taïwanais.]]、[[On parle chinois.]]",
+      "介紹別人：[[Voici Léa. Elle est française.]]",
+      "問「這是誰？」：[[C'est qui ?]]、[[Qui est-ce ?]]",
+      "分清楚什麼時候用 [[être]]、什麼時候用 [[avoir]]：[[On est trois.]]、[[On a vingt-cinq ans.]]",
+      "數 60 到 69：[[soixante, soixante et un, soixante-deux]]…"
+    ],
+    "grammar": [
+      "on＝我們（口語）",
+      "介紹別人：voici、c'est、il est／elle est",
+      "il s'appelle、elle s'appelle（當句型學）",
+      "qui 問「誰」",
+      "être 與 avoir 複習",
+      "數字 60–69"
+    ],
+    "words": [
+      "a1-0165", "a1-0166", "a1-0167", "a1-0168", "a1-0169", "a1-0170", "a1-0171", "a1-0172", "a1-0173",
+      "a1-0174", "a1-0175", "a1-0176", "a1-0177", "a1-0178", "a1-0179", "a1-0180", "a1-0181"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dialogue",
+      "title": "會話",
+      "blocks": [
+        {
+          "type": "dialog",
+          "title": "在派對介紹朋友",
+          "scene": "晚上，社區中心的耶誕派對開始了。Willis 帶語言學校的同學 Kenji 來，遇到報名時認識的 Inès。大家年紀差不多，對一個人用 tu，對兩個人用 vous。",
+          "lines": [
+            { "who": "Inès", "fr": "Salut, tout le monde ! Ça va ?", "zh": "嗨，大家好！你們好嗎？", "lemmas": ["salut", "tout le monde", "ça va"] },
+            { "who": "Willis", "fr": "Salut, Inès ! Voici Kenji. Il est japonais.", "zh": "嗨，Inès！這是 Kenji。他是日本人。", "lemmas": ["salut", "voici", "il", "être", "a1-0097"] },
+            { "who": "Inès", "fr": "Enchantée, Kenji ! Vous êtes collègues ?", "zh": "Kenji，很高興認識你！你們是同事嗎？", "lemmas": ["enchanté", "vous", "être", "collègue"], "marks": "Enchantée, Kenji ! Vous‿êtes collègues ?", "accept": ["Enchanté, Kenji ! Vous êtes collègues ?", "Enchantée, Kenji ! Vous êtes collègue ?", "Enchanté, Kenji ! Vous êtes collègue ?"] },
+            { "who": "Kenji", "fr": "Non, on est copains. On parle français ensemble.", "zh": "不是，我們是朋友。我們一起說法文。", "lemmas": ["non", "on", "être", "copain", "parler", "a1-0116", "ensemble"], "marks": "Non, on‿est copains. On parle français ensemble." },
+            { "who": "Willis", "fr": "Et elle, c'est qui ?", "zh": "那她呢，她是誰？", "lemmas": ["et", "elle", "c'est", "qui"] },
+            { "who": "Inès", "fr": "C'est ma voisine. Elle est française.", "zh": "她是我的鄰居。她是法國人。", "lemmas": ["c'est", "mon", "voisin", "elle", "être", "a1-0096"] },
+            { "who": "Inès", "fr": "Léa, voici Willis et Kenji !", "zh": "Léa，這是 Willis 和 Kenji！", "lemmas": ["voici", "et"] },
+            { "who": "Léa", "fr": "Enchantée ! Vous êtes d'où ?", "zh": "很高興認識你們！你們是哪裡人？", "lemmas": ["enchanté", "vous", "être", "de", "où"], "marks": "Enchantée ! Vous‿êtes d'où ?", "accept": ["Enchanté ! Vous êtes d'où ?"] },
+            { "who": "Willis", "fr": "Moi, je suis taïwanais, et Kenji est japonais.", "zh": "我是台灣人，Kenji 是日本人。", "lemmas": ["moi", "je", "être", "taïwanais", "et", "a1-0097"] },
+            { "who": "Léa", "fr": "Vous avez quel âge ?", "zh": "你們幾歲？", "lemmas": ["vous", "avoir", "quel", "âge"], "marks": "Vous‿avez quel âge ?" },
+            { "who": "Kenji", "fr": "On a vingt-cinq ans. Et toi ?", "zh": "我們二十五歲。妳呢？", "lemmas": ["on", "avoir", "vingt-cinq", "an", "et", "toi"], "marks": "On‿a vingt-cinq ans. Et toi ?" },
+            { "who": "Léa", "fr": "Moi aussi !", "zh": "我也是！", "lemmas": ["moi", "aussi"] }
+          ]
+        },
+        {
+          "type": "dialog",
+          "title": "把朋友介紹給主辦人",
+          "scene": "同一個派對上，負責報名的 Girard 女士過來打招呼。Willis 把 Emma 和 Paul 介紹給她，大家和她說話都用 vous。",
+          "lines": [
+            { "who": "Madame Girard", "fr": "Bonsoir, Willis ! Vous êtes avec des amis ?", "zh": "Willis，晚安！您和朋友一起來嗎？", "lemmas": ["bonsoir", "vous", "être", "avec", "un", "ami"], "marks": "Bonsoir, Willis ! Vous‿êtes avec des‿amis ?", "accept": ["Bonsoir, Willis ! Vous êtes avec des amies ?"] },
+            { "who": "Willis", "fr": "Oui, madame. Voici mes amis, Emma et Paul.", "zh": "是的，女士。這是我的朋友，Emma 和 Paul。", "lemmas": ["oui", "madame", "voici", "mon", "ami", "et"], "marks": "Oui, madame. Voici mes‿amis, Emma et Paul." },
+            { "who": "Madame Girard", "fr": "Enchantée ! Vous êtes français ?", "zh": "很高興認識你們！你們是法國人嗎？", "lemmas": ["enchanté", "vous", "être", "a1-0096"], "marks": "Enchantée ! Vous‿êtes français ?", "accept": ["Enchanté ! Vous êtes français ?"] },
+            { "who": "Emma", "fr": "Paul est français, mais moi, je suis canadienne.", "zh": "Paul 是法國人，不過我是加拿大人。", "lemmas": ["être", "a1-0096", "mais", "moi", "je", "canadien"] },
+            { "who": "Madame Girard", "fr": "Vous parlez anglais ensemble ?", "zh": "你們一起說英文嗎？", "lemmas": ["vous", "parler", "a1-0117", "ensemble"] },
+            { "who": "Willis", "fr": "Non, madame, on parle français !", "zh": "不是，女士，我們說法文！", "lemmas": ["non", "madame", "on", "parler", "a1-0116"] },
+            { "who": "Willis", "fr": "Et le monsieur, qui est-ce ?", "zh": "那位先生呢，他是誰？", "lemmas": ["et", "le", "monsieur", "qui", "être", "ce"] },
+            { "who": "Madame Girard", "fr": "C'est mon collègue. Il est professeur.", "zh": "他是我的同事。他是老師。", "lemmas": ["c'est", "mon", "collègue", "il", "être", "professeur"] },
+            { "who": "Madame Girard", "fr": "Il parle très bien chinois !", "zh": "他中文說得非常好！", "lemmas": ["il", "parler", "très", "bien", "a1-0118"], "accept": ["Ils parlent très bien chinois !"] },
+            { "who": "Paul", "fr": "Très bien ! On est combien ?", "zh": "太好了！我們有多少人？", "lemmas": ["très", "bien", "on", "être", "combien"], "marks": "Très bien ! On‿est combien ?" },
+            { "who": "Madame Girard", "fr": "On est soixante-cinq !", "zh": "我們有六十五個人！", "lemmas": ["on", "être", "soixante-cinq"], "marks": "On‿est soixante-cinq !" }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "介紹",
+          "items": [
+            "介紹兩個人認識，先叫其中一個人的名字，再說 [[voici]]：[[Léa, voici Willis et Kenji !]]",
+            "被介紹的人回答 [[Enchanté !]]，女生寫 [[Enchantée !]]，念法一樣。",
+            "[[on est copains]] 是「我們是朋友」；可是 [[mon copain]]、[[ma copine]] 常常指男朋友、女朋友。介紹普通朋友時說 [[mon ami]]、[[mon amie]]、[[un copain]]、[[une copine]]，比較不會誤會。",
+            "問有多少人，口語說 [[On est combien ?]]，和第 5 課的 [[Nous sommes combien ?]] 意思一樣。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on",
+      "title": "on：口語的「我們」",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "平常聊天說「我們」，法國人常常用 [[on]]，不用 [[nous]]。意思是很多人，**動詞卻和 [[il]]、[[elle]] 用一樣的**：[[On est taïwanais.]]、[[On parle chinois.]]"
+        },
+        {
+          "type": "table",
+          "head": ["動詞", "用 on", "念法", "中文"],
+          "rows": [
+            ["être", "[[on est]]", "[ɔ̃nɛ]", "我們是；我們在"],
+            ["avoir", "[[on a]]", "[ɔ̃na]", "我們有"],
+            ["parler", "[[on parle]]", "[ɔ̃ paʁl]", "我們說"],
+            ["habiter", "[[on habite]]", "[ɔ̃nabit]", "我們住"],
+            ["aimer", "[[on aime]]", "[ɔ̃nɛm]", "我們喜歡"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "不說 {{on sommes}}、{{on avons}}：[[nous sommes]]＝[[on est]]，[[nous avons]]＝[[on a]]。",
+            "[[on]] 指「我們」時，後面的國籍、職業照人數加 s：[[On est étudiants.]]、[[On est belges.]]；全部是女生時用陰性複數：[[On est taïwanaises.]]",
+            "[[taïwanais]]、[[français]] 本來就是 s 結尾，不再加 s：[[On est taïwanais.]]",
+            "[[on]] 也可以指「人們、大家」：[[À Taipei, on parle chinois.]]（在台北，大家說中文。）",
+            "[[tout le monde]]（大家）的動詞也用單數：[[Tout le monde parle français.]]"
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "發音",
+          "items": [
+            "[[on]] 是鼻音 [ɔ̃]。後面是母音或不發音的 h 時要連音，多一個 [n]：[[on est]] [ɔ̃nɛ]、[[on habite]] [ɔ̃nabit]。",
+            "否定的 [[on n'est pas]] 念 [ɔ̃nɛ pa]，前半和 [[on est]] 聽起來一樣，寫的時候不要漏掉 [[n']]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "On est taïwanais.", "zh": "我們是台灣人。", "lemmas": ["on", "être", "taïwanais"], "marks": "On‿est taïwanais.", "note": "動詞用 [[est]]，不用 [[sommes]]。" },
+            { "fr": "On parle chinois.", "zh": "我們說中文。", "lemmas": ["on", "parler", "a1-0118"], "note": "[[parle]] 開頭是子音，[[on]] 不用連音。" },
+            { "fr": "On habite à Taipei.", "zh": "我們住在台北。", "lemmas": ["on", "habiter", "à", "a1-0123"], "marks": "On‿habite à Taipei.", "note": "h 不發音，要連音：[ɔ̃nabit]。" },
+            { "fr": "On a une chambre à l'hôtel.", "zh": "我們在飯店有一個房間。", "lemmas": ["on", "avoir", "un", "chambre", "à", "le", "hôtel"], "marks": "On‿a une chambre à l'hôtel.", "note": "[[on a]] 念 [ɔ̃na]。" },
+            { "fr": "On n'est pas français.", "zh": "我們不是法國人。", "lemmas": ["on", "ne", "être", "pas", "a1-0096"], "note": "[[n']] 和 [[pas]] 夾住 [[est]]。" },
+            { "fr": "Tout le monde parle français.", "zh": "大家都說法文。", "lemmas": ["tout le monde", "parler", "a1-0116"], "note": "[[tout le monde]] 是很多人，動詞還是單數 [[parle]]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presenter",
+      "title": "介紹別人",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "介紹別人分兩步：先用 [[voici]] 或 [[c'est]] 說這是誰，再用 [[il est]]、[[elle est]] 補充國籍或職業：[[Voici Léa. Elle est française.]]"
+        },
+        {
+          "type": "table",
+          "head": ["要說什麼", "怎麼說", "例子"],
+          "rows": [
+            ["把人帶到對方面前", "voici＋名字、mon／ma…", "[[Voici Léa.]]、[[Voici ma voisine.]]"],
+            ["說這是誰", "c'est＋名字、mon／ma…", "[[C'est Paul.]]、[[C'est mon collègue.]]"],
+            ["叫什麼名字", "il s'appelle、elle s'appelle", "[[Elle s'appelle Léa.]]"],
+            ["國籍", "il est、elle est＋國籍", "[[Elle est française.]]"],
+            ["職業", "il est、elle est＋職業（不加冠詞）", "[[Il est professeur.]]"],
+            ["年齡", "il a、elle a＋數字＋ans", "[[Il a vingt ans.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "介紹人的國籍用 [[elle est]]：[[Elle est française.]]，不說 {{C'est française}}。",
+            "後面有 [[mon]]、[[ma]]、[[un]]、[[une]] 時用 [[c'est]]：[[C'est ma voisine.]]、[[C'est un ami.]]",
+            "[[amie]] 是陰性，可是開頭是母音，要說 [[mon amie]]，不說 {{ma amie}}；[[ma voisine]]、[[ma copine]] 開頭是子音，用 [[ma]]。",
+            "很多人用 [[mes]]：[[Voici mes amis.]]，要連音：[mezami]。",
+            "[[il s'appelle]]、[[elle s'appelle]] 的 [[s'appelle]] 念 [sapɛl]，和 [[je m'appelle]] 一樣有兩個 l。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "問「這是誰？」口語說 [[C'est qui ?]]，比較正式說 [[Qui est-ce ?]] [kiɛs]。問名字說 [[Il s'appelle comment ?]]、[[Elle s'appelle comment ?]]"
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "Voici Léa. Elle est française.", "zh": "這是 Léa。她是法國人。", "lemmas": ["voici", "elle", "être", "a1-0096"], "note": "Léa 是女生，用 [[française]]，字尾的 [z] 要念。" },
+            { "fr": "C'est qui ?", "zh": "這是誰？", "lemmas": ["c'est", "qui"], "note": "[[qui]] 念 [ki]，句尾語調上揚。" },
+            { "fr": "C'est mon amie Emma.", "zh": "這是我的朋友 Emma。", "lemmas": ["c'est", "mon", "ami"], "marks": "C'est mon‿amie Emma.", "note": "[[mon amie]] 要連音：[mɔ̃nami]。" },
+            { "fr": "Elle s'appelle comment ?", "zh": "她叫什麼名字？", "lemmas": ["elle", "s'appeler", "comment"], "accept": ["Elles s'appellent comment ?"], "note": "問男生的名字換成 [[il]]：[[Il s'appelle comment ?]]" },
+            { "fr": "Voici mes amis. Ils sont belges.", "zh": "這是我的朋友。他們是比利時人。", "lemmas": ["voici", "mon", "ami", "ils", "être", "belge"], "marks": "Voici mes‿amis. Ils sont belges.", "note": "很多人用 [[ils sont]]，國籍加 s。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etre-avoir",
+      "title": "être 和 avoir 複習",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "這個單元最重要的兩個動詞：[[être]]（是；在）和 [[avoir]]（有）。先蓋住右邊兩欄，自己念一遍。"
+        },
+        {
+          "type": "table",
+          "head": ["主詞", "être", "avoir"],
+          "rows": [
+            ["我", "[[je suis]]", "[[j'ai]]"],
+            ["你", "[[tu es]]", "[[tu as]]"],
+            ["他、她", "[[il est]]、[[elle est]]", "[[il a]]、[[elle a]]"],
+            ["我們（口語）", "[[on est]]", "[[on a]]"],
+            ["我們", "[[nous sommes]]", "[[nous avons]]"],
+            ["您；你們", "[[vous êtes]]", "[[vous avez]]"],
+            ["他們、她們", "[[ils sont]]、[[elles sont]]", "[[ils ont]]、[[elles ont]]"]
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["要說什麼", "用哪一個", "例子"],
+          "rows": [
+            ["國籍", "être", "[[Elle est canadienne.]]"],
+            ["職業、身分", "être", "[[Je suis étudiant.]]"],
+            ["在哪裡", "être", "[[Ils sont à Paris.]]"],
+            ["有幾個人", "être", "[[On est trois.]]"],
+            ["有什麼、有家人", "avoir", "[[J'ai une sœur.]]"],
+            ["年齡", "avoir", "[[Il a trente ans.]]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "中文都說「有」，法文不一樣：「我們有三個人」是 [[On est trois.]]，「我們有三個小孩」是 [[On a trois enfants.]]",
+            "否定都是夾住動詞；用 [[avoir]] 說「沒有」時，[[un]]、[[une]]、[[des]] 換成 [[de]]：[[Il n'est pas médecin.]]、[[Il n'a pas de frère.]]"
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "念念看",
+          "items": [
+            { "fr": "On est trois.", "zh": "我們有三個人。", "lemmas": ["on", "être", "trois"], "marks": "On‿est trois.", "note": "說人數用 [[être]]。" },
+            { "fr": "On a trois enfants.", "zh": "我們有三個小孩。", "lemmas": ["on", "avoir", "trois", "enfant"], "marks": "On‿a trois‿enfants.", "note": "[[trois enfants]] 要連音，s 念 [z]：[tʁwazɑ̃fɑ̃]。" },
+            { "fr": "Elle est médecin et elle a trente ans.", "zh": "她是醫生，三十歲。", "lemmas": ["elle", "être", "médecin", "et", "avoir", "trente", "an"], "note": "職業用 [[est]]，年齡用 [[a]]。" },
+            { "fr": "Ils sont à Paris, ils ont une chambre.", "zh": "他們在巴黎，有一個房間。", "lemmas": ["ils", "être", "à", "a1-0025", "avoir", "un", "chambre"], "marks": "Ils sont à Paris, ils‿ont une chambre.", "note": "[[ils sont]] 念 [s]，[[ils ont]] 念 [z]。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nombres",
+      "title": "數字 60–69",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["數字", "法文", "念法"],
+          "rows": [
+            ["60", "[[soixante]]", "[swasɑ̃t]"],
+            ["61", "[[soixante et un]]", "[swasɑ̃teœ̃]"],
+            ["62", "[[soixante-deux]]", "[swasɑ̃tdø]"],
+            ["63", "[[soixante-trois]]", "[swasɑ̃ttʁwa]"],
+            ["64", "[[soixante-quatre]]", "[swasɑ̃tkatʁ]"],
+            ["65", "[[soixante-cinq]]", "[swasɑ̃tsɛ̃k]"],
+            ["66", "[[soixante-six]]", "[swasɑ̃tsis]"],
+            ["67", "[[soixante-sept]]", "[swasɑ̃tsɛt]"],
+            ["68", "[[soixante-huit]]", "[swasɑ̃tɥit]"],
+            ["69", "[[soixante-neuf]]", "[swasɑ̃tnœf]"]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "注意",
+          "items": [
+            "[[soixante]] 的 x 念 [s]：[swasɑ̃t]，oi 念 [wa]。",
+            "規則和 20 幾到 50 幾一樣：61 中間有 [[et]]，62 到 69 用連字號。",
+            "[[six]] 是 6、[[seize]] 是 16、[[soixante]] 是 60：[sis]、[sɛz]、[swasɑ̃t]。",
+            "陰性的名詞前面，61 說 [[soixante et une]]：[[soixante et une chambres]]。"
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "fr": "Soixante, soixante et un, soixante-deux !", "zh": "六十、六十一、六十二！", "lemmas": ["soixante", "soixante et un", "soixante-deux"] },
+            { "fr": "C'est soixante euros.", "zh": "一共六十歐元。", "lemmas": ["c'est", "soixante", "euro"], "note": "[[soixante]] 的 t 接到後面：[swasɑ̃tøʁo]。" },
+            { "fr": "Il a soixante-quatre ans.", "zh": "他六十四歲。", "lemmas": ["il", "avoir", "soixante-quatre", "an"], "note": "年齡用 [[avoir]]，最後要有 [[ans]]。" },
+            { "fr": "On est soixante-huit.", "zh": "我們有六十八個人。", "lemmas": ["on", "être", "soixante-huit"], "marks": "On‿est soixante-huit.", "note": "[[huit]] 在句尾，t 要念。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "title": "單字",
+      "blocks": [
+        {
+          "type": "vocab",
+          "title": "介紹朋友",
+          "items": [
+            { "id": "a1-0166", "fr": "qui", "zh": "誰", "note": "[[C'est qui ?]]" },
+            { "id": "a1-0167", "fr": "copain", "zh": "（口語）朋友；男朋友", "note": "女生是 [[copine]]" },
+            { "id": "a1-0168", "fr": "collègue", "zh": "同事", "note": "男生 [[mon collègue]]、女生 [[ma collègue]]" },
+            { "id": "a1-0169", "fr": "voisin", "zh": "鄰居", "note": "女生是 [[voisine]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "我們、大家",
+          "items": [
+            { "id": "a1-0165", "fr": "on", "zh": "我們（口語）；人們、大家", "note": "[[On est taïwanais.]]" },
+            { "id": "a1-0170", "fr": "ensemble", "zh": "一起", "note": "[[On parle français ensemble.]]" },
+            { "id": "a1-0171", "fr": "tout le monde", "zh": "大家；每個人", "note": "[[Salut, tout le monde !]]" }
+          ]
+        },
+        {
+          "type": "vocab",
+          "title": "數字",
+          "items": [
+            { "id": "a1-0172", "fr": "soixante", "zh": "六十（60）" },
+            { "id": "a1-0173", "fr": "soixante et un", "zh": "六十一（61）" },
+            { "id": "a1-0174", "fr": "soixante-deux", "zh": "六十二（62）" },
+            { "id": "a1-0175", "fr": "soixante-trois", "zh": "六十三（63）" },
+            { "id": "a1-0176", "fr": "soixante-quatre", "zh": "六十四（64）" },
+            { "id": "a1-0177", "fr": "soixante-cinq", "zh": "六十五（65）" },
+            { "id": "a1-0178", "fr": "soixante-six", "zh": "六十六（66）" },
+            { "id": "a1-0179", "fr": "soixante-sept", "zh": "六十七（67）" },
+            { "id": "a1-0180", "fr": "soixante-huit", "zh": "六十八（68）" },
+            { "id": "a1-0181", "fr": "soixante-neuf", "zh": "六十九（69）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercices",
+      "title": "練習",
+      "blocks": [
+        {
+          "type": "drill",
+          "intro": "選擇題、排列句子、聽力都有；聽力題先聽兩遍再選。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "On ___ taïwanais.",
+              "zh": "我們是台灣人。",
+              "options": ["est", "sommes", "sont"],
+              "answer": 0,
+              "why": "[[on]] 的意思是「我們」，動詞卻和 [[il]]、[[elle]] 一樣用 [[est]]；[[sommes]] 配 [[nous]]。",
+              "lemmas": ["on", "être", "taïwanais"]
+            },
+            {
+              "kind": "choice",
+              "fr": "On ___ chinois ensemble.",
+              "zh": "我們一起說中文。",
+              "options": ["parle", "parles", "parlez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[on]] 的字尾和 [[il]]、[[elle]] 一樣是 -e；[[parles]] 配 [[tu]]，[[parlez]] 配 [[vous]]。",
+              "lemmas": ["on", "parler", "a1-0118", "ensemble"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我們有兩個小孩。」口語怎麼說？",
+              "options": ["On a deux enfants.", "On est deux enfants.", "On avons deux enfants."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "「有」用 [[avoir]]，[[on]] 配 [[a]]；[[avons]] 配 [[nous]]：[[Nous avons deux enfants.]]",
+              "lemmas": ["on", "avoir", "être", "deux", "enfant"]
+            },
+            {
+              "kind": "choice",
+              "q": "你要介紹 Léa：「這是 Léa。她是法國人。」",
+              "options": ["Voici Léa. Elle est française.", "Voici Léa. Elle est français.", "Voici Léa. Elle a française."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "先用 [[voici]] 說這是誰，再用 [[elle est]] 說國籍；Léa 是女生，用 [[française]]。",
+              "lemmas": ["voici", "elle", "être", "avoir", "a1-0096"]
+            },
+            {
+              "kind": "choice",
+              "fr": "___ ma voisine.",
+              "zh": "這是我的鄰居。",
+              "options": ["C'est", "Elle a", "Qui"],
+              "answer": 0,
+              "why": "後面有 [[ma]] 時用 [[c'est]]；[[elle a]] 是「她有」，[[qui]] 是「誰」。",
+              "lemmas": ["c'est", "mon", "voisin", "elle", "avoir", "qui"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Voici ___ amie Emma.",
+              "zh": "這是我的朋友 Emma。",
+              "options": ["mon", "ma", "mes"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[amie]] 是陰性，可是開頭是母音，所以用 [[mon]]，要連音：[mɔ̃nami]。",
+              "lemmas": ["voici", "mon", "ami"]
+            },
+            {
+              "kind": "choice",
+              "q": "派對上看到一位不認識的人，想問朋友「這是誰？」：",
+              "options": ["C'est qui ?", "C'est combien ?", "C'est où ?"],
+              "answer": 0,
+              "why": "[[qui]] 問「誰」；[[combien]] 問多少，[[où]] 問哪裡。",
+              "lemmas": ["c'est", "qui", "c'est combien", "où"]
+            },
+            {
+              "kind": "choice",
+              "q": "「我們不是法國人。」哪一個寫法對？",
+              "options": ["On n'est pas français.", "On ne est pas français.", "On n'est français pas."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[est]] 開頭是母音，[[ne]] 省略成 [[n']]；[[n']] 和 [[pas]] 夾住動詞 [[est]]。",
+              "lemmas": ["on", "ne", "être", "pas", "a1-0096"]
+            },
+            {
+              "kind": "choice",
+              "q": "「61」法文怎麼說？",
+              "options": ["soixante et un", "cinquante et un", "soixante-six"],
+              "answer": 0,
+              "why": "60 是 [[soixante]]，61 中間有 [[et]]；[[cinquante et un]] 是 51，[[soixante-six]] 是 66。",
+              "lemmas": ["soixante et un", "cinquante et un", "soixante-six"]
+            },
+            {
+              "kind": "order",
+              "zh": "這是我的同事，他是工程師。",
+              "tiles": ["Voici", "mon", "collègue,", "il", "est", "ingénieur."],
+              "lemmas": ["voici", "mon", "collègue", "il", "être", "ingénieur"],
+              "why": "先用 [[voici]] 介紹人，再用 [[il est]]＋職業；職業前面不加冠詞。"
+            },
+            {
+              "kind": "order",
+              "zh": "我們住在巴黎。",
+              "tiles": ["On", "habite", "à", "Paris."],
+              "lemmas": ["on", "habiter", "à", "a1-0025"],
+              "why": "[[on]] 後面用 [[habite]]，要連音：[ɔ̃nabit]；城市前面用 [[à]]。"
+            },
+            {
+              "kind": "order",
+              "zh": "她叫什麼名字？",
+              "tiles": ["Elle", "s'appelle", "comment ?"],
+              "lemmas": ["elle", "s'appeler", "comment"],
+              "why": "和 [[Tu t'appelles comment ?]] 一樣的順序，[[elle]] 配 [[s'appelle]]。"
+            },
+            {
+              "kind": "listen",
+              "fr": "On a une sœur.",
+              "options": ["我們有一個姊姊。", "他有一個姊姊。", "他們有一個姊姊。"],
+              "answer": 0,
+              "why": "[[on a]] 念 [ɔ̃na]，是「我們有」；「他有」是 [[il a]] [ila]，「他們有」是 [[ils ont]] [ilzɔ̃]。",
+              "lemmas": ["on", "avoir", "un", "sœur"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est mon voisin.",
+              "options": ["這是我的鄰居。", "這是我的同事。", "這是我的哥哥。"],
+              "answer": 0,
+              "why": "[[voisin]] [vwazɛ̃] 是鄰居；同事是 [[collègue]]，哥哥是 [[frère]]。",
+              "lemmas": ["c'est", "mon", "voisin"]
+            },
+            {
+              "kind": "listen",
+              "q": "聽問題，選出合適的回答。",
+              "fr": "Qui est-ce ?",
+              "options": ["C'est ma collègue.", "C'est soixante euros.", "On est à Paris."],
+              "optionsFr": true,
+              "answer": 0,
+              "why": "問題是「這是誰？」，回答人：[[C'est ma collègue.]]（這是我的同事。）",
+              "lemmas": ["qui", "être", "ce", "c'est", "mon", "collègue", "soixante", "euro", "on", "à", "a1-0025"]
+            },
+            {
+              "kind": "talk",
+              "q": "Tom 是誰？",
+              "lines": [
+                { "who": "Paul", "fr": "Et le garçon, c'est qui ?", "lemmas": ["et", "le", "garçon", "c'est", "qui"] },
+                { "who": "Inès", "fr": "C'est mon frère Tom. Il a dix-huit ans.", "lemmas": ["c'est", "mon", "frère", "il", "avoir", "dix-huit", "an"] }
+              ],
+              "options": ["Inès 的弟弟", "Inès 的鄰居", "Inès 的同事"],
+              "answer": 0,
+              "why": "Inès 說 [[C'est mon frère Tom.]]，[[frère]] 是兄弟；後面的 [[dix-huit ans]] 是年齡。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-quiz",
+      "title": "單元小測驗",
+      "blocks": [
+        {
+          "type": "drill",
+          "title": "單元小測驗",
+          "intro": "第 5～8 課的複習：être 和 avoir、tu 和 vous、國籍與職業、住哪裡、說什麼語言、年齡、問問題、介紹朋友、數字 21～69。",
+          "items": [
+            {
+              "kind": "choice",
+              "fr": "Vous ___ étudiant, monsieur ?",
+              "zh": "先生，您是大學生嗎？",
+              "options": ["êtes", "avez", "es"],
+              "answer": 0,
+              "why": "說身分用 [[être]]，[[vous]] 配 [[êtes]]，要連音：[vuzɛt]（第 5 課）。",
+              "lemmas": ["vous", "être", "avoir", "étudiant", "monsieur"]
+            },
+            {
+              "kind": "choice",
+              "q": "在語言學校，要問櫃台那位女士的名字：",
+              "options": ["Vous vous appelez comment ?", "Tu t'appelles comment ?", "Elle s'appelle comment ?"],
+              "answer": 0,
+              "why": "不熟的大人用 [[vous]]（第 5 課）；[[tu]] 是對朋友、同學、小孩，[[Elle s'appelle comment ?]] 是問別人「她叫什麼名字？」。",
+              "lemmas": ["vous", "tu", "elle", "s'appeler", "comment"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Emma est ___.",
+              "zh": "Emma 是加拿大人。（Emma 是女生）",
+              "options": ["canadienne", "canadien", "canadiens"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "一個女生用陰性單數 [[canadienne]] [kanadjɛn]，有兩個 n（第 5 課）。",
+              "lemmas": ["être", "canadien"]
+            },
+            {
+              "kind": "choice",
+              "q": "「他是醫生。」法文怎麼說？",
+              "options": ["Il est médecin.", "Il est un médecin.", "Il a médecin."],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "[[il est]] 後面直接接職業，不加冠詞（第 6 課）。",
+              "lemmas": ["il", "être", "avoir", "un", "médecin"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Tu ___ où ?",
+              "zh": "你住在哪裡？",
+              "options": ["habites", "habite", "habitez"],
+              "spellingOptions": true,
+              "answer": 0,
+              "why": "-er 動詞配 [[tu]] 的字尾是 -es，s 不念（第 6 課）。",
+              "lemmas": ["tu", "habiter", "où"]
+            },
+            {
+              "kind": "choice",
+              "fr": "Ma sœur ___ trente ans.",
+              "zh": "我姊姊三十歲。",
+              "options": ["a", "est", "as"],
+              "answer": 0,
+              "why": "年齡用 [[avoir]]，不用 [[être]]（第 7 課）；[[ma sœur]] 就是「她」，配 [[a]]，[[as]] 配 [[tu]]。",
+              "lemmas": ["mon", "sœur", "avoir", "être", "trente", "an"]
+            },
+            {
+              "kind": "choice",
+              "fr": "On ___ copains.",
+              "zh": "我們是朋友。",
+              "options": ["est", "a", "sommes"],
+              "answer": 0,
+              "why": "「是」用 [[être]]，[[on]] 配 [[est]]（第 8 課）；[[sommes]] 配 [[nous]]。",
+              "lemmas": ["on", "être", "avoir", "copain"]
+            },
+            {
+              "kind": "order",
+              "zh": "我不會說日文。",
+              "tiles": ["Je", "ne", "parle", "pas", "japonais."],
+              "lemmas": ["je", "ne", "parler", "pas", "a1-0119"],
+              "why": "[[ne]] 和 [[pas]] 夾住動詞 [[parle]]（第 5、6 課）。"
+            },
+            {
+              "kind": "order",
+              "zh": "您有小孩嗎？",
+              "tiles": ["Est-ce que", "vous", "avez", "des", "enfants ?"],
+              "lemmas": ["est-ce que", "vous", "avoir", "un", "enfant"],
+              "why": "[[est-ce que]] 放在最前面，後面不換順序：[[vous avez]]（第 7 課）。"
+            },
+            {
+              "kind": "order",
+              "zh": "這是我的鄰居，她是比利時人。",
+              "tiles": ["Voici", "ma", "voisine,", "elle", "est", "belge."],
+              "lemmas": ["voici", "mon", "voisin", "elle", "être", "belge"],
+              "why": "先用 [[voici]] 介紹人，再用 [[elle est]] 說國籍（第 8 課）；[[belge]] 陰陽性一樣。"
+            },
+            {
+              "kind": "listen",
+              "fr": "Ils ont deux enfants.",
+              "options": ["他們有兩個小孩。", "他有兩個小孩。", "他們有十二個小孩。"],
+              "answer": 0,
+              "why": "[[ils ont]] 念 [ilzɔ̃]，是「他們有」（第 7 課）；「他有」是 [[il a]]，12 是 [[douze]]。",
+              "lemmas": ["ils", "avoir", "deux", "enfant"]
+            },
+            {
+              "kind": "listen",
+              "fr": "On parle un peu français.",
+              "options": ["我們會說一點法文。", "我們會說一點英文。", "我們法文說得很好。"],
+              "answer": 0,
+              "why": "[[un peu]] 是「一點」（第 6 課），[[on]] 是「我們」；英文是 [[anglais]]，「說得很好」要用 [[bien]]。",
+              "lemmas": ["on", "parler", "un peu", "a1-0116"]
+            },
+            {
+              "kind": "listen",
+              "fr": "C'est soixante-trois euros.",
+              "options": ["一共六十三歐元。", "一共五十三歐元。", "一共十三歐元。"],
+              "answer": 0,
+              "why": "[[soixante-trois]] 是 63（第 8 課）；[[cinquante-trois]] 是 53，[[treize]] 是 13。",
+              "lemmas": ["c'est", "soixante-trois", "euro"]
+            },
+            {
+              "kind": "talk",
+              "q": "Kenji 是哪國人？做什麼工作？",
+              "lines": [
+                { "who": "Emma", "fr": "Kenji, tu es taïwanais aussi ?", "lemmas": ["tu", "être", "taïwanais", "aussi"] },
+                { "who": "Kenji", "fr": "Non, je suis japonais. Je suis serveur à Paris.", "lemmas": ["non", "je", "être", "a1-0097", "serveur", "à", "a1-0025"] }
+              ],
+              "options": ["日本人，服務生", "台灣人，服務生", "日本人，老師"],
+              "answer": 0,
+              "why": "他先說 [[Non]]，再說 [[je suis japonais]]（第 5 課）；[[serveur]] 是服務生（第 6 課），老師是 [[professeur]]。"
+            },
+            {
+              "kind": "talk",
+              "q": "Blanc 先生幾歲？",
+              "lines": [
+                { "who": "Madame Girard", "fr": "Quel âge avez-vous, monsieur Blanc ?", "lemmas": ["quel", "âge", "avoir", "vous", "monsieur"] },
+                { "who": "Monsieur Blanc", "fr": "J'ai quarante-six ans.", "lemmas": ["je", "avoir", "quarante-six", "an"] }
+              ],
+              "options": ["四十六歲", "六十四歲", "三十六歲"],
+              "answer": 0,
+              "why": "[[quarante-six]] 是 46（第 7 課）；64 是 [[soixante-quatre]]，36 是 [[trente-six]]。"
+            },
+            {
+              "kind": "talk",
+              "q": "和 Paul 一起來的人是誰？",
+              "lines": [
+                { "who": "Léa", "fr": "Salut, Paul ! C'est qui ?", "lemmas": ["salut", "c'est", "qui"] },
+                { "who": "Paul", "fr": "C'est ma collègue, Emma. On est ingénieurs.", "lemmas": ["c'est", "mon", "collègue", "on", "être", "ingénieur"] }
+              ],
+              "options": ["他的同事", "他的鄰居", "他的妹妹"],
+              "answer": 0,
+              "why": "Paul 說 [[C'est ma collègue]]，[[collègue]] 是同事（第 8 課）；鄰居是 [[voisine]]，妹妹是 [[sœur]]。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homework": [
+    "把兩段會話各念三遍，每次先聽再跟著說；注意 on est、on a、vous êtes 的連音。",
+    "對比念五遍：on est／nous sommes、on a／nous avons、ils sont／ils ont、voisin／voisine、six／seize／soixante，錄下來聽聽看。",
+    {
+      "text": "用法文寫：「我們是台灣人。我們說中文。」（用 on）",
+      "answers": ["On est taïwanais. On parle chinois.", "On est taïwanaises. On parle chinois."],
+      "check": [
+        "on 後面用 est、parle，不用 sommes",
+        "全部是女生時寫 taïwanaises；語言名稱開頭小寫"
+      ]
+    },
+    {
+      "text": "用法文介紹一位朋友，寫三句：這是誰、哪國人、做什麼。",
+      "answers": ["Voici mon amie Léa. Elle est française. Elle est médecin.", "Voici mon ami Paul. Il est français. Il est ingénieur."],
+      "check": [
+        "國籍跟著人變陰陽性，開頭小寫",
+        "職業前面沒有 un、une",
+        "amie 開頭是母音，前面用 mon"
+      ]
+    },
+    {
+      "text": "把 nous 的句子改成 on：Nous sommes étudiants. Nous avons vingt ans.",
+      "answers": ["On est étudiants. On a vingt ans."],
+      "check": [
+        "nous sommes 換成 on est，nous avons 換成 on a",
+        "étudiants 的 s 還是要寫，因為是很多人"
+      ]
+    },
+    {
+      "text": "填 être 或 avoir：Elle ___ trente ans. Elle ___ professeure. On ___ trois. On ___ deux enfants.",
+      "answers": ["Elle a trente ans. Elle est professeure. On est trois. On a deux enfants."],
+      "check": [
+        "年齡、有小孩用 avoir；職業、人數用 être",
+        "on 和 elle 用一樣的動詞形：est、a"
+      ]
+    },
+    {
+      "text": "用法文寫 60、61、65、69。",
+      "answers": ["soixante, soixante et un, soixante-cinq, soixante-neuf"],
+      "check": [
+        "61 中間是 et，65、69 用連字號",
+        "soixante 寫 x，念的時候是 [s]"
+      ]
+    }
+  ]
+}

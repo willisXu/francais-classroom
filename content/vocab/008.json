@@ -1,0 +1,21 @@
+{
+  "items": [
+    {"id": "a1-0165", "lemma": "on", "pos": "pronoun", "zh": "我們（口語）；人們、大家", "ex": {"fr": "On est taïwanais.", "zh": "我們是台灣人。"}, "note": "動詞和 il、elle 用一樣的：on est、on a、on parle。鼻音 [ɔ̃]，後面是母音時要連音：on est [ɔ̃nɛ]", "level": "A1", "lesson": 8, "topic": "我們"},
+    {"id": "a1-0166", "lemma": "qui", "pos": "pronoun", "zh": "誰", "ex": {"fr": "C'est qui ?", "zh": "這是誰？"}, "note": "qu 念 [k]：[ki]；比較正式的問法是 Qui est-ce ?", "level": "A1", "lesson": 8, "topic": "介紹朋友"},
+    {"id": "a1-0167", "lemma": "copain", "pos": "noun", "gender": "m", "fem": "copine", "zh": "（口語）朋友；男朋友", "ex": {"fr": "On est copains.", "zh": "我們是朋友。"}, "note": "男生 [kɔpɛ̃] 是鼻音；女生 copine [kɔpin] 不是鼻音，n 要念。mon copain、ma copine 常常指男朋友、女朋友", "level": "A1", "lesson": 8, "topic": "介紹朋友"},
+    {"id": "a1-0168", "lemma": "collègue", "pos": "noun", "gender": "m", "fem": "collègue", "zh": "同事", "ex": {"fr": "Voici mon collègue Hugo.", "zh": "這是我的同事 Hugo。"}, "note": "兩個 l，è 不能寫成 é；字尾的 ue 不念：[kɔlɛg]。男生、女生寫法一樣", "level": "A1", "lesson": 8, "topic": "介紹朋友"},
+    {"id": "a1-0169", "lemma": "voisin", "pos": "noun", "gender": "m", "fem": "voisine", "zh": "鄰居", "ex": {"fr": "C'est ma voisine.", "zh": "這是我的鄰居。"}, "note": "中間的 s 念 [z]。男生 [vwazɛ̃] 是鼻音；女生 voisine [vwazin] 不是鼻音，n 要念", "level": "A1", "lesson": 8, "topic": "介紹朋友"},
+    {"id": "a1-0170", "lemma": "ensemble", "pos": "adverb", "zh": "一起", "ex": {"fr": "On parle français ensemble.", "zh": "我們一起說法文。"}, "note": "en、em 都是鼻音 [ɑ̃]：[ɑ̃sɑ̃bl]；沒有陰陽性，也不加 s", "level": "A1", "lesson": 8, "topic": "我們"},
+    {"id": "a1-0171", "lemma": "tout le monde", "pos": "expression", "zh": "大家；每個人", "ex": {"fr": "Salut, tout le monde !", "zh": "嗨，大家好！"}, "note": "tout 的 t 不念：[tu lə mɔ̃d]；動詞用單數：Tout le monde parle français.", "level": "A1", "lesson": 8, "topic": "我們"},
+    {"id": "a1-0172", "lemma": "soixante", "pos": "number", "zh": "六十（60）", "ex": {"fr": "C'est soixante euros.", "zh": "一共六十歐元。"}, "note": "x 念 [s]，不念 [ks]；後面的 t 要念：[swasɑ̃t]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0173", "lemma": "soixante et un", "pos": "number", "zh": "六十一（61）", "ex": {"fr": "C'est la chambre soixante et un.", "zh": "這是六十一號房。"}, "note": "中間有 et：[swasɑ̃teœ̃]；陰性的名詞前面說 soixante et une", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0174", "lemma": "soixante-deux", "pos": "number", "zh": "六十二（62）", "ex": {"fr": "Il a soixante-deux ans.", "zh": "他六十二歲。"}, "note": "單獨念時 deux 的 x 不念：[swasɑ̃tdø]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0175", "lemma": "soixante-trois", "pos": "number", "zh": "六十三（63）", "note": "單獨念時 trois 的 s 不念：[swasɑ̃ttʁwa]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0176", "lemma": "soixante-quatre", "pos": "number", "zh": "六十四（64）", "note": "qu 念 [k]，字尾的 e 不念：[swasɑ̃tkatʁ]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0177", "lemma": "soixante-cinq", "pos": "number", "zh": "六十五（65）", "ex": {"fr": "On est soixante-cinq.", "zh": "我們有六十五個人。"}, "note": "cinq 的 q 要念：[swasɑ̃tsɛ̃k]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0178", "lemma": "soixante-six", "pos": "number", "zh": "六十六（66）", "note": "兩個 x 都念 [s]：單獨念 [swasɑ̃tsis]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0179", "lemma": "soixante-sept", "pos": "number", "zh": "六十七（67）", "ex": {"fr": "C'est la salle soixante-sept.", "zh": "這是六十七號教室。"}, "note": "sept 的 p 不念，t 要念：[swasɑ̃tsɛt]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0180", "lemma": "soixante-huit", "pos": "number", "zh": "六十八（68）", "note": "soixante 的 t 接到 huit：[swasɑ̃tɥit]", "level": "A1", "lesson": 8, "topic": "數字"},
+    {"id": "a1-0181", "lemma": "soixante-neuf", "pos": "number", "zh": "六十九（69）", "note": "neuf 的 f 要念：[swasɑ̃tnœf]", "level": "A1", "lesson": 8, "topic": "數字"}
+  ]
+}
