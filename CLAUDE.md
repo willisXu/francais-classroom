@@ -19,6 +19,8 @@ npm run fra -- say '<句子>'                 # 印出實際送給語音引擎�
 node tools/prove-checks.mjs                 # 證明每條規則在真實的舊錯上會報錯
 node tools/second-opinion.mjs --base main   # 跨模型第二意見（預設 dry-run，送出要 Willis 同意）
 bash ios/tools/mac-check.sh                 # 只在 Mac：iOS App 外殼的 Xcode 編譯＋iPhone、iPad 模擬器自我測試（ios/README.md）
+bash ios/tools/store-shots.sh               # 只在 Mac：App Store 截圖（臨時的模擬器）
+bash ios/tools/archive.sh                   # 只在 Mac：封存上架用的版本，不上傳
 ```
 
 結束碼對齊總舖師：0 通過、1 失敗、78 驗不了（並印出 INCONCLUSIVE 開頭的行）。

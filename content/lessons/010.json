@@ -95,7 +95,7 @@
           "rows": [
             ["陽性，子音開頭", "[[du]] [dy]", "[[du pain]]、[[du lait]]", "一些麵包、一些牛奶"],
             ["陰性，子音開頭", "[[de la]] [də la]", "[[de la confiture]]", "一些果醬"],
-            ["母音開頭（陽性、陰性都一樣）", "[[de l'|de l]]", "[[de l'eau]] [də lo]", "一些水"]
+            ["母音開頭（陽性、陰性都一樣）", "[[de l'|de l'eau]]", "[[de l'eau]] [də lo]", "一些水"]
           ]
         },
         {
@@ -127,7 +127,7 @@
           "items": [
             { "fr": "Je prends du pain avec du fromage.", "zh": "我吃麵包配乳酪。", "lemmas": ["je", "prendre", "de", "le", "pain", "avec", "fromage"], "note": "[[pain]]、[[fromage]] 都是陽性，兩個都用 [[du]]。" },
             { "fr": "Vous prenez de la confiture ?", "zh": "您要果醬嗎？", "lemmas": ["vous", "prendre", "de", "le", "confiture"], "note": "[[confiture]] 是陰性，用 [[de la]]。" },
-            { "fr": "Tu bois de l'eau ?", "zh": "你喝水嗎？", "lemmas": ["tu", "boire", "de", "le", "eau"], "note": "母音開頭，用 [[de l'|de l]]。" },
+            { "fr": "Tu bois de l'eau ?", "zh": "你喝水嗎？", "lemmas": ["tu", "boire", "de", "le", "eau"], "note": "母音開頭，用 [[de l'|de l'eau]]。" },
             { "fr": "Je voudrais du thé avec du lait.", "zh": "我想要茶加牛奶。", "lemmas": ["je", "vouloir", "de", "le", "thé", "avec", "lait"], "note": "[[avec]] 是「和、加」，後面照樣要有部分冠詞。" },
             { "fr": "Je prends un croissant et de la brioche.", "zh": "我要一個可頌和一些布里歐麵包。", "lemmas": ["je", "prendre", "un", "croissant", "et", "de", "le", "brioche"], "note": "可頌一個一個數，用 [[un]]；布里歐麵包切一些來吃，用 [[de la]]。" }
           ]
@@ -140,7 +140,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "第 7 課學過：說「沒有」時，[[un]]、[[une]]、[[des]] 換成 [[de]]。部分冠詞也一樣，否定以後 [[du]]、[[de la]]、[[de l'|de l]] 全部換成 [[de]]，碰到母音省略成 [[d'|de]]。"
+          "text": "第 7 課學過：說「沒有」時，[[un]]、[[une]]、[[des]] 換成 [[de]]。部分冠詞也一樣，否定以後 [[du]]、[[de la]]、[[de l'|de l'eau]] 全部換成 [[de]]，碰到母音省略成 [[d'|de]]。"
         },
         {
           "type": "table",

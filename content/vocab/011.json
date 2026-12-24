@@ -2,7 +2,7 @@
   "items": [
     {"id": "a1-0221", "lemma": "manger", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "吃", "ex": {"fr": "Je ne mange pas de viande.", "zh": "我不吃肉。"}, "note": "an 是鼻音，g 念 [ʒ]：[mɑ̃ʒe]；nous 的形多一個 e：nous mangeons [mɑ̃ʒɔ̃]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
     {"id": "a1-0222", "lemma": "préférer", "pos": "verb", "verb": {"class": "er", "aux": "avoir"}, "zh": "比較喜歡", "ex": {"fr": "Je préfère le poisson.", "zh": "我比較喜歡魚。"}, "note": "原形 [pʁefeʁe]；je、tu、il、ils 的第二個 é 變成 è：je préfère [pʁefɛʁ]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
-    {"id": "a1-0223", "lemma": "restaurant", "pos": "noun", "gender": "m", "zh": "餐廳", "ex": {"fr": "Nous mangeons au restaurant.", "zh": "我們在餐廳吃飯。"}, "note": "au 念 [ɔ]，字尾的 t 不念：[ʁɛstɔʁɑ̃]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
+    {"id": "a1-0223", "lemma": "restaurant", "pos": "noun", "gender": "m", "zh": "餐廳", "ex": {"fr": "Nous mangeons au restaurant.", "zh": "我們在餐廳吃飯。"}, "note": "這裡的 au 念 [ɔ]，字尾的 t 不念：[ʁɛstɔʁɑ̃]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
     {"id": "a1-0224", "lemma": "table", "pos": "noun", "gender": "f", "zh": "桌子", "ex": {"fr": "Une table pour deux, s'il vous plaît.", "zh": "一張兩個人的桌子，麻煩您。"}, "note": "字尾的 e 不念：[tabl]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
     {"id": "a1-0225", "lemma": "carte", "pos": "noun", "gender": "f", "zh": "菜單；卡片；地圖", "ex": {"fr": "La carte, s'il vous plaît.", "zh": "請給我菜單，麻煩您。"}, "note": "在餐廳是「菜單」；字尾的 e 不念，t 要念：[kaʁt]", "level": "A1", "lesson": 11, "topic": "在餐廳"},
     {"id": "a1-0226", "lemma": "entrée", "pos": "noun", "gender": "f", "zh": "前菜；入口", "ex": {"fr": "Vous prenez une entrée ?", "zh": "您要點前菜嗎？"}, "note": "在餐廳是「前菜」，不是主菜：[ɑ̃tʁe]", "level": "A1", "lesson": 11, "topic": "在餐廳"},

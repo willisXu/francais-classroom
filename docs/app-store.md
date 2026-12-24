@@ -12,7 +12,7 @@
 | 欄位 | 填什麼 |
 |---|---|
 | 平台 | iOS |
-| 名稱 | 法文自學教室（被用走時依序試：法文自學教室－從打招呼到A2、法文自學教室：旅遊與日常） |
+| 名稱 | 法文自學教室（被用走時依序試：法文自學教室：旅遊與日常、法文自學教室－零基礎入門） |
 | 主要語言 | 中文（繁體） |
 | 套裝識別碼（Bundle ID） | io.github.willisxu.francais |
 | SKU | francais-ios |
@@ -22,7 +22,7 @@
 
 ## App 資訊
 
-- 副標題（30 字內）：零基礎旅遊法文：從打招呼到 A2
+- 副標題（30 字內）：零基礎旅遊法文：打招呼到點餐結帳
 - 類別：主要「教育」；次要可不填（照日文教室）
 - 內容版權：**含第三方內容，且有權使用**（照日文教室的規則：用到任何第三方資料或字型就照實選「含」，完全沒有才選「不含」）
   - 用到的第三方東西：打包進 App 的開源程式庫（React、React Router 等，MIT 等授權），授權全文在 App 裡
@@ -38,7 +38,7 @@
     醫療或健康主題：否；其餘暴力、性、賭博、競賽等：無
   - 專為兒童設計（Kids 類別）：否
   - 之後課文再加酒類、菸草的字（例如點餐的 un verre de vin、un apéritif）回答不變；出現別的主題（例如藥物）時要回來看這一段
-- 隱私權政策網址：https://willisxu.github.io/francais-classroom/privacy.html（網站上線（F-R1）後才打得開）
+- 隱私權政策網址：https://willisxu.github.io/francais-classroom/privacy.html（網站已上線）
 - 版權：2026 Willis Xu（照日文教室的寫法：年份＋名字，不加 ©）
 
 ## 價格與供應狀況
@@ -61,15 +61,15 @@
 
 ## 1.0 版
 
-- 宣傳文字（170 字內）：從打招呼開始，以旅遊和日常生活為主，一路學到 A2：發音表與對比練習、聽寫、冠詞練習、動詞練習、單字卡間隔複習。不用帳號，離線也能學。
+- 宣傳文字（170 字內）：從打招呼到點餐結帳，12 課旅遊與日常生活的 A1 入門法文：發音表與對比練習、聽寫、冠詞練習、動詞練習、單字卡間隔複習。不用帳號，離線也能學。
 - 關鍵字（100 字內，逗號分隔不空格）：法語,自學,發音,聽寫,冠詞,單字卡,背單字,文法,會話,A1,Français,French
-  （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」「A2」不重複放）
+  （47 個字元、88 個位元組：中文一個字算 3 個位元組、ç 算 2 個，用位元組算也在 100 以內。名稱和副標已經有的「法文」「零基礎」「旅遊」不重複放）
 - 支援網址：https://willisxu.github.io/francais-classroom/support.html
 - 行銷網址：（不填）
 - 描述（送審前照當時的課數、功能再看一次；只寫 App 裡真的有的功能）：
 
 ```
-法文自學教室是給零基礎、母語是繁體中文的人的法文課程，以旅遊和日常生活為主，從打招呼開始一路學到 A2。
+法文自學教室是給零基礎、母語是繁體中文的人的法文課程，以旅遊和日常生活為主。目前有 12 課（A1 入門）：打招呼、自我介紹、住飯店、咖啡館和餐廳點餐、結帳。
 
 今天的任務
 打開就知道今天要做什麼：上課、單字卡複習、發音、聽寫、冠詞、動詞練習，做完自動打勾。
@@ -95,7 +95,7 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 發音使用 iOS 內建的法文語音（可以在「設定 → 輔助使用 → 朗讀內容」下載更自然的版本）。iPhone、iPad 都能用。
 ```
 
-- 版本：1.0（建置 1）；發布方式：**自動**（審核通過後自動發布，和日文教室的實際設定一樣）
+- 版本：1.0（建置號碼由 `ios/tools/archive.sh` 用封存的日期時間填，每次上傳都不一樣）；發布方式：**自動**（審核通過後自動發布，和日文教室的實際設定一樣）
 - 出口合規：Info.plist 已設 ITSAppUsesNonExemptEncryption = NO（上傳後不用再回答）
 
 ## 截圖（F-A3；每種最多 10 張，PNG／JPEG，不能有透明）
@@ -109,9 +109,10 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 | iPad 13 吋（必填，App 支援 iPad） | iPad Pro 13 吋（M5） | 2064 × 2752（也收 2048 × 2732） |
 
 - 2027 年 4 月起，用 iOS 27.1 SDK 以後建置的 App 要另交 iPhone Duo 的截圖；送審前在 App Store Connect 的上傳畫面再確認一次
-- 建議 5 張：今天的學習 → 第 1 課會話 → 發音表與對比練習 → 聽寫（打了重音字母、判分「差一點」）→ 冠詞練習
-- 狀態列時間固定 9:41：`xcrun simctl status_bar booted override --time 9:41`（拍完 `xcrun simctl status_bar booted clear`；`bash ios/tools/mac-check.sh` 不動狀態列）
-- 用 a1-done 的狀態拍（有到期卡片、課都上完），淺色模式；截圖必須是這一版 App 的實際畫面
+- 一次拍好三種尺寸、各 5 張（JPEG，沒有透明）：`bash ios/tools/store-shots.sh`，存到桌面的「AppStore截圖-法文教室」。
+  臨時建新的模擬器、拍完刪掉，不碰正在用的；狀態列 9:41、淺色模式、a1-done 的學習紀錄（課都上完、有到期卡片）
+- 5 張依序：今天的學習 → 第 9 課在咖啡館點早餐的會話 → 發音表 → 聽寫（少一個重音，判「差一點」）→ 冠詞練習（答對、有說明；避開酒類的題目）
+- 截圖必須是這一版 App 的實際畫面：改了畫面要重拍；上傳前每張都看過
 
 ## App 審查資訊
 
@@ -120,7 +121,7 @@ le、la、l'、les、un、une、des、du、de la、au、aux……每題答完說
 - 備註（英文）：
 
 ```
-Français Classroom (法文教室) is a self-study French course for Traditional Chinese speakers, focused on travel and daily life (beginner to A2). No account or login is needed. All lessons and pages are bundled in the app, so it works offline and makes no network requests of its own (external links open in Safari).
+Français Classroom (法文教室) is a self-study French course for Traditional Chinese speakers, focused on travel and daily life (12 beginner lessons, A1). No account or login is needed. All lessons and pages are bundled in the app, so it works offline and makes no network requests of its own (external links open in Safari).
 
 How to try it:
 1. 今日 (Today): today's tasks (lesson, flashcard review, pronunciation, dictation, articles, verbs) and the next lesson.
@@ -136,7 +137,15 @@ Privacy: the app collects no data; study records stay on the device.
 
 ## 送審前要好的事
 
-- 課程內容寫到副標題、描述說的程度（內容卡 L-01…L-12 起），描述照當時的課數改
-- 網站上線（F-R1），隱私權政策、支援網址打得開
-- iOS 外殼合併（F-A2）；截圖、建置上傳、TestFlight（F-A3，Willis 在 Xcode 和 App Store Connect 操作）
-- 支援頁（`public/support.html`，也是上面的支援網址）還寫「練習都是用點的、不用打字」，F-04 的聽寫要打字：改成和描述、審查備註一樣（網站的卡）
+程式這邊（2026-12-24）：課程 12 課（A1）、網站上線、隱私權政策與支援網址打得開、iOS 外殼、截圖與封存腳本都好了。
+1.0 的文案只說現在有的 12 課、A1；之後加課、到了 A2 再改。
+
+Willis 在 Mac 與 App Store Connect 依序做：
+
+1. `bash ios/tools/mac-check.sh`：App 在 iPhone、iPad 模擬器的自我測試（要 PASS）
+2. `bash ios/tools/store-shots.sh`：商店截圖，每張看過
+3. App Store Connect 新增 App（上面「新增 App」）。套裝識別碼的選單裡沒有時，先做第 4 步，Xcode 會登記
+4. `bash ios/tools/archive.sh`：封存，完成後在 Organizer 按 Distribute App → App Store Connect
+5. TestFlight 裝到自己的 iPhone、iPad，照 `docs/device-checklist.md` 走語音、備份、飛航模式
+   （第 10 課的 de l' 念成 de l'eau；聽得到法國口音的法文）
+6. 填上面的資料、App 隱私權、年齡分級，選這個建置，再決定要不要按「提交以供審查」

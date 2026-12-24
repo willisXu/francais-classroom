@@ -345,6 +345,12 @@ describe('F-04 第一輪審查：UI 稽核量得到錯題本「聽錯的音」�
     const { default: Sounds } = await import('../src/pages/Sounds');
     const html = renderToString(createElement(MemoryRouter, null, createElement(Sounds)));
     expect(html).toContain('聽不到？請檢查靜音開關與音量');
+    expect(html).toContain('網頁念的法文可能沒有聲音');
+    // App 裡不說「網頁念的法文」（那一段講的是網頁；App 的發音用 playback）
+    vi.stubGlobal('window', Object.assign(Object.create(globalThis.window ?? null), { francaisNative: { platform: 'ios' } }));
+    const app = renderToString(createElement(MemoryRouter, null, createElement(Sounds)));
+    expect(app).toContain('聽不到？請檢查靜音開關與音量');
+    expect(app).not.toContain('網頁念的法文');
   });
 });
 

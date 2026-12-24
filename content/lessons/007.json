@@ -423,7 +423,7 @@
               "options": ["Quel âge avez-vous ?", "Quel âge vous avez-vous ?", "Quel âge avez vous ?"],
               "spellingOptions": true,
               "answer": 0,
-              "why": "倒裝是動詞＋連字號＋主詞：[[avez-vous]]，主詞只說一次，連字號不能漏。",
+              "why": "倒裝是動詞＋連字號＋主詞代名詞：[[avez-vous]]，主詞只說一次，連字號不能漏。",
               "lemmas": ["quel", "âge", "avoir", "vous"]
             },
             {

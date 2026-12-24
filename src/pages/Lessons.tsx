@@ -18,7 +18,7 @@ export default function Lessons() {
         <p className="eyebrow">課程</p>
         <h1>從零開始的法文</h1>
         <p className="lede">
-          從打招呼開始，一路學到 A1、A2 兩個程度，主題是旅遊和日常生活。完成 {lessonsDone(progress)}／{LESSON_META.length} 課。
+          從打招呼開始的 A1 入門課，主題是旅遊和日常生活。完成 {lessonsDone(progress)}／{LESSON_META.length} 課。
         </p>
         <p>
           還不熟字母怎麼念？先看<Link to="/sounds">發音表</Link>；上過的課可以拿來<Link to="/dictation">聽寫</Link>；le、la、du、au 這些冠詞到<Link to="/articles">冠詞練習</Link>練，動詞怎麼變到<Link to="/verbs">動詞練習</Link>練。

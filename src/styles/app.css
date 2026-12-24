@@ -3,6 +3,8 @@
 html { -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; }
 :root { padding-top: env(safe-area-inset-top, 0px); }
+/* iPhone 的狀態列（時間、電池）後面墊一條底色：App 與加到主畫面的版本往下捲時，內文不會從時間後面透出來。一般瀏覽器高度是 0 */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--paper); z-index: 25; }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -265,7 +267,7 @@ figcaption { font-size: 13px; color: var(--ink-2); text-align: center; }
 @media (max-width: 720px) {
   .tabbar { display: none; }
   .bottombar {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     background: var(--sheet); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
   }
   .bb-item { display: grid; justify-items: center; gap: 0; padding: 5px 2px; font-size: 11.5px; color: var(--ink-3); text-decoration: none; border-radius: 8px; }

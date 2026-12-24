@@ -7,6 +7,7 @@
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { isNativeApp } from '../lib/pwa';
 import { noFrenchVoice, useSpeech, type SpeechState } from '../lib/speech';
 
 /** 這張卡要說什麼：none 不顯示、unsupported 瀏覽器不能發音、no-french 沒有法文語音、canadian 只有加拿大法文 */
@@ -71,6 +72,8 @@ export const MUTE_HINT = '聽不到？請檢查靜音開關與音量';
  */
 export function MuteHint() {
   if (noFrenchVoice(useSpeech())) return null;
+  // App 裡的發音用 playback（ios/Francais/FrancaisApp.swift），下面那段講網頁的說明不適用
+  if (isNativeApp()) return <p className="small">{MUTE_HINT}，也看看是不是連著耳機或藍牙喇叭。</p>;
   return (
     <p className="small">
       {MUTE_HINT}：iPhone、iPad 開了靜音模式時，網頁念的法文可能沒有聲音，也不會出現錯誤訊息；關掉靜音、把音量調大，再按一次播放。

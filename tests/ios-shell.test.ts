@@ -192,7 +192,7 @@ describe('Mac 上的腳本', () => {
   const scripts = readdirSync('ios/tools').filter((n) => n.endsWith('.sh')).map((n) => join('ios/tools', n));
 
   it('變數一律 ${VAR}（macOS bash 3.2）、用 bash 執行', () => {
-    expect(scripts.sort()).toEqual(['ios/tools/mac-check.sh', 'ios/tools/run-selftest.sh']);
+    expect(scripts.sort()).toEqual(['ios/tools/archive.sh', 'ios/tools/mac-check.sh', 'ios/tools/run-selftest.sh', 'ios/tools/store-shots.sh']);
     for (const f of scripts) {
       const text = read(f);
       expect(text.startsWith('#!/bin/bash\n'), f).toBe(true);

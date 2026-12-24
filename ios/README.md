@@ -14,6 +14,8 @@
 | `Francais/PrivacyInfo.xcprivacy` | 隱私清單：不追蹤、不收集資料、沒用到要說明理由的 API（`Francais` 資料夾是同步群組，放進去就會加入 App） |
 | `Francais/Assets.xcassets` | 1024×1024 圖示（不透明；網站的 `public/icons/maskable-512.png` 放大成兩倍，字樣和位置一樣；想換直接換那張 PNG） |
 | `tools/mac-check.sh` | Mac 上一次做完的檢查（下面） |
+| `tools/store-shots.sh`、`tools/store-shots.mjs`、`tools/store-shots.js` | App Store 截圖：iPhone 6.9／6.3 吋、iPad 13 吋各 5 張，用臨時的模擬器 |
+| `tools/archive.sh` | 封存上架用的版本（Release），完成後打開 Organizer；不上傳 |
 | `tools/selftest.js`、`tools/run-selftest.sh`、`tools/mac-check.mjs` | App 裡的自我測試（Debug 版才有）、在模擬器跑、判斷結果 |
 
 ## 在 Mac 上一次檢查（合併核准裡也是跑這個）
@@ -45,8 +47,9 @@ js 檔用 `ios/tools/selftest.js`（只看首頁與設定頁），或 mac-check 
 上架資料（名稱、分級、地區、價格、描述、截圖尺寸）在 `docs/app-store.md`。這個 repo 的自動化不簽章上傳、不送審。
 
 1. App Store Connect 建 App 記錄（bundle id 同上）。
-2. `npm run build` → Xcode 上方選「Any iOS Device」→ Product → Archive → Distribute App → App Store Connect（上傳）。
+2. `bash ios/tools/archive.sh`（在 main、沒有未提交的修改；會先建置網頁）→ Organizer 打開後按 Distribute App → App Store Connect（上傳）。
+   截圖：`bash ios/tools/store-shots.sh`。
 3. 上傳後可以先用 TestFlight 裝來試。**送審**是 App Store Connect 版本頁的「提交以供審查」，要 Willis 決定才按。
 
-隱私權政策、支援頁的網址（`https://willisxu.github.io/francais-classroom/privacy.html`、`support.html`）要等網站上線（F-R1）才打得開；
+隱私權政策、支援頁的網址（`https://willisxu.github.io/francais-classroom/privacy.html`、`support.html`）已經上線；
 App 裡打開的是打包在 App 裡的那一份。

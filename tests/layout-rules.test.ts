@@ -39,6 +39,19 @@ describe('版面規則', () => {
     expect(hit[0].body).toMatch(/min-height:\s*44px/);
   });
 
+  it('iPhone 的狀態列後面有底色：往下捲時內文不會從時間、電池後面透出來（App、加到主畫面）', () => {
+    const cover = find(/^body::before$/, /height:\s*env\(safe-area-inset-top, 0px\)/);
+    expect(cover).toHaveLength(1);
+    expect(cover[0].body).toMatch(/position:\s*fixed/);
+    expect(cover[0].body).toMatch(/background:\s*var\(--paper\)/);
+  });
+
+  it('手機底部選單的欄數和項目數一樣（範本是 5 欄，這裡 4 項，右邊會空一格）', () => {
+    const items = /const PRIMARY[^=]*=\s*\[([\s\S]*?)\n\];/.exec(readFileSync('src/components/Layout.tsx', 'utf8'))?.[1].match(/\bto:/g)?.length;
+    expect(items).toBeGreaterThan(0);
+    expect(find(/^\.bottombar$/, new RegExp(`repeat\\(${items},`))).toHaveLength(1);
+  });
+
   it('觸控螢幕：聽寫的重音按鈕（é à ç…、大寫）高、寬都至少 44；平常也至少 40（F-04）', () => {
     const hit = find(/(^|,\s*)\.accent-key(\s*,|$)/, /min-width:\s*44px/).filter((r) => /pointer:\s*coarse/.test(r.media));
     expect(hit.length).toBeGreaterThan(0);
